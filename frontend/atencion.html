@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atención - Salón de Belleza</title>
+    <link rel="stylesheet" href="css/atencion.css">
+</head>
+<body>
+<header class="header">
+    <div class="logo">
+        ✨ Salón de Belleza
+    </div>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="trabajador.html">Panel Trabajador</a>
+        <a href="boletas.html">Boletas</a>
+        <button id="btnCerrarSesion" class="btn-logout">
+            Cerrar sesión
+        </button>
+    </nav>
+</header>
+<main class="contenedor">
+    <div class="titulo-pagina">
+        <h1>Atención del cliente</h1>
+        <a href="trabajador.html" class="btn-volver">
+            ← Volver al panel
+        </a>
+    </div>
+    <!-- INFORMACIÓN DE LA CITA -->
+    <section class="card">
+        <h2>Información de la cita</h2>
+        <div id="infoCita" class="info-cita">
+            <p>Cargando información...</p>
+        </div>
+    </section>
+    <!-- SERVICIOS -->
+    <section class="card">
+        <div class="card-header">
+            <h2>Servicios</h2>
+            <button
+                id="btnAgregarServicio"
+                class="btn-principal">
+                + Agregar servicio
+            </button>
+        </div>
+        <div id="listaServicios">
+            <p>Cargando servicios...</p>
+        </div>
+    </section>
+    <!-- PRODUCTOS -->
+    <section class="card">
+        <div class="card-header">
+            <h2>Productos consumidos</h2>
+            <button
+                id="btnAgregarProducto"
+                class="btn-principal">
+                + Registrar producto
+            </button>
+        </div>
+        <div id="listaProductos">
+            <p>Cargando productos...</p>
+        </div>
+    </section>
+    <!-- TOTAL -->
+    <section class="card resumen">
+        <h2>Resumen de atención</h2>
+        <div class="fila-total">
+            <span>Servicios:</span>
+            <strong id="totalServicios">S/ 0.00</strong>
+        </div>
+        <div class="fila-total">
+            <span>Productos:</span>
+            <strong id="totalProductos">S/ 0.00</strong>
+        </div>
+        <hr>
+        <div class="fila-total total-final">
+            <span>Total actual:</span>
+            <strong id="totalGeneral">S/ 0.00</strong>
+        </div>
+    </section>
+    <!-- FINALIZAR -->
+    <section class="finalizar">
+        <button
+            id="btnFinalizar"
+            class="btn-finalizar">
+            ✓ Finalizar atención
+        </button>
+    </section>
+</main>
+<!-- MODAL SERVICIO -->
+<div id="modalServicio" class="modal">
+    <div class="modal-contenido">
+        <button
+            class="cerrar-modal"
+            id="cerrarModalServicio">
+            ×
+        </button>
+        <h2>Agregar servicio</h2>
+        <label for="selectServicio">
+            Servicio
+        </label>
+        <select id="selectServicio">
+            <option value="">
+                Seleccione un servicio
+            </option>
+        </select>
+        <label for="cantidadServicio">
+            Cantidad
+        </label>
+        <input
+            type="number"
+            id="cantidadServicio"
+            min="1"
+            value="1">
+        <button
+            id="btnGuardarServicio"
+            class="btn-principal">
+            Agregar servicio
+        </button>
+    </div>
+</div>
+<!-- MODAL PRODUCTO -->
+<div id="modalProducto" class="modal">
+    <div class="modal-contenido">
+        <button
+            class="cerrar-modal"
+            id="cerrarModalProducto">
+            ×
+        </button>
+        <h2>Registrar producto consumido</h2>
+        <label for="selectProducto">
+            Producto
+        </label>
+        <select id="selectProducto">
+            <option value="">
+                Seleccione un producto
+            </option>
+        </select>
+        <label for="cantidadProducto">
+            Cantidad consumida
+        </label>
+        <input
+            type="number"
+            id="cantidadProducto"
+            min="1"
+            value="1">
+        <button
+            id="btnGuardarProducto"
+            class="btn-principal">
+            Registrar consumo
+        </button>
+    </div>
+</div>
+<script src="js/atencion.js"></script>
+</body>
+</html>

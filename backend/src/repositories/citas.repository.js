@@ -1,0 +1,615 @@
+const {
+    sql,
+    poolPromise
+} = require("../config/database");
+async function crearCita(datos) {
+    const pool = await poolPromise;
+    const transaction =
+        new sql.Transaction(pool);
+    try {
+        await transaction.begin();
+        // ==========================
+        // CREAR CITA
+        // ==========================
+        const resultadoCita =
+            await transaction
+                .request()
+                .input(
+                    "id_cliente",
+                    sql.Int,
+                    datos.id_cliente
+                )
+                .input(
+                    "id_trabajador",
+                    sql.Int,
+                    datos.id_trabajador || null
+                )
+                .input(
+                    "fecha",
+                    sql.Date,
+                    datos.fecha
+                )
+                .input(
+                    "hora_inicio",
+                    sql.VarChar(8),
+                    datos.hora_inicio
+                )
+                .input(
+                    "estado",
+                    sql.VarChar(30),
+                    "PENDIENTE"
+                )
+                .input(
+                    "observaciones",
+                    sql.VarChar(500),
+                    datos.observaciones || null
+                )
+                .query(`
+                    INSERT INTO citas
+                    (
+                        id_cliente,
+                        id_trabajador,
+                        fecha,
+                        hora_inicio,
+                        estado,
+                        observaciones,
+                        fecha_creacion
+                    )
+                    OUTPUT
+                        INSERTED.id_cita,
+                        INSERTED.id_cliente,
+                        INSERTED.id_trabajador,
+                        INSERTED.fecha,
+                        INSERTED.hora_inicio,
+                        INSERTED.estado,
+                        INSERTED.observaciones,
+                        INSERTED.fecha_creacion
+                    VALUES
+                    (
+                        @id_cliente,
+                        @id_trabajador,
+                        @fecha,
+                        @hora_inicio,
+                        @estado,
+                        @observaciones,
+                        SYSDATETIME()
+                    );
+                `);
+        const cita =
+            resultadoCita.recordset[0];
+        // ==========================
+        // AGREGAR SERVICIOS
+        // ==========================
+        for (
+            const servicio
+            of datos.servicios
+        ) {
+            await transaction
+                .request()
+                .input(
+                    "id_cita",
+                    sql.Int,
+                    cita.id_cita
+                )
+                .input(
+                    "id_servicio",
+                    sql.Int,
+                    servicio.id_servicio
+                )
+                .input(
+                    "cantidad",
+                    sql.Int,
+                    servicio.cantidad
+                )
+                .input(
+                    "precio_unitario",
+                    sql.Decimal(10, 2),
+                    servicio.precio_unitario
+                )
+                .query(`
+                    INSERT INTO cita_detalle
+                    (
+                        id_cita,
+                        id_servicio,
+                        cantidad,
+                        precio_unitario
+                    )
+                    VALUES
+                    (
+                        @id_cita,
+                        @id_servicio,
+                        @cantidad,
+                        @precio_unitario
+                    );
+                `);
+        }
+        await transaction.commit();
+        return cita;
+    } catch (error) {
+        await transaction.rollback();
+        throw error;
+    }
+}
+async function obtenerCitas() {
+    const pool = await poolPromise;
+    const resultado = await pool
+        .request()
+        .query(`
+            SELECT
+                c.id_cita,
+                c.fecha,
+                c.hora_inicio,
+                c.hora_fin,
+                c.estado,
+                c.observaciones,
+                c.fecha_creacion,
+                cl.id_cliente,
+                cl.dni,
+                cl.nombres,
+                cl.apellidos,
+                cl.telefono,
+                cl.email,
+                t.id_trabajador
+            FROM citas c
+            INNER JOIN clientes cl
+                ON c.id_cliente = cl.id_cliente
+            LEFT JOIN trabajadores t
+                ON c.id_trabajador = t.id_trabajador
+            ORDER BY
+                c.fecha DESC,
+                c.hora_inicio DESC;
+        `);
+    return resultado.recordset;
+}
+async function obtenerDetalleCita(idCita) {
+    const pool =
+        await poolPromise;
+    const resultado =
+        await pool
+            .request()
+            .input(
+                "id_cita",
+                sql.Int,
+                idCita
+            )
+            .query(`
+                SELECT
+                    cd.id_cita,
+                    cd.id_servicio,
+                    s.nombre,
+                    s.descripcion,
+                    cd.cantidad,
+                    cd.precio_unitario,
+                    cd.subtotal
+                FROM cita_detalle cd
+                INNER JOIN servicios s
+                    ON cd.id_servicio =
+                       s.id_servicio
+                WHERE
+                    cd.id_cita = @id_cita
+                ORDER BY
+                    s.nombre;
+            `);
+    return resultado.recordset;
+}
+async function verificarDisponibilidad(datos) {
+    const pool =
+        await poolPromise;
+    const resultado =
+        await pool
+            .request()
+            .input(
+                "fecha",
+                sql.Date,
+                datos.fecha
+            )
+            .input(
+                "hora_inicio",
+                sql.VarChar(8),
+                datos.hora_inicio
+            )
+            .input(
+                "hora_fin",
+                sql.VarChar(8),
+                datos.hora_fin
+            )
+            .query(`
+                SELECT
+                    id_cita,
+                    fecha,
+                    hora_inicio,
+                    hora_fin,
+                    estado
+                FROM citas
+                WHERE
+                    fecha = @fecha
+                    AND estado NOT IN
+                    (
+                        'CANCELADA',
+                        'RECHAZADA'
+                    )
+                    AND
+                    (
+                        @hora_inicio < hora_fin
+                        AND
+                        @hora_fin > hora_inicio
+                    );
+            `);
+    return resultado.recordset;
+}
+async function obtenerDuracionServicios(
+    servicios
+) {
+    const pool =
+        await poolPromise;
+    const ids =
+        servicios.map(
+            servicio =>
+                servicio.id_servicio
+        );
+    if (ids.length === 0) {
+        return 0;
+    }
+    const parametros =
+        ids.map(
+            (_, index) =>
+                `@id${index}`
+        );
+    const request =
+        pool.request();
+    ids.forEach(
+        (id, index) => {
+            request.input(
+                `id${index}`,
+                sql.Int,
+                id
+            );
+        }
+    );
+    const resultado =
+        await request.query(`
+            SELECT
+                id_servicio,
+                nombre,
+                precio,
+                duracion_minutos
+            FROM servicios
+            WHERE
+                id_servicio IN
+                (${parametros.join(",")})
+                AND estado = 1;
+        `);
+    return resultado.recordset;
+}
+async function obtenerDuracionServiciosDetalle(
+    servicios
+) {
+    const pool =
+        await poolPromise;
+    const ids =
+        servicios.map(
+            servicio =>
+                Number(
+                    servicio.id_servicio
+                )
+        );
+    if (ids.length === 0) {
+        return [];
+    }
+    const parametros =
+        ids.map(
+            (_, index) =>
+                `@id${index}`
+        );
+    const request =
+        pool.request();
+    ids.forEach(
+        (id, index) => {
+            request.input(
+                `id${index}`,
+                sql.Int,
+                id
+            );
+        }
+    );
+    const resultado =
+        await request.query(`
+            SELECT
+                id_servicio,
+                nombre,
+                precio,
+                duracion_minutos
+            FROM servicios
+            WHERE
+                id_servicio IN
+                (${parametros.join(",")})
+                AND estado = 1;
+        `);
+    return resultado.recordset;
+}
+async function obtenerCitasPorTrabajador(idTrabajador) {
+    const pool = await poolPromise;
+    const resultado = await pool
+        .request()
+        .input("id_trabajador", sql.Int, idTrabajador)
+        .query(`
+            SELECT
+                c.id_cita,
+                c.fecha,
+                c.hora_inicio,
+                c.hora_fin,
+                c.estado,
+                c.observaciones,
+                c.fecha_creacion,
+                cl.id_cliente,
+                cl.dni,
+                cl.nombres,
+                cl.apellidos,
+                cl.telefono,
+                cl.email
+            FROM citas c
+            INNER JOIN clientes cl
+                ON c.id_cliente = cl.id_cliente
+            WHERE c.id_trabajador = @id_trabajador
+              AND c.estado = 'CONFIRMADA'
+            ORDER BY
+                c.fecha ASC,
+                c.hora_inicio ASC;
+        `);
+    return resultado.recordset;
+}
+async function obtenerCitasParaAtenderTemp() {
+    const pool = await poolPromise;
+    const resultado = await pool.request().query(`
+        SELECT
+            c.id_cita,
+            c.fecha,
+            c.hora_inicio,
+            c.hora_fin,
+            c.estado,
+            c.observaciones,
+            c.fecha_creacion,
+            cl.id_cliente,
+            cl.dni,
+            cl.nombres,
+            cl.apellidos,
+            cl.telefono,
+            cl.email,
+            t.nombres AS nombre_trabajador
+        FROM citas c
+        INNER JOIN clientes cl ON c.id_cliente = cl.id_cliente
+        LEFT JOIN trabajadores t ON c.id_trabajador = t.id_trabajador
+        WHERE c.estado = 'CONFIRMADA' -- Trae todas las que ya pagaron y fueron aprobadas
+        ORDER BY c.fecha ASC, c.hora_inicio ASC;
+    `);
+    return resultado.recordset;
+}
+async function agregarServicioACita(idCita, idServicio, cantidad) {
+    const pool = await poolPromise;
+    const transaction = new sql.Transaction(pool);
+    try {
+        await transaction.begin();
+        // ==========================================
+        // VERIFICAR CITA
+        // ==========================================
+        const citaResultado = await transaction
+            .request()
+            .input(
+                "id_cita",
+                sql.Int,
+                idCita
+            )
+            .query(`
+                SELECT
+                    id_cita,
+                    estado
+                FROM citas
+                WHERE id_cita = @id_cita;
+            `);
+        if (citaResultado.recordset.length === 0) {
+            throw new Error("CITA_NO_ENCONTRADA");
+        }
+        const cita = citaResultado.recordset[0];
+        // Una cita finalizada no debe modificarse
+        if (
+            cita.estado === "ATENDIDA" ||
+            cita.estado === "CANCELADA" ||
+            cita.estado === "RECHAZADA"
+        ) {
+            throw new Error("CITA_NO_MODIFICABLE");
+        }
+        // ==========================================
+        // OBTENER SERVICIO
+        // ==========================================
+        const servicioResultado = await transaction
+            .request()
+            .input(
+                "id_servicio",
+                sql.Int,
+                idServicio
+            )
+            .query(`
+                SELECT
+                    id_servicio,
+                    nombre,
+                    precio,
+                    estado
+                FROM servicios
+                WHERE id_servicio = @id_servicio;
+            `);
+        if (servicioResultado.recordset.length === 0) {
+            throw new Error("SERVICIO_NO_ENCONTRADO");
+        }
+        const servicio = servicioResultado.recordset[0];
+        if (!servicio.estado) {
+            throw new Error("SERVICIO_INACTIVO");
+        }
+        // ==========================================
+        // VERIFICAR CANTIDAD
+        // ==========================================
+        const cantidadNumerica = Number(cantidad);
+        if (
+            !Number.isInteger(cantidadNumerica) ||
+            cantidadNumerica <= 0
+        ) {
+            throw new Error("CANTIDAD_INVALIDA");
+        }
+        // ==========================================
+        // BUSCAR SI EL SERVICIO YA ESTÁ EN LA CITA
+        // ==========================================
+        const detalleResultado = await transaction
+            .request()
+            .input(
+                "id_cita",
+                sql.Int,
+                idCita
+            )
+            .input(
+                "id_servicio",
+                sql.Int,
+                idServicio
+            )
+            .query(`
+                SELECT
+                    id_cita,
+                    id_servicio,
+                    cantidad,
+                    precio_unitario
+                FROM cita_detalle
+                WHERE
+                    id_cita = @id_cita
+                    AND id_servicio = @id_servicio;
+            `);
+        // ==========================================
+        // SI YA EXISTE → AUMENTAR CANTIDAD
+        // ==========================================
+        if (detalleResultado.recordset.length > 0) {
+            await transaction
+                .request()
+                .input(
+                    "id_cita",
+                    sql.Int,
+                    idCita
+                )
+                .input(
+                    "id_servicio",
+                    sql.Int,
+                    idServicio
+                )
+                .input(
+                    "cantidad",
+                    sql.Int,
+                    cantidadNumerica
+                )
+                .input(
+                    "precio_unitario",
+                    sql.Decimal(10, 2),
+                    servicio.precio
+                )
+                .query(`
+                    UPDATE cita_detalle
+                    SET
+                        cantidad = cantidad + @cantidad,
+                        precio_unitario = @precio_unitario
+                    WHERE
+                        id_cita = @id_cita
+                        AND id_servicio = @id_servicio;
+                `);
+        }
+        // ==========================================
+        // SI NO EXISTE → CREAR DETALLE
+        // ==========================================
+        else {
+            await transaction
+                .request()
+                .input(
+                    "id_cita",
+                    sql.Int,
+                    idCita
+                )
+                .input(
+                    "id_servicio",
+                    sql.Int,
+                    idServicio
+                )
+                .input(
+                    "cantidad",
+                    sql.Int,
+                    cantidadNumerica
+                )
+                .input(
+                    "precio_unitario",
+                    sql.Decimal(10, 2),
+                    servicio.precio
+                )
+                .query(`
+                    INSERT INTO cita_detalle
+                    (
+                        id_cita,
+                        id_servicio,
+                        cantidad,
+                        precio_unitario
+                    )
+                    VALUES
+                    (
+                        @id_cita,
+                        @id_servicio,
+                        @cantidad,
+                        @precio_unitario
+                    );
+                `);
+        }
+        await transaction.commit();
+        return {
+            id_cita: idCita,
+            id_servicio: idServicio,
+            servicio: servicio.nombre,
+            cantidad_agregada: cantidadNumerica,
+            precio_unitario: Number(servicio.precio)
+        };
+    } catch (error) {
+        await transaction.rollback();
+        throw error;
+    }
+}
+async function actualizarEstadoCita(idCita, estado) {
+    const pool = await poolPromise;
+    const estadosPermitidos = [
+        "PENDIENTE",
+        "CONFIRMADA",
+        "ATENDIDA",
+        "CANCELADA",
+        "RECHAZADA"
+    ];
+    if (!estadosPermitidos.includes(estado)) {
+        throw new Error("ESTADO_NO_VALIDO");
+    }
+    const resultado = await pool
+        .request()
+        .input("id_cita", sql.Int, idCita)
+        .input("estado", sql.VarChar(30), estado)
+        .query(`
+            UPDATE citas
+            SET estado = @estado
+            WHERE id_cita = @id_cita;
+        `);
+    if (resultado.rowsAffected[0] === 0) {
+        throw new Error("CITA_NO_ENCONTRADA");
+    }
+    return {
+        id_cita: idCita,
+        estado: estado
+    };
+}
+module.exports = {
+    crearCita,
+    obtenerCitas,
+    obtenerCitasPorTrabajador,
+    obtenerDetalleCita,
+    verificarDisponibilidad,
+    obtenerDuracionServicios,
+    obtenerDuracionServiciosDetalle,
+    obtenerCitasParaAtenderTemp,
+    agregarServicioACita,
+    actualizarEstadoCita
+};

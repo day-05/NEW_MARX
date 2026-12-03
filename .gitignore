@@ -1,0 +1,32 @@
+﻿
+# Dependencias
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Credenciales
+.env
+.env.*
+!.env.example
+
+# Base de datos
+*.bak
+*.mdf
+*.ldf
+
+# Archivos temporales
+*.log
+*.tmp
+.pytest_cache/
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
+
+
+# Archivos privados de clientes
+backend/uploads/
+!backend/uploads/.gitkeep
+

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Admin - Configuración del Salón</title>
+    <link rel="stylesheet" href="css/admin-config.css">
+</head>
+<body>
+    <h2>⚙️ Configuración General del Salón</h2>
+
+    <form id="form-configuracion">
+        <label>Nombre del Salón:</label><br>
+        <input type="text" id="nombre_salon" required><br><br>
+
+        <label>URL del Logo (Opcional):</label><br>
+        <input type="text" id="logo_url"><br><br>
+
+        <label>Subtítulo de Portada (Hero):</label><br>
+        <input type="text" id="subtitulo_hero"><br><br>
+
+        <label>Título de Portada (Hero):</label><br>
+        <input type="text" id="titulo_hero"><br><br>
+
+        <label>Descripción de Portada:</label><br>
+        <textarea id="descripcion_hero" rows="3"></textarea><br><br>
+
+        <label>Teléfono:</label><br>
+        <input type="text" id="telefono"><br><br>
+
+        <label>Email de Contacto:</label><br>
+        <input type="email" id="email"><br><br>
+
+        <label>Horario de Atención:</label><br>
+        <input type="text" id="horario"><br><br>
+
+        <button type="submit">💾 Guardar Cambios</button>
+    </form>
+
+    <div id="mensaje-estado"></div>
+
+    <script src="js/admin-config.js"></script>
+</body>
+</html>

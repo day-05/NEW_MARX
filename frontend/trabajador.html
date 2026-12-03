@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel Trabajador - Salón de Belleza</title>
+
+    <link rel="stylesheet" href="css/trabajador.css">
+</head>
+
+<body>
+
+    <!-- CABECERA -->
+
+    <header class="cabecera">
+
+        <div>
+            <h1>💇 Salón de Belleza</h1>
+            <p>Panel del Trabajador</p>
+        </div>
+
+        <div class="usuario-info">
+            <span id="nombre-trabajador">Cargando...</span>
+        </div>
+
+    </header>
+
+
+    <!-- NAVEGACIÓN -->
+
+    <nav class="navegacion-trabajador">
+
+        <a href="index.html">
+            🏠 Inicio
+        </a>
+
+        <a href="trabajador.html">
+            👤 Panel Trabajador
+        </a>
+
+        <a href="admin-citas.html">
+            📅 Citas
+        </a>
+
+        <a href="boletas.html">
+            🧾 Boletas
+        </a>
+
+        <button id="btn-cerrar-sesion">
+            🚪 Cerrar sesión
+        </button>
+
+    </nav>
+
+
+    <!-- CONTENIDO -->
+
+    <main class="contenedor">
+
+        <section class="bienvenida">
+
+            <h2>
+                👋 Bienvenido/a
+            </h2>
+
+            <p>
+                Desde este panel puedes gestionar las actividades
+                correspondientes a tu trabajo en el salón.
+            </p>
+
+        </section>
+
+
+        <!-- ACCESOS -->
+
+        <section class="accesos">
+
+            <h2>📋 Mis accesos</h2>
+
+            <div class="grid-accesos">
+
+
+                <!-- CITAS -->
+
+                <a href="admin-citas.html" class="tarjeta">
+
+                    <div class="icono">
+                        📅
+                    </div>
+
+                    <div>
+                        <h3>Citas</h3>
+
+                        <p>
+                            Ver y gestionar las citas de los clientes.
+                        </p>
+                    </div>
+
+                </a>
+
+
+                <!-- BOLETAS -->
+
+                <a href="boletas.html" class="tarjeta">
+
+                    <div class="icono">
+                        🧾
+                    </div>
+
+                    <div>
+                        <h3>Boletas</h3>
+
+                        <p>
+                            Registrar y completar las boletas
+                            correspondientes a la atención.
+                        </p>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="pie">
+
+        <p>
+            © 2026 Salón de Belleza
+        </p>
+
+    </footer>
+
+
+    <script src="js/trabajador.js"></script>
+
+</body>
+
+</html>

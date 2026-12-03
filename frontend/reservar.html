@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+    <title>Reservar cita - Salón de Belleza</title>
+    <link
+        rel="stylesheet"
+        href="css/estilos2.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            ✨ Salón de Belleza
+        </div>
+        <nav>
+            <a href="index.html">
+                Inicio
+            </a>
+            <a href="index.html#servicios">
+                Servicios
+            </a>
+            <a href="index.html#productos">
+                Productos
+            </a>
+        </nav>
+    </header>
+    <!-- RESERVA -->
+    <main>
+        <section class="seccion">
+            <div class="titulo-seccion">
+                <p>
+                    RESERVA
+                </p>
+                <h2>
+                    Reserva tu cita
+                </h2>
+                <span>
+                    Completa los datos para solicitar
+                    tu cita.
+                </span>
+            </div>
+            <form
+                id="formulario-reserva"
+                class="formulario-reserva">
+                <!-- FECHA -->
+                <div class="campo">
+                    <label for="fecha">
+                        Fecha
+                    </label>
+                    <input
+                        type="date"
+                        id="fecha"
+                        required>
+                </div>
+                <!-- HORA -->
+                <div class="campo">
+                    <label for="hora">
+                        Hora
+                    </label>
+                    <input
+                        type="time"
+                        id="hora"
+                        required>
+                </div>
+                <!-- DNI -->
+                <div class="campo">
+                    <label for="dni">
+                        DNI
+                    </label>
+                    <div class="dni-busqueda">
+                        <input
+                            type="text"
+                            id="dni"
+                            maxlength="8"
+                            placeholder="Ingrese su DNI"
+                            required>
+                        <button
+                            type="button"
+                            id="btn-buscar-dni">
+                            🔎 Buscar
+                        </button>
+                    </div>
+                </div>
+                <p
+                    id="mensaje-dni"
+                    class="mensaje-dni">
+                </p>
+                <!-- NOMBRE -->
+                <div class="campo">
+                    <label for="nombre">
+                        Nombre
+                    </label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        required>
+                </div>
+                <!-- APELLIDO -->
+                <div class="campo">
+                    <label for="apellido">
+                        Apellido
+                    </label>
+                    <input
+                        type="text"
+                        id="apellido"
+                        required>
+                </div>
+                <!-- CORREO -->
+                <div class="campo">
+                    <label for="correo">
+                        Correo electrónico
+                    </label>
+                    <input
+                        type="email"
+                        id="correo"
+                        required>
+                </div>
+                <div class="campo">
+                <label for="telefono">
+                    Teléfono
+                </label>
+                <input
+                    type="text"
+                    id="telefono">
+            </div>
+            <div class="campo">
+                <label for="direccion">
+                    Dirección
+                </label>
+                <input
+                    type="text"
+                    id="direccion">
+            </div>
+            <!-- ========================= -->
+            <!-- RESUMEN DE LA RESERVA -->
+            <!-- ========================= -->
+            <div class="resumen-reserva">
+                <h3>Resumen de la reserva</h3>
+                <div id="lista-servicios">
+                    No hay servicios seleccionados.
+                </div>
+                <p>
+                    <strong>Total:</strong>
+                    S/ <span id="total-reserva">0.00</span>
+                </p>
+            </div>
+            <!-- ========================= -->
+            <!-- ADELANTO -->
+            <!-- ========================= -->
+            <div class="pago-reserva">
+                <h3>Adelanto por Yape</h3>
+                <label for="adelanto">
+                    Monto del adelanto
+                </label>
+                <input
+                    type="number"
+                    id="adelanto"
+                    min="1"
+                    step="0.01"
+                    value="20"
+                    required
+                >
+                <p>
+                    Adelanto requerido:
+                    <strong>
+                        S/ <span id="adelanto-mostrado">20.00</span>
+                    </strong>
+                </p>
+            </div>
+            <!-- ========================= -->
+            <!-- VOUCHER -->
+            <!-- ========================= -->
+            <div class="voucher-reserva">
+                <h3>Voucher de Yape</h3>
+                <label for="voucher">
+                    Subir captura del voucher
+                </label>
+                <input
+                    type="file"
+                    id="voucher"
+                    accept="image/jpeg,image/png,image/webp"
+                    required
+                >
+                <small>
+                    Formatos permitidos:
+                    JPG, PNG, WEBP. Máximo 5 MB.
+                </small>
+            </div>
+                <!-- TERMINOS Y CONDICIONES -->
+                <div class="terminos-reserva">
+                    <label class="contenedor-checkbox">
+                        <input type="checkbox" id="acepto-terminos">
+                        <span class="texto-terminos">
+                            Acepto el tratamiento de mis datos personales para el historial de citas y fines de atención al cliente.
+                        </span>
+                    </label>
+                </div>
+                <!-- BOTÓN -->
+                <button
+                    type="submit"
+                    id="btn-solicitar"
+                    class="btn-principal"
+                    disabled>
+                    Solicitar cita
+                </button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <div>
+            <h3>
+                ✨ Salón de Belleza
+            </h3>
+            <p>
+                Cuidamos tu belleza,
+                resaltamos tu esencia.
+            </p>
+        </div>
+    </footer>
+    <script src="js/reservar.js"></script>
+</body>
+</html>

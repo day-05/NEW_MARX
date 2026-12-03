@@ -1,0 +1,217 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    background:
+        #f5f5f5;
+
+    color:
+        #333;
+
+}
+
+header {
+
+    background:
+        #8e44ad;
+
+    color:
+        white;
+
+    padding:
+        25px 40px;
+
+}
+
+header h1 {
+
+    margin:
+        0 0 5px;
+
+}
+
+header p {
+
+    margin:
+        0;
+
+}
+
+main {
+
+    width:
+        90%;
+
+    max-width:
+        1200px;
+
+    margin:
+        30px auto;
+
+}
+
+.titulo {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    margin-bottom:
+        20px;
+
+}
+
+#btn-actualizar {
+
+    border:
+        none;
+
+    padding:
+        10px 18px;
+
+    border-radius:
+        6px;
+
+    background:
+        #3498db;
+
+    color:
+        white;
+
+    cursor:
+        pointer;
+
+}
+
+.cita {
+
+    background:
+        white;
+
+    padding:
+        20px;
+
+    margin-bottom:
+        20px;
+
+    border-radius:
+        10px;
+
+    box-shadow:
+        0 2px 8px
+        rgba(0,0,0,0.1);
+
+}
+
+.cita h3 {
+
+    margin-top:
+        0;
+
+}
+
+.info {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(200px, 1fr)
+        );
+
+    gap:
+        10px;
+
+}
+
+.estado {
+
+    display:
+        inline-block;
+
+    padding:
+        5px 10px;
+
+    border-radius:
+        5px;
+
+    background:
+        #f1c40f;
+
+}
+
+.servicios {
+
+    margin-top:
+        20px;
+
+    border-top:
+        1px solid #ddd;
+
+    padding-top:
+        15px;
+
+}
+
+.servicio {
+
+    padding:
+        8px 0;
+
+    border-bottom:
+        1px solid #eee;
+
+}
+
+.sin-citas {
+
+    background:
+        white;
+
+    padding:
+        30px;
+
+    text-align:
+        center;
+
+    border-radius:
+        10px;
+
+}
+.estado {
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.estado-confirmada {
+    background-color: #28a745;
+    color: #ffffff;
+}
+
+.estado-pendiente {
+    background-color: #ffc107;
+    color: #000000;
+}
+.estado-atendida {
+    background-color: #17a2b8; /* Azul */
+    color: #ffffff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}

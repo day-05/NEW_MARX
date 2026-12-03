@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Panel Administrador - Salón de Belleza
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="css/admin.css"
+    >
+
+</head>
+
+<body>
+
+
+    <!-- =========================
+         CABECERA
+    ========================== -->
+
+    <header class="cabecera">
+
+        <div>
+
+            <h1>
+                💇 Salón de Belleza
+            </h1>
+
+            <p>
+                Panel de Administrador
+            </p>
+
+        </div>
+
+        <div class="usuario-panel">
+
+            <span id="nombre-usuario">
+                Administrador
+            </span>
+
+            <button
+                id="btn-cerrar-sesion"
+                class="btn-cerrar"
+            >
+                🚪 Cerrar sesión
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         MENÚ ADMINISTRADOR
+    ========================== -->
+
+    <nav class="menu-admin">
+
+        <a href="index.html">
+            🏠 Inicio
+        </a>
+
+        <a href="admin-trabajadores.html">
+            👥 Trabajadores
+        </a>
+
+        <a href="admin-citas.html">
+            📅 Citas
+        </a>
+
+        <a href="admin-servicios.html">
+            💇 Servicios
+        </a>
+
+        <a href="admin-productos.html">
+            📦 Productos
+        </a>
+
+        <a href="boletas.html">
+            🧾 Boletas
+        </a>
+
+        <a href="admin-pagos.html">
+            💰 Pagos
+        </a>
+
+        <a href="admin-config.html">
+            ⚙️ Configuración
+        </a>
+
+    </nav>
+
+
+
+    <!-- =========================
+         CONTENIDO
+    ========================== -->
+
+    <main class="contenedor">
+
+
+        <!-- BIENVENIDA -->
+
+        <section class="bienvenida">
+
+            <h2>
+                👋 Bienvenido al panel administrativo
+            </h2>
+
+            <p>
+                Desde aquí puedes administrar
+                las diferentes áreas del salón.
+            </p>
+
+        </section>
+
+
+
+        <!-- =========================
+             ACCESOS RÁPIDOS
+        ========================== -->
+
+        <section class="modulos">
+
+
+            <article class="modulo">
+
+                <div class="modulo-icono">
+                    👥
+                </div>
+
+                <h3>
+                    Trabajadores
+                </h3>
+
+                <p>
+                    Crear trabajadores y administrar
+                    sus cuentas y accesos.
+                </p>
+
+                <a href="admin-trabajadores.html">
+                    Gestionar trabajadores
+                </a>
+
+            </article>
+
+
+
+            <article class="modulo">
+
+                <div class="modulo-icono">
+                    📅
+                </div>
+
+                <h3>
+                    Citas
+                </h3>
+
+                <p>
+                    Revisar y administrar las citas
+                    de los clientes.
+                </p>
+
+                <a href="admin-citas.html">
+                    Gestionar citas
+                </a>
+
+            </article>
+
+
+
+            <article class="modulo">
+
+                <div class="modulo-icono">
+                    💇
+                </div>
+
+                <h3>
+                    Servicios
+                </h3>
+
+                <p>
+                    Administrar servicios,
+                    precios y duración.
+                </p>
+
+                <a href="admin-servicios.html">
+                    Gestionar servicios
+                </a>
+
+            </article>
+
+
+
+            <article class="modulo">
+
+                <div class="modulo-icono">
+                    📦
+                </div>
+
+                <h3>
+                    Productos
+                </h3>
+
+                <p>
+                    Administrar productos,
+                    precios y stock.
+                </p>
+
+                <a href="admin-productos.html">
+                    Gestionar productos
+                </a>
+
+            </article>
+
+
+
+            <article class="modulo">
+
+                <div class="modulo-icono">
+                    🧾
+                </div>
+
+                <h3>
+                    Boletas
+                </h3>
+
+                <p>
+                    Consultar y gestionar las
+                    boletas de los clientes.
+                </p>
+
+                <a href="boletas.html">
+                    Gestionar boletas
+                </a>
+
+            </article>
+
+
+
+            <article class="modulo">
+
+                <div class="modulo-icono">
+                    💰
+                </div>
+
+                <h3>
+                    Pagos
+                </h3>
+
+                <p>
+                    Revisar y validar los pagos
+                    realizados por los clientes.
+                </p>
+
+                <a href="#pagos">
+                    Ver pagos pendientes
+                </a>
+
+            </article>
+
+
+
+            <article class="modulo">
+
+                <div class="modulo-icono">
+                    ⚙️
+                </div>
+
+                <h3>
+                    Configuración
+                </h3>
+
+                <p>
+                    Administrar la configuración
+                    general del salón.
+                </p>
+
+                <a href="admin-config.html">
+                    Configuración
+                </a>
+
+            </article>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             PAGOS PENDIENTES
+        ========================== -->
+
+        <section
+            id="pagos"
+            class="seccion-pagos"
+        >
+
+            <div class="titulo-seccion">
+
+                <h2>
+                    💰 Pagos pendientes
+                </h2>
+
+                <button
+                    id="btn-actualizar"
+                    class="btn-actualizar"
+                >
+                    🔄 Actualizar
+                </button>
+
+            </div>
+
+
+            <div
+                id="mensaje"
+                class="mensaje"
+            >
+            </div>
+
+
+            <section
+                id="lista-pagos"
+                class="lista-pagos"
+            >
+            </section>
+
+        </section>
+
+
+    </main>
+
+
+
+    <script src="js/admin.js"></script>
+
+</body>
+
+</html>

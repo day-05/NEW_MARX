@@ -1,0 +1,160 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #f8e8f3,
+        #eadcf8
+    );
+}
+
+
+.contenedor-login {
+    width: 100%;
+    padding: 20px;
+}
+
+
+.tarjeta-login {
+    width: 100%;
+    max-width: 420px;
+
+    margin: auto;
+    padding: 40px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.15);
+
+    text-align: center;
+}
+
+
+.logo {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+
+.tarjeta-login h1 {
+    color: #7b3f8c;
+    margin-bottom: 8px;
+}
+
+
+.subtitulo {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+
+.campo {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+
+.campo label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+    color: #444;
+}
+
+
+.campo input {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid #ccc;
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+
+.campo input:focus {
+    border-color: #9b59b6;
+
+    box-shadow:
+        0 0 0 3px rgba(155, 89, 182, 0.15);
+}
+
+
+.btn-login {
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #8e44ad;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.btn-login:hover {
+    background: #732d91;
+}
+
+
+.btn-login:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+.mensaje-login {
+    margin-top: 20px;
+
+    min-height: 24px;
+
+    font-weight: bold;
+}
+
+
+.mensaje-error {
+    color: #c0392b;
+}
+
+
+.mensaje-exito {
+    color: #27ae60;
+}
+
+
+@media (max-width: 500px) {
+
+    .tarjeta-login {
+        padding: 30px 20px;
+    }
+
+}

@@ -1,0 +1,687 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    color: #333;
+}
+/* =========================
+   HEADER
+========================= */
+.header {
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow:
+        0 2px 15px rgba(0,0,0,0.08);
+}
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+}
+.btn-login {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+/* =========================
+   HERO
+========================= */
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 80px 7%;
+    background:
+        linear-gradient(
+            90deg,
+            #f8eeee,
+            #fff
+        );
+}
+.hero-contenido {
+    max-width: 700px;
+}
+.hero-subtitulo {
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+.hero h1 {
+    font-size: 58px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+.hero h1 span {
+    display: block;
+}
+.hero-descripcion {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    max-width: 600px;
+}
+.hero-botones {
+    display: flex;
+    gap: 15px;
+}
+.btn-principal {
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    color: #333;
+}
+.btn-secundario {
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    color: #333;
+}
+/* =========================
+   SECCIONES
+========================= */
+.seccion {
+    padding: 90px 7%;
+}
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.titulo-seccion p {
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+.titulo-seccion h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+.titulo-seccion span {
+    color: #777;
+}
+/* =========================
+   SERVICIOS
+========================= */
+.grid-servicios {
+    display: grid;
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(250px, 1fr)
+        );
+    gap: 25px;
+}
+.card-servicio {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow:
+        0 5px 20px rgba(0,0,0,0.08);
+    transition:
+        transform 0.2s;
+}
+.card-servicio:hover {
+    transform: translateY(-5px);
+}
+.card-servicio img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+.card-contenido {
+    padding: 22px;
+}
+.card-contenido h3 {
+    margin-bottom: 10px;
+}
+.precio {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+.duracion {
+    color: #777;
+    margin-bottom: 15px;
+}
+.btn-reservar {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+/* =========================
+   PRODUCTOS
+========================= */
+.productos {
+    background: #fafafa;
+}
+.grid-productos {
+    display: grid;
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(230px, 1fr)
+        );
+    gap: 25px;
+}
+/* =========================
+   RESERVA
+========================= */
+.reserva {
+    padding: 70px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    background: #f5eeee;
+}
+.reserva h2 {
+    font-size: 38px;
+    margin: 10px 0;
+}
+.reserva span {
+    color: #666;
+}
+/* =========================
+   FOOTER
+========================= */
+footer {
+    background: #222;
+    color: white;
+    padding: 60px 7%;
+    display: grid;
+    grid-template-columns:
+        repeat(
+            3,
+            1fr
+        );
+    gap: 40px;
+}
+footer h3,
+footer h4 {
+    margin-bottom: 15px;
+}
+footer p {
+    margin-bottom: 8px;
+    color: #ccc;
+}
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 20px;
+    }
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .hero h1 {
+        font-size: 40px;
+    }
+    .reserva {
+        flex-direction: column;
+        text-align: center;
+    }
+    footer {
+        grid-template-columns: 1fr;
+    }
+}
+/* Estilos para el formulario de reserva */
+.reserva {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+}
+.reserva-servicios {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.servicio-item {
+    display: block;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+.reserva-horario, .reserva-trabajador {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.resultado-disponibilidad {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+}
+.tarjeta-servicio {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+.tarjeta-servicio.seleccionada {
+    border-color: #e91e63; /* O el color principal de tu web */
+    background-color: #fce4ec;
+    transform: scale(1.03);
+}
+/* GRID DE PRODUCTOS */
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 20px 0;
+}
+/* TARJETA */
+.tarjeta-producto {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
+.tarjeta-producto:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+/* CONTENEDOR DE IMAGEN */
+.contenedor-imagen-producto {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    background-color: #f8f9fa;
+}
+.imagen-producto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Mantiene la proporción sin deformar */
+    transition: transform 0.3s ease;
+}
+.tarjeta-producto:hover .imagen-producto {
+    transform: scale(1.05); /* Efecto zoom leve al pasar el mouse */
+}
+.tarjeta-producto h3 {
+    font-size: 1.15rem;
+    color: #2c3e50;
+    margin: 8px 0;
+}
+.descripcion-producto {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 10px;
+}
+.tarjeta-producto .precio {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #e84393; /* Color llamativo para el salón */
+    margin: 6px 0;
+}
+.tarjeta-producto .stock-info {
+    font-size: 0.85rem;
+    color: #28a745;
+    font-weight: 600;
+}
+/* GRID DE SERVICIOS */
+.grid-servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+/* TARJETA DE SERVICIO */
+.tarjeta-servicio {
+    background: #ffffff;
+    border: 2px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.tarjeta-servicio:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+/* EFECTO CUANDO EL CLIENTE SELECCIONA EL SERVICIO PARA RESERVAR */
+.tarjeta-servicio.seleccionada {
+    border-color: #e84393;
+    background-color: #fff0f6;
+    box-shadow: 0 0 12px rgba(232, 67, 147, 0.4);
+}
+/* IMAGEN DEL SERVICIO */
+.contenedor-imagen-servicio {
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.imagen-servicio {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.tarjeta-servicio:hover .imagen-servicio {
+    transform: scale(1.05);
+}
+.tarjeta-servicio h3 {
+    font-size: 1.1rem;
+    color: #2c3e50;
+    margin: 6px 0;
+}
+.servicio-info {
+    font-size: 0.95rem;
+    color: #e84393;
+    font-weight: 600;
+}
+/* ==========================================
+   USUARIO / SESIÓN
+========================================== */
+
+#zona-usuario {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+.btn-salir {
+
+    border: none;
+
+    background: transparent;
+
+    color: inherit;
+
+    font: inherit;
+
+    cursor: pointer;
+
+    padding: 8px 12px;
+
+}
+
+
+.btn-salir:hover {
+
+    opacity: 0.75;
+
+}
+
+
+/* =====================================
+   ASISTENTE VIRTUAL LIA
+===================================== */
+
+#lia-chat {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9999;
+    font-family: inherit;
+}
+
+/* BOTÓN FLOTANTE */
+
+#lia-boton {
+    width: 62px;
+    height: 62px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d9468d, #a83270);
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(168, 50, 112, 0.35);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#lia-boton:hover {
+    transform: scale(1.08);
+    box-shadow: 0 7px 25px rgba(168, 50, 112, 0.45);
+}
+
+/* VENTANA DEL CHAT */
+
+#lia-ventana {
+    position: absolute;
+    bottom: 78px;
+    right: 0;
+    width: 350px;
+    height: 480px;
+    max-height: calc(100vh - 120px);
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    animation: lia-aparecer 0.25s ease;
+}
+
+.lia-oculto {
+    display: none !important;
+}
+
+/* ANIMACIÓN */
+
+@keyframes lia-aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CABECERA */
+
+.lia-cabecera {
+    background: linear-gradient(135deg, #d9468d, #a83270);
+    color: white;
+    padding: 17px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lia-cabecera strong {
+    display: block;
+    font-size: 19px;
+    margin-bottom: 4px;
+}
+
+.lia-cabecera span {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+#lia-cerrar {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* ÁREA DE MENSAJES */
+
+#lia-mensajes {
+    flex: 1;
+    padding: 18px;
+    overflow-y: auto;
+    background: #fff8fb;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lia-mensaje {
+    max-width: 85%;
+    padding: 12px 14px;
+    border-radius: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.lia-asistente {
+    align-self: flex-start;
+    background: #ffffff;
+    color: #444;
+    border: 1px solid #f2dce7;
+    border-bottom-left-radius: 4px;
+}
+
+.lia-cliente {
+    align-self: flex-end;
+    background: #d9468d;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+/* FORMULARIO DE MENSAJE */
+
+#lia-formulario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid #f1e3e9;
+    background: white;
+}
+
+#lia-entrada {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #e8d5df;
+    border-radius: 25px;
+    outline: none;
+    font-size: 13px;
+}
+
+#lia-entrada:focus {
+    border-color: #d9468d;
+}
+
+#lia-formulario button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #d9468d;
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+#lia-formulario button:hover {
+    background: #a83270;
+}
+
+/* DISEÑO PARA CELULARES */
+
+@media (max-width: 480px) {
+    #lia-chat {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    #lia-ventana {
+        position: fixed;
+        right: 10px;
+        bottom: 85px;
+        width: calc(100vw - 20px);
+        height: min(480px, calc(100dvh - 110px));
+    }
+
+    #lia-boton {
+        width: 56px;
+        height: 56px;
+    }
+}
+
+
+
+/* LIA: AVATAR FLOTANTE */
+
+#lia-boton {
+    width: 100px;
+    height: 115px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    animation: lia-flotar 3s ease-in-out infinite;
+}
+
+#lia-boton:hover {
+    transform: scale(1.06);
+    box-shadow: none;
+}
+
+#lia-boton img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 8px rgba(190, 45, 115, 0.25));
+}
+
+@keyframes lia-flotar {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -9px;
+    }
+}
+
+@media (max-width: 480px) {
+    #lia-boton {
+        width: 82px;
+        height: 95px;
+    }
+}

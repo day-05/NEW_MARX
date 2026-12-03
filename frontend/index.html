@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salón de Belleza</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <!-- CABECERA -->
+    <header class="header">
+        <div class="logo" id="nombre-salon">
+            ✨ Salón de Belleza
+        </div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#productos">Productos</a>
+            <a href="#contacto">Contacto</a>
+            <div id="zona-usuario">
+                <a href="login.html" class="btn-login">🔐 Iniciar sesión</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- INICIO (HERO) -->
+        <section id="inicio" class="hero">
+            <div class="hero-contenido">
+                <p class="hero-subtitulo" id="subtitulo-hero">
+                    BIENVENIDA A NUESTRO SALÓN
+                </p>
+                <h1 id="titulo-hero">
+                    Realza tu belleza, <span>siéntete increíble.</span>
+                </h1>
+                <p class="hero-descripcion" id="descripcion-hero">
+                    Descubre nuestros servicios de belleza y reserva tu cita de manera rápida y sencilla.
+                </p>
+            </div>
+        </section>
+
+        <!-- SERVICIOS -->
+        <section id="servicios" class="seccion">
+            <div class="titulo-seccion">
+                <p>LO QUE HACEMOS</p>
+                <h2>Nuestros servicios</h2>
+                <span>Descubre nuestros tratamientos y servicios de belleza.</span>
+            </div>
+            <div id="lista-servicios" class="grid-servicios"></div>
+        </section>
+
+        <!-- PRODUCTOS -->
+        <section id="productos" class="seccion productos">
+            <div class="titulo-seccion">
+                <p>NUESTROS PRODUCTOS</p>
+                <h2>Productos de belleza</h2>
+                <span>Productos seleccionados para cuidar tu belleza.</span>
+            </div>
+            <div id="lista-productos" class="grid-productos"></div>
+        </section>
+
+        <!-- RESERVA -->
+        <section class="reserva">
+            <div>
+                <p>¿LISTA PARA TU NUEVO LOOK?</p>
+                <h2>Reserva tu cita</h2>
+                <span>Elige la fecha y hora para verificar la disponibilidad.</span>
+            </div>
+            <div class="reserva-horario">
+                <label for="fecha">Fecha</label>
+                <input type="date" id="fecha" required>
+                <label for="hora_inicio">Hora</label>
+                <input type="time" id="hora_inicio" required>
+            </div>
+            <div id="resultado-disponibilidad" class="resultado-disponibilidad"></div>
+            <button type="button" id="btn-verificar-reserva">
+                🔎 Verificar disponibilidad
+            </button>
+            <a href="reservar.html" id="btn-confirmar-reserva" class="btn-principal" style="display: none;">
+                📅 Reservar cita
+            </a>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contacto">
+        <div>
+            <h3 id="footer-nombre-salon">✨ Salón de Belleza</h3>
+            <p>Cuidamos tu belleza, resaltamos tu esencia.</p>
+        </div>
+        <div>
+            <h4>Contacto</h4>
+            <p id="contacto-telefono">📞 999 999 999</p>
+            <p id="contacto-email">✉️ salonbelleza@gmail.com</p>
+        </div>
+        <div>
+            <h4>Horarios</h4>
+            <p id="horario-atencion">Lunes - Sábado 9:00 AM - 7:00 PM</p>
+        </div>
+    </footer>
+
+    <!-- ASISTENTE VIRTUAL LIA -->
+    <div id="lia-chat">
+
+        <button id="lia-boton" type="button" aria-label="Abrir chat con Lia">
+            <img src="img/lia.png" alt="Lia, tu asistente virtual">
+        </button>
+
+        <div id="lia-ventana" class="lia-oculto">
+
+            <div class="lia-cabecera">
+                <div>
+                    <strong>✨ Lia</strong>
+                    <span>Asistente virtual</span>
+                </div>
+
+                <button id="lia-cerrar" type="button" aria-label="Cerrar chat">
+                    ✕
+                </button>
+            </div>
+
+            <div id="lia-mensajes">
+                <div class="lia-mensaje lia-asistente">
+                    ¡Hola! 👋 Soy Lia, tu asistente virtual.
+                    Estoy aquí para ayudarte a conocer nuestros servicios
+                    y reservar tu próxima cita. 💗
+                </div>
+            </div>
+
+            <form id="lia-formulario">
+                <input
+                    type="text"
+                    id="lia-entrada"
+                    placeholder="Escribe tu mensaje..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" aria-label="Enviar mensaje">
+                    ➤
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/lia.js"></script>
+</body>
+</html>

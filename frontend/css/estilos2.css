@@ -1,0 +1,208 @@
+/* ==========================================
+   ESTILOS GENERALES Y PALETA DE BELLEZA
+========================= =================== */
+:root {
+    --rosa-primario: #d47a96;
+    --rosa-hover: #b85f79;
+    --rosa-suave: #fdf5f7;
+    --dorado-suave: #d4af37;
+    --texto-oscuro: #333333;
+    --texto-mutado: #666666;
+    --borde-color: #f0dbe2;
+    --sombra-elegante: 0 10px 30px rgba(212, 122, 150, 0.12);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #faf7f8;
+    color: var(--texto-oscuro);
+}
+
+/* ==========================================
+   FORMULARIO DE RESERVA CONTENEDOR
+============================================= */
+.formulario-reserva {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid var(--borde-color);
+    box-shadow: var(--sombra-elegante);
+}
+
+/* Encabezados y títulos */
+.formulario-reserva h2, 
+.formulario-reserva h3 {
+    color: var(--rosa-primario);
+    font-weight: 600;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+/* CAMPOS DE ENTRADA */
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.campo label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--texto-oscuro);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.campo input,
+.campo select {
+    padding: 14px 16px;
+    border: 1px solid var(--borde-color);
+    border-radius: 12px;
+    font-size: 15px;
+    background-color: var(--rosa-suave);
+    color: var(--texto-oscuro);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: var(--rosa-primario);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(212, 122, 150, 0.2);
+}
+
+.campo input[readonly] {
+    background-color: #f5f5f5;
+    color: var(--texto-mutado);
+    cursor: not-allowed;
+}
+
+/* BÚSQUEDA DE DNI */
+.dni-busqueda {
+    display: flex;
+    gap: 12px;
+}
+
+.dni-busqueda input {
+    flex: 1;
+}
+
+.dni-busqueda button {
+    padding: 12px 22px;
+    background: var(--rosa-primario);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.1s ease;
+}
+
+.dni-busqueda button:hover {
+    background: var(--rosa-hover);
+    transform: translateY(-1px);
+}
+
+.mensaje-dni {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--rosa-primario);
+}
+
+/* RESUMEN DE LA RESERVA (TARJETA DESTACADA) */
+#lista-servicios {
+    background: var(--rosa-suave);
+    border: 1px dashed var(--rosa-primario);
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#lista-servicios div {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(212, 122, 150, 0.15);
+}
+
+#lista-servicios div:last-child {
+    border-bottom: none;
+}
+
+/* TOTAL Y ADELANTO */
+.total-reserva, .adelanto-seccion {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--texto-oscuro);
+    margin-top: 10px;
+}
+
+/* BOTÓN PRINCIPAL DE ENVÍO */
+.formulario-reserva .btn-principal {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--rosa-primario), var(--rosa-hover));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(212, 122, 150, 0.3);
+    transition: all 0.3s ease;
+}
+
+.formulario-reserva .btn-principal:hover {
+    box-shadow: 0 6px 20px rgba(212, 122, 150, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Bloque de términos */
+.terminos-reserva {
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #555;
+}
+
+.contenedor-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.contenedor-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #c25975; /* Color del check según tu diseño */
+}
+
+/* Estado deshabilitado del botón */
+.btn-principal:disabled {
+    background-color: #cccccc !important;
+    color: #666666 !important;
+    cursor: not-allowed;
+    opacity: 0.7;
+    border-color: #cccccc;
+}
+
+/* Estado activo del botón (mantiene tu estilo principal) */
+.btn-principal:not(:disabled) {
+    background-color: #c25975; /* Tu color magenta/rosado actual */
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}

@@ -1,0 +1,13 @@
+const express = require("express");
+const citasController = require("../controllers/citas.controller");
+const router = express.Router();
+router.post("/",citasController.crearCita);
+router.post("/verificar-disponibilidad",citasController.verificarDisponibilidad);
+router.post("/calcular-duracion",citasController.calcularDuracionServicios);
+router.post("/calcular-hora-fin",citasController.calcularHoraFin);
+router.get( "/", citasController.obtenerCitas);
+router.post("/verificar-reserva",citasController.verificarReservaCompleta);
+router.get("/:id/detalle",citasController.obtenerDetalleCita);
+router.post("/:id/servicios",citasController.agregarServicioACita);
+router.patch("/:id/estado", citasController.actualizarEstadoCita);
+module.exports = router;

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boletas - Salón de Belleza</title>
+    <link rel="stylesheet" href="css/boletas.css">
+</head>
+<body>
+<header class="encabezado">
+    <div class="logo">
+        ✨ Salón de Belleza
+    </div>
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="trabajador.html" id="btn-panel-trabajador">Panel Trabajador</a>
+        <a href="admin.html" id="btn-panel-admin">Panel Admin</a>
+        <button id="btn-cerrar-sesion">Cerrar sesión</button>
+    </nav>
+</header>
+<main class="contenedor">
+    <section class="titulo-seccion">
+        <h1>🧾 Gestión de Boletas</h1>
+        <p>
+            Consulta las boletas generadas y genera nuevas boletas
+            para las citas atendidas.
+        </p>
+    </section>
+    <!-- BUSCADOR -->
+    <section class="panel">
+        <div class="panel-titulo">
+            <h2>🔎 Buscar boletas</h2>
+        </div>
+        <div class="buscador">
+            <input
+                type="text"
+                id="buscar-boleta"
+                placeholder="Buscar por cliente, DNI o número de boleta..."
+            >
+            <button id="btn-buscar">
+                Buscar
+            </button>
+            <button id="btn-mostrar-todas" class="btn-secundario">
+                Mostrar todas
+            </button>
+        </div>
+    </section>
+    <!-- TABLA -->
+    <section class="panel">
+        <div class="panel-titulo">
+            <h2>📋 Boletas registradas</h2>
+        </div>
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>N.º Boleta</th>
+                        <th>Cliente</th>
+                        <th>DNI</th>
+                        <th>Cita</th>
+                        <th>Subtotal</th>
+                        <th>Adelanto</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-boletas">
+                    <tr>
+                        <td colspan="9">
+                            Cargando boletas...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <!-- MENSAJE -->
+    <div id="mensaje" class="mensaje"></div>
+</main>
+<!-- MODAL DETALLE -->
+<div id="modal-boleta" class="modal">
+    <div class="modal-contenido">
+        <button id="cerrar-modal" class="cerrar-modal">
+            ✕
+        </button>
+        <h2>🧾 Detalle de Boleta</h2>
+        <div id="detalle-boleta">
+            Cargando...
+        </div>
+    </div>
+</div>
+<script src="js/boletas.js"></script>
+</body>
+</html>

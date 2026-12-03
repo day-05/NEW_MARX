@@ -1,0 +1,531 @@
+/* =====================================================
+   ADMINISTRACIÓN DE SERVICIOS
+   SALÓN DE BELLEZA
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f6f3f7;
+    color: #333;
+    min-height: 100vh;
+}
+
+
+/* =====================================================
+   CABECERA
+===================================================== */
+
+.cabecera {
+    background: linear-gradient(
+        135deg,
+        #8e5aa8,
+        #b77ac9
+    );
+
+    color: white;
+
+    padding: 30px 40px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.cabecera h1 {
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.cabecera p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+
+/* =====================================================
+   CONTENEDOR PRINCIPAL
+===================================================== */
+
+.contenedor {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: 35px auto;
+
+    display: grid;
+
+    grid-template-columns: 380px 1fr;
+
+    gap: 25px;
+
+    align-items: start;
+}
+
+
+/* =====================================================
+   PANELES
+===================================================== */
+
+.panel {
+    background: white;
+
+    border-radius: 15px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.08);
+
+    border: 1px solid #eee;
+}
+
+.panel h2 {
+    font-size: 20px;
+
+    margin-bottom: 22px;
+
+    color: #633d76;
+
+    border-bottom: 1px solid #eee;
+
+    padding-bottom: 14px;
+}
+
+
+/* =====================================================
+   FORMULARIO
+===================================================== */
+
+.campo {
+    margin-bottom: 17px;
+}
+
+.campo label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+    color: #444;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+
+    border: 1px solid #d8d8d8;
+
+    border-radius: 9px;
+
+    padding: 11px 12px;
+
+    font-size: 14px;
+
+    background: #fafafa;
+
+    transition: 0.2s;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+    outline: none;
+
+    border-color: #9b67b3;
+
+    background: white;
+
+    box-shadow:
+        0 0 0 3px rgba(155, 103, 179, 0.12);
+}
+
+.campo textarea {
+    min-height: 100px;
+
+    resize: vertical;
+}
+
+
+/* =====================================================
+   BOTÓN GUARDAR
+===================================================== */
+
+.btn-guardar {
+    width: 100%;
+
+    border: none;
+
+    border-radius: 9px;
+
+    padding: 13px;
+
+    background: linear-gradient(
+        135deg,
+        #8e5aa8,
+        #b77ac9
+    );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    box-shadow:
+        0 4px 10px rgba(142, 90, 168, 0.25);
+}
+
+.btn-guardar:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 15px rgba(142, 90, 168, 0.35);
+}
+
+.btn-guardar:active {
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   MENSAJES
+===================================================== */
+
+.mensaje {
+    margin-top: 15px;
+
+    padding: 10px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+.mensaje:empty {
+    display: none;
+}
+
+
+/* =====================================================
+   LISTA DE SERVICIOS
+===================================================== */
+
+.lista-servicios {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(250px, 1fr)
+        );
+
+    gap: 18px;
+}
+
+
+/* =====================================================
+   TARJETA DE SERVICIO
+===================================================== */
+
+.tarjeta-servicio {
+    background: #fff;
+
+    border: 1px solid #eee;
+
+    border-radius: 13px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.06);
+
+    transition: 0.25s;
+}
+
+.tarjeta-servicio:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+
+/* =====================================================
+   IMAGEN DEL SERVICIO
+===================================================== */
+
+.tarjeta-servicio img {
+    width: 100%;
+
+    height: 170px;
+
+    object-fit: cover;
+
+    display: block;
+
+    background: #eee;
+}
+
+
+/* =====================================================
+   CONTENIDO TARJETA
+===================================================== */
+
+.servicio-contenido {
+    padding: 17px;
+}
+
+.servicio-contenido h3 {
+    color: #633d76;
+
+    font-size: 18px;
+
+    margin-bottom: 8px;
+}
+
+.servicio-contenido p {
+    color: #666;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   PRECIO Y DURACIÓN
+===================================================== */
+
+.servicio-info {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 12px;
+
+    padding-top: 12px;
+
+    border-top: 1px solid #eee;
+}
+
+.precio {
+    font-size: 19px;
+
+    font-weight: bold;
+
+    color: #8e5aa8;
+}
+
+.duracion {
+    font-size: 13px;
+
+    color: #777;
+
+    background: #f4edf7;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+}
+
+
+/* =====================================================
+   BOTONES DE SERVICIO
+===================================================== */
+
+.botones-servicio {
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 15px;
+}
+
+.botones-servicio button {
+    flex: 1;
+
+    border: none;
+
+    border-radius: 7px;
+
+    padding: 9px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    transition: 0.2s;
+}
+
+.btn-editar {
+    background: #eee2f3;
+
+    color: #633d76;
+}
+
+.btn-editar:hover {
+    background: #dfcbea;
+}
+
+.btn-eliminar {
+    background: #f8dddd;
+
+    color: #a33;
+}
+
+.btn-eliminar:hover {
+    background: #efcaca;
+}
+
+
+/* =====================================================
+   SERVICIO INACTIVO
+===================================================== */
+
+.servicio-inactivo {
+    opacity: 0.6;
+}
+
+.estado-servicio {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    margin-top: 8px;
+}
+
+.estado-activo {
+    background: #dff3e4;
+
+    color: #26733b;
+}
+
+.estado-inactivo {
+    background: #eee;
+
+    color: #666;
+}
+
+
+/* =====================================================
+   MENSAJE CUANDO NO HAY SERVICIOS
+===================================================== */
+
+.sin-servicios {
+    text-align: center;
+
+    padding: 40px 20px;
+
+    color: #888;
+
+    background: #fafafa;
+
+    border: 1px dashed #ccc;
+
+    border-radius: 10px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        width: 100%;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .cabecera {
+        padding: 25px 20px;
+    }
+
+    .cabecera h1 {
+        font-size: 24px;
+    }
+
+    .contenedor {
+        width: 94%;
+
+        margin: 20px auto;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .lista-servicios {
+        grid-template-columns: 1fr;
+    }
+}
+/* Contenedor principal de la lista de servicios */
+#lista-servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 15px;
+}
+
+/* Estilo de cada tarjeta de servicio */
+.servicio-admin {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+}
+
+/* REGLA PRINCIPAL: Controlar el tamaño de la imagen */
+.servicio-admin .imagen-servicio {
+    width: 100%;
+    height: 160px;
+    object-fit: cover; /* Recorta la imagen proporcionalmente sin deformarla */
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* Ajuste del texto dentro de la tarjeta */
+.servicio-admin h3 {
+    margin: 5px 0;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.servicio-admin p {
+    margin: 3px 0;
+    color: #666;
+    font-size: 0.9rem;
+}
