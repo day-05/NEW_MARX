@@ -1,13 +1,18 @@
 const express = require("express");
-const citasController = require("../controllers/citas.controller");
+const citas = require("../controllers/citas.controller");
+const { verificarAutenticacion, verificarRol, verificarCita } = require("../middlewares/auth.middleware");
 const router = express.Router();
-router.post("/",citasController.crearCita);
-router.post("/verificar-disponibilidad",citasController.verificarDisponibilidad);
-router.post("/calcular-duracion",citasController.calcularDuracionServicios);
-router.post("/calcular-hora-fin",citasController.calcularHoraFin);
-router.get( "/", citasController.obtenerCitas);
-router.post("/verificar-reserva",citasController.verificarReservaCompleta);
-router.get("/:id/detalle",citasController.obtenerDetalleCita);
-router.post("/:id/servicios",citasController.agregarServicioACita);
-router.patch("/:id/estado", citasController.actualizarEstadoCita);
+const equipo = [verificarAutenticacion, verificarRol(1, 2)];
+
+router.post("/", citas.crearCita);
+router.post("/verificar-disponibilidad", citas.verificarDisponibilidad);
+router.post("/calcular-duracion", citas.calcularDuracionServicios);
+router.post("/calcular-hora-fin", citas.calcularHoraFin);
+router.post("/verificar-reserva", citas.verificarReservaCompleta);
+router.get("/", equipo, citas.obtenerCitas);
+router.get("/:id/detalle", equipo, verificarCita((req) => req.params.id), citas.obtenerDetalleCita);
+router.post("/:id/servicios", equipo, verificarCita((req) => req.params.id, { estados: ["CONFIRMADA"] }), citas.agregarServicioACita);
+router.patch("/:id/estado", equipo, verificarCita((req) => req.params.id, { estados: ["CONFIRMADA"] }), citas.actualizarEstadoCita);
+router.patch("/:id/asignacion", verificarAutenticacion, verificarRol(1), citas.asignarTrabajador);
+
 module.exports = router;

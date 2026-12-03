@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LÍA · Laboratorio de Inteligencia</title><link rel="icon" href="assets/branding/isotipo-dorado.png">
+<link rel="stylesheet" href="css/ambiente.css"><link rel="stylesheet" href="css/equipo.css">
+<script src="js/equipo.js" defer></script><script src="js/lia-lab.js" defer></script></head>
+<body data-equipo="admin" data-titulo="LÍA — Laboratorio de Inteligencia" data-bajada="Estado de las capacidades del asistente y de su instrumentación.">
+<main>
+<div class="eq-tabs" id="lab-vistas" role="group" aria-label="Secciones del laboratorio">
+    <button type="button" data-lab="conversaciones" aria-pressed="true">Conversaciones</button>
+    <button type="button" data-lab="intenciones" aria-pressed="false">Intenciones</button>
+    <button type="button" data-lab="reglas" aria-pressed="false">Reglas</button>
+    <button type="button" data-lab="decisiones" aria-pressed="false">Decisiones</button>
+    <button type="button" data-lab="metricas" aria-pressed="false">Métricas</button>
+    <button type="button" data-lab="modelos" aria-pressed="false">Modelos</button>
+</div>
+<div class="eq-tarjetas" aria-label="Estado de instrumentación">
+    <article data-icono="equipo" class="eq-kpi eq-superficie"><span>Conversaciones<strong>—</strong>Sin registro</span></article>
+    <article data-icono="servicio" class="eq-kpi eq-superficie"><span>Intenciones evaluadas<strong>—</strong>Sin evaluación</span></article>
+    <article data-icono="lab" class="eq-kpi eq-superficie"><span>Precisión del modelo<strong>—</strong>Modelo pendiente</span></article>
+    <article data-icono="agenda" class="eq-kpi eq-superficie"><span>Decisiones con utilidad<strong>—</strong>Motor pendiente</span></article>
+</div>
+<div class="eq-dos">
+    <section class="eq-superficie" aria-live="polite" aria-labelledby="lab-titulo">
+        <h2 id="lab-titulo">Conversaciones</h2>
+        <p id="lab-estado">El chat público funciona con reglas en el navegador. Todavía no registra un historial centralizado.</p>
+    </section>
+    <aside class="eq-superficie"><h2>Disponible hoy</h2><p>Consulta del catálogo de servicios, preguntas rápidas y preparación de la cita en el chat público.</p>
+        <a class="eq-secundario" href="index.html#lia-abrir">Abrir la página de LÍA</a>
+    </aside>
+</div>
+</main></body></html>

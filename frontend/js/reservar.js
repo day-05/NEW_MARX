@@ -1,323 +1,258 @@
-document.addEventListener("DOMContentLoaded", async () => {
-    configurarFormulario();
-    configurarBusquedaDni();
-    configurarTerminos();
-    await cargarDatosReservaDesdeURL();
+﻿const API_RESERVA = "http://localhost:3000/api";
+const campoReserva = (id) => document.getElementById(id);
+const camposCliente = { nombre: "nombres", apellido: "apellidos", telefono: "telefono", correo: "email", direccion: "direccion" };
+let clienteActual = null;
+let dniConsultado = "";
+let serviciosReserva = [];
+let consultando = false;
+let enviando = false;
+let solicitudGuardada = false;
+
+document.addEventListener("DOMContentLoaded", () => {
+    campoReserva("formulario-reserva").addEventListener("submit", solicitarCita);
+    campoReserva("btn-buscar-dni").addEventListener("click", buscarCliente);
+    campoReserva("acepto-terminos").addEventListener("change", actualizarBoton);
+    campoReserva("dni").addEventListener("input", () => {
+        dniConsultado = "";
+        if (clienteActual) completarCliente(null);
+        clienteActual = null;
+        estadoReserva("mensaje-dni", "Busca tu DNI para recuperar tus datos o registrarte.");
+        actualizarBoton();
+    });
+    campoReserva("adelanto").addEventListener("input", () => {
+        campoReserva("adelanto-mostrado").textContent = (Number(campoReserva("adelanto").value) || 0).toFixed(2);
+    });
+    campoReserva("voucher").addEventListener("change", () => {
+        const input = campoReserva("voucher");
+        const archivo = input.files[0];
+        const valido = !archivo || (/^image\/(jpeg|png|webp)$/.test(archivo.type) && archivo.size <= 5 * 1024 * 1024);
+        input.setCustomValidity(valido ? "" : "Elige una imagen JPG, PNG o WEBP de hasta 5 MB.");
+        if (!valido) input.reportValidity();
+    });
+    cargarSeleccion();
+    actualizarBoton();
 });
-async function cargarServicios() {
-    try {
-        const respuesta = await fetch("http://localhost:3000/api/servicios");
-        if (!respuesta.ok) throw new Error("Error al obtener servicios");
-        const resultado = await respuesta.json();
-        const select = document.getElementById("servicio");
-        resultado.datos.forEach(servicio => {
-            const opcion = document.createElement("option");
-            opcion.value = servicio.id_servicio;
-            opcion.textContent = `${servicio.nombre} - S/ ${Number(servicio.precio).toFixed(2)}`;
-            opcion.dataset.precio = servicio.precio;
-            opcion.dataset.nombre = servicio.nombre;
-            select.appendChild(opcion);
-        });
-    } catch (error) {
-        console.error("Error:", error);
+
+function estadoReserva(id, texto, tipo = "") {
+    const nodo = campoReserva(id);
+    nodo.textContent = texto;
+    nodo.dataset.tipo = tipo;
+}
+
+function actualizarBoton() {
+    const boton = campoReserva("btn-solicitar");
+    boton.disabled = !campoReserva("acepto-terminos").checked || !serviciosReserva.length ||
+        !dniConsultado || consultando || enviando || solicitudGuardada;
+    boton.textContent = !clienteActual && dniConsultado ? "Registrar mis datos" : "Enviar solicitud de cita";
+}
+
+function completarCliente(cliente) {
+    for (const [campo, propiedad] of Object.entries(camposCliente)) {
+        const entrada = campoReserva(campo);
+        entrada.value = cliente?.[propiedad] ?? "";
+        entrada.readOnly = Boolean(cliente);
     }
 }
-function configurarFormulario() {
-    const formulario = document.getElementById("formulario-reserva");
-    formulario.addEventListener("submit", async event => {
-        event.preventDefault();
-        const dni = document.getElementById("dni").value.trim();
-        const nombre = document.getElementById("nombre").value.trim();
-        const apellido = document.getElementById("apellido").value.trim();
-        const telefono = document.getElementById("telefono").value.trim();
-        const correo = document.getElementById("correo").value.trim();
-        const direccion = document.getElementById("direccion").value.trim();
-        const clienteEncontrado = document.getElementById("mensaje-dni").textContent.includes("Cliente encontrado");
-        // SI ES CLIENTE NUEVO
-        if (!clienteEncontrado) {
-            await registrarCliente({
-                dni,
-                nombres: nombre,
-                apellidos: apellido,
-                telefono,
-                email: correo,
-                direccion
-            });
-            return;
-        }
-        // VERIFICAR CLIENTE
-        if (!window.clienteActual) {
-            alert("⚠️ Primero debe buscar o registrar el cliente.");
-            return;
-        }
-        // OBTENER SERVICIOS (Usa los traídos por URL o los del select antiguo)
-        const servicios = window.serviciosDetalle || obtenerServiciosSeleccionados();
-        if (!servicios || servicios.length === 0) {
-            alert("⚠️ Debe seleccionar al menos un servicio.");
-            return;
-        }
-        const adelanto = Number(document.getElementById("adelanto").value);
-        const voucher = document.getElementById("voucher").files[0];
-        if (!voucher) {
-            alert("⚠️ Debe subir el voucher de Yape.");
-            return;
-        }    
-        // OBTENER FECHA Y HORA
-        const fecha = document.getElementById("fecha").value;
-        const hora = document.getElementById("hora").value;
-        if (!fecha || !hora) {
-            alert("⚠️ Debe seleccionar fecha y hora.");
-            return;
-        }
-        // CREAR CITA (id_trabajador en null)
-        await crearCita({
-            id_cliente: window.clienteActual.id_cliente,
-            id_trabajador: null,
-            fecha,
-            hora_inicio: hora,
-            observaciones: "",
-            servicios,
-            adelanto,
-            voucher
-        });
-    });
-}
-async function registrarCliente(datos) {
-    try {
-        const respuesta = await fetch("http://localhost:3000/api/clientes", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(datos)
-        });
-        const resultado = await respuesta.json();
-        if (!respuesta.ok) {
-            alert(resultado.mensaje || "No se pudo registrar el cliente.");
-            return;
-        }
-        alert("✅ Cliente registrado correctamente.");
-        window.clienteActual = resultado.datos;
-    } catch (error) {
-        console.error("Error registrando cliente:", error);
-        alert("❌ No se pudo conectar con el servidor.");
-    }
-}
-function configurarBusquedaDni() {
-    const boton = document.getElementById("btn-buscar-dni");
-    boton.addEventListener("click", buscarCliente);
-}
+
 async function buscarCliente() {
-    const dni = document.getElementById("dni").value.trim();
-    const mensaje = document.getElementById("mensaje-dni");
+    const entrada = campoReserva("dni");
+    const dni = entrada.value.trim();
     if (!/^\d{8}$/.test(dni)) {
-        mensaje.textContent = "⚠️ El DNI debe tener 8 dígitos.";
+        estadoReserva("mensaje-dni", "Introduce los 8 dígitos de tu DNI.", "error");
+        entrada.focus();
         return;
     }
-    mensaje.textContent = "🔎 Buscando cliente...";
+    const boton = campoReserva("btn-buscar-dni");
+    consultando = true;
+    boton.disabled = true;
+    actualizarBoton();
+    estadoReserva("mensaje-dni", "Buscando tu DNI…");
     try {
-        const respuesta = await fetch(`http://localhost:3000/api/clientes/dni/${dni}`);
+        const respuesta = await fetch(API_RESERVA + "/clientes/dni/" + dni);
         const resultado = await respuesta.json();
-        if (respuesta.ok && resultado.encontrado) {
-            cargarDatosCliente(resultado.datos);
-            window.clienteActual = resultado.datos;
-            mensaje.textContent = "✅ Cliente encontrado.";
+        if (entrada.value.trim() !== dni) return;
+        if (respuesta.ok && resultado.encontrado && resultado.datos) {
+            clienteActual = resultado.datos;
+            dniConsultado = dni;
+            completarCliente(clienteActual);
+            estadoReserva("mensaje-dni", "Encontramos tus datos.");
+        } else if (respuesta.status === 404 && resultado.encontrado === false) {
+            if (clienteActual) completarCliente(null);
+            clienteActual = null;
+            dniConsultado = dni;
+            estadoReserva("mensaje-dni", "Completa tus datos para registrarte y luego envía tu solicitud.");
         } else {
-            limpiarDatosCliente();
-            mensaje.textContent = "⚠️ Cliente nuevo. Complete sus datos.";
+            throw new Error();
         }
-    } catch (error) {
-        console.error("Error buscando cliente:", error);
-        mensaje.textContent = "❌ No se pudo consultar el cliente.";
+    } catch {
+        if (entrada.value.trim() === dni) {
+            dniConsultado = "";
+            estadoReserva("mensaje-dni", "No pudimos buscar tu DNI. Inténtalo de nuevo.", "error");
+        }
+    } finally {
+        consultando = false;
+        boton.disabled = false;
+        actualizarBoton();
     }
 }
-function cargarDatosCliente(cliente) {
-    document.getElementById("nombre").value = cliente.nombres || "";
-    document.getElementById("apellido").value = cliente.apellidos || "";
-    document.getElementById("telefono").value = cliente.telefono || "";
-    document.getElementById("correo").value = cliente.email || "";
-    document.getElementById("direccion").value = cliente.direccion || "";
-    bloquearDatosCliente();
-}
-function bloquearDatosCliente() {
-    document.getElementById("nombre").readOnly = true;
-    document.getElementById("apellido").readOnly = true;
-    document.getElementById("telefono").readOnly = true;
-    document.getElementById("correo").readOnly = true;
-    document.getElementById("direccion").readOnly = true;
-}
-function limpiarDatosCliente() {
-    document.getElementById("nombre").value = "";
-    document.getElementById("apellido").value = "";
-    document.getElementById("telefono").value = "";
-    document.getElementById("correo").value = "";
-    document.getElementById("direccion").value = "";
-    desbloquearDatosCliente();
-}
-function desbloquearDatosCliente() {
-    document.getElementById("nombre").readOnly = false;
-    document.getElementById("apellido").readOnly = false;
-    document.getElementById("telefono").readOnly = false;
-    document.getElementById("correo").readOnly = false;
-    document.getElementById("direccion").readOnly = false;
-}
-function obtenerServiciosSeleccionados() {
-    const select = document.getElementById("servicio");
-    if (!select) return [];
-    const opciones = Array.from(select.selectedOptions);
-    return opciones.map(opcion => ({
-        id_servicio: Number(opcion.value),
-        cantidad: 1,
-        precio_unitario: Number(opcion.dataset.precio)
-    }));
-}
-async function crearCita(datos) {
-    try {
-        const respuestaCita = await fetch("http://localhost:3000/api/citas", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                id_cliente: datos.id_cliente,
-                id_trabajador: datos.id_trabajador,
-                fecha: datos.fecha,
-                hora_inicio: datos.hora_inicio,
-                observaciones: datos.observaciones,
-                servicios: datos.servicios
-            })
-        });
-        const resultadoCita = await respuestaCita.json();
-        if (!respuestaCita.ok) {
-            alert(resultadoCita.mensaje || "No se pudo crear la cita.");
-            return;
-        }
-        const cita = resultadoCita.datos;
-        // REGISTRAR PAGO
-        const formularioPago = new FormData();
-        formularioPago.append("id_cita", cita.id_cita);
-        formularioPago.append("metodo_pago", "YAPE");
-        formularioPago.append("monto", datos.adelanto);
-        formularioPago.append("voucher", datos.voucher);
-        const respuestaPago = await fetch("http://localhost:3000/api/pagos", {
-            method: "POST",
-            body: formularioPago
-        });
-        const resultadoPago = await respuestaPago.json();
-        if (!respuestaPago.ok) {
-            alert("La cita fue creada, pero no se pudo registrar el pago.");
-            console.error(resultadoPago);
-            return;
-        }
-        alert("🎉 ¡Reserva registrada correctamente! Tu adelanto está pendiente de validación.");
-        document.getElementById("formulario-reserva").reset();
-        document.getElementById("lista-servicios").textContent = "No hay servicios seleccionados.";
-        document.getElementById("total-reserva").textContent = "0.00";
-    } catch (error) {
-        console.error("Error creando reserva:", error);
-        alert("❌ No se pudo conectar con el servidor.");
+
+async function cargarSeleccion() {
+    const parametros = new URLSearchParams(location.search);
+    for (const campo of ["fecha", "hora"]) {
+        const entrada = campoReserva(campo);
+        entrada.value = parametros.get(campo) ?? "";
+        entrada.readOnly = Boolean(entrada.value);
     }
-}
-function configurarCalculoTotal() {
-    const select = document.getElementById("servicio");
-    if (select) select.addEventListener("change", actualizarResumen);
-    const adelanto = document.getElementById("adelanto");
-    if (adelanto) {
-        adelanto.addEventListener("input", () => {
-            const valor = Number(adelanto.value) || 0;
-            document.getElementById("adelanto-mostrado").textContent = valor.toFixed(2);
-        });
-    }
-}
-function actualizarResumen() {
-    const select = document.getElementById("servicio");
-    const lista = document.getElementById("lista-servicios");
-    const totalElemento = document.getElementById("total-reserva");
-    if (!select) return;
-    const servicios = Array.from(select.selectedOptions);
-    if (servicios.length === 0) {
-        lista.textContent = "No hay servicios seleccionados.";
-        totalElemento.textContent = "0.00";
+    const ids = new Set((parametros.get("servicios") ?? parametros.get("servicio") ?? "")
+        .split(",").map(Number).filter((id) => Number.isInteger(id) && id > 0));
+    const lista = campoReserva("lista-servicios");
+    const tarjetas = campoReserva("tratamientos-reserva");
+    if (!ids.size) {
+        lista.textContent = "Elige tus tratamientos en el catálogo para continuar.";
+        tarjetas.textContent = "Selecciona tus servicios en el catálogo del estudio.";
         return;
     }
-    let total = 0;
-    lista.innerHTML = "";
-    servicios.forEach(servicio => {
-        const precio = Number(servicio.dataset.precio);
-        total += precio;
-        const elemento = document.createElement("div");
-        elemento.textContent = `${servicio.dataset.nombre} - S/ ${precio.toFixed(2)}`;
-        lista.appendChild(elemento);
-    });
-    totalElemento.textContent = total.toFixed(2);
-}
-async function cargarDatosReservaDesdeURL() {
-    const parametros = new URLSearchParams(window.location.search);
-    const fecha = parametros.get("fecha");
-    const hora = parametros.get("hora");
-    const servicios = parametros.get("servicios");
-    if (fecha) {
-        const campoFecha = document.getElementById("fecha");
-        if (campoFecha) {
-            campoFecha.value = fecha;
-            campoFecha.readOnly = true;
-        }
-    }
-    if (hora) {
-        const campoHora = document.getElementById("hora");
-        if (campoHora) {
-            campoHora.value = hora;
-            campoHora.readOnly = true;
-        }
-    }
-    if (servicios) {
-        const arrayIds = servicios.split(",").map(id => Number(id));
-        window.serviciosSeleccionados = arrayIds;
-        await cargarYRenderizarServiciosURL(arrayIds);
-    } else {
-        window.serviciosSeleccionados = [];
-    }
-}
-async function cargarYRenderizarServiciosURL(idsArray) {
-    const lista = document.getElementById("lista-servicios");
-    const totalElemento = document.getElementById("total-reserva");
     try {
-        const respuesta = await fetch("http://localhost:3000/api/servicios");
-        if (!respuesta.ok) throw new Error("Error al obtener servicios");
+        const respuesta = await fetch(API_RESERVA + "/servicios");
         const resultado = await respuesta.json();
-        const serviciosFiltrados = resultado.datos.filter(servicio => 
-            idsArray.includes(Number(servicio.id_servicio))
-        );
-        if (serviciosFiltrados.length === 0) {
-            lista.textContent = "No se encontraron los servicios seleccionados.";
-            totalElemento.textContent = "0.00";
+        if (!respuesta.ok) throw new Error();
+        const catalogo = Array.isArray(resultado) ? resultado : resultado.datos;
+        const seleccion = catalogo.filter((servicio) => ids.has(Number(servicio.id_servicio)));
+        if (seleccion.length !== ids.size || seleccion.some((s) => s.precio == null || !Number.isFinite(Number(s.precio)))) {
+            lista.textContent = "Algún tratamiento ya no está disponible. Regresa al catálogo para actualizar tu selección.";
+            tarjetas.textContent = "Revisa tu selección en el catálogo.";
             return;
         }
         let total = 0;
-        lista.innerHTML = "";
-        window.serviciosDetalle = [];
-        serviciosFiltrados.forEach(servicio => {
+        let minutos = 0;
+        let duracionesCompletas = true;
+        lista.replaceChildren();
+        tarjetas.replaceChildren();
+        serviciosReserva = seleccion.map((servicio) => {
             const precio = Number(servicio.precio);
-            total += precio;
-            window.serviciosDetalle.push({
-                id_servicio: Number(servicio.id_servicio),
-                cantidad: 1,
-                precio_unitario: precio
-            });
-            const elemento = document.createElement("div");
-            elemento.textContent = `${servicio.nombre} - S/ ${precio.toFixed(2)}`;
-            lista.appendChild(elemento);
+            total += Math.round(precio * 100);
+            const duracion = valorCatalogo(servicio.duracion_minutos);
+            duracionesCompletas &&= duracion !== null;
+            minutos += duracion ?? 0;
+            const fila = document.createElement("div");
+            fila.className = "resumen-servicio";
+            const foto = fotoCatalogo(servicio, "servicios");
+            const imagen = document.createElement("img");
+            imagen.className = "resumen-foto";
+            imagen.alt = "";
+            imagen.loading = "lazy";
+            imagen.src = foto?.src ?? "assets/branding/isotipo-taupe.png";
+            if (!foto) imagen.classList.add("resumen-sin-foto");
+            imagen.addEventListener("error", () => {
+                const referencia = foto && !foto.referencia ? fotoReferencia(servicio) : null;
+                imagen.src = referencia ?? "assets/branding/isotipo-taupe.png";
+                if (!referencia) imagen.classList.add("resumen-sin-foto");
+            }, { once: true });
+            const nombre = document.createElement("span");
+            nombre.textContent = servicio.nombre;
+            const monto = document.createElement("strong");
+            monto.textContent = "S/ " + precio.toFixed(2);
+            fila.append(imagen, nombre, monto);
+            lista.append(fila);
+            const tarjeta = document.createElement("article");
+            const portada = imagen.cloneNode();
+            portada.classList.remove("resumen-foto");
+            portada.addEventListener("error", () => {
+                portada.src = "assets/branding/isotipo-taupe.png";
+                portada.classList.add("resumen-sin-foto");
+            }, { once: true });
+            const detalle = document.createElement("div");
+            const titulo = document.createElement("h3");
+            titulo.textContent = servicio.nombre;
+            const precioDuracion = document.createElement("p");
+            precioDuracion.textContent = monto.textContent + (duracion === null ? "" : " · " + duracion + " min");
+            detalle.append(titulo, precioDuracion);
+            if (servicio.descripcion) {
+                const descripcion = document.createElement("p");
+                descripcion.textContent = servicio.descripcion;
+                detalle.append(descripcion);
+            }
+            tarjeta.append(portada, detalle);
+            tarjetas.append(tarjeta);
+            return { id_servicio: Number(servicio.id_servicio), cantidad: 1, precio_unitario: precio };
         });
-        totalElemento.textContent = total.toFixed(2);
-    } catch (error) {
-        console.error("Error al cargar servicios del resumen:", error);
-        if (lista) lista.textContent = "Error al obtener la información de los servicios.";
+        campoReserva("total-reserva").textContent = (total / 100).toFixed(2);
+        const etiquetaDuracion = campoReserva("duracion-reserva");
+        etiquetaDuracion.hidden = !duracionesCompletas;
+        etiquetaDuracion.textContent = "Duración estimada · " + minutos + " min";
+        actualizarBoton();
+    } catch {
+        lista.textContent = "No pudimos cargar los tratamientos. Recarga la página o vuelve al catálogo.";
+        tarjetas.textContent = "No se pudieron mostrar los tratamientos elegidos.";
     }
 }
-function configurarTerminos() {
-    const checkbox = document.getElementById("acepto-terminos");
-    const btnSolicitar = document.getElementById("btn-solicitar");
 
-    if (checkbox && btnSolicitar) {
-        checkbox.addEventListener("change", () => {
-            // Si está marcado, se quita el atributo disabled, si no, se vuelve a poner
-            btnSolicitar.disabled = !checkbox.checked;
-        });
+async function enviarJson(ruta, datos, respaldo) {
+    const respuesta = await fetch(API_RESERVA + ruta, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(datos)
+    });
+    const resultado = await respuesta.json();
+    if (!respuesta.ok || resultado.ok === false) throw new Error(resultado.mensaje || respaldo);
+    return resultado.datos;
+}
+
+async function solicitarCita(evento) {
+    evento.preventDefault();
+    if (campoReserva("btn-solicitar").disabled) return;
+    const dni = campoReserva("dni").value.trim();
+    if (dni !== dniConsultado) return;
+    const entradaDni = campoReserva("dni");
+    enviando = true;
+    entradaDni.readOnly = true;
+    campoReserva("btn-buscar-dni").disabled = true;
+    actualizarBoton();
+
+    try {
+        if (!clienteActual) {
+            estadoReserva("estado-solicitud", "Registrando tus datos…");
+            const datos = Object.fromEntries(Object.entries(camposCliente).map(([campo, propiedad]) =>
+                [propiedad, campoReserva(campo).value.trim()]
+            ));
+            clienteActual = await enviarJson("/clientes", { dni, ...datos }, "No pudimos registrar tus datos.");
+            completarCliente(clienteActual);
+            estadoReserva("mensaje-dni", "Tus datos están registrados.");
+            estadoReserva("estado-solicitud", "Revisa el resumen y pulsa «Enviar solicitud de cita» para continuar.", "resultado");
+            return;
+        }
+
+        const comprobante = campoReserva("voucher").files[0];
+        const monto = campoReserva("adelanto").value;
+        estadoReserva("estado-solicitud", "Enviando tu solicitud…");
+        const cita = await enviarJson("/citas", {
+            id_cliente: clienteActual.id_cliente,
+            id_trabajador: null,
+            fecha: campoReserva("fecha").value,
+            hora_inicio: campoReserva("hora").value,
+            observaciones: "",
+            servicios: serviciosReserva
+        }, "No pudimos registrar tu solicitud.");
+        solicitudGuardada = true;
+        estadoReserva("estado-solicitud", "Registrando el adelanto…");
+        const pago = new FormData();
+        pago.append("id_cita", cita.id_cita);
+        pago.append("metodo_pago", "YAPE");
+        pago.append("monto", monto);
+        pago.append("voucher", comprobante);
+        const respuesta = await fetch(API_RESERVA + "/pagos", { method: "POST", body: pago });
+        if (!respuesta.ok || (await respuesta.json()).ok === false) throw new Error();
+        campoReserva("voucher").value = "";
+        estadoReserva("estado-solicitud", "Solicitud registrada. El estudio confirmará la cita después de validar tu adelanto.", "resultado");
+    } catch (error) {
+        const mensaje = solicitudGuardada
+            ? "La solicitud se registró, pero el adelanto quedó sin registrar. Contacta al estudio antes de volver a enviar la solicitud."
+            : (error instanceof TypeError || !error.message ? "No pudimos completar el envío. Comprueba tu conexión e inténtalo de nuevo." : error.message);
+        estadoReserva("estado-solicitud", mensaje, "error");
+    } finally {
+        enviando = false;
+        entradaDni.readOnly = solicitudGuardada;
+        campoReserva("btn-buscar-dni").disabled = solicitudGuardada;
+        actualizarBoton();
     }
 }

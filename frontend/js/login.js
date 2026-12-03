@@ -81,11 +81,11 @@ formularioLogin.addEventListener("submit", async (event) => {
 
             if (resultado.usuario.id_rol === 1) {
 
-                window.location.href = "index.html";
+                window.location.replace("admin.html");
 
             } else if (resultado.usuario.id_rol === 2) {
 
-                window.location.href = "index.html";
+                window.location.replace("trabajador.html");
 
             }
 
@@ -104,7 +104,7 @@ formularioLogin.addEventListener("submit", async (event) => {
     } finally {
 
         btnLogin.disabled = false;
-        btnLogin.textContent = "🔐 Ingresar";
+        btnLogin.textContent = " Ingresar";
 
     }
 

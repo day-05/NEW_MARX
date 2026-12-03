@@ -130,16 +130,17 @@ async function crearCita(datos) {
         throw error;
     }
 }
-async function obtenerCitas() {
+async function obtenerCitas(idTrabajador = null) {
     const pool = await poolPromise;
     const resultado = await pool
         .request()
+        .input("id_trabajador", sql.Int, idTrabajador)
         .query(`
             SELECT
                 c.id_cita,
                 c.fecha,
-                c.hora_inicio,
-                c.hora_fin,
+                CONVERT(char(8), c.hora_inicio, 108) AS hora_inicio,
+                CONVERT(char(8), c.hora_fin, 108) AS hora_fin,
                 c.estado,
                 c.observaciones,
                 c.fecha_creacion,
@@ -149,17 +150,37 @@ async function obtenerCitas() {
                 cl.apellidos,
                 cl.telefono,
                 cl.email,
-                t.id_trabajador
+                t.id_trabajador,
+                t.nombres AS trabajador_nombres,
+                t.apellidos AS trabajador_apellidos
             FROM citas c
             INNER JOIN clientes cl
                 ON c.id_cliente = cl.id_cliente
             LEFT JOIN trabajadores t
                 ON c.id_trabajador = t.id_trabajador
+            WHERE @id_trabajador IS NULL OR c.id_trabajador = @id_trabajador
             ORDER BY
                 c.fecha DESC,
                 c.hora_inicio DESC;
         `);
     return resultado.recordset;
+}
+async function asignarTrabajador(idCita, idTrabajador) {
+    const pool = await poolPromise;
+    const { recordset } = await pool.request()
+        .input("id_cita", sql.Int, idCita)
+        .input("id_trabajador", sql.Int, idTrabajador)
+        .query(`
+            UPDATE c SET id_trabajador = @id_trabajador
+            OUTPUT INSERTED.id_cita, INSERTED.id_trabajador
+            FROM citas c
+            WHERE c.id_cita = @id_cita AND c.estado IN ('PENDIENTE', 'CONFIRMADA')
+                AND (@id_trabajador IS NULL OR EXISTS (
+                    SELECT 1 FROM trabajadores t JOIN usuarios u ON t.id_usuario = u.id_usuario
+                    WHERE t.id_trabajador = @id_trabajador AND t.estado = 1 AND u.estado = 1 AND u.id_rol = 2
+                ));
+        `);
+    return recordset[0] || null;
 }
 async function obtenerDetalleCita(idCita) {
     const pool =
@@ -602,6 +623,7 @@ async function actualizarEstadoCita(idCita, estado) {
     };
 }
 module.exports = {
+    asignarTrabajador,
     crearCita,
     obtenerCitas,
     obtenerCitasPorTrabajador,

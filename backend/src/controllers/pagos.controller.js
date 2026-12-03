@@ -94,7 +94,7 @@ async function aprobarPago(req, res) {
          * Más adelante este valor vendrá
          * del usuario autenticado.
          */
-        const usuarioValidador = 1;
+        const usuarioValidador = req.usuario.id_usuario;
         const pago =
             await pagosRepository.aprobarPago(
                 idPago,
@@ -156,7 +156,7 @@ async function rechazarPago(req, res) {
          *
          * Después vendrá del login.
          */
-        const usuarioValidador = 1;
+        const usuarioValidador = req.usuario.id_usuario;
         const pago =
             await pagosRepository.rechazarPago(
                 idPago,
@@ -201,7 +201,7 @@ async function cancelarDeudaDirecta(req, res) {
             });
         }
 
-        const usuarioValidador = 1; // Ajustar según req.usuario si usas JWT
+        const usuarioValidador = req.usuario.id_usuario;
 
         const pago = await pagosRepository.registrarPagoAprobadoDirecto({
             id_cita: Number(id_cita),

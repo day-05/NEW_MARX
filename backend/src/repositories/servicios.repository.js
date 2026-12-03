@@ -2,9 +2,9 @@ const {
     sql,
     poolPromise
 } = require("../config/database");
-async function obtenerServicios() {
+async function obtenerServicios(incluirInactivos = false) {
     const pool = await poolPromise;
-    const resultado = await pool.request().query(`
+    const resultado = await pool.request().input("incluir_inactivos", sql.Bit, incluirInactivos).query(`
         SELECT
             id_servicio,
             nombre,
@@ -14,7 +14,7 @@ async function obtenerServicios() {
             imagen_url,
             estado
         FROM servicios
-        WHERE estado = 1
+        WHERE estado = 1 OR @incluir_inactivos = 1
         ORDER BY nombre;
     `);
     return resultado.recordset;

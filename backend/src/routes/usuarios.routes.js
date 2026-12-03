@@ -27,12 +27,12 @@ router.get("/perfil", verificarAutenticacion, (req, res) => {
 // ======================================================
 // OBTENER TODOS LOS USUARIOS
 // ======================================================
-router.get("/", usuariosController.obtenerUsuarios);
+router.get("/", verificarAutenticacion, verificarRol(1), usuariosController.obtenerUsuarios);
 
 // ======================================================
 // BUSCAR USUARIO POR EMAIL
 // ======================================================
-router.get("/email/:email", usuariosController.obtenerUsuarioPorEmail);
+router.get("/email/:email", verificarAutenticacion, verificarRol(1), usuariosController.obtenerUsuarioPorEmail);
 // ======================================================
 // SOLO ADMINISTRADOR
 // ======================================================
@@ -73,6 +73,6 @@ router.get(
 // ======================================================
 // OBTENER USUARIO POR ID
 // ======================================================
-router.get("/:id", usuariosController.obtenerUsuarioPorId);
+router.get("/:id", verificarAutenticacion, verificarRol(1), usuariosController.obtenerUsuarioPorId);
 
 module.exports = router;

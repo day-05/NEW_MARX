@@ -21,6 +21,7 @@ if (!token || !usuario) {
 /* MOSTRAR NAVEGACIÓN SEGÚN ROL */
 if (usuario && usuario.id_rol === 1) {
     btnPanelTrabajador.style.display = "none";
+    document.getElementById("pagos-boletas-tabs").hidden = false;
 } else if (usuario && usuario.id_rol === 2) {
     btnPanelAdmin.style.display = "none";
 } else {
@@ -58,7 +59,7 @@ async function cargarBoletas() {
                 </td>
             </tr>
         `;
-        const respuesta = await fetch(`${API_URL}/boletas`, {
+        const respuesta = await Equipo.peticion(`${API_URL}/boletas`, {
             method: "GET",
             headers: obtenerHeaders()
         });
@@ -69,6 +70,7 @@ async function cargarBoletas() {
             );
         }
         mostrarBoletas(resultado.datos || []);
+        buscarBoletas();
     } catch (error) {
         console.error(error);
         tablaBoletas.innerHTML = `
@@ -97,6 +99,7 @@ function mostrarBoletas(boletas) {
     tablaBoletas.innerHTML = "";
     boletas.forEach(boleta => {
         const fila = document.createElement("tr");
+        fila.dataset.fecha = Equipo.dia(boleta.fecha_emision);
         const subtotal = Number(boleta.subtotal || 0);
         
         // Uso de adelanto_inicial con fallback a adelanto por compatibilidad
@@ -107,13 +110,13 @@ function mostrarBoletas(boletas) {
 
         fila.innerHTML = `
             <td>
-                ${boleta.numero_boleta}
+                ${Equipo.escapar(boleta.numero_boleta)}
             </td>
             <td>
-                ${boleta.nombres || ""} ${boleta.apellidos || ""}
+                ${Equipo.escapar(boleta.nombres)} ${Equipo.escapar(boleta.apellidos)}
             </td>
             <td>
-                ${boleta.dni || ""}
+                ${Equipo.escapar(boleta.dni)}
             </td>
             <td>
                 ${boleta.id_cita}
@@ -128,14 +131,14 @@ function mostrarBoletas(boletas) {
                 S/ ${total.toFixed(2)}
             </td>
             <td>
-                ${boleta.estado}
+                ${Equipo.estado(boleta.estado)}
             </td>
             <td>
                 <button
-                    class="btn-ver"
+                    class="eq-secundario"
                     onclick="verBoleta(${boleta.id_boleta})"
                 >
-                    👁️ Ver
+                     Ver
                 </button>
             </td>
         `;
@@ -150,7 +153,7 @@ async function verBoleta(idBoleta) {
         const modal = document.getElementById("modal-boleta");
         if (detalleBoleta) detalleBoleta.innerHTML = "Cargando...";
         if (modal) modal.style.display = "flex";
-        const respuesta = await fetch(
+        const respuesta = await Equipo.peticion(
             `${API_URL}/boletas/${idBoleta}`,
             {
                 method: "GET",
@@ -173,7 +176,7 @@ async function verBoleta(idBoleta) {
         if (detalleBoleta) {
             detalleBoleta.innerHTML = `
                 <p>
-                    ❌ ${error.message}
+                     ${error.message}
                 </p>
             `;
         }
@@ -229,7 +232,7 @@ function mostrarDetalleBoleta(boleta, detalle) {
                 onclick="procesarCancelarDeuda(${boleta.id_cita}, ${saldo}, ${boleta.id_boleta})" 
                 style="padding: 10px 20px; background-color: #17a2b8; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-right: 10px;"
             >
-                💵 Cancelar Deuda
+                 Cancelar Deuda
             </button>
         `;
     }
@@ -251,7 +254,7 @@ function mostrarDetalleBoleta(boleta, detalle) {
         
         <div class="detalle-cabecera">
             <h3>Boleta ${boleta.numero_boleta || "-"}</h3>
-            <p><strong>Cliente:</strong> ${boleta.nombres || ""} ${boleta.apellidos || ""}</p>
+            <p><strong>Cliente:</strong> ${Equipo.escapar(boleta.nombres)} ${Equipo.escapar(boleta.apellidos)}</p>
             <p><strong>DNI:</strong> ${boleta.dni || "-"}</p>
             <p><strong>Cita:</strong> #${boleta.id_cita || "-"}</p>
             <p><strong>Fecha emisión:</strong> ${typeof formatearFecha === "function" ? formatearFecha(boleta.fecha_emision) : (boleta.fecha_emision || "-")}</p>
@@ -293,7 +296,7 @@ function mostrarDetalleBoleta(boleta, detalle) {
         <div style="margin-top: 20px; text-align: right;" class="no-imprimir">
             ${botonCancelarDeuda}
             <button onclick="imprimirBoleta()" style="padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
-                🖨️ Imprimir Boleta
+                 Imprimir Boleta
             </button>
         </div>
     `;
@@ -308,27 +311,18 @@ function formatearFecha(fecha) {
     if (isNaN(fechaObj.getTime())) {
         return fecha;
     }
-    return fechaObj.toLocaleString("es-PE");
+    return Equipo.fecha(fecha);
 }
 
 /* BUSCAR */
 function buscarBoletas() {
-    const texto = buscarInput.value
-        .trim()
-        .toLowerCase();
-    if (!texto) {
-        cargarBoletas();
-        return;
+    const texto = buscarInput.value.trim().toLowerCase();
+    const desde = document.getElementById("boletas-desde").value;
+    const hasta = document.getElementById("boletas-hasta").value;
+    for (const fila of tablaBoletas.querySelectorAll("tr[data-fecha]")) {
+        fila.hidden = !fila.textContent.toLowerCase().includes(texto) ||
+            (desde && fila.dataset.fecha < desde) || (hasta && fila.dataset.fecha > hasta);
     }
-    const filas = tablaBoletas.querySelectorAll("tr");
-    filas.forEach(fila => {
-        const contenido = fila.textContent.toLowerCase();
-        if (contenido.includes(texto)) {
-            fila.style.display = "";
-        } else {
-            fila.style.display = "none";
-        }
-    });
 }
 
 /* CERRAR MODAL */
@@ -368,7 +362,12 @@ btnBuscar.addEventListener(
 
 btnMostrarTodas.addEventListener(
     "click",
-    cargarBoletas
+    () => {
+        buscarInput.value = "";
+        document.getElementById("boletas-desde").value = "";
+        document.getElementById("boletas-hasta").value = "";
+        cargarBoletas();
+    }
 );
 
 buscarInput.addEventListener(
@@ -392,7 +391,7 @@ async function procesarCancelarDeuda(idCita, saldoPendiente, idBoleta) {
     }
 
     try {
-        const respuesta = await fetch(`${API_URL}/pagos/cancelar-deuda`, {
+        const respuesta = await Equipo.peticion(`${API_URL}/pagos/cancelar-deuda`, {
             method: "POST",
             headers: obtenerHeaders(),
             body: JSON.stringify({

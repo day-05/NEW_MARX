@@ -1,9 +1,10 @@
 const API_URL = "http://localhost:3000/api/trabajadores";
 
 document.addEventListener("DOMContentLoaded", () => {
-    console.log("🚀 JS Admin Trabajadores cargado correctamente.");
+    console.log(" JS Admin Trabajadores cargado correctamente.");
 
     verificarAdministrador();
+    Equipo.activarFiltro({ lista: '#lista-trabajadores', etiqueta:'Buscar por nombre, DNI o correo' });
     cargarTrabajadores();
 
     // Eventos del modal y botones
@@ -18,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (btnCancelar) btnCancelar.addEventListener("click", cerrarModal);
     if (btnActualizar) btnActualizar.addEventListener("click", cargarTrabajadores);
     if (formTrabajador) formTrabajador.addEventListener("submit", guardarTrabajador);
+    if (new URLSearchParams(location.search).has("nuevo")) abrirNuevo();
 });
 
 /* ==========================================
@@ -35,7 +37,7 @@ function verificarAdministrador() {
     const usuarioGuardado = localStorage.getItem("usuario");
 
     if (!token || !usuarioGuardado) {
-        console.warn("⚠️ No hay sesión activa. Redirigiendo a login...");
+        console.warn(" No hay sesión activa. Redirigiendo a login...");
         window.location.href = "login.html";
         return;
     }
@@ -68,7 +70,7 @@ async function cargarTrabajadores() {
     const token = obtenerToken();
 
     try {
-        const respuesta = await fetch(API_URL, {
+        const respuesta = await Equipo.peticion(API_URL, {
             method: "GET",
             headers: {
                 "Authorization": `Bearer ${token}`
@@ -85,7 +87,7 @@ async function cargarTrabajadores() {
         mostrarTrabajadores(trabajadores);
 
     } catch (error) {
-        console.error("❌ Error al cargar trabajadores:", error);
+        console.error(" Error al cargar trabajadores:", error);
         contenedor.innerHTML = `<p class="mensaje error" style="display:block;">${error.message}</p>`;
     }
 }
@@ -101,66 +103,27 @@ function mostrarTrabajadores(trabajadores) {
         return;
     }
 
-    let html = `
-        <div style="overflow-x:auto;">
-            <table class="tabla-trabajadores">
-                <thead>
-                    <tr>
-                        <th>DNI</th>
-                        <th>Trabajador</th>
-                        <th>Especialidad</th>
-                        <th>Teléfono</th>
-                        <th>Correo</th>
-                        <th>Estado</th>
-                        <th>Acceso</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-    `;
+    contenedor.classList.add("eq-pila");
+    contenedor.replaceChildren(...trabajadores.map((trabajador) => {
+        const activo = Boolean(trabajador.estado_trabajador ?? trabajador.estado);
+        const acceso = Boolean(trabajador.estado_usuario ?? trabajador.estado);
+        const id = Number(trabajador.id_trabajador);
+        const nombre = [trabajador.nombres, trabajador.apellidos].filter(Boolean).join(" ");
+        const fila = document.createElement("article");
+        fila.className = "eq-superficie eq-flex";
+        fila.dataset.filtrable = "true";
+        fila.dataset.busqueda = [nombre, trabajador.dni, trabajador.email, trabajador.especialidad].filter(Boolean).join(" ");
+        fila.innerHTML = `<div><strong>${Equipo.escapar(nombre)}</strong><p>DNI ${Equipo.escapar(trabajador.dni)} ? ${Equipo.escapar(trabajador.especialidad || "Especialidad sin registrar")}</p></div>
+            <div><p>${Equipo.escapar(trabajador.telefono || "")}</p><p>${Equipo.escapar(trabajador.email || "")}</p></div>
+            <div>${Equipo.estado(activo ? "ACTIVO" : "INACTIVO")} <span class="eq-estado">${acceso ? "Con acceso" : "Sin acceso"}</span></div>
+            <div class="eq-accesos"><button type="button" class="eq-secundario">${Equipo.icono("editar")} Editar</button>
+            <button type="button" class="eq-secundario">${Equipo.icono(acceso ? "cerrar" : "comprobar")} ${acceso ? "Denegar acceso" : "Conceder acceso"}</button></div>`;
+        const [editar, cambiar] = fila.querySelectorAll("button");
+        editar.addEventListener("click", () => editarTrabajador(id));
+        cambiar.addEventListener("click", () => acceso ? denegarAcceso(id) : concederAcceso(id));
+        return fila;
+    }));
 
-    trabajadores.forEach(trabajador => {
-        const estadoTrabajador = trabajador.estado_trabajador ?? trabajador.estado;
-        const estadoUsuario = trabajador.estado_usuario ?? trabajador.estado;
-
-        html += `
-            <tr>
-                <td>${trabajador.dni}</td>
-                <td><strong>${trabajador.nombres} ${trabajador.apellidos}</strong></td>
-                <td>${trabajador.especialidad || "-"}</td>
-                <td>${trabajador.telefono || "-"}</td>
-                <td>${trabajador.email || "-"}</td>
-                <td>
-                    <span class="estado ${estadoTrabajador ? "activo" : "inactivo"}">
-                        ${estadoTrabajador ? "ACTIVO" : "INACTIVO"}
-                    </span>
-                </td>
-                <td>
-                    <span class="estado ${estadoUsuario ? "activo" : "inactivo"}">
-                        ${estadoUsuario ? "CON ACCESO" : "SIN ACCESO"}
-                    </span>
-                </td>
-                <td>
-                    <button class="btn-tabla btn-editar" onclick="editarTrabajador(${trabajador.id_trabajador})">
-                        ✏️ Editar
-                    </button>
-                    ${
-                        estadoUsuario
-                            ? `<button class="btn-tabla btn-denegar" onclick="denegarAcceso(${trabajador.id_trabajador})">🔒 Denegar</button>`
-                            : `<button class="btn-tabla btn-conceder" onclick="concederAcceso(${trabajador.id_trabajador})">🔓 Conceder</button>`
-                    }
-                </td>
-            </tr>
-        `;
-    });
-
-    html += `
-                </tbody>
-            </table>
-        </div>
-    `;
-
-    contenedor.innerHTML = html;
 }
 
 /* ==========================================
@@ -171,7 +134,7 @@ function abrirNuevo() {
     if (form) form.reset();
 
     document.getElementById("id_trabajador").value = "";
-    document.getElementById("titulo-modal").textContent = "➕ Nuevo trabajador";
+    document.getElementById("titulo-modal").textContent = " Nuevo trabajador";
 
     const campoPassword = document.getElementById("campo-password");
     const inputPassword = document.getElementById("password");
@@ -216,7 +179,7 @@ async function guardarTrabajador(event) {
         let respuesta;
 
         if (id) {
-            respuesta = await fetch(`${API_URL}/${id}`, {
+            respuesta = await Equipo.peticion(`${API_URL}/${id}`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
@@ -231,7 +194,7 @@ async function guardarTrabajador(event) {
                 })
             });
         } else {
-            respuesta = await fetch(API_URL, {
+            respuesta = await Equipo.peticion(API_URL, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -264,7 +227,7 @@ async function editarTrabajador(id) {
     const token = obtenerToken();
 
     try {
-        const respuesta = await fetch(`${API_URL}/${id}`, {
+        const respuesta = await Equipo.peticion(`${API_URL}/${id}`, {
             headers: { "Authorization": `Bearer ${token}` }
         });
 
@@ -284,7 +247,7 @@ async function editarTrabajador(id) {
         document.getElementById("password").value = "";
         document.getElementById("password").required = false;
         document.getElementById("campo-password").style.display = "none";
-        document.getElementById("titulo-modal").textContent = "✏️ Editar trabajador";
+        document.getElementById("titulo-modal").textContent = " Editar trabajador";
 
         abrirModal();
     } catch (error) {
@@ -306,7 +269,7 @@ async function cambiarAcceso(id, accion) {
     const token = obtenerToken();
 
     try {
-        const respuesta = await fetch(`${API_URL}/${id}/${accion}`, {
+        const respuesta = await Equipo.peticion(`${API_URL}/${id}/${accion}`, {
             method: "PUT",
             headers: { "Authorization": `Bearer ${token}` }
         });

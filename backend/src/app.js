@@ -10,9 +10,10 @@ const configuracionRoutes = require("./routes/configuracion.routes"); // <-- 1. 
 const usuariosRoutes = require("./routes/usuarios.routes");
 const trabajadoresRoutes = require("./routes/trabajadores.routes");
 const boletasRoutes = require("./routes/boletas.routes");
+const { verificarAutenticacion, verificarRol } = require("./middlewares/auth.middleware");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // MIDDLEWARES
 app.use(cors());
@@ -39,9 +40,26 @@ app.use("/api/trabajadores", trabajadoresRoutes);
 app.use("/api/boletas", boletasRoutes);
 
 // Carpeta pública para ver las imágenes guardadas
-app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
+const verificarAdministrador = verificarRol(1);
+app.use("/uploads", (req, res, next) => {
+    let archivo;
+    try {
+        archivo = path.posix.normalize(decodeURIComponent(req.path).replace(/\\/g, "/"));
+    } catch {
+        return res.sendStatus(400);
+    }
+    if (!/^\/vouchers(?:\/|$)/i.test(archivo)) return next();
+    return verificarAutenticacion(req, res, () => verificarAdministrador(req, res, () => {
+        res.set("Cache-Control", "private, no-store");
+        return next();
+    }));
+}, express.static(path.join(__dirname, "../uploads")));
 
 // SERVIDOR
-app.listen(PORT, () => {
-    console.log(`Servidor ejecutándose en http://localhost:${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Servidor ejecutándose en http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;

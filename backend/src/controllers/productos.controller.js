@@ -4,11 +4,13 @@ async function obtenerProductos(req, res) {
     try {
 
         const productos = await productosRepository.obtenerProductos();
+        const capacidades = await productosRepository.obtenerCapacidadesProductos();
 
         res.json({
             ok: true,
             total: productos.length,
-            datos: productos
+            datos: productos,
+            capacidades
         });
 
     } catch (error) {
@@ -96,6 +98,9 @@ async function crearProducto(req, res) {
 
     } catch (error) {
 
+        if (error.code === "PRODUCTO_CAMPO_NO_DISPONIBLE") {
+            return res.status(422).json({ ok: false, mensaje: error.message });
+        }
         console.error("Error al crear producto:", error);
 
         res.status(500).json({
@@ -237,6 +242,9 @@ async function actualizarProducto(req, res) {
 
     } catch (error) {
 
+        if (error.code === "PRODUCTO_CAMPO_NO_DISPONIBLE") {
+            return res.status(422).json({ ok: false, mensaje: error.message });
+        }
         console.error("Error al actualizar producto:", error);
 
         res.status(500).json({

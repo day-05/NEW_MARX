@@ -2,20 +2,23 @@ const express = require("express");
 const serviciosController =
     require("../controllers/servicios.controller");
 const router = express.Router();
+const { verificarAutenticacion, verificarRol } = require("../middlewares/auth.middleware");
+const admin = [verificarAutenticacion, verificarRol(1)];
+router.get("/gestion", admin, serviciosController.obtenerServiciosGestion);
 router.get(
     "/",
     serviciosController.obtenerServicios
 );
 router.post(
     "/",
-    serviciosController.crearServicio
+    admin, serviciosController.crearServicio
 );
 router.put(
     "/:id",
-    serviciosController.actualizarServicio
+    admin, serviciosController.actualizarServicio
 );
 router.delete(
     "/:id",
-    serviciosController.desactivarServicio
+    admin, serviciosController.desactivarServicio
 );
 module.exports = router;

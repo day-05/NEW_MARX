@@ -5,11 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Boletas - Salón de Belleza</title>
     <link rel="stylesheet" href="css/boletas.css">
+    <link rel="stylesheet" href="css/ambiente.css">
+    <link rel="stylesheet" href="css/modulos-estudio.css">
+    <link rel="icon" type="image/png" href="assets/branding/isotipo-dorado.png">
+    <link rel="stylesheet" href="css/equipo.css">
+<script src="js/equipo.js" defer></script>
 </head>
-<body>
+<body class="modulo-estudio" data-equipo="equipo" data-titulo="Pagos y boletas" data-bajada="Consulta boletas, adelantos y saldos de las atenciones.">
+    <div class="modulo-marca">
+        <a href="index.html" aria-label="Yulisa González, inicio"><img src="assets/branding/firma-dorada.png" width="808" height="208" alt="Yulisa González"></a>
+
+    </div>
 <header class="encabezado">
     <div class="logo">
-        ✨ Salón de Belleza
+         Salón de Belleza
     </div>
     <nav>
         <a href="index.html">Inicio</a>
@@ -19,8 +28,9 @@
     </nav>
 </header>
 <main class="contenedor">
+    <nav id="pagos-boletas-tabs" class="eq-tabs" aria-label="Pagos y boletas" hidden><a href="boletas.html" aria-current="page">Boletas</a><a href="pagos.html">Adelantos pendientes</a></nav>
     <section class="titulo-seccion">
-        <h1>🧾 Gestión de Boletas</h1>
+        <h1> Gestión de Boletas</h1>
         <p>
             Consulta las boletas generadas y genera nuevas boletas
             para las citas atendidas.
@@ -29,9 +39,11 @@
     <!-- BUSCADOR -->
     <section class="panel">
         <div class="panel-titulo">
-            <h2>🔎 Buscar boletas</h2>
+            <h2> Buscar boletas</h2>
         </div>
-        <div class="buscador">
+        <div class="buscador eq-filtros">
+            <label class="eq-campo-filtro">Desde <input type="date" id="boletas-desde"></label>
+            <label class="eq-campo-filtro">Hasta <input type="date" id="boletas-hasta"></label>
             <input
                 type="text"
                 id="buscar-boleta"
@@ -48,7 +60,7 @@
     <!-- TABLA -->
     <section class="panel">
         <div class="panel-titulo">
-            <h2>📋 Boletas registradas</h2>
+            <h2> Boletas registradas</h2>
         </div>
         <div class="tabla-contenedor">
             <table>
@@ -81,15 +93,13 @@
 <!-- MODAL DETALLE -->
 <div id="modal-boleta" class="modal">
     <div class="modal-contenido">
-        <button id="cerrar-modal" class="cerrar-modal">
-            ✕
-        </button>
-        <h2>🧾 Detalle de Boleta</h2>
+        <button id="cerrar-modal" class="cerrar-modal" aria-label="Cerrar"><svg class="eq-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <h2> Detalle de Boleta</h2>
         <div id="detalle-boleta">
             Cargando...
         </div>
     </div>
 </div>
-<script src="js/boletas.js"></script>
+<script src="js/boletas.js" defer></script>
 </body>
 </html>

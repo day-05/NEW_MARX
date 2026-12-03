@@ -25,28 +25,42 @@ const crearEstado = () => ({
 let estado = crearEstado();
 let historialChat = [];
 
-// Abrir / cerrar chat
-botonLia.addEventListener("click", () => {
-    const estaOculto = ventanaLia.classList.contains("lia-oculto");
-    ventanaLia.classList.toggle("lia-oculto");
-    if (estaOculto) {
-        reiniciarChatLia();
-        entradaLia.focus();
+const abrirLia = document.getElementById("lia-abrir");
+const irReservaLia = document.getElementById("lia-ir-reserva");
+const accionesLia = [...document.querySelectorAll("[data-lia-pregunta]")];
+const enviarLia = formularioLia.querySelector('button[type="submit"]');
+const bienvenidaLia = document.getElementById("lia-bienvenida");
+const sugerenciasLia = document.getElementById("lia-sugerencias");
+const contenidoLia = ventanaLia.querySelector(".lia-contenido");
+let disparadorLia = botonLia;
+
+function mostrarChatLia(visible, disparador = disparadorLia, enfocarEntrada = true) {
+    ventanaLia.hidden = !visible;
+    for (const boton of [botonLia, abrirLia]) boton.setAttribute("aria-expanded", String(visible));
+    botonLia.setAttribute("aria-label", visible ? "Cerrar chat con LÍA" : "Abrir chat con LÍA");
+    if (visible) {
+        disparadorLia = disparador;
+        (enfocarEntrada && !entradaLia.disabled ? entradaLia : cerrarLia).focus();
+    } else {
+        disparador.focus();
     }
-});
+}
 
-cerrarLia.addEventListener("click", () => {
-    ventanaLia.classList.add("lia-oculto");
+botonLia.addEventListener("click", () => mostrarChatLia(ventanaLia.hidden, botonLia));
+abrirLia.addEventListener("click", () => mostrarChatLia(true, abrirLia));
+cerrarLia.addEventListener("click", () => mostrarChatLia(false));
+irReservaLia.addEventListener("click", () => {
+    mostrarChatLia(false, botonLia);
+    document.getElementById("titulo-reserva").focus({ preventScroll: true });
 });
-
-function reiniciarChatLia() {
-    mensajesLia.innerHTML = "";
-    historialChat = [];
-    estado = crearEstado();
-    mostrarMensajeLia(
-        "¡Hola! 💗 Qué gusto tenerte por aquí. Soy Lia, tu asesora de belleza en el salón de Yulisa aquí en Huánuco. ¿Cómo te llamas o en qué te puedo engreír hoy?",
-        "asistente"
-    );
+ventanaLia.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape") mostrarChatLia(false);
+});
+for (const boton of accionesLia) {
+    boton.addEventListener("click", () => {
+        if (ventanaLia.hidden) mostrarChatLia(true, boton, false);
+        enviarMensajeLia(boton.dataset.liaPregunta);
+    });
 }
 
 // Mostrar mensajes (textContent = seguro contra HTML inyectado)
@@ -55,11 +69,9 @@ function mostrarMensajeLia(texto, tipo) {
     mensaje.classList.add("lia-mensaje", tipo === "cliente" ? "lia-cliente" : "lia-asistente");
     mensaje.textContent = texto;
     mensajesLia.appendChild(mensaje);
-    mensajesLia.scrollTop = mensajesLia.scrollHeight;
+    if (!ventanaLia.hidden) contenidoLia.scrollTop = mensajesLia.offsetTop + mensajesLia.offsetHeight - contenidoLia.clientHeight;
     return mensaje;
 }
-
-const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // API: servicios reales (con caché de 60 s para no pedirlos en cada mensaje)
 let cacheServicios = { datos: [], momento: 0 };
@@ -525,7 +537,7 @@ function pasoCita() {
         estado.esperando = "dia_cita";
         return elegir("cita_dia", [
             `Genial, ${estado.servicio.nombre} entonces 💗. ¿Qué día te queda cómodo? Atendemos de lunes a sábado.`,
-            `Anotado: ${estado.servicio.nombre} ✨. ¿Para qué día lo quieres? Recuerda que atendemos de lunes a sábado.`
+            `Has elegido ${estado.servicio.nombre}. ¿Para qué día lo quieres?`
         ]);
     }
     if (!estado.hora) {
@@ -534,11 +546,11 @@ function pasoCita() {
     }
     estado.esperando = "confirmar_cita";
     return (
-        `Listo${n(0.8)} 💗 Esto es lo que tengo anotado:\n\n` +
+        `Este es el resumen de tus preferencias:\n\n` +
         `• Servicio: ${estado.servicio.nombre} (${dinero(estado.servicio.precio)} · ${estado.servicio.duracion_minutos} min)\n` +
         `• Día: ${estado.dia}\n` +
         `• Hora: ${estado.hora}\n\n` +
-        `Como la agenda final la confirma el salón en Huánuco, con este resumen ya lo tienes listo para que validen el espacio. ¿Quieres cambiar algún dato o está todo bien? ✨`
+        `Para comprobar ese horario, usa la sección de reservas. ¿Quieres cambiar algún dato del resumen?`
     );
 }
 
@@ -659,8 +671,8 @@ async function responderLia(mensajeCliente) {
 
     if (RE.identidad.test(mensaje)) {
         return elegir("identidad", [
-            "Soy Lia, la asistente virtual del salón de Yulisa aquí en Huánuco 💗. No soy una persona, pero te ayudo al toque con servicios, precios, horarios y a armar tu cita. Si necesitas coordinar algo directo, el equipo del salón te atiende.",
-            "Me llamo Lia y soy la asistente virtual de Yulisa 🌸. Te oriento con nuestros servicios y organizamos tu cita. Si hace falta confirmar un detalle fino, puedes comunicarte directo con el salón."
+            "Soy Lia, la asistente virtual del salón de Yulisa aquí en Huánuco 💗. No soy una persona, pero te ayudo al toque con servicios, precios, horarios y a preparar tu solicitud. Si necesitas coordinar algo directo, el equipo del salón te atiende.",
+            "Me llamo Lia y soy la asistente virtual de Yulisa 🌸. Te oriento con nuestros servicios y te ayudo a preparar tu solicitud. Puedes consultar disponibilidad en la sección de reservas."
         ]);
     }
 
@@ -688,7 +700,7 @@ async function responderLia(mensajeCliente) {
         estado.ultimoTema = "contacto";
         estado.esperando = "reservar_general";
         return elegir("contacto", [
-            `📞 Claro${n()}, puedes comunicarte directo con el salón por su teléfono de atención o escribir al correo del salón. Si quieres, también vamos armando tu cita por aquí. ¿Te parece?`,
+            `📞 Claro${n()}, puedes comunicarte directo con el salón por su teléfono de atención o escribir al correo del salón. Si quieres, puedo ayudarte a preparar tu solicitud. ¿Te parece?`,
             `Con gusto${n()} 💗. Puedes llamar al teléfono de atención del salón o escribir al correo. Y si quieres ir adelantando tu cita, aquí mismo lo hacemos.`
         ]);
     }
@@ -881,7 +893,7 @@ async function responderLia(mensajeCliente) {
         }
         if (estado.esperando === "confirmar_cita" || (estado.servicio && estado.dia && estado.hora)) {
             estado.esperando = null;
-            return `¡Listo${n(0.8)}! 💗 Queda anotado así. El salón verificará la disponibilidad de ese horario y te espera con mucho cariño. ✨`;
+            return `Ese es el resumen de tus preferencias. Para consultar disponibilidad y enviar una solicitud, continúa en la sección de reservas.`;
         }
         return `¡Chévere${n()}! 💗 Cuéntame, ¿qué te gustaría hacerte o quieres ver los precios?`;
     }
@@ -907,30 +919,39 @@ async function responderLia(mensajeCliente) {
     return respuestaGenericaNoEntiendo(original, mensaje);
 }
 
-// Envío del formulario (con "escribiendo..." y manejo correcto de errores)
-formularioLia.addEventListener("submit", async (evento) => {
+
+formularioLia.addEventListener("submit", (evento) => {
     evento.preventDefault();
-    const texto = entradaLia.value.trim();
-    if (!texto) return;
+    enviarMensajeLia(entradaLia.value.trim());
+});
+entradaLia.addEventListener("input", actualizarEnvioLia);
+
+function actualizarEnvioLia() {
+    enviarLia.disabled = entradaLia.disabled || !entradaLia.value.trim();
+}
+
+async function enviarMensajeLia(texto) {
+    if (!texto || entradaLia.disabled) return;
+    bienvenidaLia.hidden = true;
+    sugerenciasLia.removeAttribute("data-inicial");
+    sugerenciasLia.open = false;
     mostrarMensajeLia(texto, "cliente");
     entradaLia.value = "";
-    entradaLia.disabled = true;
-    const indicador = mostrarMensajeLia("Lia está escribiendo… 💬", "asistente");
+    const controles = [entradaLia, enviarLia, ...accionesLia];
+    controles.forEach((control) => { control.disabled = true; });
+    const indicador = mostrarMensajeLia("LÍA está preparando tu respuesta…", "asistente");
+    indicador.classList.add("lia-escribiendo");
     try {
-        await pausa(500 + Math.min(texto.length * 15, 700));
         const respuesta = await responderLia(texto);
         indicador.remove();
         historialChat.push({ remitente: "asistente", texto: respuesta });
         mostrarMensajeLia(respuesta, "asistente");
-    } catch (error) {
-        console.error("Error en el chat de Lia:", error);
+    } catch {
         indicador.remove();
-        mostrarMensajeLia(
-            "Ay, disculpa, tuve un pequeño lapsus en la red 💗. ¿Me lo repetirías por favor?",
-            "asistente"
-        );
+        mostrarMensajeLia("No pude responder ahora. Intenta enviar tu pregunta de nuevo.", "asistente");
     } finally {
-        entradaLia.disabled = false;
-        entradaLia.focus();
+        controles.forEach((control) => { control.disabled = false; });
+        actualizarEnvioLia();
+        if (!ventanaLia.hidden && document.activeElement === document.body) entradaLia.focus();
     }
-});
+}

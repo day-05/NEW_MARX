@@ -1,95 +1,79 @@
+const usuarios = require("../repositories/usuarios.repository");
+const { sql, poolPromise } = require("../config/database");
 const { verificarToken } = require("../utils/auth");
 
-// ======================================================
-// VERIFICAR AUTENTICACIÓN
-// ======================================================
+async function verificarAutenticacion(req, res, next) {
+    const encabezado = req.get("Authorization") || "";
+    const coincidencia = /^Bearer (\S+)$/i.exec(encabezado);
+    if (!coincidencia) {
+        return res.status(401).json({ ok: false, mensaje: "Inicia sesión para continuar." });
+    }
 
-function verificarAutenticacion(req, res, next) {
+    let datos;
+    try {
+        datos = verificarToken(coincidencia[1]);
+    } catch {
+        return res.status(401).json({ ok: false, mensaje: "La sesión venció o es inválida." });
+    }
 
     try {
-
-        const encabezado = req.headers.authorization;
-
-        // ------------------------------------------------
-        // COMPROBAR QUE EXISTE EL HEADER
-        // ------------------------------------------------
-        if (!encabezado) {
-            return res.status(401).json({
-                ok: false,
-                mensaje: "No se proporcionó un token de acceso"
-            });
+        const cuenta = await usuarios.obtenerUsuarioPorId(datos.id_usuario);
+        if (!cuenta?.estado || cuenta.id_rol !== datos.id_rol ||
+            (cuenta.id_rol === 2 && (!cuenta.id_trabajador || !cuenta.estado_trabajador))) {
+            return res.status(403).json({ ok: false, mensaje: "Tu cuenta no tiene acceso a esta función." });
         }
-
-        // ------------------------------------------------
-        // COMPROBAR FORMATO:
-        // Bearer TOKEN
-        // ------------------------------------------------
-        const partes = encabezado.split(" ");
-
-        if (partes.length !== 2 || partes[0] !== "Bearer") {
-            return res.status(401).json({
-                ok: false,
-                mensaje: "Formato de token inválido"
-            });
-        }
-
-        const token = partes[1];
-
-        // ------------------------------------------------
-        // VERIFICAR TOKEN
-        // ------------------------------------------------
-        const datosUsuario = verificarToken(token);
-
-        // ------------------------------------------------
-        // GUARDAR USUARIO EN LA PETICIÓN
-        // ------------------------------------------------
-        req.usuario = datosUsuario;
-
-        // ------------------------------------------------
-        // CONTINUAR
-        // ------------------------------------------------
-        next();
-
-    } catch (error) {
-
-        console.error("Error verificando token:", error);
-
-        return res.status(401).json({
-            ok: false,
-            mensaje: "Token inválido o expirado"
-        });
+        req.usuario = {
+            id_usuario: cuenta.id_usuario, id_rol: cuenta.id_rol, rol: cuenta.rol,
+            id_trabajador: cuenta.id_trabajador, email: cuenta.email,
+            nombres: cuenta.nombres, apellidos: cuenta.apellidos
+        };
+    } catch {
+        return res.status(503).json({ ok: false, mensaje: "No pudimos comprobar tu sesión." });
     }
+    return next();
 }
 
-
-// ======================================================
-// VERIFICAR ROL
-// ======================================================
-
 function verificarRol(...rolesPermitidos) {
-
     return (req, res, next) => {
-
         if (!req.usuario) {
-            return res.status(401).json({
-                ok: false,
-                mensaje: "Usuario no autenticado"
-            });
+            return res.status(401).json({ ok: false, mensaje: "Inicia sesión para continuar." });
         }
-
         if (!rolesPermitidos.includes(req.usuario.id_rol)) {
-            return res.status(403).json({
-                ok: false,
-                mensaje: "No tienes permisos para realizar esta acción"
-            });
+            return res.status(403).json({ ok: false, mensaje: "Tu rol no tiene permiso para esta operación." });
         }
-
-        next();
+        return next();
     };
 }
 
+function verificarCita(obtenerId, { boleta = false, estados } = {}) {
+    return async (req, res, next) => {
+        if (req.usuario.id_rol === 1) return next();
+        const id = Number(obtenerId(req));
+        if (!Number.isInteger(id) || id < 1 || id > 2147483647) {
+            return res.status(400).json({ ok: false, mensaje: "El identificador no es válido." });
+        }
 
-module.exports = {
-    verificarAutenticacion,
-    verificarRol
-};
+        let recordset;
+        try {
+            const pool = await poolPromise;
+            ({ recordset } = await pool.request()
+                .input("id", sql.Int, id)
+                .input("trabajador", sql.Int, req.usuario.id_trabajador)
+                .query(boleta
+                    ? `SELECT c.estado FROM citas c INNER JOIN boletas b ON c.id_cita = b.id_cita
+                       WHERE b.id_boleta = @id AND c.id_trabajador = @trabajador`
+                    : `SELECT estado FROM citas WHERE id_cita = @id AND id_trabajador = @trabajador`));
+        } catch {
+            return res.status(503).json({ ok: false, mensaje: "No pudimos verificar la asignación de la cita." });
+        }
+        if (!recordset.length) {
+            return res.status(403).json({ ok: false, mensaje: "Esta cita no está asignada a tu cuenta." });
+        }
+        if (estados && !estados.includes(recordset[0].estado)) {
+            return res.status(409).json({ ok: false, mensaje: "El estado actual de la cita no permite esta operación." });
+        }
+        return next();
+    };
+}
+
+module.exports = { verificarAutenticacion, verificarRol, verificarCita };

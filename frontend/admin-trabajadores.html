@@ -8,16 +8,25 @@
     <title>Gestión de Trabajadores - Salón de Belleza</title>
 
     <link rel="stylesheet" href="css/admin-trabajadores.css">
+    <link rel="stylesheet" href="css/ambiente.css">
+    <link rel="stylesheet" href="css/modulos-estudio.css">
+    <link rel="icon" type="image/png" href="assets/branding/isotipo-dorado.png">
+    <link rel="stylesheet" href="css/equipo.css">
+<script src="js/equipo.js" defer></script>
 </head>
 
-<body>
+<body class="modulo-estudio" data-equipo="admin" data-titulo="Gestión de trabajadoras" data-bajada="Administra las cuentas, especialidades y accesos del equipo.">
+    <div class="modulo-marca">
+        <a href="index.html" aria-label="Yulisa González, inicio"><img src="assets/branding/firma-dorada.png" width="808" height="208" alt="Yulisa González"></a>
+
+    </div>
 
     <!-- CABECERA -->
 
     <header class="cabecera">
 
         <div>
-            <h1>💇 Salón de Belleza</h1>
+            <h1> Salón de Belleza</h1>
             <p>Gestión de Trabajadores</p>
         </div>
 
@@ -29,27 +38,27 @@
     <nav class="navegacion-admin">
 
         <a href="index.html">
-            🏠 Inicio
+             Inicio
         </a>
 
         <a href="admin.html">
-            👑 Panel Admin
+             Panel Admin
         </a>
 
         <a href="admin-servicios.html">
-            💇 Servicios
+             Servicios
         </a>
 
         <a href="admin-productos.html">
-            📦 Productos
+             Productos
         </a>
 
         <a href="admin-citas.html">
-            📅 Citas
+             Citas
         </a>
 
         <a href="admin-trabajadores.html">
-            👥 Trabajadores
+             Trabajadores
         </a>
 
     </nav>
@@ -64,7 +73,7 @@
 
             <div>
 
-                <h2>👥 Trabajadores</h2>
+                <h2> Trabajadores</h2>
 
                 <p>
                     Administra los trabajadores y sus accesos al sistema.
@@ -76,7 +85,7 @@
                 id="btn-nuevo-trabajador"
                 class="btn-principal">
 
-                ➕ Nuevo trabajador
+                 Nuevo trabajador
 
             </button>
 
@@ -97,13 +106,13 @@
 
             <div class="cabecera-lista">
 
-                <h2>📋 Trabajadores registrados</h2>
+                <h2> Trabajadores registrados</h2>
 
                 <button
                     id="btn-actualizar"
                     class="btn-actualizar">
 
-                    🔄 Actualizar
+                     Actualizar
 
                 </button>
 
@@ -136,16 +145,12 @@
             <div class="modal-cabecera">
 
                 <h2 id="titulo-modal">
-                    ➕ Nuevo trabajador
+                     Nuevo trabajador
                 </h2>
 
                 <button
                     id="btn-cerrar-modal"
-                    class="btn-cerrar">
-
-                    ✕
-
-                </button>
+                    class="btn-cerrar" aria-label="Cerrar"><svg class="eq-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
 
             </div>
 
@@ -285,7 +290,7 @@
                         type="submit"
                         class="btn-guardar">
 
-                        💾 Guardar trabajador
+                         Guardar trabajador
 
                     </button>
 
@@ -298,7 +303,7 @@
     </div>
 
 
-    <script src="js/admin-trabajadores.js"></script>
+    <script src="js/admin-trabajadores.js" defer></script>
 
 </body>
 

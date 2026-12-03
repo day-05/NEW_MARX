@@ -1,90 +1,52 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Iniciar sesión - Salón de Belleza</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Acceso del equipo — Yulisa González</title>
+    <link rel="stylesheet" href="css/ambiente.css">
     <link rel="stylesheet" href="css/login.css">
+    <script src="js/equipo.js" defer></script>
+    <link rel="stylesheet" href="css/equipo.css">
+    <script src="js/login.js" defer></script>
+    <link rel="icon" type="image/png" href="assets/branding/isotipo-dorado.png">
 </head>
-
-<body>
-
+<body class="pagina-acceso">
     <main class="contenedor-login">
-
-        <section class="tarjeta-login">
-
-            <div class="logo">
-                💇‍♀️
-            </div>
-
-            <h1>Salón de Belleza</h1>
-
-            <p class="subtitulo">
-                Acceso al sistema
-            </p>
+        <section class="tarjeta-login" aria-labelledby="titulo-acceso">
+            <a class="marca-acceso" href="index.html" aria-label="Yulisa González, inicio">
+                <img class="isotipo-acceso" src="assets/branding/isotipo-dorado.png" alt="" width="648" height="780">
+                <img class="firma-acceso" src="assets/branding/firma-dorada.png" alt="Yulisa González" width="808" height="208">
+                <span>Estudio de Belleza</span>
+            </a>
+            <h1 id="titulo-acceso">Acceso del equipo</h1>
+            <p class="subtitulo">Ingresa a tu cuenta para gestionar el estudio.</p>
 
             <form id="formulario-login">
-
                 <div class="campo">
-
-                    <label for="email">
-                        📧 Correo electrónico
-                    </label>
-
-                    <input
-                        type="email"
-                        id="email"
-                        placeholder="Ingrese su correo"
-                        autocomplete="username"
-                        required
-                    >
-
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" autocomplete="username" required>
                 </div>
-
-
                 <div class="campo">
-
-                    <label for="password">
-                        🔒 Contraseña
-                    </label>
-
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Ingrese su contraseña"
-                        autocomplete="current-password"
-                        required
-                    >
-
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" autocomplete="current-password" required>
                 </div>
-
-
-                <button
-                    type="submit"
-                    id="btn-login"
-                    class="btn-login"
-                >
-                    🔐 Ingresar
-                </button>
-
+                <label class="mostrar-clave"><input type="checkbox" id="ver-clave"> Mostrar contraseña</label>
+                <button type="submit" id="btn-login" class="btn-login">Iniciar sesión</button>
             </form>
-
-
-            <div
-                id="mensaje-login"
-                class="mensaje-login"
-            ></div>
-
+            <div id="mensaje-login" class="mensaje-login" role="status"></div>
+            <a class="volver-acceso" href="index.html">Volver al estudio</a>
         </section>
-
     </main>
-
-
-    <script src="js/login.js"></script>
-
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            const label=document.querySelector('label[for="email"]');
+            label.insertAdjacentHTML("afterbegin", Equipo.icono("equipo"));
+            document.querySelector('label[for="password"]').insertAdjacentHTML("afterbegin", Equipo.icono("pagos"));
+        });
+        document.getElementById("ver-clave").addEventListener("change", (evento) => {
+            document.getElementById("password").type = evento.target.checked ? "text" : "password";
+        });
+    </script>
 </body>
-
 </html>

@@ -1,160 +1,82 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+﻿*, *::before, *::after { box-sizing: border-box; }
+body.pagina-acceso {
+    margin: 0; color: var(--estudio-crema); background: var(--estudio-fondo);
+    font: 1rem/1.5 var(--estudio-sans);
 }
-
-
-body {
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: linear-gradient(
-        135deg,
-        #f8e8f3,
-        #eadcf8
-    );
-}
-
-
+.pagina-acceso :focus-visible { outline: 2px solid var(--estudio-oro); outline-offset: 3px; }
 .contenedor-login {
-    width: 100%;
-    padding: 20px;
+    display: grid; place-items: center end; min-height: 100vh; position: relative;
+    padding: clamp(1.15rem, 4vw, 4.5rem) clamp(1.1rem, 5vw, 5rem) clamp(2.5rem, 5vw, 4.5rem);
+    background: linear-gradient(94deg, #30201414 20%, #23160f4d 50%, #21140eea 97%), url("../assets/salon/interior.webp") 42% center / cover;
 }
-
-
+.contenedor-login::after {
+    position: absolute; inset: auto 0 0; height: clamp(1.8rem,5vw,4rem);
+    background: var(--estudio-curva) center / 100% 100% no-repeat; content: ""; pointer-events: none;
+}
 .tarjeta-login {
-    width: 100%;
-    max-width: 420px;
-
-    margin: auto;
-    padding: 40px;
-
-    background: white;
-
-    border-radius: 20px;
-
-    box-shadow:
-        0 15px 40px rgba(0, 0, 0, 0.15);
-
-    text-align: center;
+    width: min(100%, 33rem); padding: clamp(1.1rem, 3.6vw, 2.8rem) clamp(1.15rem, 4.15vw, 3.95rem);
+    text-align: center; border: 1px solid var(--estudio-oro); border-radius: clamp(1.25rem, 3.2vw, 2.7rem);
+    background: radial-gradient(ellipse at 47% 102%, #7a4e2b65, transparent 51%), linear-gradient(150deg, #332218f7, #25170ff8);
+    box-shadow: 0 0 1rem #d9a85c49, inset 0 0 2rem #cea26918;
 }
-
-
-.logo {
-    font-size: 55px;
-    margin-bottom: 10px;
-}
-
-
-.tarjeta-login h1 {
-    color: #7b3f8c;
-    margin-bottom: 8px;
-}
-
-
-.subtitulo {
-    color: #777;
-    margin-bottom: 30px;
-}
-
-
-.campo {
-    text-align: left;
-    margin-bottom: 20px;
-}
-
-
-.campo label {
-    display: block;
-
-    margin-bottom: 8px;
-
-    font-weight: bold;
-    color: #444;
-}
-
-
+.marca-acceso { text-decoration: none; color: var(--estudio-luz); display: grid; justify-items: center; }
+.marca-acceso img { display: block; height: auto; }
+.isotipo-acceso { width: clamp(2.65rem, 5.3vw, 4.6rem); }
+.firma-acceso { width: min(100%, 21rem); }
+.marca-acceso span { font-size: .75rem; font-weight: 650; letter-spacing: .22em; text-transform: uppercase; }
+.tarjeta-login h1 { margin: 1rem 0 .3rem; font: 400 clamp(2rem, 4vw, 3.5rem)/1.12 var(--estudio-serif); }
+.subtitulo { margin: 0 auto 1.05rem; color: var(--estudio-nude); font-size: .93rem; }
+.tarjeta-login form { display: grid; gap: .64rem; text-align: left; }
+.campo { display: grid; gap: .23rem; }
+.campo label, .mostrar-clave { font-size: .84rem; }
 .campo input {
-    width: 100%;
-
-    padding: 13px 15px;
-
-    border: 1px solid #ccc;
-    border-radius: 10px;
-
-    font-size: 15px;
-
-    outline: none;
+    width: 100%; min-height: 2.76rem; border: 1px solid var(--estudio-filete); border-radius: 2rem;
+    background: #21160f7a; color: var(--estudio-crema); padding: .45rem .88rem; font: inherit;
 }
-
-
-.campo input:focus {
-    border-color: #9b59b6;
-
-    box-shadow:
-        0 0 0 3px rgba(155, 89, 182, 0.15);
-}
-
-
+.mostrar-clave { display: flex; align-items: center; gap: .45rem; }
+.mostrar-clave input { accent-color: var(--estudio-oro); }
 .btn-login {
-    width: 100%;
-
-    padding: 14px;
-
-    border: none;
-    border-radius: 10px;
-
-    background: #8e44ad;
-    color: white;
-
-    font-size: 16px;
-    font-weight: bold;
-
-    cursor: pointer;
-
-    transition: 0.2s;
+    width: 100%; min-height: 2.95rem; border: 1px solid var(--estudio-oro); border-radius: 2rem; cursor: pointer;
+    color: var(--estudio-tinta); background: var(--estudio-boton); font: 700 1rem var(--estudio-sans);
 }
-
-
-.btn-login:hover {
-    background: #732d91;
+.btn-login:hover:not(:disabled) { background: var(--estudio-luz); }
+.btn-login:disabled { opacity: .66; cursor: progress; }
+.volver-acceso { display: inline-block; margin-top: .75rem; font-size: .89rem; color: var(--estudio-luz); text-underline-offset: .23rem; }
+.mensaje-login:not(:empty) { margin-top: .7rem; padding: .36rem .6rem; color: var(--estudio-tinta); background: var(--estudio-crema); border-radius: .42rem; font-size: .89rem; }
+.mensaje-login.mensaje-error { background: #f4d9cf; }
+.mensaje-login.mensaje-exito { background: #e8e8cd; }
+@media(max-width:43rem){
+    .contenedor-login { place-items: center; background-position: 45% center; }
+    .tarjeta-login { background: #291a12f0; }
 }
-
-
-.btn-login:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+/* Acceso interno: superficie clara sobre el encuadre auténtico del estudio. */
+body.pagina-acceso { background: #fcf2e5; color:#321e13; }
+.pagina-acceso .contenedor-login {
+    position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+    place-items:center; min-height:100dvh; padding:1.4rem;
+    background:radial-gradient(ellipse at 90% 14%,#f4d9ba,transparent 43%),#fff6eb;
 }
-
-
-.mensaje-login {
-    margin-top: 20px;
-
-    min-height: 24px;
-
-    font-weight: bold;
+.pagina-acceso .contenedor-login::before {
+    position:absolute;z-index:-1;inset:0 48% 0 0;content:"";border-right:clamp(.32rem,1vw,.82rem) solid #d7a467;
+    border-radius:0 10% 18% 0 / 0 47% 53% 0;
+    background:linear-gradient(135deg,#36201375,transparent 72%),url("../assets/salon/interior.webp") 49% 50% / cover;
 }
-
-
-.mensaje-error {
-    color: #c0392b;
+.pagina-acceso .contenedor-login::after { display:none; }
+.pagina-acceso .tarjeta-login {
+    grid-column:2; width:min(100%,28rem); color:#352116; background:#fffbf4;
+    border-color:#d7b08a; box-shadow:0 .55rem 2.2rem #663d2024; border-radius:1.3rem;
 }
-
-
-.mensaje-exito {
-    color: #27ae60;
-}
-
-
-@media (max-width: 500px) {
-
-    .tarjeta-login {
-        padding: 30px 20px;
-    }
-
+.pagina-acceso .marca-acceso { color:#8a582d; }
+.pagina-acceso .marca-acceso img { width:2.68rem; height:auto; }
+.pagina-acceso .marca-acceso .firma-acceso { width:min(100%,13.3rem); }
+.pagina-acceso .tarjeta-login h1 {font-size:clamp(2rem,4.3vw,3.0rem); }
+.pagina-acceso .subtitulo { color:#72503a; }
+.pagina-acceso .campo label { display:flex; align-items:center; gap:.34rem; color:#674329; }
+.pagina-acceso .campo .eq-icono { color:#925722; }
+.pagina-acceso .campo input { color:#39251a; background:#fff9f1; border-color:#d4ad86; border-radius:.48rem; }
+.pagina-acceso .volver-acceso { color:#653b23; }
+@media(max-width:43rem){
+    .pagina-acceso .contenedor-login {grid-template-columns:minmax(0,1fr);}
+    .pagina-acceso .contenedor-login::before {inset:0;border:0;border-radius:0;background:linear-gradient(#24140c59,#43221693),url("../assets/salon/interior.webp") center / cover;}
+    .pagina-acceso .tarjeta-login {grid-column:1;}
 }

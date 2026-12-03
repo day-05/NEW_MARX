@@ -1,143 +1,46 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mi agenda — Yulisa González</title>
+    <link rel="stylesheet" href="css/ambiente.css">
 
-    <title>Panel Trabajador - Salón de Belleza</title>
+    <link rel="stylesheet" href="css/panel-estudio.css">
+    <script src="js/equipo.js" defer></script>
 
-    <link rel="stylesheet" href="css/trabajador.css">
+    <script src="js/panel-estudio.js" defer></script>
+    <link rel="icon" type="image/png" href="assets/branding/isotipo-dorado.png">
+    <link rel="stylesheet" href="css/equipo.css">
 </head>
+<body class="panel-estudio trabajador" data-equipo="trabajo" data-titulo="Mi panel de trabajo" data-bajada="Consulta tus citas asignadas y continúa con tus atenciones.">
+<main class="panel-contenido" data-panel="2">
 
-<body>
-
-    <!-- CABECERA -->
-
-    <header class="cabecera">
-
-        <div>
-            <h1>💇 Salón de Belleza</h1>
-            <p>Panel del Trabajador</p>
-        </div>
-
-        <div class="usuario-info">
-            <span id="nombre-trabajador">Cargando...</span>
-        </div>
-
-    </header>
-
-
-    <!-- NAVEGACIÓN -->
-
-    <nav class="navegacion-trabajador">
-
-        <a href="index.html">
-            🏠 Inicio
-        </a>
-
-        <a href="trabajador.html">
-            👤 Panel Trabajador
-        </a>
-
-        <a href="admin-citas.html">
-            📅 Citas
-        </a>
-
-        <a href="boletas.html">
-            🧾 Boletas
-        </a>
-
-        <button id="btn-cerrar-sesion">
-            🚪 Cerrar sesión
-        </button>
-
-    </nav>
-
-
-    <!-- CONTENIDO -->
-
-    <main class="contenedor">
-
-        <section class="bienvenida">
-
-            <h2>
-                👋 Bienvenido/a
-            </h2>
-
-            <p>
-                Desde este panel puedes gestionar las actividades
-                correspondientes a tu trabajo en el salón.
-            </p>
-
+        <section class="eq-tarjetas" aria-label="Resumen de mi agenda">
+                <article class="eq-superficie eq-kpi" data-icono="agenda"><div><p>Citas del día</p><strong id="kpi-hoy">—</strong></div></article>
+                <article class="eq-superficie eq-kpi" data-icono="comprobar"><div><p>Confirmadas</p><strong id="kpi-confirmadas">—</strong></div></article>
+                <article class="eq-superficie eq-kpi" data-icono="reloj"><div><p>Pendientes</p><strong id="kpi-pendientes">—</strong></div></article>
+                <article class="eq-superficie eq-kpi" data-icono="servicio"><div><p>Atendidas</p><strong id="kpi-atendidas">—</strong></div></article>
         </section>
-
-
-        <!-- ACCESOS -->
-
-        <section class="accesos">
-
-            <h2>📋 Mis accesos</h2>
-
-            <div class="grid-accesos">
-
-
-                <!-- CITAS -->
-
-                <a href="admin-citas.html" class="tarjeta">
-
-                    <div class="icono">
-                        📅
-                    </div>
-
-                    <div>
-                        <h3>Citas</h3>
-
-                        <p>
-                            Ver y gestionar las citas de los clientes.
-                        </p>
-                    </div>
-
-                </a>
-
-
-                <!-- BOLETAS -->
-
-                <a href="boletas.html" class="tarjeta">
-
-                    <div class="icono">
-                        🧾
-                    </div>
-
-                    <div>
-                        <h3>Boletas</h3>
-
-                        <p>
-                            Registrar y completar las boletas
-                            correspondientes a la atención.
-                        </p>
-                    </div>
-
-                </a>
-
+        <div class="panel-cuadricula panel-agenda">
+            <section class="eq-superficie panel-tarjeta panel-clara panel-citas">
+                <header><h2 id="titulo-agenda">Citas de hoy</h2><a href="admin-citas.html">Ver mi agenda</a></header>
+                <ul id="agenda-panel" class="agenda-lista"></ul>
+                <p id="agenda-mensaje" role="status">Cargando tu agenda…</p>
+            </section>
+            <section class="eq-superficie panel-tarjeta panel-clara panel-proxima">
+                <header><h2>Próxima atención</h2></header>
+                <div id="panel-proxima"><p role="status">Consultando citas confirmadas…</p></div>
+            </section>
+            <div class="panel-agenda-extra">
+                <section class="eq-superficie panel-tarjeta panel-calendario" aria-labelledby="panel-mes">
+                    <header><button type="button" id="mes-anterior" aria-label="Mes anterior">‹</button><h2 id="panel-mes">Calendario</h2><button type="button" id="mes-siguiente" aria-label="Mes siguiente">›</button></header>
+                    <div id="agenda-dias" class="panel-dias"></div>
+                </section>
+                <section class="eq-superficie panel-tarjeta panel-clara panel-accesos"><h2>Mis accesos</h2>
+                    <a href="admin-citas.html">Citas y atenciones</a><a href="boletas.html">Gestionar boletas</a>
+                </section>
             </div>
-
-        </section>
-
+        </div>
     </main>
-
-
-    <footer class="pie">
-
-        <p>
-            © 2026 Salón de Belleza
-        </p>
-
-    </footer>
-
-
-    <script src="js/trabajador.js"></script>
-
-</body>
-
-</html>
+</body></html>

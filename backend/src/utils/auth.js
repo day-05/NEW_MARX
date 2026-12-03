@@ -1,10 +1,11 @@
 const jwt = require("jsonwebtoken");
+const { randomBytes } = require("node:crypto");
 
 // ======================================================
 // CLAVE SECRETA
 // ======================================================
 
-const JWT_SECRET = process.env.JWT_SECRET || "CLAVE_TEMPORAL_SALON_BELLEZA";
+const JWT_SECRET = process.env.JWT_SECRET || randomBytes(32);
 
 // ======================================================
 // CREAR TOKEN

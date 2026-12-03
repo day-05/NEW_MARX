@@ -47,7 +47,7 @@ async function cargarTodo() {
 }
 // CARGAR INFORMACIÓN DE LA CITA
 async function cargarCita() {
-    const respuesta = await fetch(
+    const respuesta = await Equipo.peticion(
         `${API}/citas/${idCita}/detalle`,
         {
             headers: obtenerHeaders()
@@ -63,7 +63,7 @@ async function cargarCita() {
         El endpoint devuelve el detalle de la cita.
         Buscamos también la información general.
     */
-    const respuestaCitas = await fetch(
+    const respuestaCitas = await Equipo.peticion(
         `${API}/citas`,
         {
             headers: obtenerHeaders()
@@ -91,33 +91,35 @@ function mostrarInformacionCita(cita) {
         <div class="info-item">
             <strong>Cliente</strong>
             <span>
-                ${cita.nombres || ""} ${cita.apellidos || ""}
+                ${Equipo.escapar(cita.nombres)} ${Equipo.escapar(cita.apellidos)}
             </span>
         </div>
         <div class="info-item">
             <strong>DNI</strong>
             <span>
-                ${cita.dni || "-"}
+                ${Equipo.escapar(cita.dni) || "—"}
             </span>
         </div>
         <div class="info-item">
             <strong>Fecha</strong>
             <span>
-                ${formatearFecha(cita.fecha)}
+                ${Equipo.fecha(cita.fecha)}
             </span>
         </div>
         <div class="info-item">
             <strong>Hora</strong>
             <span>
-                ${cita.hora_inicio || "-"}
+                ${Equipo.hora(cita.hora_inicio) || "—"}
             </span>
         </div>
         <div class="info-item">
             <strong>Estado</strong>
             <span>
-                ${cita.estado || "-"}
+                ${Equipo.estado(cita.estado)}
             </span>
         </div>
+        <div class="info-item"><strong>Teléfono</strong><span>${Equipo.escapar(cita.telefono) || "—"}</span></div>
+        <div class="info-item"><strong>Observaciones</strong><span>${Equipo.escapar(cita.observaciones || "Sin observaciones")}</span></div>
     `;
 }
 // SERVICIOS DE LA CITA
@@ -175,7 +177,7 @@ function mostrarServicios(servicios) {
 }
 // CARGAR PRODUCTOS
 async function cargarProductos() {
-    const respuesta = await fetch(
+    const respuesta = await Equipo.peticion(
         `${API}/productos`,
         {
             headers: obtenerHeaders()
@@ -194,7 +196,7 @@ async function cargarProductos() {
 // CARGAR PRODUCTOS CONSUMIDOS
 async function cargarProductosConsumidos() {
     try {
-        const respuesta = await fetch(
+        const respuesta = await Equipo.peticion(
             `${API}/productos/consumo/cita/${idCita}`,
             {
                 headers: obtenerHeaders()
@@ -298,7 +300,7 @@ function llenarSelectProductos(productos) {
 }
 // CARGAR SERVICIOS DISPONIBLES
 async function cargarServicios() {
-    const respuesta = await fetch(
+    const respuesta = await Equipo.peticion(
         `${API}/servicios`
     );
     const resultado = await respuesta.json();
@@ -362,7 +364,7 @@ document
             return;
         }
         try {
-            const respuesta = await fetch(
+            const respuesta = await Equipo.peticion(
                 `${API}/citas/${idCita}/servicios`,
                 {
                     method: "POST",
@@ -410,7 +412,7 @@ document
             return;
         }
         try {
-            const respuesta = await fetch(
+            const respuesta = await Equipo.peticion(
                 `${API}/productos/consumo`,
                 {
                     method: "POST",
@@ -506,7 +508,7 @@ document
             // ==========================================
             // PASO 1: FINALIZAR ATENCIÓN
             // ==========================================
-            const respuestaEstado = await fetch(
+            const respuestaEstado = await Equipo.peticion(
                 `${API}/citas/${idCita}/estado`,
                 {
                     method: "PATCH",
@@ -528,7 +530,7 @@ document
             // ==========================================
             // PASO 2: GENERAR BOLETA
             // ==========================================
-            const respuestaBoleta = await fetch(
+            const respuestaBoleta = await Equipo.peticion(
                 `${API}/boletas`,
                 {
                     method: "POST",

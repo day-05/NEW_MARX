@@ -1,8 +1,8 @@
 const serviciosRepository = require("../repositories/servicios.repository");
-async function obtenerServicios(req, res) {
+async function listarServicios(res, incluirInactivos) {
     try {
         const servicios =
-            await serviciosRepository.obtenerServicios();
+            await serviciosRepository.obtenerServicios(incluirInactivos);
         res.json({
             ok: true,
             total: servicios.length,
@@ -20,6 +20,8 @@ async function obtenerServicios(req, res) {
         });
     }
 }
+const obtenerServicios = (_req, res) => listarServicios(res, false);
+const obtenerServiciosGestion = (_req, res) => listarServicios(res, true);
 async function crearServicio(req, res) {
 
     try {
@@ -483,6 +485,7 @@ async function aumentarStock(req, res) {
     }
 }
 module.exports = {
+    obtenerServiciosGestion,
     obtenerServicios,
     crearServicio,
     actualizarServicio,

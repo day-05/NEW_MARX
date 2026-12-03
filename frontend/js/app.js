@@ -1,299 +1,420 @@
+const API_PUBLICA = ORIGEN_API_PUBLICA + "/api";
+const catalogoSeleccionado = new Map();
+let revisionReserva = 0;
+
 document.addEventListener("DOMContentLoaded", () => {
-
+    configurarMenu();
+    configurarGaleria();
+    configurarNavegacionGaleria();
+    mostrarEstadoSesion();
     cargarConfiguracionPortada();
-
     cargarServicios();
-
     cargarProductosPublicos();
 
-    mostrarEstadoSesion();
-
-
-    const boton =
-        document.getElementById(
-            "btn-verificar-reserva"
-        );
-
-    if (boton) {
-
-        boton.addEventListener(
-            "click",
-            verificarReserva
-        );
-
-    }
-
+    document.getElementById("reintentar-productos").addEventListener("click", cargarProductosPublicos);
+    const formulario = document.getElementById("form-disponibilidad");
+    formulario.addEventListener("submit", verificarReserva);
+    formulario.addEventListener("input", invalidarDisponibilidad);
 });
 
-let serviciosSeleccionados = [];
+function configurarMenu() {
+    const boton = document.querySelector(".menu-toggle");
+    const nav = document.getElementById("navegacion");
+    boton.closest(".barra").classList.add("menu-activo");
+    const abrir = (visible) => {
+        boton.setAttribute("aria-expanded", String(visible));
+        nav.classList.toggle("abierta", visible);
+    };
+    boton.addEventListener("click", () => abrir(boton.getAttribute("aria-expanded") !== "true"));
+    nav.addEventListener("click", (evento) => {
+        if (evento.target.closest("a")) abrir(false);
+    });
+    boton.closest(".barra").addEventListener("keydown", (evento) => {
+        if (evento.key === "Escape" && boton.getAttribute("aria-expanded") === "true") {
+            abrir(false);
+            boton.focus();
+        }
+    });
+    const actualizar = () => {
+        for (const enlace of nav.querySelectorAll("a")) {
+            if (enlace.hash === (location.hash || "#inicio")) enlace.setAttribute("aria-current", "location");
+            else enlace.removeAttribute("aria-current");
+        }
+    };
+    window.addEventListener("hashchange", actualizar);
+    actualizar();
+}
 
-// ==========================================
-// 0. CARGAR CONFIGURACIÓN DINÁMICA DE LA PORTADA
-// ==========================================
+function configurarGaleria() {
+    const visor = document.getElementById("visor-foto");
+    if (typeof visor.showModal !== "function") return;
+    const imagen = visor.querySelector("img");
+    const etiqueta = document.getElementById("visor-etiqueta");
+    for (const enlace of document.querySelectorAll("[data-ampliar]")) {
+        enlace.addEventListener("click", (evento) => {
+            if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+            evento.preventDefault();
+            imagen.src = enlace.href;
+            const texto = enlace.querySelector("img").alt;
+            etiqueta.textContent = texto;
+            visor.showModal();
+        });
+    }
+    visor.addEventListener("close", () => imagen.removeAttribute("src"));
+}
+
+function configurarNavegacionGaleria() {
+    const galeria = document.getElementById("galeria-casos");
+    const controles = document.getElementById("galeria-navegacion");
+    const [anterior, siguiente] = controles.querySelectorAll("button");
+    const actualizar = () => {
+        const final = galeria.scrollWidth - galeria.clientWidth;
+        controles.hidden = final < 2;
+        anterior.disabled = galeria.scrollLeft < 2;
+        siguiente.disabled = galeria.scrollLeft >= final - 2;
+    };
+    for (const boton of [anterior, siguiente]) {
+        boton.addEventListener("click", () => {
+            const distancia = galeria.children[1].offsetLeft - galeria.children[0].offsetLeft;
+            const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            galeria.scrollBy({ left: distancia * Number(boton.dataset.galeria), behavior: reducir ? "instant" : "smooth" });
+        });
+    }
+    galeria.addEventListener("scroll", actualizar, { passive: true });
+    if (typeof ResizeObserver === "function") new ResizeObserver(actualizar).observe(galeria);
+    else window.addEventListener("resize", actualizar);
+    actualizar();
+}
+
+async function leerCatalogo(recurso) {
+    const respuesta = await fetch(API_PUBLICA + "/" + recurso);
+    if (!respuesta.ok) throw new Error("HTTP " + respuesta.status);
+    const resultado = await respuesta.json();
+    const datos = Array.isArray(resultado) ? resultado : resultado?.datos;
+    if (!Array.isArray(datos)) throw new Error("Formato inesperado en " + recurso);
+    return datos;
+}
+
+function textoElemento(etiqueta, texto, clase) {
+    const nodo = document.createElement(etiqueta);
+    nodo.textContent = texto;
+    if (clase) nodo.className = clase;
+    return nodo;
+}
+
 async function cargarConfiguracionPortada() {
     try {
-        const respuesta = await fetch("http://localhost:3000/api/configuracion");
+        const respuesta = await fetch(API_PUBLICA + "/configuracion");
         if (!respuesta.ok) return;
-
         const config = await respuesta.json();
-
-        // 1. Nombre del Salón
-        if (config.nombre_salon) {
-            const logo = document.getElementById("nombre-salon");
-            const footerLogo = document.getElementById("footer-nombre-salon");
-            if (logo) logo.innerHTML = `✨ ${config.nombre_salon}`;
-            if (footerLogo) footerLogo.innerHTML = `✨ ${config.nombre_salon}`;
-            document.title = config.nombre_salon;
+        if (!config) return;
+        const campos = {
+            subtitulo_hero: "subtitulo-hero",
+            titulo_hero: "titulo-filosofia",
+            descripcion_hero: "descripcion-hero",
+            horario: "horario-atencion"
+        };
+        for (const [campo, id] of Object.entries(campos)) {
+            const valor = config[campo];
+            if (typeof valor === "string" && valor.trim()) {
+                const nodo = document.getElementById(id);
+                nodo.textContent = valor.trim();
+                nodo.hidden = false;
+            }
         }
-
-        // 2. Textos de Portada (Hero)
-        if (config.subtitulo_hero) {
-            const subtitulo = document.getElementById("subtitulo-hero");
-            if (subtitulo) subtitulo.textContent = config.subtitulo_hero;
-        }
-
-        if (config.titulo_hero) {
-            const titulo = document.getElementById("titulo-hero");
-            if (titulo) titulo.textContent = config.titulo_hero;
-        }
-
-        if (config.descripcion_hero) {
-            const descripcion = document.getElementById("descripcion-hero");
-            if (descripcion) descripcion.textContent = config.descripcion_hero;
-        }
-
-        // 3. Contacto y Horarios en Footer
-        if (config.telefono) {
-            const tel = document.getElementById("contacto-telefono");
-            if (tel) tel.textContent = `📞 ${config.telefono}`;
-        }
-
-        if (config.email) {
-            const mail = document.getElementById("contacto-email");
-            if (mail) mail.textContent = `✉️ ${config.email}`;
-        }
-
-        if (config.horario) {
-            const horario = document.getElementById("horario-atencion");
-            if (horario) horario.textContent = `🕒 ${config.horario}`;
-        }
-
-    } catch (error) {
-        console.error("Error al cargar la configuración de la portada:", error);
+    } catch {
+        // El contenido editorial se mantiene disponible si falla la consulta.
     }
 }
 
-// ==========================================
-// 1. CARGAR SERVICIOS (CON MANEJO DE IMÁGENES)
-// ==========================================
-async function cargarServicios() {
-    try {
-        const respuesta = await fetch("http://localhost:3000/api/servicios");
-        if (!respuesta.ok) throw new Error("Error al obtener servicios");
-        
-        const resultado = await respuesta.json();
-        const servicios = Array.isArray(resultado) ? resultado : (resultado.datos || []);
-        
-        const contenedorArriba = document.getElementById("lista-servicios");
-        if (!contenedorArriba) return;
-        
-        contenedorArriba.innerHTML = "";
+function categoriaServicio(servicio) {
+    if (typeof servicio.categoria === "string" && servicio.categoria.trim()) return servicio.categoria.trim();
+    const nombre = normalizarCatalogo(servicio.nombre);
+    const descripcion = normalizarCatalogo(servicio.descripcion);
+    if (/pestana|lifting de pestanas/.test(nombre)) return "Pestañas";
+    if (/ceja|microblading|laminado|henna|perfilado/.test(nombre)) return "Cejas";
+    if (/manic|pedic|\bunas?\b|acrilic|esmalt|podolog/.test(nombre)) return "Uñas";
+    if (/facial|rostro|piel/.test(nombre + " " + descripcion)) return "Faciales";
+    if (/cabello|capilar|alisado|tinte|peinad|corte|lacead|ondulad|color|keratina|cepillad|botox/.test(nombre)) return "Cabello";
+    return "Otros tratamientos";
+}
 
-        servicios.forEach(servicio => {
-            const idServicio = servicio.id_servicio || servicio.id;
-            const tarjeta = document.createElement("div");
-            tarjeta.classList.add("tarjeta-servicio");
-            tarjeta.dataset.id = idServicio;
+function mostrarEstado(nodo, mensaje, tipo = "") {
+    nodo.textContent = mensaje;
+    nodo.dataset.tipo = tipo;
+}
 
-            let rutaImagen = (servicio.imagen_url || servicio.imagen || "").trim();
+function precioPublico(valor) {
+    const importe = valorCatalogo(valor);
+    return importe === null ? "Consultar precio" : "S/ " + importe.toFixed(2);
+}
 
-            if (rutaImagen && !rutaImagen.startsWith("http://") && !rutaImagen.startsWith("https://")) {
-                const prefijo = rutaImagen.startsWith("/") ? "" : "/";
-                rutaImagen = `http://localhost:3000${prefijo}${rutaImagen}`;
+function crearImagen(foto, alFallar) {
+    const imagen = document.createElement("img");
+    imagen.alt = "";
+    imagen.loading = "lazy";
+    imagen.addEventListener("error", alFallar, { once: true });
+    imagen.src = foto.src;
+    return imagen;
+}
+
+function portadaServicio(servicio) {
+    const visual = document.createElement("div");
+    visual.className = "servicio-visual";
+    const marcador = document.createElement("img");
+    marcador.src = "assets/branding/isotipo-taupe.png";
+    marcador.alt = "";
+    marcador.className = "servicio-marca";
+    visual.append(marcador);
+
+    const agregarFoto = (foto) => {
+        const nota = foto.referencia ? textoElemento("span", "De nuestra galería", "servicio-referencia") : null;
+        const imagen = crearImagen(foto, () => {
+            imagen.remove();
+            nota?.remove();
+            if (!foto.referencia) {
+                const referencia = fotoReferencia(servicio);
+                if (referencia) agregarFoto({ src: referencia, referencia: true });
             }
-
-            if (!rutaImagen) {
-                rutaImagen = "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=500&q=80";
-            }
-
-            tarjeta.innerHTML = `
-                <div class="contenedor-imagen-servicio">
-                    <img 
-                        src="${rutaImagen}" 
-                        class="imagen-servicio" 
-                        alt="${servicio.nombre}"
-                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1560066984-138dadb4c035?w=500&q=80';"
-                    >
-                </div>
-                <h3>${servicio.nombre}</h3>
-                <p class="servicio-info">S/ ${Number(servicio.precio).toFixed(2)} — ⏱️ ${servicio.duracion_minutos} min</p>
-            `;
-
-            tarjeta.addEventListener("click", () => {
-                tarjeta.classList.toggle("seleccionada");
-                if (tarjeta.classList.contains("seleccionada")) {
-                    serviciosSeleccionados.push(idServicio);
-                } else {
-                    serviciosSeleccionados = serviciosSeleccionados.filter(id => id !== idServicio);
-                }
-            });
-
-            contenedorArriba.appendChild(tarjeta);
         });
-
-    } catch (error) {
-        console.error("Error cargando servicios:", error);
-    }
+        imagen.className = "servicio-foto";
+        visual.append(imagen);
+        if (nota) visual.append(nota);
+    };
+    const foto = fotoCatalogo(servicio, "servicios");
+    if (foto) agregarFoto(foto);
+    return visual;
 }
 
-// ==========================================
-// 2. CARGAR PRODUCTOS PÚBLICOS
-// ==========================================
-async function cargarProductosPublicos() {
-    try {
-        const respuesta = await fetch("http://localhost:3000/api/productos");
-        if (!respuesta.ok) throw new Error("Error al consultar productos");
-        
-        const resultado = await respuesta.json();
-        const productos = Array.isArray(resultado) ? resultado : (resultado.datos || []);
-        
-        const contenedor = document.getElementById("lista-productos");
-        if (!contenedor) return;
+const presentacionCategorias = {
+    Cabello: { icono: "cabello", texto: "Cuidado y acabado" },
+    Faciales: { icono: "facial", texto: "Cuidado del rostro" },
+    Cejas: { icono: "mirada", texto: "Diseño y definición", galeria: "assets/tratamientos/cejas-despues-2.webp" },
+    Pestañas: { icono: "mirada", texto: "Tratamientos para la mirada" },
+    Uñas: { icono: "destello", texto: "Manos y uñas", galeria: "assets/salon/estacion-unas.webp" }
+};
 
-        if (productos.length === 0) {
-            contenedor.innerHTML = "<p>No hay productos disponibles por el momento.</p>";
+function iconoCategoria(nombre) {
+    const espacio = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(espacio, "svg");
+    const uso = document.createElementNS(espacio, "use");
+    svg.setAttribute("class", "icono-portada categoria-icono");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    uso.setAttribute("href", "#icono-" + nombre);
+    svg.append(uso);
+    return svg;
+}
+
+async function cargarServicios() {
+    const estado = document.getElementById("estado-servicios");
+    const filtros = document.getElementById("filtros-servicios");
+    const lista = document.getElementById("lista-servicios");
+    try {
+        const servicios = (await leerCatalogo("servicios")).filter((servicio) =>
+            typeof servicio.nombre === "string" && Number(servicio.id_servicio ?? servicio.id) > 0
+        );
+        if (!servicios.length) {
+            mostrarEstado(estado, "No hay tratamientos disponibles por el momento.");
             return;
         }
+        const categorias = new Map();
+        for (const servicio of servicios) {
+            const categoria = categoriaServicio(servicio);
+            if (!categorias.has(categoria)) categorias.set(categoria, []);
+            categorias.get(categoria).push(servicio);
+        }
 
-        contenedor.innerHTML = "";
-
-        productos.forEach(producto => {
-            const tarjeta = document.createElement("div");
-            tarjeta.classList.add("tarjeta-producto");
-
-            let rutaImagen = (producto.imagen_url || producto.imagen || "").trim();
-
-            if (rutaImagen && !rutaImagen.startsWith("http://") && !rutaImagen.startsWith("https://")) {
-                const prefijo = rutaImagen.startsWith("/") ? "" : "/";
-                rutaImagen = `http://localhost:3000${prefijo}${rutaImagen}`;
+        const mostrar = (categoria) => {
+            for (const filtro of filtros.children) {
+                filtro.setAttribute("aria-pressed", String(filtro.dataset.categoria === categoria));
             }
-
-            if (!rutaImagen) {
-                rutaImagen = "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500&q=80";
+            const visibles = categorias.get(categoria) ?? servicios;
+            lista.replaceChildren(...visibles.map(crearTarjetaServicio));
+        };
+        const opciones = [...[...categorias.keys()].map((categoria) => [categoria, categoria]), ["", "Todos"]];
+        for (const [categoria, etiqueta] of opciones) {
+            const boton = document.createElement("button");
+            boton.className = categoria ? "categoria-visual" : "filtro-todos";
+            boton.type = "button";
+            boton.dataset.categoria = categoria;
+            if (categoria) {
+                const presentacion = Object.hasOwn(presentacionCategorias, categoria)
+                    ? presentacionCategorias[categoria]
+                    : { icono: "destello", texto: "Explora las opciones" };
+                const asignada = categorias.get(categoria).map((servicio) => fotoCatalogo(servicio, "servicios")).find(Boolean);
+                const url = asignada?.src || presentacion.galeria;
+                if (url) {
+                    const imagen = crearImagen({ src: url }, () => imagen.remove());
+                    boton.append(imagen);
+                }
+                const detalle = document.createElement("span");
+                detalle.className = "categoria-detalle";
+                detalle.append(iconoCategoria(presentacion.icono), textoElemento("strong", etiqueta), textoElemento("small", presentacion.texto));
+                boton.append(detalle);
+                boton.setAttribute("aria-label", etiqueta);
+            } else {
+                boton.textContent = "Ver todos";
             }
-
-            tarjeta.innerHTML = `
-                <div class="contenedor-imagen-producto">
-                    <img 
-                        src="${rutaImagen}" 
-                        class="imagen-producto" 
-                        alt="${producto.nombre}"
-                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500&q=80';"
-                    >
-                </div>
-                <h3>${producto.nombre}</h3>
-                <p class="descripcion-producto">${producto.descripcion || "Sin descripción disponible."}</p>
-                <p class="precio">S/ ${Number(producto.precio).toFixed(2)}</p>
-                <p class="stock-info">📦 Disponibles: ${producto.stock}</p>
-            `;
-
-            contenedor.appendChild(tarjeta);
-        });
-
-    } catch (error) {
-        console.error("Error cargando productos públicos:", error);
+            boton.addEventListener("click", () => mostrar(categoria));
+            filtros.append(boton);
+        }
+        filtros.hidden = categorias.size < 2;
+        mostrar("");
+        mostrarEstado(estado, "");
+    } catch {
+        mostrarEstado(estado, "No pudimos cargar los tratamientos. Vuelve a intentarlo en unos minutos.", "error");
     }
 }
 
-// ==========================================
-// FUNCIONES DE RESERVA
-// ==========================================
-function reservarServicio(idServicio) {
-    window.location.href = `reservar.html?servicio=${idServicio}`;
+function crearTarjetaServicio(servicio) {
+    const id = Number(servicio.id_servicio ?? servicio.id);
+    const tarjeta = document.createElement("article");
+    tarjeta.className = "servicio";
+    const detalle = document.createElement("div");
+    detalle.className = "servicio-detalle";
+    detalle.append(textoElemento("p", categoriaServicio(servicio), "rotulo"));
+    detalle.append(textoElemento("h3", servicio.nombre, "servicio-nombre"));
+    if (servicio.descripcion) detalle.append(textoElemento("p", servicio.descripcion, "servicio-descripcion"));
+    const meta = document.createElement("div");
+    meta.className = "servicio-meta";
+    meta.append(textoElemento("strong", precioPublico(servicio.precio)));
+    if (valorCatalogo(servicio.duracion_minutos) !== null) meta.append(textoElemento("span", servicio.duracion_minutos + " min"));
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "servicio-accion";
+    boton.setAttribute("aria-label", "Seleccionar " + servicio.nombre);
+    const actualizar = () => {
+        const activo = catalogoSeleccionado.has(id);
+        boton.setAttribute("aria-pressed", String(activo));
+        tarjeta.classList.toggle("seleccionado", activo);
+        boton.textContent = activo ? "✓ Seleccionado" : "+ Seleccionar";
+    };
+    detalle.append(meta, boton);
+    tarjeta.append(portadaServicio(servicio), detalle);
+    boton.addEventListener("click", () => {
+        if (catalogoSeleccionado.has(id)) catalogoSeleccionado.delete(id);
+        else catalogoSeleccionado.set(id, servicio);
+        actualizar();
+        mostrarSeleccion();
+        invalidarDisponibilidad();
+    });
+    actualizar();
+    return tarjeta;
 }
 
-async function verificarReserva() {
-    const fecha = document.getElementById("fecha").value;
-    const horaInicio = document.getElementById("hora_inicio").value;
-    const resultado = document.getElementById("resultado-disponibilidad");
-    const btnConfirmar = document.getElementById("btn-confirmar-reserva");
-
-    if (btnConfirmar) btnConfirmar.style.display = "none";
-
-    const servicios = serviciosSeleccionados.map(id => ({
-        id_servicio: Number(id),
-        cantidad: 1
+function mostrarSeleccion() {
+    const servicios = [...catalogoSeleccionado.values()];
+    const detalle = document.getElementById("seleccion-detalle");
+    const total = document.getElementById("seleccion-total");
+    const estado = document.getElementById("seleccion-servicios");
+    estado.textContent = servicios.length ? servicios.length + (servicios.length === 1 ? " tratamiento seleccionado" : " tratamientos seleccionados")
+        : "Aún no has seleccionado tratamientos.";
+    let costo = 0;
+    let minutos = 0;
+    let preciosCompletos = true;
+    let duracionesCompletas = true;
+    detalle.replaceChildren(...servicios.map((servicio) => {
+        const precio = valorCatalogo(servicio.precio);
+        const duracion = valorCatalogo(servicio.duracion_minutos);
+        preciosCompletos &&= precio !== null;
+        duracionesCompletas &&= duracion !== null;
+        costo += Math.round((precio ?? 0) * 100);
+        minutos += duracion ?? 0;
+        const fila = document.createElement("li");
+        const visual = portadaServicio(servicio);
+        fila.append(visual, textoElemento("span", servicio.nombre), textoElemento("strong", precioPublico(servicio.precio)));
+        return fila;
     }));
+    total.hidden = servicios.length === 0;
+    total.textContent = (preciosCompletos ? "Total " + precioPublico(costo / 100) : "Consulta el total") +
+        (duracionesCompletas ? " · " + minutos + " min" : "");
+}
 
-    if (servicios.length === 0) {
-        resultado.textContent = "⚠️ Seleccione al menos un servicio del catálogo superior.";
-        return;
-    }
-    if (!fecha) {
-        resultado.textContent = "⚠️ Seleccione una fecha.";
-        return;
-    }
-    if (!horaInicio) {
-        resultado.textContent = "⚠️ Seleccione una hora.";
-        return;
-    }
-
-    resultado.textContent = "🔎 Verificando disponibilidad...";
-
+async function cargarProductosPublicos() {
+    const estado = document.getElementById("estado-productos");
+    const lista = document.getElementById("lista-productos");
+    const reintentar = document.getElementById("reintentar-productos");
+    reintentar.hidden = true;
+    mostrarEstado(estado, "Cargando productos…");
     try {
-        const respuesta = await fetch("http://localhost:3000/api/citas/verificar-reserva", {
+        const productos = await leerCatalogo("productos");
+        const articulos = productos.map((producto) => {
+            const articulo = document.createElement("article");
+            articulo.className = "producto";
+            const foto = fotoCatalogo(producto, "productos");
+            if (foto) {
+                const imagen = crearImagen(foto, () => imagen.remove());
+                articulo.append(imagen);
+            }
+            const detalle = document.createElement("div");
+            detalle.className = "producto-detalle";
+            detalle.append(textoElemento("h3", producto.nombre));
+            if (producto.descripcion) detalle.append(textoElemento("p", producto.descripcion));
+            detalle.append(textoElemento("strong", precioPublico(producto.precio)));
+            if (producto.stock != null) detalle.append(textoElemento("p", "Disponibles: " + producto.stock));
+            articulo.append(detalle);
+            return articulo;
+        });
+        lista.replaceChildren(...articulos);
+        mostrarEstado(estado, productos.length ? "" : "No hay productos disponibles por el momento.");
+    } catch {
+        mostrarEstado(estado, "El catálogo de productos no está disponible en este momento.", "error");
+        reintentar.hidden = false;
+    }
+}
+
+function invalidarDisponibilidad() {
+    revisionReserva++;
+    const enlace = document.getElementById("btn-confirmar-reserva");
+    enlace.hidden = true;
+    enlace.href = "reservar.html";
+    mostrarEstado(document.getElementById("resultado-disponibilidad"), "");
+}
+
+async function verificarReserva(evento) {
+    evento.preventDefault();
+    invalidarDisponibilidad();
+    const revision = revisionReserva;
+    const fecha = document.getElementById("fecha").value;
+    const hora = document.getElementById("hora_inicio").value;
+    const resultado = document.getElementById("resultado-disponibilidad");
+    const enlace = document.getElementById("btn-confirmar-reserva");
+    const boton = document.getElementById("btn-verificar-reserva");
+    const ids = [...catalogoSeleccionado.keys()];
+    if (!ids.length) {
+        mostrarEstado(resultado, "Selecciona al menos un tratamiento del catálogo.", "error");
+        return;
+    }
+    if (!fecha || !hora) {
+        mostrarEstado(resultado, "Indica la fecha y la hora que prefieres.", "error");
+        return;
+    }
+    mostrarEstado(resultado, "Consultando disponibilidad…");
+    boton.disabled = true;
+    try {
+        const respuesta = await fetch(API_PUBLICA + "/citas/verificar-reserva", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                fecha,
-                hora_inicio: horaInicio,
-                servicios
-            })
+            body: JSON.stringify({ fecha, hora_inicio: hora, servicios: ids.map((id) => ({ id_servicio: id, cantidad: 1 })) })
         });
-
         const datos = await respuesta.json();
-
-        if (!respuesta.ok) {
-            resultado.textContent = datos.mensaje || "❌ No se pudo verificar.";
-            return;
-        }
-
-        if (datos.disponible) {
-            resultado.innerHTML = `
-                <div class="disponible">
-                    🟢 <strong>HORARIO DISPONIBLE</strong><br><br>
-                    Inicio: ${datos.hora_inicio}<br>
-                    Fin: ${datos.hora_fin}<br>
-                    Duración: ${datos.duracion_total_minutos} minutos
-                </div>
-            `;
-
-            if (btnConfirmar) {
-                const params = new URLSearchParams({
-                    fecha,
-                    hora: horaInicio,
-                    servicios: serviciosSeleccionados.join(",")
-                });
-                btnConfirmar.href = `reservar.html?${params.toString()}`;
-                btnConfirmar.style.display = "inline-block";
-            }
+        if (revision !== revisionReserva) return;
+        if (!respuesta.ok || datos.ok === false) {
+            mostrarEstado(resultado, datos.mensaje || "No pudimos verificar el horario.", "error");
+        } else if (datos.disponible) {
+            mostrarEstado(resultado, "Horario disponible de " + datos.hora_inicio + " a " + datos.hora_fin + " · " + datos.duracion_total_minutos + " min. Continúa para enviar tu solicitud.", "resultado");
+            enlace.href = "reservar.html?" + new URLSearchParams({ fecha, hora, servicios: ids.join(",") });
+            enlace.hidden = false;
         } else {
-            resultado.innerHTML = `
-                <div class="ocupado">
-                    🔴 <strong>HORARIO NO DISPONIBLE</strong><br><br>
-                    El salón no tiene disponibilidad en ese horario.<br><br>
-                    Por favor seleccione otra hora.
-                </div>
-            `;
+            mostrarEstado(resultado, "Ese horario está ocupado. Prueba otra hora o fecha.", "resultado");
         }
-    } catch (error) {
-        console.error("Error:", error);
-        resultado.textContent = "❌ No se pudo conectar con el servidor.";
+    } catch {
+        if (revision === revisionReserva) mostrarEstado(resultado, "No pudimos conectar con la agenda. Inténtalo de nuevo.", "error");
+    } finally {
+        boton.disabled = false;
     }
 }
-// ==========================================
-// 5. SESIÓN DEL USUARIO
-// ==========================================
 
 function mostrarEstadoSesion() {
 
@@ -324,7 +445,7 @@ function mostrarEstadoSesion() {
                 href="login.html"
                 class="btn-login"
             >
-                🔐 Iniciar sesión
+                Acceso del equipo
             </a>
 
         `;
@@ -360,7 +481,7 @@ function mostrarEstadoSesion() {
                 href="login.html"
                 class="btn-login"
             >
-                🔐 Iniciar sesión
+                Acceso del equipo
             </a>
 
         `;
@@ -381,7 +502,7 @@ function mostrarEstadoSesion() {
                 href="admin.html"
                 class="btn-login"
             >
-                👑 Administrador
+                Administración
             </a>
 
             <button
@@ -389,7 +510,7 @@ function mostrarEstadoSesion() {
                 class="btn-salir"
                 id="btn-salir"
             >
-                🚪 Salir
+                Salir
             </button>
 
         `;
@@ -409,7 +530,7 @@ function mostrarEstadoSesion() {
                 href="trabajador.html"
                 class="btn-login"
             >
-                👤 Trabajador
+                Área de trabajo
             </a>
 
             <button
@@ -417,7 +538,7 @@ function mostrarEstadoSesion() {
                 class="btn-salir"
                 id="btn-salir"
             >
-                🚪 Salir
+                Salir
             </button>
 
         `;

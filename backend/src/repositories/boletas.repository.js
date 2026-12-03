@@ -5,9 +5,9 @@ const { sql, poolPromise } = require("../config/database");
 OBTENER TODAS LAS BOLETAS
 ====================================================
 */
-async function obtenerBoletas() {
+async function obtenerBoletas(idTrabajador = null) {
     const pool = await poolPromise;
-    const resultado = await pool.request().query(`
+    const resultado = await pool.request().input("id_trabajador", sql.Int, idTrabajador).query(`
         SELECT
             b.id_boleta,
             b.id_cita,
@@ -28,7 +28,7 @@ async function obtenerBoletas() {
             b.fecha_emision,
             b.estado,
             c.fecha,
-            c.hora_inicio,
+            CONVERT(char(8), c.hora_inicio, 108) AS hora_inicio,
             c.estado AS estado_cita,
             cl.id_cliente,
             cl.dni,
@@ -40,6 +40,7 @@ async function obtenerBoletas() {
             ON b.id_cita = c.id_cita
         INNER JOIN clientes cl
             ON c.id_cliente = cl.id_cliente
+        WHERE @id_trabajador IS NULL OR c.id_trabajador = @id_trabajador
         ORDER BY
             b.fecha_emision DESC
     `);
@@ -76,7 +77,7 @@ async function obtenerBoletaPorId(idBoleta) {
                 b.fecha_emision,
                 b.estado,
                 c.fecha,
-                c.hora_inicio,
+                CONVERT(char(8), c.hora_inicio, 108) AS hora_inicio,
                 c.estado AS estado_cita,
                 c.observaciones,
                 cl.id_cliente,

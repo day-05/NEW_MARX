@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pagos y boletas — Estudio de Belleza</title>
+<link rel="icon" href="assets/branding/isotipo-dorado.png">
+<link rel="stylesheet" href="css/ambiente.css">
+<link rel="stylesheet" href="css/equipo.css">
+<script src="js/equipo.js" defer></script>
+<script src="js/admin.js" defer></script>
+</head><body data-equipo="admin" data-titulo="Pagos y boletas" data-bajada="Verifica los adelantos de las solicitudes de reserva.">
+<main>
+<nav class="eq-tabs" aria-label="Pagos y boletas"><a href="boletas.html">Boletas</a><a href="pagos.html" aria-current="page">Adelantos pendientes</a></nav>
+<div class="eq-tarjetas"><article class="eq-superficie eq-kpi" data-icono="pagos"><span>Importe pendiente<strong id="avance-pagos">—</strong></span></article><article class="eq-superficie eq-kpi" data-icono="agenda"><span>Adelantos por validar<strong id="cantidad-pagos">—</strong></span></article></div>
+<section class="eq-superficie" id="pagos"><header class="eq-flex"><h2>Adelantos por validar</h2><button type="button" class="eq-secundario" id="btn-actualizar">Actualizar</button></header>
+<p id="mensaje-pagos" role="status"></p><div id="lista-pagos" class="eq-pago-lista"></div></section>
+<dialog class="eq-editor" id="dialogo-pago" aria-labelledby="titulo-pago"><section class="eq-superficie">
+    <div class="eq-flex"><h2 id="titulo-pago">Comprobante</h2><form method="dialog"><button class="eq-secundario">Cerrar</button></form></div>
+    <div id="detalle-pago"></div>
+</section></dialog>
+</main>
+</body></html>

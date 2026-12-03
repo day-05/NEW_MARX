@@ -13,36 +13,59 @@
         rel="stylesheet"
         href="css/admin-citas.css"
     >
+    <link rel="stylesheet" href="css/ambiente.css">
+    <link rel="stylesheet" href="css/modulos-estudio.css">
+    <link rel="icon" type="image/png" href="assets/branding/isotipo-dorado.png">
+    <link rel="stylesheet" href="css/equipo.css">
+<script src="js/equipo.js" defer></script>
 </head>
-<body>
+<body class="modulo-estudio" data-equipo="equipo" data-titulo="Citas y agenda" data-bajada="Consulta horarios, asignaciones y el estado de las reservas.">
+    <div class="modulo-marca">
+        <a href="index.html" aria-label="Yulisa González, inicio"><img src="assets/branding/firma-dorada.png" width="808" height="208" alt="Yulisa González"></a>
+
+    </div>
     <header>
         <h1>
-            💇 Salón de Belleza
+             Salón de Belleza
         </h1>
         <p>
             Gestión de Citas
         </p>
     </header>
     <main>
-        <div class="titulo">
-            <h2>
-                📅 Citas
-            </h2>
-            <button
-                id="btn-actualizar"
-            >
-                🔄 Actualizar
-            </button>
+        <div class="eq-tabs" id="vistas-agenda" role="group" aria-label="Vista de agenda">
+            <button type="button" data-vista="dia" aria-pressed="true">Día</button>
+            <button type="button" data-vista="semana" aria-pressed="false">Semana</button>
+            <button type="button" data-vista="mes" aria-pressed="false">Mes</button>
+            <button type="button" data-vista="todas" aria-pressed="false">Todas</button>
         </div>
-        <div
-            id="mensaje"
-        ></div>
-        <div
-            id="lista-citas"
-        ></div>
+        <section class="eq-superficie">
+            <div class="eq-flex">
+                <h2 id="rango-agenda">Agenda</h2>
+                <a data-solo-admin class="eq-boton" href="index.html#reserva">Reservar una cita</a>
+            </div>
+            <div class="eq-filtros">
+                <label class="eq-campo-filtro">Fecha <input type="date" id="fecha-agenda"></label>
+                <label class="eq-campo-filtro">Estado <select id="estado-agenda"><option value="">Todos</option><option value="CONFIRMADA">Confirmada</option><option value="PENDIENTE">Pendiente</option><option value="ATENDIDA">Atendida</option><option value="CANCELADA">Cancelada</option><option value="RECHAZADA">Rechazada</option></select></label>
+                <label data-solo-admin class="eq-campo-filtro">Trabajadora <select id="trabajadora-agenda"><option value="">Todas</option><option value="sin">Sin asignar</option></select></label>
+                <label class="eq-campo-filtro">Buscar cliente <input type="search" id="buscar-cita" placeholder="Nombre o apellido"></label>
+                <button type="button" id="btn-actualizar" class="eq-secundario">Actualizar</button>
+            </div>
+            <p id="mensaje" role="status"></p>
+            <div class="eq-tabla">
+                <table>
+                    <thead><tr><th>Hora</th><th>Fecha</th><th>Cliente</th><th>Trabajadora</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody id="lista-citas"></tbody>
+                </table>
+            </div>
+        </section>
+        <dialog id="detalle-cita" class="eq-editor" aria-labelledby="titulo-detalle-cita">
+            <section class="eq-superficie">
+                <div class="eq-flex"><h2 id="titulo-detalle-cita">Detalle de cita</h2><form method="dialog"><button class="eq-secundario">Cerrar</button></form></div>
+                <div id="contenido-detalle-cita" aria-live="polite"></div>
+            </section>
+        </dialog>
     </main>
-    <script
-        src="js/admin-citas.js"
-    ></script>
+    <script src="js/admin-citas.js" defer></script>
 </body>
 </html>

@@ -13,12 +13,21 @@
         rel="stylesheet"
         href="css/admin-servicios.css"
     >
+    <link rel="stylesheet" href="css/ambiente.css">
+    <link rel="stylesheet" href="css/modulos-estudio.css">
+    <link rel="icon" type="image/png" href="assets/branding/isotipo-dorado.png">
+    <link rel="stylesheet" href="css/equipo.css">
+<script src="js/equipo.js" defer></script>
 </head>
-<body>
+<body class="modulo-estudio" data-equipo="admin" data-titulo="Gestión de servicios" data-bajada="Administra el catálogo, los precios y la duración de los tratamientos.">
+    <div class="modulo-marca">
+        <a href="index.html" aria-label="Yulisa González, inicio"><img src="assets/branding/firma-dorada.png" width="808" height="208" alt="Yulisa González"></a>
+
+    </div>
     <header class="cabecera">
         <div>
             <h1>
-                💇 Salón de Belleza
+                 Salón de Belleza
             </h1>
             <p>
                 Administración de Servicios
@@ -31,7 +40,7 @@
         ========================== -->
         <section class="panel">
             <h2>
-                ➕ Agregar nuevo servicio
+                 Agregar nuevo servicio
             </h2>
             <form id="formulario-servicio">
                 <div class="campo">
@@ -92,7 +101,7 @@
                     type="submit"
                     class="btn-guardar"
                 >
-                    💾 Guardar servicio
+                     Guardar servicio
                 </button>
             </form>
             <div
@@ -105,7 +114,7 @@
         ========================== -->
         <section class="panel">
             <h2>
-                📋 Servicios registrados
+                 Servicios registrados
             </h2>
             <div
                 id="lista-servicios"
@@ -115,6 +124,7 @@
             </div>
         </section>
     </main>
-    <script src="js/admin-servicios.js"></script>
+    <script src="js/catalogo-publico.js" defer></script>
+    <script src="js/admin-servicios.js" defer></script>
 </body>
 </html>

@@ -1,17 +1,19 @@
 const express = require("express");
-const productosController = require("../controllers/productos.controller");
-
+const productos = require("../controllers/productos.controller");
+const { verificarAutenticacion, verificarRol, verificarCita } = require("../middlewares/auth.middleware");
 const router = express.Router();
+const admin = [verificarAutenticacion, verificarRol(1)];
+const equipo = [verificarAutenticacion, verificarRol(1, 2)];
 
-router.get("/", productosController.obtenerProductos);
-router.get("/inventario",productosController.obtenerInventario);
-router.get("/movimientos",productosController.obtenerMovimientosInventario);
-router.post("/", productosController.crearProducto);
-router.post("/consumo",productosController.registrarConsumoProducto);
-router.get( "/consumo/cita/:idCita",productosController.obtenerConsumosPorCita);
-router.post("/:id/stock", productosController.aumentarStock);
-router.put("/:id", productosController.actualizarProducto);
-router.delete("/:id", productosController.desactivarProducto);
-router.get("/:id/movimientos",productosController.obtenerMovimientosProducto);
+router.get("/", productos.obtenerProductos);
+router.get("/inventario", admin, productos.obtenerInventario);
+router.get("/movimientos", admin, productos.obtenerMovimientosInventario);
+router.post("/", admin, productos.crearProducto);
+router.post("/consumo", equipo, verificarCita((req) => req.body?.id_cita, { estados: ["CONFIRMADA"] }), productos.registrarConsumoProducto);
+router.get("/consumo/cita/:idCita", equipo, verificarCita((req) => req.params.idCita), productos.obtenerConsumosPorCita);
+router.post("/:id/stock", admin, productos.aumentarStock);
+router.put("/:id", admin, productos.actualizarProducto);
+router.delete("/:id", admin, productos.desactivarProducto);
+router.get("/:id/movimientos", admin, productos.obtenerMovimientosProducto);
 
 module.exports = router;

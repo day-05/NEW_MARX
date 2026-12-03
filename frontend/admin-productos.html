@@ -5,10 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Administración de Productos</title>
     <link rel="stylesheet" href="css/admin-productos.css">
+    <link rel="stylesheet" href="css/ambiente.css">
+    <link rel="stylesheet" href="css/modulos-estudio.css">
+    <link rel="icon" type="image/png" href="assets/branding/isotipo-dorado.png">
+    <link rel="stylesheet" href="css/equipo.css">
+<script src="js/equipo.js" defer></script>
 </head>
-<body>
+<body class="modulo-estudio" data-equipo="admin" data-titulo="Gestión de productos" data-bajada="Consulta el inventario y registra movimientos de stock.">
+    <div class="modulo-marca">
+        <a href="index.html" aria-label="Yulisa González, inicio"><img src="assets/branding/firma-dorada.png" width="808" height="208" alt="Yulisa González"></a>
+
+    </div>
     <header class="encabezado">
-        <h1>📦 Administración de Productos</h1>
+        <h1> Administración de Productos</h1>
         <p>
             Gestiona productos, precios y stock del salón.
         </p>
@@ -19,8 +28,9 @@
         <!-- ============================= -->
         <section class="panel">
             <h2 id="titulo-formulario">
-                ➕ Nuevo producto
+                 Nuevo producto
             </h2>
+            <p class="eq-nota" id="nota-campos-producto" hidden>El inventario actual no admite datos de proveedor ni vencimiento.</p>
             <form id="formulario-producto">
                 <input
                     type="hidden"
@@ -74,7 +84,7 @@
                         >
                     </div>
                 </div>
-                <!-- ➕ NUEVO CAMPO DE FECHA DE VENCIMIENTO -->
+                <!--  NUEVO CAMPO DE FECHA DE VENCIMIENTO -->
                 <div class="campo">
                     <label for="fecha_vencimiento">Fecha de vencimiento (Opcional)</label>
                     <input type="date" id="fecha_vencimiento">
@@ -102,7 +112,7 @@
                         type="submit"
                         class="btn-guardar"
                     >
-                        💾 Guardar producto
+                         Guardar producto
                     </button>
                     <button
                         type="button"
@@ -110,7 +120,7 @@
                         class="btn-cancelar"
                         style="display:none;"
                     >
-                        ❌ Cancelar
+                         Cancelar
                     </button>
                 </div>
             </form>
@@ -120,7 +130,8 @@
         <!-- LISTA DE PRODUCTOS -->
         <!-- ============================= -->
         <section>
-            <h2>📋 Productos registrados</h2>
+            <h2> Productos registrados</h2>
+            <p id="productos-aviso" role="status"></p>
             <div id="lista-productos">
                 <p>
                     Cargando productos...
@@ -134,10 +145,8 @@
 <div id="modalStock" class="modal">
     <div class="modal-contenido">
         <div class="modal-header">
-            <h2>➕ Aumentar Stock</h2>
-            <button type="button" class="btn-cerrar" onclick="cerrarModalStock()">
-                ✕
-            </button>
+            <h2> Aumentar Stock</h2>
+            <button type="button" class="btn-cerrar" onclick="cerrarModalStock()" aria-label="Cerrar"><svg class="eq-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
         </div>
         <div class="modal-body">
             <p>
@@ -177,7 +186,7 @@
                     <button
                         type="submit"
                         class="btn-principal">
-                        ➕ Agregar Stock
+                         Agregar Stock
                     </button>
                 </div>
             </form>
@@ -190,13 +199,11 @@
 <div id="modalMovimientos" class="modal">
     <div class="modal-contenido modal-grande">
         <div class="modal-header">
-            <h2>📋 Historial de movimientos</h2>
+            <h2> Historial de movimientos</h2>
             <button
                 type="button"
                 class="btn-cerrar"
-                onclick="cerrarModalMovimientos()">
-                ✕
-            </button>
+                onclick="cerrarModalMovimientos()" aria-label="Cerrar"><svg class="eq-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
         </div>
         <div class="modal-body">
             <h3 id="movimientosProductoNombre">
@@ -225,6 +232,7 @@
         </div>
     </div>
 </div>
-    <script src="js/admin-productos.js"></script>
+    <script src="js/catalogo-publico.js" defer></script>
+    <script src="js/admin-productos.js" defer></script>
 </body>
 </html>

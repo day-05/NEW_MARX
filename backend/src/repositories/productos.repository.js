@@ -1,127 +1,89 @@
-const {
-    sql,
-    poolPromise
-} = require("../config/database");
+const { sql, poolPromise } = require("../config/database");
+
+const camposRequeridos = [
+    ["nombre", sql.VarChar(150)],
+    ["descripcion", sql.VarChar(500)],
+    ["precio", sql.Decimal(10, 2)],
+    ["imagen_url", sql.VarChar(sql.MAX)]
+];
+const camposOpcionales = [
+    ["fecha_vencimiento", sql.Date, "date"],
+    ["precio_proveedor", sql.Decimal(10, 2), "decimal(10,2)"],
+    ["nombre_proveedor", sql.VarChar(150), "varchar(150)"]
+];
+let capacidadesPendientes;
+
+function obtenerCapacidadesProductos() {
+    if (!capacidadesPendientes) {
+        capacidadesPendientes = poolPromise.then(async (pool) => {
+            const resultado = await pool.request().query(`
+                SELECT name FROM sys.columns WHERE object_id = OBJECT_ID(N'dbo.productos');
+            `);
+            const columnas = new Set(resultado.recordset.map(({ name }) => name));
+            return Object.fromEntries(camposOpcionales.map(([nombre]) => [nombre, columnas.has(nombre)]));
+        }).catch((error) => {
+            capacidadesPendientes = undefined;
+            throw error;
+        });
+    }
+    return capacidadesPendientes;
+}
+
+function columnasProducto(capacidades, prefijo = "") {
+    const fijas = ["id_producto", "nombre", "descripcion", "precio", "stock", "imagen_url", "estado", "fecha_registro"];
+    return [...fijas.map((campo) => prefijo + campo), ...camposOpcionales.map(([nombre, , tipo]) =>
+        capacidades[nombre] ? prefijo + nombre : `CAST(NULL AS ${tipo}) AS ${nombre}`
+    )].join(", ");
+}
 
 async function obtenerProductos() {
-
     const pool = await poolPromise;
-
-    const resultado =
-        await pool.request().query(`
-
-            SELECT
-                id_producto,
-                nombre,
-                descripcion,
-                precio,
-                stock,
-                fecha_vencimiento,
-                precio_proveedor, -- ➕ NUEVO
-                nombre_proveedor,
-                imagen_url,
-                estado,
-                fecha_registro
-
-            FROM productos
-
-            WHERE estado = 1
-
-            ORDER BY nombre;
-
-        `);
-
+    const capacidades = await obtenerCapacidadesProductos();
+    const resultado = await pool.request().query(`
+        SELECT ${columnasProducto(capacidades)}
+        FROM productos WHERE estado = 1 ORDER BY nombre;
+    `);
     return resultado.recordset;
 }
 
-async function crearProducto(datos) {
-
+async function guardarProducto(datos, idProducto = null) {
     const pool = await poolPromise;
+    const capacidades = await obtenerCapacidadesProductos();
+    const opcionalesNoSoportados = camposOpcionales.filter(([nombre]) =>
+        !capacidades[nombre] && datos[nombre] !== null && datos[nombre] !== undefined && datos[nombre] !== ""
+    );
+    if (opcionalesNoSoportados.length) {
+        const error = new Error("El esquema actual no permite guardar: " + opcionalesNoSoportados.map(([nombre]) => nombre).join(", ") + ".");
+        error.code = "PRODUCTO_CAMPO_NO_DISPONIBLE";
+        throw error;
+    }
 
-    const resultado =
-        await pool
-            .request()
+    const campos = [...camposRequeridos, ...camposOpcionales.filter(([nombre]) => capacidades[nombre])];
+    if (idProducto === null) campos.push(["stock", sql.Int]);
+    const peticion = pool.request();
+    for (const [nombre, tipo] of campos) peticion.input(nombre, tipo, datos[nombre] ?? null);
+    const salida = columnasProducto(capacidades, "INSERTED.");
+    const nombres = campos.map(([nombre]) => nombre);
+    if (idProducto === null) {
+        const resultado = await peticion.query(`
+            INSERT INTO productos (${nombres.join(", ")}, estado, fecha_registro)
+            OUTPUT ${salida}
+            VALUES (${nombres.map((nombre) => "@" + nombre).join(", ")}, 1, SYSDATETIME());
+        `);
+        return resultado.recordset[0];
+    }
 
-            .input(
-                "nombre",
-                sql.VarChar(150),
-                datos.nombre
-            )
-
-            .input(
-                "descripcion",
-                sql.VarChar(500),
-                datos.descripcion || null
-            )
-
-            .input(
-                "precio",
-                sql.Decimal(10, 2),
-                datos.precio
-            )
-
-            .input(
-                "stock",
-                sql.Int,
-                datos.stock
-            )
-            .input("fecha_vencimiento", sql.Date, datos.fecha_vencimiento || null)
-            .input("precio_proveedor", sql.Decimal(10, 2), datos.precio_proveedor || null) // ➕ NUEVO
-            .input("nombre_proveedor", sql.VarChar(150), datos.nombre_proveedor || null)
-
-            .input(
-                "imagen_url",
-                sql.VarChar(sql.MAX),
-                datos.imagen_url || null
-            )
-
-            .query(`
-
-                INSERT INTO productos
-                (
-                    nombre,
-                    descripcion,
-                    precio,
-                    stock,
-                    fecha_vencimiento,
-                    precio_proveedor, -- ➕ NUEVO
-                    nombre_proveedor, --
-                    imagen_url,
-                    estado,
-                    fecha_registro
-                )
-
-                OUTPUT
-                    INSERTED.id_producto,
-                    INSERTED.nombre,
-                    INSERTED.descripcion,
-                    INSERTED.precio,
-                    INSERTED.stock,
-                    INSERTED.fecha_vencimiento,
-                    INSERTED.precio_proveedor, -- ➕ NUEVO
-                    INSERTED.nombre_proveedor,
-                    INSERTED.imagen_url,
-                    INSERTED.estado,
-                    INSERTED.fecha_registro
-
-                VALUES
-                (
-                    @nombre,
-                    @descripcion,
-                    @precio,
-                    @stock,
-                    @fecha_vencimiento,
-                    @precio_proveedor, -- ➕ NUEVO
-                    @nombre_proveedor,
-                    @imagen_url,
-                    1,
-                    SYSDATETIME()
-                );
-
-            `);
-
-    return resultado.recordset[0];
+    const resultado = await peticion.input("id_producto", sql.Int, idProducto).query(`
+        UPDATE productos SET ${nombres.map((nombre) => nombre + " = @" + nombre).join(", ")}
+        OUTPUT ${salida}
+        WHERE id_producto = @id_producto AND estado = 1;
+    `);
+    return resultado.recordset[0] || null;
 }
+
+const crearProducto = (datos) => guardarProducto(datos);
+const actualizarProducto = (id, datos) => guardarProducto(datos, id);
+
 async function aumentarStock(idProducto, cantidad, motivo) {
     const pool = await poolPromise;
     const transaction = new sql.Transaction(pool);
@@ -187,47 +149,6 @@ async function aumentarStock(idProducto, cantidad, motivo) {
     }
 }
 // En la función actualizarProducto:
-async function actualizarProducto(idProducto, datos) {
-    const pool = await poolPromise;
-
-    const resultado = await pool.request()
-        .input("id_producto", sql.Int, idProducto)
-        .input("nombre", sql.VarChar(150), datos.nombre)
-        .input("descripcion", sql.VarChar(500), datos.descripcion || null)
-        .input("precio", sql.Decimal(10, 2), datos.precio)
-        .input("fecha_vencimiento", sql.Date, datos.fecha_vencimiento || null)
-        .input("precio_proveedor", sql.Decimal(10, 2), datos.precio_proveedor || null)
-        .input("nombre_proveedor", sql.VarChar(150), datos.nombre_proveedor || null) // 👈 ¡ESTO FALTABA!
-        .input("imagen_url", sql.VarChar(sql.MAX), datos.imagen_url || null)
-        .query(`
-            UPDATE productos
-            SET
-                nombre = @nombre,
-                descripcion = @descripcion,
-                precio = @precio,
-                fecha_vencimiento = @fecha_vencimiento,
-                precio_proveedor = @precio_proveedor,
-                nombre_proveedor = @nombre_proveedor, -- 👈 ¡ESTO FALTABA!
-                imagen_url = @imagen_url
-            OUTPUT
-                INSERTED.id_producto,
-                INSERTED.nombre,
-                INSERTED.descripcion,
-                INSERTED.precio,
-                INSERTED.stock,
-                INSERTED.fecha_vencimiento,
-                INSERTED.precio_proveedor,
-                INSERTED.nombre_proveedor, -- 👈 ¡ESTO FALTABA!
-                INSERTED.imagen_url,
-                INSERTED.estado,
-                INSERTED.fecha_registro
-            WHERE id_producto = @id_producto
-              AND estado = 1;
-        `);
-
-    return resultado.recordset[0] || null;
-}
-
 async function desactivarProducto(idProducto) {
 
     const pool = await poolPromise;
@@ -524,6 +445,7 @@ async function obtenerConsumosPorCita(idCita) {
     return resultado.recordset;
 }
 module.exports = {
+    obtenerCapacidadesProductos,
     obtenerProductos,
     crearProducto,
     aumentarStock,

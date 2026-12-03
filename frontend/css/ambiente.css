@@ -1,0 +1,17 @@
+﻿:root {
+    --estudio-oro: #c59b4b;
+    --estudio-filete: #c59b4b78;
+    --estudio-luz: #f8dfae;
+    --estudio-crema: #fff6eb;
+    --estudio-nude: #ebe3dd;
+    --estudio-taupe: #b99783;
+    --estudio-tinta: #291a12;
+    --estudio-fondo: #20140e;
+    --estudio-cafe: #3e281b;
+    --estudio-serif: "Bodoni MT", Didot, Georgia, serif;
+    --estudio-sans: "Segoe UI", Aptos, system-ui, sans-serif;
+    --estudio-metal: linear-gradient(115deg, #a87529, #f8dfae 37%, #d9aa5b 67%, #a97832);
+    --estudio-boton: linear-gradient(160deg, #f7dda9, #e2b76e 60%, #bd873c);
+    --estudio-ambiente: radial-gradient(ellipse at 84% 0%, #705037 0, transparent 41%), linear-gradient(125deg, #1d120d, #39261b 62%, #26170f);
+    --estudio-curva: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 76' preserveAspectRatio='none'%3E%3Cpath d='M-4 30C128 -10 229 1 366 29S579 53 716 30 926 0 1204 38' fill='none' stroke='%23f5d49a' stroke-width='2'/%3E%3Cpath d='M-4 38C137 4 217 10 364 36S590 52 727 34 938 9 1204 47' fill='none' stroke='%23c59b4b' stroke-opacity='.68'/%3E%3C/svg%3E");
+}

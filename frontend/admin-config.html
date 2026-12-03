@@ -4,40 +4,43 @@
     <meta charset="UTF-8">
     <title>Panel Admin - Configuración del Salón</title>
     <link rel="stylesheet" href="css/admin-config.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/ambiente.css">
+    <link rel="stylesheet" href="css/modulos-estudio.css">
+    <link rel="icon" type="image/png" href="assets/branding/isotipo-dorado.png">
+    <link rel="stylesheet" href="css/equipo.css">
+<script src="js/equipo.js" defer></script>
 </head>
-<body>
-    <h2>⚙️ Configuración General del Salón</h2>
-
-    <form id="form-configuracion">
-        <label>Nombre del Salón:</label><br>
-        <input type="text" id="nombre_salon" required><br><br>
-
-        <label>URL del Logo (Opcional):</label><br>
-        <input type="text" id="logo_url"><br><br>
-
-        <label>Subtítulo de Portada (Hero):</label><br>
-        <input type="text" id="subtitulo_hero"><br><br>
-
-        <label>Título de Portada (Hero):</label><br>
-        <input type="text" id="titulo_hero"><br><br>
-
-        <label>Descripción de Portada:</label><br>
-        <textarea id="descripcion_hero" rows="3"></textarea><br><br>
-
-        <label>Teléfono:</label><br>
-        <input type="text" id="telefono"><br><br>
-
-        <label>Email de Contacto:</label><br>
-        <input type="email" id="email"><br><br>
-
-        <label>Horario de Atención:</label><br>
-        <input type="text" id="horario"><br><br>
-
-        <button type="submit">💾 Guardar Cambios</button>
-    </form>
-
-    <div id="mensaje-estado"></div>
-
-    <script src="js/admin-config.js"></script>
+<body class="modulo-estudio" data-equipo="admin" data-titulo="Configuración del estudio" data-bajada="Edita los datos del estudio y revisa el contenido de la portada.">
+    <div class="modulo-marca">
+        <a href="index.html" aria-label="Yulisa González, inicio"><img src="assets/branding/firma-dorada.png" width="808" height="208" alt="Yulisa González"></a>
+        <a href="admin.html">Volver a administración</a>
+    </div>
+    <main class="config-estudio">
+    <nav class="eq-tabs" aria-label="Configuración"><a href="#datos-estudio">Información general</a><a href="#identidad-estudio">Identidad visual</a><a href="#contenido-web">Contenido web</a><a href="admin-trabajadores.html">Accesos</a></nav>
+    <div class="eq-dos">
+        <form id="form-configuracion" class="eq-pila">
+            <section id="datos-estudio"><h2>Datos del estudio</h2><div class="eq-datos">
+                <label class="campo">Nombre del salón <input type="text" id="nombre_salon" required></label>
+                <label class="campo">Teléfono <input type="tel" id="telefono"></label>
+                <label class="campo">Correo de contacto <input type="email" id="email"></label>
+                <label class="campo">Horario de atención <input type="text" id="horario"></label>
+            </div></section>
+            <section id="identidad-estudio"><h2>Identidad visual</h2>
+                <label class="campo">URL de logo configurada <input type="text" id="logo_url"></label>
+            </section>
+            <section id="contenido-web"><h2>Contenido de portada</h2><div class="eq-datos">
+                <label class="campo">Subtítulo <input type="text" id="subtitulo_hero"></label>
+                <label class="campo">Título <input type="text" id="titulo_hero"></label>
+            </div><label class="campo">Descripción <textarea id="descripcion_hero" rows="3"></textarea></label></section>
+            <div><button type="submit" class="eq-boton">Guardar cambios</button><p id="mensaje-estado" role="status"></p></div>
+        </form>
+        <aside class="eq-superficie"><h2>Vista previa</h2>
+            <div class="eq-preview"><img src="assets/branding/firma-crema.png" alt="Yulisa González">
+            <p id="vista-subtitulo"></p><h2 id="vista-titulo">La belleza es personal.</h2><p id="vista-descripcion"></p></div>
+        </aside>
+    </div>
+</main>
+    <script src="js/admin-config.js" defer></script>
 </body>
 </html>

@@ -68,7 +68,7 @@ async function obtenerCitas(req, res) {
     try {
         const citas =
             await citasRepository
-                .obtenerCitas();
+                .obtenerCitas(req.usuario.id_rol === 2 ? req.usuario.id_trabajador : null);
         res.json({
             ok: true,
             datos:
@@ -506,6 +506,9 @@ async function actualizarEstadoCita(req, res) {
     try {
         const idCita = Number(req.params.id);
         const { estado } = req.body;
+        if (req.usuario.id_rol === 2 && estado !== "ATENDIDA") {
+            return res.status(403).json({ ok: false, mensaje: "Tu cuenta solo puede finalizar una atención asignada." });
+        }
         if (
             !Number.isInteger(idCita) ||
             idCita <= 0
@@ -575,7 +578,19 @@ async function actualizarEstadoCita(req, res) {
         });
     }
 }
+
+async function asignarTrabajador(req, res) {
+    const id = Number(req.params.id);
+    const trabajador = req.body.id_trabajador === null ? null : Number(req.body.id_trabajador);
+    if (!Number.isInteger(id) || id < 1 || (trabajador !== null && (!Number.isInteger(trabajador) || trabajador < 1))) {
+        return res.status(400).json({ ok: false, mensaje: "Indica una cita y una trabajadora válidas." });
+    }
+    const datos = await citasRepository.asignarTrabajador(id, trabajador);
+    if (!datos) return res.status(409).json({ ok: false, mensaje: "La cita o la cuenta ya no admite la asignación." });
+    return res.json({ ok: true, datos });
+}
 module.exports = {
+    asignarTrabajador,
     crearCita,
     obtenerCitas,
     obtenerDetalleCita,

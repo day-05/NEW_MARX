@@ -1,226 +1,107 @@
-let serviciosAdmin = [];
-let servicioEditando = null;
-
-document.addEventListener("DOMContentLoaded", () => {
-    configurarFormulario();
-    cargarServicios();
-});
-
-function configurarFormulario() {
+(() => {
+    const { api, activarFiltro, editor, icono, escapar, sol, estado } = Equipo;
     const formulario = document.getElementById("formulario-servicio");
-    if (!formulario) return;
-
-    formulario.addEventListener("submit", async (event) => {
-        event.preventDefault();
-
-        // OBTENER Y LIMPIAR DATOS
-        const nombre = document.getElementById("nombre").value.trim();
-        const descripcion = document.getElementById("descripcion").value.trim();
-        const precio = Number(document.getElementById("precio").value);
-        const duracion_minutos = Number(document.getElementById("duracion").value);
-        const imagen_url = document.getElementById("imagen_url").value.trim();
-
-        // VALIDACIONES PREVIAS
-        if (!nombre) {
-            mostrarMensaje("⚠️ Ingrese el nombre del servicio.");
-            return;
-        }
-
-        if (isNaN(precio) || precio < 0) {
-            mostrarMensaje("⚠️ Ingrese un precio válido.");
-            return;
-        }
-
-        if (isNaN(duracion_minutos) || duracion_minutos <= 0) {
-            mostrarMensaje("⚠️ La duración debe ser mayor que 0.");
-            return;
-        }
-
-        // ENVIAR A LA API
-        try {
-            mostrarMensaje("⏳ Guardando servicio...");
-
-            const url = servicioEditando
-                ? `http://localhost:3000/api/servicios/${servicioEditando}`
-                : "http://localhost:3000/api/servicios";
-
-            const metodo = servicioEditando ? "PUT" : "POST";
-
-            const respuesta = await fetch(url, {
-                method: metodo,
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    nombre,
-                    descripcion: descripcion || null,
-                    precio,
-                    duracion_minutos,
-                    imagen_url: imagen_url || null
-                })
-            });
-
-            const resultado = await respuesta.json();
-
-            // ERROR EN LA API
-            if (!respuesta.ok) {
-                mostrarMensaje(
-                    "❌ " + (resultado.mensaje || "No se pudo guardar el servicio.")
-                );
-                return;
-            }
-
-            // ÉXITO
-            mostrarMensaje(
-                servicioEditando
-                    ? "✅ Servicio actualizado correctamente."
-                    : "✅ Servicio creado correctamente."
-            );
-
-            console.log("Servicio guardado:", resultado.datos);
-
-            // LIMPIEZA
-            formulario.reset();
-            servicioEditando = null;
-            cargarServicios();
-
-        } catch (error) {
-            console.error("Error:", error);
-            mostrarMensaje("❌ No se pudo conectar con el servidor.");
-        }
-    });
-}
-
-function mostrarMensaje(texto) {
+    const lista = document.getElementById("lista-servicios");
     const mensaje = document.getElementById("mensaje");
-    if (mensaje) {
-        mensaje.textContent = texto;
-    }
-}
-
-async function cargarServicios() {
-    const contenedor = document.getElementById("lista-servicios");
-    if (!contenedor) return;
-
-    try {
-        const respuesta = await fetch("http://localhost:3000/api/servicios");
-        if (!respuesta.ok) {
-            throw new Error("Error al obtener servicios");
-        }
-
-        const resultado = await respuesta.json();
-        const servicios = Array.isArray(resultado)
-            ? resultado
-            : resultado.datos || [];
-
-        serviciosAdmin = servicios;
-        contenedor.innerHTML = "";
-
-        if (servicios.length === 0) {
-            contenedor.textContent = "No hay servicios registrados.";
-            return;
-        }
-
-        servicios.forEach((servicio) => {
-            const tarjeta = document.createElement("div");
-            tarjeta.classList.add("servicio-admin");
-
-            // VALIDACIÓN Y CONSTRUCCIÓN DE LA IMAGEN
-            let imagen = "";
-            if (servicio.imagen_url) {
-                imagen = `<img src="${servicio.imagen_url}" class="imagen-servicio" alt="${servicio.nombre}">`;
-            }
-
-            tarjeta.innerHTML = `
-                ${imagen}
-                <h3>${servicio.nombre}</h3>
-                <p>${servicio.descripcion || "Sin descripción"}</p>
-                <p>💰 S/ ${Number(servicio.precio).toFixed(2)}</p>
-                <p>⏱️ ${servicio.duracion_minutos} minutos</p>
-                <button
-                    type="button"
-                    class="btn-editar"
-                    onclick="editarServicio(${servicio.id_servicio})"
-                >
-                    ✏️ Editar
-                </button>
-                <button
-                    type="button"
-                    class="btn-eliminar"
-                    onclick="desactivarServicio(${servicio.id_servicio})"
-                >
-                    🗑️ Eliminar
-                </button>
-            `;
-            contenedor.appendChild(tarjeta);
-        });
-    } catch (error) {
-        console.error("Error cargando servicios:", error);
-        contenedor.textContent = "❌ No se pudieron cargar los servicios.";
-    }
-}
-
-function editarServicio(idServicio) {
-    const servicio = serviciosAdmin.find(
-        (s) => Number(s.id_servicio) === Number(idServicio)
-    );
-
-    if (!servicio) {
-        mostrarMensaje("❌ No se encontró el servicio.");
-        return;
-    }
-
-    document.getElementById("nombre").value = servicio.nombre || "";
-    document.getElementById("descripcion").value = servicio.descripcion || "";
-    document.getElementById("precio").value = servicio.precio;
-    document.getElementById("duracion").value = servicio.duracion_minutos;
-    document.getElementById("imagen_url").value = servicio.imagen_url || "";
-
-    servicioEditando = servicio.id_servicio;
-
-    mostrarMensaje("✏️ Editando servicio: " + servicio.nombre);
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+    const dialogo = editor(formulario.id, "Servicio");
+    const titulo = dialogo.querySelector("h2");
+    let editando = null;
+    lista.classList.add("eq-portadas");
+    const barra = activarFiltro({
+        lista: "#lista-servicios", etiqueta: "Buscar servicio",
+        configuraciones: [
+            { nombre:"Categoría", atributo:"categoria", opciones:[["Cabello","Cabello"],["Cejas","Cejas"],["Faciales","Faciales"],["Manos y uñas","Manos y uñas"],["Otros","Otros"]] },
+            { nombre:"Estado", atributo:"estado", opciones:[["Activo","activo"],["Inactivo","inactivo"]] }
+        ]
     });
-}
-
-async function desactivarServicio(idServicio) {
-    const servicio = serviciosAdmin.find(
-        (s) => Number(s.id_servicio) === Number(idServicio)
-    );
-    const nombreServicio = servicio ? servicio.nombre : "este servicio";
-
-    const confirmar = confirm(
-        `⚠️ ¿Está seguro de eliminar el servicio "${nombreServicio}"?\n\n` +
-        `El servicio dejará de aparecer en la página pública.`
-    );
-
-    if (!confirmar) return;
-
-    try {
-        mostrarMensaje("⏳ Desactivando servicio...");
-
-        const respuesta = await fetch(
-            `http://localhost:3000/api/servicios/${idServicio}`,
-            { method: "DELETE" }
-        );
-
-        const resultado = await respuesta.json();
-
-        if (!respuesta.ok) {
-            mostrarMensaje(
-                "❌ " + (resultado.mensaje || "No se pudo eliminar el servicio.")
-            );
+    const nuevo = document.createElement("button");
+    nuevo.type = "button";
+    nuevo.className = "eq-boton";
+    nuevo.innerHTML = icono("mas") + " Nuevo servicio";
+    barra.append(nuevo);
+    const aviso = document.createElement("p");
+    aviso.setAttribute("role","status");
+    barra.after(aviso);
+    const campo = (id) => document.getElementById(id);
+    const categoriaDe = ({ nombre }) => {
+        const n = nombre.toLowerCase();
+        if (/alisado|cabello|capilar|color|tinte|peinado|corte/.test(n)) return "Cabello";
+        if (/ceja|pestaña/.test(n)) return "Cejas";
+        if (/facial|botox|rostro/.test(n)) return "Faciales";
+        if (/mano|uña|manicure|pedicure/.test(n)) return "Manos y uñas";
+        return "Otros";
+    };
+    function abrir(servicio = null) {
+        formulario.reset();
+        editando = servicio?.id_servicio ?? null;
+        titulo.textContent = servicio ? "Editar servicio" : "Nuevo servicio";
+        mensaje.textContent = "";
+        if (servicio) {
+            for (const id of ["nombre","descripcion","precio","imagen_url"]) campo(id).value = servicio[id] ?? "";
+            campo("duracion").value = servicio.duracion_minutos;
+        }
+        dialogo.showModal();
+    }
+    function tarjeta(servicio) {
+        const nodo = document.createElement("article");
+        nodo.className = "servicio-admin";
+        const categoria = categoriaDe(servicio);
+        const activo = Boolean(servicio.estado);
+        nodo.dataset.filtrable = "true";
+        nodo.dataset.categoria = categoria;
+        nodo.dataset.estado = activo ? "activo" : "inactivo";
+        nodo.dataset.busqueda = servicio.nombre + " " + (servicio.descripcion || "");
+        let portada = '<div class="eq-sin-foto"><img src="assets/branding/isotipo-dorado.png" alt=""></div>';
+        const foto = fotoCatalogo(servicio,"servicios");
+        if (foto && !foto.referencia) portada = `<img class="imagen-servicio" src="${escapar(foto.src)}" alt="">`;
+        nodo.innerHTML = `${portada}<h3>${escapar(servicio.nombre)}</h3><p>${escapar(servicio.descripcion || categoria)}</p>
+            <p><strong>${sol(servicio.precio)}</strong> · ${Number(servicio.duracion_minutos)} min</p>
+            <p>${estado(activo ? "ACTIVO" : "INACTIVO")}</p>
+            <div class="eq-accesos"><button type="button" class="eq-secundario" data-editar>${icono("editar")} Editar</button>
+            ${activo ? `<button type="button" class="eq-secundario" data-desactivar>${icono("eliminar")} Desactivar</button>` : ""}</div>`;
+        if (!activo) nodo.querySelector("[data-editar]").disabled = true;
+        else nodo.querySelector("[data-editar]").addEventListener("click", () => abrir(servicio));
+        nodo.querySelector("[data-desactivar]")?.addEventListener("click", async () => {
+            if (!confirm("¿Desactivar " + servicio.nombre + "? Dejará de aparecer en el catálogo.")) return;
+            try {
+                await api("servicios/" + encodeURIComponent(servicio.id_servicio), { method:"DELETE" });
+                await cargar();
+            } catch (error) { aviso.textContent = error.message; }
+        });
+        return nodo;
+    }
+    async function cargar() {
+        lista.textContent = "Cargando servicios…";
+        try {
+            const { datos } = await api("servicios/gestion");
+            lista.replaceChildren(...datos.map(tarjeta));
+            if (!datos.length) lista.textContent = "No hay servicios registrados.";
+        } catch (error) { lista.textContent = error.message; }
+    }
+    nuevo.addEventListener("click", () => abrir());
+    formulario.addEventListener("submit", async (evento) => {
+        evento.preventDefault();
+        if (!formulario.reportValidity()) return;
+        const cuerpo = {
+            nombre: campo("nombre").value.trim(), descripcion: campo("descripcion").value.trim() || null,
+            precio: Number(campo("precio").value), duracion_minutos: Number(campo("duracion").value),
+            imagen_url: campo("imagen_url").value.trim() || null
+        };
+        if (!cuerpo.nombre || cuerpo.precio < 0 || cuerpo.duracion_minutos <= 0) {
+            mensaje.textContent = "Completa el nombre, precio y duración del servicio.";
             return;
         }
-
-        mostrarMensaje("✅ Servicio eliminado correctamente.");
-        cargarServicios();
-
-    } catch (error) {
-        console.error("Error al eliminar servicio:", error);
-        mostrarMensaje("❌ No se pudo conectar con el servidor.");
-    }
-}
+        const guardar = formulario.querySelector('button[type="submit"]');
+        guardar.disabled = true;
+        try {
+            const resultado = await api(editando ? "servicios/" + encodeURIComponent(editando) : "servicios", {
+                method: editando ? "PUT" : "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(cuerpo)
+            });
+            dialogo.close();
+            aviso.textContent = resultado.mensaje;
+            await cargar();
+        } catch (error) { mensaje.textContent = error.message; }
+        finally { guardar.disabled = false; }
+    });
+    cargar();
+})();

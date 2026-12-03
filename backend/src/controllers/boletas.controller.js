@@ -4,7 +4,7 @@ const boletasRepository =
 async function obtenerBoletas(req, res) {
     try {
         const boletas =
-            await boletasRepository.obtenerBoletas();
+            await boletasRepository.obtenerBoletas(req.usuario.id_rol === 2 ? req.usuario.id_trabajador : null);
         res.json({
             ok: true,
             datos: boletas

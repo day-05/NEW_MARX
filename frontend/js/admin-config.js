@@ -2,11 +2,12 @@ document.addEventListener("DOMContentLoaded", () => {
     cargarDatosFormulario();
 
     document.getElementById("form-configuracion").addEventListener("submit", guardarConfiguracion);
+    document.getElementById("form-configuracion").addEventListener("input", actualizarVistaPrevia);
 });
 
 async function cargarDatosFormulario() {
     try {
-        const res = await fetch("http://localhost:3000/api/configuracion");
+        const res = await Equipo.peticion("http://localhost:3000/api/configuracion");
         if (!res.ok) return;
 
         const data = await res.json();
@@ -19,6 +20,7 @@ async function cargarDatosFormulario() {
         document.getElementById("telefono").value = data.telefono || "";
         document.getElementById("email").value = data.email || "";
         document.getElementById("horario").value = data.horario || "";
+        actualizarVistaPrevia();
     } catch (error) {
         console.error("Error al cargar la configuración:", error);
     }
@@ -40,7 +42,7 @@ async function guardarConfiguracion(e) {
     };
 
     try {
-        const res = await fetch("http://localhost:3000/api/configuracion", {
+        const res = await Equipo.peticion("http://localhost:3000/api/configuracion", {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
@@ -49,15 +51,22 @@ async function guardarConfiguracion(e) {
         const respuesta = await res.json();
 
         if (res.ok) {
-            mensajeDiv.textContent = "✅ " + respuesta.mensaje;
+            mensajeDiv.textContent = " " + respuesta.mensaje;
             mensajeDiv.style.color = "green";
         } else {
-            mensajeDiv.textContent = "❌ " + respuesta.mensaje;
+            mensajeDiv.textContent = " " + respuesta.mensaje;
             mensajeDiv.style.color = "red";
         }
     } catch (error) {
         console.error("Error al guardar:", error);
-        mensajeDiv.textContent = "❌ Error de conexión al guardar los cambios";
+        mensajeDiv.textContent = " Error de conexión al guardar los cambios";
         mensajeDiv.style.color = "red";
     }
+}
+
+function actualizarVistaPrevia() {
+    const leer = (id) => document.getElementById(id).value.trim();
+    document.getElementById("vista-subtitulo").textContent = leer("subtitulo_hero");
+    document.getElementById("vista-titulo").textContent = leer("titulo_hero") || "La belleza es personal.";
+    document.getElementById("vista-descripcion").textContent = leer("descripcion_hero");
 }
