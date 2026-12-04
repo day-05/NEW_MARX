@@ -72,4 +72,8 @@ Los repositorios son el límite de acceso a SQL. Las citas relacionan cliente, d
 
 ## Límites de esta etapa
 
+La revisión del 4 de diciembre conserva reservas, pedidos y pagos en Express. El bloqueo de agenda se aplica dentro de la transacción de `crearCita`. El pedido protege idempotencia y existencias con bloqueos SQL, y la aprobación, la boleta y la cancelación de tienda comparten el repositorio y sus transacciones. El adelanto de cita puede cambiar el estado de la reserva. [Citas](../../backend/src/repositories/citas.repository.js) · [Pedidos](../../backend/src/repositories/tienda.repository.js) · [Pagos](../../backend/src/repositories/pagos.repository.js)
+
+La primera extracción viable es una consulta de disponibilidad de solo lectura con el contrato actual. La creación de cita debe conservar su comprobación bajo bloqueo. Para extraer pedidos y pagos quedan por definir quién confirma cada transición, cómo se recupera un fallo después de aprobar un pago y cómo se garantiza una sola boleta y reposición al reintentar. Las pruebas de aceptación incluyen concurrencia de citas, existencias insuficientes, pagos duplicados, cancelaciones y pérdida parcial de comunicación.
+
 La clasificación de categorías usa patrones lingüísticos explícitos. Quedan por ampliar el reconocimiento aproximado, las intenciones múltiples formales y el conjunto independiente de conversaciones espontáneas. Los registros estructurados y el tratamiento uniforme de errores de todos los dominios requieren trabajo adicional. Las trazas actuales permiten inspeccionar herramientas y decisiones desde el laboratorio.

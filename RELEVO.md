@@ -26,4 +26,4 @@ Express y FastAPI también pueden iniciarse en terminales separadas para depurar
 
 ## Pendientes
 
-Separar reservas, pedidos y pagos requiere conservar consistencia, autorización e idempotencia en las operaciones que comparten transacción. LÍA requiere evaluación con mensajes reales anonimizados. Su memoria caduca a los 30 minutos y se reinicia con FastAPI. El informe original y `todos.zip` siguen pendientes para contrastar el temario.
+La regresión final sobre `f258b0f` aprobó los 140 turnos de LÍA y los 24 escenarios de navegador. Reservas, pedidos y pagos siguen en Express. Las garantías que debe conservar su extracción y el primer corte de solo lectura están en la [arquitectura](docs/arquitectura/README.md). LÍA requiere evaluación con mensajes reales anonimizados. Su memoria caduca a los 30 minutos y se reinicia con FastAPI. El informe original y `todos.zip` siguen pendientes para contrastar el temario.

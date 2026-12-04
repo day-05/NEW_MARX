@@ -27,6 +27,8 @@ Al reiniciar el contenedor SQL se conservaron los 54 servicios, los 36 productos
 
 El bloque de servicios `42e05a5` unificó categorías y mejoró textos sin cambiar los 54 identificadores, importes, modalidades ni duraciones. En tienda se compararon identificadores, precios, stock e imágenes de 36 productos antes y después de ajustar las fichas en SQL. Las seis fichas sin categoría recibieron una según su uso. Chrome verificó el aviso académico, el detalle sin foto y el recorrido de bolsa a entrega y seguimiento. Las capturas nuevas en `.qa-local/` incluyen `tienda-detalle-sin-foto-movil.png`.
 
+La regresión consolidada sobre `f258b0f` aprobó 8 resultados de Node, 23 mensajes de integración de LÍA, los 140 turnos de la suite de recepción y 24 escenarios de Chrome con cero excepciones JavaScript registradas. Las pruebas nuevamente aprobadas reutilizan los conjuntos de la recepción. [Evidencia de LÍA](../evidencias-ia/validacion-recepcion.md)
+
 ## Comandos
 
 Con el [entorno local iniciado](../../README.md), ejecuta desde la raíz del worktree.

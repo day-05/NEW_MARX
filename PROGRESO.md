@@ -228,3 +228,8 @@ Se reiniciaron Express y FastAPI. Se compiló el código Python de LÍA con comp
 - El bloque de servicios se publicó en `42e05a5`. Se revisaron los 36 productos de demostración, se asignaron las seis categorías faltantes y se mejoraron nombres y descripciones. La comparación en SQL comprobó que los identificadores, precios, existencias y valores de fotografía permanecieron idénticos.
 - Las fichas distinguen los productos sin fotografía y el detalle indica cuándo faltan el formato y el contenido. Se conservaron las variantes que tienen precios distintos. El aviso académico se muestra en la tienda aislada. Las fotografías, marcas y tamaños de venta quedan sujetos a confirmación del estudio.
 - Chrome verificó las 36 fichas, el detalle móvil, el carrito, el checkout de demostración, la revisión administrativa, la entrega, la boleta y el seguimiento con clave. Las capturas están en `.qa-local/tienda-detalle-sin-foto-movil.png` y `.qa-local/pedido-entregado-*.png`.
+
+## Regresión consolidada · 4 de diciembre de 2026
+
+- El bloque de tienda se publicó en `f258b0f`. Con los tres bloques activos, pasaron 8 resultados de Node, 23 mensajes de integración de LÍA, 140 turnos de la recepción y 24 escenarios de Chrome sin excepciones JavaScript registradas.
+- Reservas, pedidos y pagos mantienen sus transacciones en Express. La extracción queda pendiente para conservar el bloqueo de agenda, la idempotencia y las actualizaciones coordinadas de inventario, adelantos y boletas. Los límites y las pruebas de aceptación se detallan en la [arquitectura](docs/arquitectura/README.md).
