@@ -15,6 +15,9 @@ AGENDA = {"reserva", "disponibilidad"}
 RECUPERAR_CATALOGO = {"servicios", "precio", "duracion", "recomendar_servicio", "productos"} | AGENDA
 ALTERNATIVA = re.compile(r"\b(?:alternativa|otra opcion|no quiero es[ea]|mas barat[oa]|mas economic[oa])\b")
 TIPO_PRODUCTO = re.compile(r"\b(shampoo|mascarilla|acondicionador|aceite|esmalte|crema|gel)(?:s|es)?\b")
+PEDIDO_ABIERTO = re.compile(r"\b(?:quiero|quisiera|necesito|busco|dame|vendeme)\s+(?:(?:un[ao]?s?|el|la|los|las)\s+)?[a-z]{3,}\b")
+REFERENCIA_NEGOCIO = re.compile(r"\b(?:tratamientos?|servicios?|productos?|estudio|citas?|turnos?|reserv\w+|agenda\w*|horarios?|cupos?|pedidos?|pagos?|precios?|contacto|direccion|promociones?)\b")
+CANCELAR_OBJETIVO = re.compile(r"^(?:mejor\s+)?(?:cancela(?:lo|la|r)?|olvidalo|dejalo|ya no quiero|ya no deseo|no sigamos|no quiero continuar)(?:\s+(?:esto|eso|lo anterior|(?:agendar|reservar)(?: (?:una|la) cita)?))?(?:\s+por favor)?$")
 VARIANTES = {"kiero": "quiero", "aserme": "hacerme", "sejas": "cejas", "solcitos": "soles",
              "pa mi": "para mi", "cuanto sta": "cuanto cuesta", "juntar": "combinar"}
 
@@ -58,8 +61,9 @@ def menciones(texto, catalogo, *, recomendar_categoria=False):
 def objetivo_para(prediccion, confianza, texto, datos, estado):
     anterior = estado.get("objetivo")
     if re.search(r"\b(?:olvida todo|reiniciar|nueva conversacion|empezar de nuevo)\b", texto):
-        estado.clear()
-        return "saludo"
+        return "reiniciar"
+    if CANCELAR_OBJETIVO.fullmatch(texto.strip(" .!?¡¿,")):
+        return "cancelar_objetivo"
     if re.search(r"\b(?:pronostico|clima|llovera|tiempo hara|temperatura exterior|gasolina)\b", texto):
         return "fuera_dominio"
     if re.search(r"\b(?:carrito|(?:mi|la) bolsa|bolsa de compras)\b", texto):
@@ -76,6 +80,8 @@ def objetivo_para(prediccion, confianza, texto, datos, estado):
         return "gestionar_cita"
     if re.search(r"\b(?:cita|reserva|turno)\b", texto) and re.search(r"\b(?:confirmad[oa]|estado|validacion)\b", texto):
         return "estado_cita"
+    if re.search(r"\b(?:productos?|cosmeticos?)\b", texto) or TIPO_PRODUCTO.search(texto) and not re.search(r"\bsoft gel\b", texto):
+        return "productos"
     if re.search(r"\b(?:reservar|agendar|agenda|agendame|aparta|separa)\b", texto):
         return "reserva"
     if re.search(r"\b(?:separo|separar|sacar)\b.*\bcita\b", texto):
@@ -89,7 +95,7 @@ def objetivo_para(prediccion, confianza, texto, datos, estado):
     if re.search(r"\bmas (?:car[oa]|barat[oa]|rapid[oa])\b", texto) and estado.get("mostrados"):
         return "productos" if estado.get("dominio") == "productos" else "servicios"
     consulta_categoria = categoria(texto)
-    if re.search(r"\b(?:productos?|cosmeticos?)\b", texto) or (consulta_categoria and re.search(r"\btienda\b", texto)):
+    if consulta_categoria and re.search(r"\btienda\b", texto):
         return "productos"
     if re.search(r"\b(?:precio[s]?|cuesta|cuanto sale|tarifa[s]?|cotizame)\b", texto) and (
             not TIPO_PRODUCTO.search(texto) or re.search(r"\bsoft gel\b", texto)):
@@ -101,8 +107,14 @@ def objetivo_para(prediccion, confianza, texto, datos, estado):
         return "productos" if estado.get("dominio") == "productos" else "servicios"
     if re.search(r"\b(?:cupo|disponibilidad|ocupad[oa]|turno libre)\b", texto):
         return "disponibilidad"
-    if anterior in AGENDA and ({"fecha", "hora"} & datos.keys()
-                             or estado.get("faltante") == "servicio" and len(texto.split()) <= 4):
+    if anterior == "productos" and "cantidad" in datos:
+        return "productos"
+    if prediccion == "fuera_dominio" and confianza >= UMBRAL and not datos.get("preferencias"):
+        return "fuera_dominio"
+    if (PEDIDO_ABIERTO.search(texto) and not REFERENCIA_NEGOCIO.search(texto) and not consulta_categoria
+            and not ({"presupuesto", "minutos", "estado_capilar", "rapidez"} & datos.keys())):
+        return "validar_solicitud"
+    if anterior in AGENDA and {"fecha", "hora"} & datos.keys():
         return anterior
     if anterior == "recomendar_servicio" and estado.get("recomendados") and {"fecha", "hora"} & datos.keys():
         return "disponibilidad"
@@ -110,12 +122,8 @@ def objetivo_para(prediccion, confianza, texto, datos, estado):
         return "duracion"
     if re.search(r"\b(?:pedido|seguimiento|recojo)\b", texto):
         return "pedido"
-    if TIPO_PRODUCTO.search(texto) or re.search(r"\b(?:productos?|cosmeticos?|comprar|venden)\b", texto):
+    if re.search(r"\b(?:comprar|venden)\b", texto):
         return "productos"
-    if anterior == "productos" and "cantidad" in datos:
-        return "productos"
-    if prediccion == "fuera_dominio" and confianza >= UMBRAL and not datos.get("preferencias"):
-        return "fuera_dominio"
     if re.search(r"\b(?:precio[s]?|cuesta|cuanto sale|tarifa[s]?)\b", texto):
         return "precio"
     if {"presupuesto", "minutos", "combinar", "estado_capilar", "rapidez"} & datos.keys() or re.search(
@@ -123,6 +131,10 @@ def objetivo_para(prediccion, confianza, texto, datos, estado):
         return "productos" if anterior == "productos" and not re.search(r"\b(?:servicio[s]?|tratamiento[s]?)\b", texto) else "recomendar_servicio"
     if anterior in {"recomendar_servicio", "productos"} and datos.get("preferencias") and len(texto.split()) <= 5:
         return anterior
+    if prediccion in AGENDA:
+        return "disponibilidad" if {"fecha", "hora"} & datos.keys() else "desconocido"
+    if not datos and not REFERENCIA_NEGOCIO.search(texto) and re.fullmatch(r"\W*\w{1,3}\W*", texto) and not SALUDO.search(texto):
+        return "desconocido"
     return prediccion if confianza >= UMBRAL else "desconocido"
 
 
@@ -239,20 +251,41 @@ async def responder(mensaje, estado, modelo, cliente, ahora=None):
     texto = normalizar(mensaje)
     for variante, correccion in VARIANTES.items():
         texto = re.sub(rf"\b{variante}\b", correccion, texto)
-    prob = modelo.predict_proba([mensaje])[0]
+    prob = modelo.predict_proba([texto])[0]
     indice = prob.argmax()
     prediccion, confianza = str(modelo.classes_[indice]), float(prob[indice])
     datos = entidades(texto, ahora.date())
     objetivo = objetivo_para(prediccion, confianza, texto, datos, estado)
     anterior = estado.get("objetivo")
+    herramientas = []
+    negocio = Negocio(cliente, herramientas)
+    catalogo = None
+    if objetivo == "validar_solicitud" or (objetivo == "desconocido" and anterior in AGENDA
+            and estado.get("faltante") == "servicio" and re.search(r"\b[a-z]{4,}\b", texto)):
+        try:
+            catalogo = await negocio.catalogo()
+            hallados = menciones(texto, catalogo)
+            if hallados:
+                objetivo = anterior if anterior in AGENDA else "precio"
+            elif objetivo == "validar_solicitud":
+                objetivo = "fuera_dominio"
+        except RuntimeError:
+            objetivo = "catalogo_no_disponible"
+    if objetivo in {"reiniciar", "cancelar_objetivo", "gestionar_cita", "fuera_dominio", "despedida"}:
+        anterior_respuesta = estado.get("_respuesta")
+        estado.clear()
+        if anterior_respuesta:
+            estado["_respuesta"] = anterior_respuesta
     if objetivo != anterior and objetivo in RECUPERAR_CATALOGO:
-        estado.pop("faltante", None)
+        for campo in ("faltante", "_pregunta", "_aclarando"):
+            estado.pop(campo, None)
         if objetivo not in AGENDA:
             for campo in ("fecha", "hora", "combinar"):
                 estado.pop(campo, None)
         if (objetivo == "productos") != (anterior == "productos"):
             for campo in ("ids", "preferencias", "cantidad", "presupuesto", "minutos", "estado_capilar",
-                          "objetivo_estetico", "tipo_producto", "rechazados", "ultima_recomendacion"):
+                          "objetivo_estetico", "tipo_producto", "rechazados", "ultima_recomendacion",
+                          "dominio", "mostrados", "categoria", "recomendados", "rapidez"):
                 estado.pop(campo, None)
     if datos.get("preferencias") and objetivo in {"recomendar_servicio", "productos"} and datos["preferencias"] != estado.get("preferencias"):
         for campo in ("ids", "combinar", "estado_capilar", "rechazados"):
@@ -260,21 +293,23 @@ async def responder(mensaje, estado, modelo, cliente, ahora=None):
     if objetivo in RECUPERAR_CATALOGO:
         estado.update(datos, objetivo=objetivo)
     traza = {"mensaje": mensaje, "normalizado": texto, "intencion": prediccion, "confianza": confianza,
-             "objetivo": objetivo, "entidades": dict(datos), "plan": [], "herramientas": []}
-    negocio = Negocio(cliente, traza["herramientas"])
+             "objetivo": objetivo, "entidades": dict(datos), "plan": [], "herramientas": herramientas}
     try:
-        salida = await resolver(objetivo, texto, estado, negocio, ahora, traza)
+        salida = await resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo)
     except RuntimeError:
         salida = respuesta("No pude consultar el sistema del estudio en este momento. Inténtalo de nuevo en unos minutos.")
-    if (primer_turno and objetivo not in {"saludo", "despedida"}
+    if (primer_turno and objetivo not in {"saludo", "reiniciar", "despedida"}
             and SALUDO.search(texto) and not SALUDO.search(salida["respuesta"])):
         salida["respuesta"] = f"¡{saludo_hora(ahora)}! " + salida["respuesta"]
-    traza["memoria"] = dict(estado)
+    if objetivo in AGENDA | {"desconocido", "fuera_dominio"} and estado.get("_respuesta") == salida["respuesta"] and not salida.get("enlace"):
+        salida = respuesta("Puedes decirme qué tratamiento, producto o dato del estudio buscas. Por ejemplo: «¿Cuánto cuesta el manicure?»")
+    estado["_respuesta"] = salida["respuesta"]
+    traza["memoria"] = {k: v for k, v in estado.items() if k != "_respuesta"}
     traza["tiempo_ms"] = round((perf_counter() - inicio) * 1000, 2)
     return salida, traza
 
 
-async def resolver(objetivo, texto, estado, negocio, ahora, traza):
+async def resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo=None):
     if objetivo == "bolsa":
         return respuesta("Puedes ver tu carrito en Mi bolsa.", {"ruta": "tienda.html?bolsa=1", "etiqueta": "Abrir mi bolsa"})
     if objetivo == "equipo":
@@ -289,7 +324,8 @@ async def resolver(objetivo, texto, estado, negocio, ahora, traza):
     if objetivo in RECUPERAR_CATALOGO:
         producto = objetivo == "productos"
         traza["plan"].append("Consultar catálogo del negocio")
-        catalogo = await negocio.catalogo(producto)
+        if catalogo is None or producto:
+            catalogo = await negocio.catalogo(producto)
         estado["dominio"] = "productos" if producto else "servicios"
         categoria_actual = categoria(texto)
         navegar = objetivo == "servicios" or producto and not TIPO_PRODUCTO.search(texto) and not re.search(r"\b(?:recomienda\w*|sugiere\w*|comprar|cuesta|precio)\b", texto) and not ({"presupuesto", "cantidad", "estado_capilar"} & traza["entidades"].keys()) and (categoria_actual or "todo" in texto)
@@ -412,6 +448,11 @@ async def resolver(objetivo, texto, estado, negocio, ahora, traza):
         return respuesta(f"Puedes contactar al estudio por {contacto}." if contacto else "El estudio todavía no publicó un contacto.")
     mensajes = {
         "saludo": "¡Hola! Soy LÍA. Puedo consultar tratamientos, recomendar según tu presupuesto y revisar la agenda.",
+        "reiniciar": "¡Hola de nuevo! Empezamos desde cero. ¿Qué te gustaría consultar del estudio?",
+        "cancelar_objetivo": "Dejé de seguir la consulta anterior. Las citas y pedidos registrados se mantienen. ¿En qué te ayudo ahora?",
+        "fuera_dominio": "Esa solicitud queda fuera de lo que puedo gestionar. Puedo orientarte sobre tratamientos, productos y horarios del estudio.",
+        "desconocido": "¿Puedes darme un poco más de detalle? Puedo ayudarte con tratamientos, productos, precios y horarios del estudio.",
+        "catalogo_no_disponible": "Ahora no pude verificar si esa opción está en el catálogo del estudio. Inténtalo en unos minutos.",
         "despedida": "¡Hasta luego! Aquí estaré si quieres preparar otra visita.",
         "pedido": "Consulta tu pedido con el número y la clave privada en Seguimiento. Escribe la clave solo en esa página.",
         "gestionar_cita": "Para cambiar o cancelar una cita registrada, contacta al estudio. Puedo consultar otro horario para orientarte.",

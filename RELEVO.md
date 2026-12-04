@@ -16,6 +16,7 @@ Entra con `admin@example.test` o `trabajadora@example.test` y la contraseña gen
 - `database/seeds/` contiene el esquema y catálogo ficticios. La demostración tiene 54 servicios, 36 productos y tres modalidades de precio. La tienda admite comprobantes ficticios. El cobro real requiere datos oficiales configurados de forma privada.
 - La [guía vigente de QA](docs/qa/recepcion.md) reúne comandos y resultados. El [historial de QA](docs/qa/README.md) contiene verificaciones de etapas anteriores. Para reproducir el caso de agenda usa manicure clásica con el 10 de enero de 2030 a las 11:00 y después consulta las 13:30 en la misma sesión.
 - Las verificaciones en Chrome cubren los recorridos completos de cita y compra de demostración. Los registros de tienda con prefijo `D-` y las boletas con prefijo `BD-` quedan disponibles para mostrar la entrega y su historial. Las capturas se guardan localmente en `.qa-local`.
+- Las pruebas de LÍA cubren solicitudes ajenas con y sin agenda activa, mensajes ambiguos, cambio a productos, cancelación de la consulta y repetición de aclaraciones. Usa `lia-service/test_conversacion.py` para la regresión localizada y `backend/tests/lia.integracion.cjs` para comprobar las trazas con SQL.
 
 ## Ejecución de desarrollo
 

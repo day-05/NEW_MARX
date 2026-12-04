@@ -112,6 +112,32 @@ class ConversacionTest(unittest.IsolatedAsyncioTestCase):
         for nombre in ("Hidratacion capilar", "Corte y peinado", "Balayage", "Tinte semipermanente"):
             self.assertIn(nombre, respuesta)
 
+    async def test_solicitud_sin_relacion_no_reutiliza_agenda(self):
+        for pedido in ("QUIERO UN POLLLO", "Busco una bicicleta plegable", "Necesito un taladro para mañana"):
+            with self.subTest(pedido=pedido):
+                salidas = await self.conversar(["Quiero reservar una cita.", pedido, "VE"])
+                self.assertEqual([t[2]["objetivo"] for t in salidas], ["reserva", "fuera_dominio", "desconocido"])
+                self.assertNotIn("objetivo", salidas[1][2]["memoria"])
+                self.assertIsNone(salidas[2][1]["enlace"])
+                self.assertNotEqual(salidas[1][1]["respuesta"], salidas[2][1]["respuesta"])
+
+    async def test_cambio_a_producto_y_cancelacion_del_contexto(self):
+        salidas = await self.conversar(["Quiero reservar manicure clasica para mañana.",
+                                       "Quiero un shampoo", "Olvídalo", "VE"])
+        self.assertEqual([t[2]["objetivo"] for t in salidas],
+                         ["reserva", "productos", "cancelar_objetivo", "desconocido"])
+        self.assertNotIn("fecha", salidas[1][2]["memoria"])
+        self.assertEqual(salidas[2][2]["memoria"], {})
+        self.assertIn("registrados se mantienen", salidas[2][1]["respuesta"])
+
+    async def test_mensaje_ambiguo_no_completa_el_servicio(self):
+        salidas = await self.conversar(["Quiero reservar una cita", "mm", "mm", "Manicure clasica.", "Mañana a las 15:00"])
+        self.assertEqual([t[2]["objetivo"] for t in salidas],
+                         ["reserva", "desconocido", "desconocido", "reserva", "reserva"])
+        self.assertEqual(salidas[2][2]["memoria"]["faltante"], "servicio")
+        self.assertNotEqual(salidas[1][1]["respuesta"], salidas[2][1]["respuesta"])
+        self.assertTrue(salidas[-1][1]["enlace"]["ruta"].startswith("reservar.html?"))
+
 
 if __name__ == "__main__":
     unittest.main()

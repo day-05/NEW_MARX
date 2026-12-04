@@ -26,3 +26,9 @@ Mamdani corta las salidas triangulares de holgura a la fuerza de cada regla, las
 La comparación se ejecutó con el dataset sintético V3 y dependencias fijadas en el contenedor de LÍA, sin red. La prueba independiente histórica es un conjunto sintético del repositorio. Naive Bayes obtuvo mayor F1 macro en ese conjunto. La selección operativa de regresión logística se conserva por compatibilidad con la interfaz de probabilidades y la validación de reglas. [Resultados reencontrados](medicion-recepcion.json)
 
 La evaluación de HTTP usa `tests/conversations/recepcion.cjs`. Consulta precios y modalidades al catálogo en funcionamiento y verifica enlaces, estados y respuestas en conversaciones de la misma sesión. Las transcripciones y resultados por turno se guardan en `.qa-local/lia-recepcion.json` y CSV. Las primeras ejecuciones se conservan como regresiones del mismo conjunto y se cuentan por separado.
+
+## Validación de objetivos y contexto · 4 de diciembre de 2026
+
+La traza distingue la intención estimada de la decisión final. Para continuar una agenda usa entidades de fecha u hora, una referencia de catálogo o una solicitud explícita. Una petición ajena interrumpe el objetivo anterior. Un fragmento ambiguo requiere aclaración, y cancelar el objetivo conversacional conserva las citas y los pedidos ya registrados. Esta decisión anterior al motor de utilidad reduce las consultas de agenda sin evidencia.
+
+Pasaron 20 pruebas Python con el modelo persistido, 23 mensajes de integración por el gateway y 140 turnos de la suite de recepción. Los 140 turnos reutilizan el conjunto de verificación de la recepción para medir regresiones. Los casos nuevos se reproducen con `lia-service/test_conversacion.py` y `backend/tests/lia.integracion.cjs`. Se conserva la evaluación publicada de los cuatro modelos y sus matrices de confusión.

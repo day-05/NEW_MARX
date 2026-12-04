@@ -132,6 +132,23 @@ async function main() {
         assert.match(d.enlace.ruta, /^reservar\.html\?fecha=2030-01-10&hora=13%3A30&servicios=/);
         assert.equal(d.traza.herramientas.at(-1).disponible, true);
     }, cita);
+    const contexto = randomUUID();
+    await preguntar("Quiero agendar una cita", (d) => assert.equal(d.traza.objetivo, "reserva"), contexto);
+    await preguntar("QUIERO UN POLLLO", (d) => {
+        assert.equal(d.traza.objetivo, "fuera_dominio");
+        assert.deepEqual(d.traza.memoria, {});
+        assert.ok(!d.traza.herramientas.some((h) => h.herramienta === "agenda"));
+    }, contexto);
+    await preguntar("VE", (d) => {
+        assert.equal(d.traza.objetivo, "desconocido");
+        assert.match(d.respuesta, /detalle/);
+        assert.equal(d.enlace, null);
+    }, contexto);
+    await preguntar("Quiero un shampoo", (d) => assert.equal(d.traza.objetivo, "productos"), contexto);
+    await preguntar("Mejor olvídalo", (d) => {
+        assert.equal(d.traza.objetivo, "cancelar_objetivo");
+        assert.deepEqual(d.traza.memoria, {});
+    }, contexto);
     const publico = await pedir("/api/lia/chat", { mensaje: "Hola Lía", sesion: cita });
     assert.equal(publico.estado, 200);
     assert.deepEqual(Object.keys(publico.datos).sort(), ["enlace", "respuesta"]);
