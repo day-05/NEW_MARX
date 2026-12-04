@@ -21,7 +21,8 @@ class DialogoTest(unittest.TestCase):
 
     def test_comparacion_conserva_dominio(self):
         estado = {'objetivo': 'servicios', 'mostrados': [1, 2], 'dominio': 'servicios'}
-        self.assertEqual(objetivo_para('productos', .9, 'el mas caro', {}, estado), 'servicios')
+        self.assertEqual(objetivo_para('productos', .9, 'el mas caro', {}, estado), 'comparar')
+        self.assertEqual(estado['dominio'], 'servicios')
 
     def test_ambiguedad_manos_pies(self):
         for texto in ('para las uñas', 'uñas', 'quisiera ver uñas'):

@@ -2,6 +2,12 @@ import re
 import unicodedata
 from datetime import date, timedelta
 
+TIPO_PRODUCTO = re.compile(r"\b(shampoo|mascarilla|acondicionador|aceite|esmalte|crema|gel|serum|locion|cepillo|rizador|exfoliante|lima|kit)(?:s|es)?\b")
+
+
+def tipos_producto(texto):
+    return list(dict.fromkeys(coincidencia[1] for coincidencia in TIPO_PRODUCTO.finditer(re.sub(r"\bsoft gel\b", "", texto))))
+
 
 def normalizar(texto):
     texto = unicodedata.normalize("NFD", texto.casefold())
@@ -64,6 +70,17 @@ def entidades(texto, hoy):
     if cantidad:
         datos["cantidad"] = {"dos": 2, "tres": 3, "un par de": 2}.get(cantidad[1], cantidad[1])
         datos["cantidad"] = int(datos["cantidad"])
+    tipos = tipos_producto(texto)
+    if tipos:
+        datos["tipos_producto"] = tipos
+        unidades = {}
+        for tipo in tipos:
+            coincidencia = re.search(rf"\b(\d{{1,7}}|{('|').join(numeros)}|un[ao]?|un par de)\s+{tipo}(?:s|es)?\b", texto)
+            if coincidencia:
+                valor = coincidencia[1]
+                unidades[tipo] = int(valor) if valor.isdigit() else numeros.get(valor, 2 if valor == "un par de" else 1)
+        if unidades:
+            datos["cantidades_producto"] = unidades
     preferencias = categorias_de(texto)
     if preferencias:
         datos["preferencias"] = preferencias

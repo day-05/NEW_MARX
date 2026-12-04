@@ -53,12 +53,12 @@ class Negocio:
                 raise RuntimeError("catalogo") from error
         return resultado
 
-    async def cotizar(self, items, cantidad):
+    async def cotizar(self, items, cantidades):
         resultado = []
         for inicio in range(0, len(items), 30):
             lote = items[inicio:inicio + 30]
             respuesta = await self.llamar("cotizar_stock", "/api/tienda/cotizacion",
-                {"productos": [{"id_producto": i.id, "cantidad": cantidad} for i in lote]})
+                {"productos": [{"id_producto": i.id, "cantidad": cantidades[i.id]} for i in lote]})
             try:
                 filas = {fila["id_producto"]: fila for fila in respuesta["datos"]}
                 for item in lote:

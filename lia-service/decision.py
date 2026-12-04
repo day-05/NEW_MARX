@@ -1,7 +1,7 @@
 import heapq
 import time
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import combinations, product
 
 from nlp import categorias_de, normalizar
 
@@ -79,9 +79,10 @@ def incompatible(items):
         termino in n for n in nombres for termino in ("tinte", "balayage", "coloracion"))
 
 
-def evaluar(items, estado, cantidad=1, disponible=None):
+def evaluar(items, estado, cantidad=1, disponible=None, cantidades=None):
     referencias = [item.referencia for item in items]
-    costo_minimo = sum(valor for valor in referencias if valor is not None) * cantidad
+    unidades = [cantidades.get(item.id, cantidad) if cantidades else cantidad for item in items]
+    costo_minimo = sum(valor * n for valor, n in zip(referencias, unidades) if valor is not None)
     costo = costo_minimo if all(valor is not None for valor in referencias) else None
     minutos = sum(item.minutos for item in items)
     presupuesto = estado.get("presupuesto")
@@ -122,7 +123,7 @@ def evaluar(items, estado, cantidad=1, disponible=None):
     }
     factible = not any(r != "R5" for r in reglas)
     estado_precio = ("requiere_cotizacion" if costo is None else "estimada") if "R7" in reglas else "fijo"
-    return {"ids": [item.id for item in items], "nombres": [item.nombre for item in items], "costo_centimos": costo,
+    return {"ids": [item.id for item in items], "nombres": [item.nombre for item in items], "unidades": unidades, "costo_centimos": costo,
             "minutos": minutos, "criterios": criterios, "reglas": reglas, "factible": factible,
             "estado_precio": estado_precio, "precios": [item.precio_visible() for item in items],
             "difusa": {"presupuesto": difusa_presupuesto, "tiempo": difusa_tiempo},
@@ -159,20 +160,25 @@ def buscar(items, objetivos, estado, algoritmo):
             "ms": (time.perf_counter() - inicio) * 1000}
 
 
-def recomendar(items, estado, *, producto=False, elegidos=()):
+def recomendar(items, estado, *, producto=False, elegidos=(), grupos=(), cantidades=None):
     cantidad = estado.get("cantidad", 1) if producto else 1
     preferencias = estado.get("preferencias", [])
     combinar = bool(cantidad == 1 and (estado.get("combinar") or len(elegidos) > 1
                                       or not producto and len(preferencias) > 1))
-    if elegidos:
+    if grupos:
+        candidatos = product(*grupos)
+    elif elegidos:
         candidatos = [tuple(elegidos)]
     elif combinar:
         candidatos = (par for par in combinations(items, 2)
                       if len(preferencias) < 2 or set(preferencias[:2]) == {i.categoria for i in par})
     else:
         candidatos = ((i,) for i in items)
-    alternativas = [evaluar(grupo, estado, cantidad, True if producto and all(i.stock for i in grupo) else None)
-                    for grupo in candidatos if elegidos or not preferencias or all(i.categoria in preferencias for i in grupo)]
+    descartadas = {tuple(ids) for ids in estado.get("combinaciones_descartadas", [])} if producto else set()
+    alternativas = [evaluar(grupo, estado, cantidad, True if producto and all(i.stock for i in grupo) else None, cantidades)
+                    for grupo in candidatos if len({i.id for i in grupo}) == len(grupo)
+                    and tuple(sorted(i.id for i in grupo)) not in descartadas
+                    and (elegidos or not preferencias or all(i.categoria in preferencias for i in grupo))]
     seleccion = max((a for a in alternativas if a["factible"]),
                     key=lambda a: (a["utilidad"], -a["costo_centimos"]), default=None)
     busquedas = [buscar(items, preferencias[:2], estado, algoritmo) for algoritmo in ("Greedy", "A*")

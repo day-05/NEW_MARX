@@ -19,6 +19,7 @@ Entra con `admin@example.test` o `trabajadora@example.test` y la contraseña gen
 - Las pruebas de LÍA cubren solicitudes ajenas con y sin agenda activa, mensajes ambiguos, cambio a productos, cancelación de la consulta y repetición de aclaraciones. Usa `lia-service/test_conversacion.py` para la regresión localizada y `backend/tests/lia.integracion.cjs` para comprobar las trazas con SQL.
 - La normalización de servicios usa `database/seeds/refinar-servicios-demo.sql`. El README aplica este script después de las cargas iniciales. Conserva los identificadores, precios, tiempos y modalidades. La portada indica que el catálogo aislado es académico.
 - `database/seeds/refinar-productos-demo.sql` completa categorías y corrige textos de fichas en SQL de demostración. La tienda reutiliza la imagen registrada si existe y distingue visualmente las fichas que requieren una foto y presentación verificadas. Los comandos de prueba de la bolsa y entrega están en la guía de QA.
+- La prueba de sustentación `tests/conversations/objetivos-utilidad.cjs` verifica contexto, importes acumulados, stock consultado y traza del laboratorio en Chrome. Los resultados detallados quedan en `.qa-local/lia-objetivos-utilidad.json`. [Evidencia académica](docs/evidencias-ia/validacion-recepcion.md)
 
 ## Ejecución de desarrollo
 
