@@ -1,6 +1,6 @@
 # Relevo de YulisaSpa y LÍA
 
-Actualizado el 3 de diciembre de 2026. La rama `feature/finalizacion-yulisaspa` parte de `d33b513`. El historial y los cambios sin commit se respaldaron antes de crear esta copia. La rama `desarrollo` conserva el trabajo original. El ancestro común es `2673899` y el primer bloque publicado es `befed83`.
+La rama `feature/finalizacion-yulisaspa` parte de `d33b513`. El historial y los cambios sin commit se respaldaron antes de crear esta copia. La rama `desarrollo` conserva el trabajo original. El ancestro común es `2673899`. Los bloques publicados del gateway y de catálogo con permisos SQL están en `befed83` y `fcf7a47`.
 
 ## Inicio de la demostración
 
@@ -15,6 +15,7 @@ Entra con `admin@example.test` o `trabajadora@example.test` y la contraseña gen
 - `lia-service/` contiene la memoria, las herramientas, el procesamiento de español, el entrenamiento y las decisiones. El chat aprobado conserva su presentación. [Evidencia académica](docs/evidencias-ia/validacion-recepcion.md)
 - `database/seeds/` contiene el esquema y catálogo ficticios. La demostración tiene 54 servicios, 36 productos y tres modalidades de precio. La tienda admite comprobantes ficticios. El cobro real requiere datos oficiales configurados de forma privada.
 - La [guía vigente de QA](docs/qa/recepcion.md) reúne comandos y resultados. El [historial de QA](docs/qa/README.md) contiene verificaciones de etapas anteriores. Para reproducir el caso de agenda usa manicure clásica con el 10 de enero de 2030 a las 11:00 y después consulta las 13:30 en la misma sesión.
+- Las verificaciones en Chrome cubren los recorridos completos de cita y compra de demostración. Los registros de tienda con prefijo `D-` y las boletas con prefijo `BD-` quedan disponibles para mostrar la entrega y su historial. Las capturas se guardan localmente en `.qa-local`.
 
 ## Ejecución de desarrollo
 

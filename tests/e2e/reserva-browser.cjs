@@ -4,7 +4,7 @@ const path = require("node:path");
 const { randomInt, randomUUID } = require("node:crypto");
 const { conChrome, salida } = require("./chrome.cjs");
 const { poolPromise, sql } = require("../../backend/src/config/database");
-const archivos = require("../../backend/src/config/archivos");
+const limpiarVoucherDemo = require("../../backend/tests/limpiar-voucher-demo.cjs");
 
 const png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jO2QAAAAASUVORK5CYII=";
 const email = "qa-" + randomUUID() + "@example.test";
@@ -25,7 +25,7 @@ async function main() {
             await ancho(390, 844);
             await ir("/index.html");
             await click("#lia-boton");
-            await llenar("#lia-entrada", "Quiero reservar manicure clásica el 13/01/2030 a las 10:00.");
+            await llenar("#lia-entrada", "Quiero reservar manicure clásica el 14/01/2030 a las 10:00.");
             await click("#lia-formulario button[type=submit]");
             await click("#lia-mensajes a[href^=reservar]");
             await hasta("location.pathname === '/reservar.html' && document.querySelector('#total-reserva')?.textContent === '30.00'");
@@ -97,7 +97,7 @@ async function main() {
             await entrar("trabajadora@example.test", "/trabajador.html");
             await click('main a[href="admin-citas.html"]');
             await hasta("location.pathname === '/admin-citas.html' && document.readyState === 'complete' && !document.body.classList.contains('eq-validando')");
-            await llenar("#fecha-agenda", "2030-01-13");
+            await llenar("#fecha-agenda", "2030-01-14");
             const enlace = `#lista-citas a[href="atencion.html?id_cita=${reserva.id_cita}"]`;
             try {
                 await hasta(`!!document.querySelector(${JSON.stringify(enlace)})`);
@@ -136,11 +136,7 @@ async function main() {
             DELETE c FROM citas c JOIN clientes cl ON c.id_cliente=cl.id_cliente WHERE cl.email=@email;
             DELETE FROM clientes WHERE email=@email;
             COMMIT;`);
-        for (const { voucher_url } of limpieza.recordset || []) {
-            const nombre = /^\/uploads\/vouchers\/([a-f0-9-]{36}\.png)$/.exec(voucher_url || "")?.[1];
-            // En Docker el adjunto vive en el volumen, no en la ruta del host; el registro SQL ya se eliminó.
-            if (nombre) await fs.unlink(path.join(archivos.uploads, "vouchers", nombre)).catch(() => {});
-        }
+        for (const { voucher_url } of limpieza.recordset || []) await limpiarVoucherDemo(voucher_url);
     }
 }
 

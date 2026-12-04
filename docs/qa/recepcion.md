@@ -1,6 +1,6 @@
 # Validación de la integración
 
-Las pruebas de esta fase se ejecutaron el 3 de diciembre de 2026 contra `yulisaspa-integracion`, con siete contenedores, una base SQL de demostración y Chrome local. La línea base recuperada es `d33b513` y las primeras correcciones del gateway están en `befed83`. Este archivo, los comandos y los datos de prueba versionados acompañan el cambio que los valida.
+Las pruebas se ejecutaron entre el 3 y el 4 de diciembre de 2026 contra `yulisaspa-integracion`, con siete contenedores, una base SQL de demostración y Chrome local. La línea base recuperada es `d33b513`. Las correcciones del gateway están en `befed83` y el bloque de catálogo, LÍA y permisos SQL está en `fcf7a47`. Este archivo y las pruebas versionadas acompañan los cambios que validan.
 
 | Evidencia | Verificación | Resultado | Uso en el informe |
 | --- | --- | --- | --- |
@@ -10,8 +10,18 @@ Las pruebas de esta fase se ejecutaron el 3 de diciembre de 2026 contra `yulisas
 | `validacion-recepcion.md` | Modelo PEAS, función de utilidad y trazas | 17 pruebas del motor, incluida comparación de A* con referencia exhaustiva | Diseño del agente |
 | `verificar-permisos-demo.sql` | Permisos asignados a las cuentas del motor SQL | Comprobaciones positivas y negativas de Auth, Catalog y backend | Infraestructura y seguridad |
 | `microservicios.cjs`, `lia.integracion.cjs`, `servicio-precio.unit.cjs` | API y compatibilidad de precios | 8 resultados de Node aprobados, con 18 mensajes dentro de la suite de LÍA | Integración |
+| `reserva-navegador.json`, `reserva-enviada-demo.png`, `boleta-atencion-demo.png` | LÍA, reserva móvil, adelanto ficticio, aprobación, asignación y atención | Cita atendida y boleta emitida. Datos y adjunto de prueba retirados | Gestión y reservas |
+| `reservas-api.json`, `bolsa.json` | Reserva y compra con LÍA detenida | 12 comprobaciones de reserva y adelanto. Bolsa, checkout y seguimiento funcionaron. Salud de LÍA respondió 503 | Dependencias de servicios |
+| `tienda.integracion.cjs` | Stock, precios, idempotencia, permisos, rechazo, aprobación, cancelación, reembolso y vencimiento | Integración con API y SQL. El rollback dejó sin registros ni adjuntos temporales | Tienda e inventario |
+| `pedido-entregado-admin-demo.png`, `pedido-entregado-seguimiento-demo.png` | Checkout móvil, revisión ampliada, preparación, recojo y entrega en escritorio, y seguimiento móvil | Una clave incorrecta impidió ver el pedido. Con la clave correcta se mostró el estado Entregado y su boleta interna. El pedido sigue marcado como demostración | Tienda y seguimiento |
+| `sistema.{json,csv}`, `laboratorio-qa.png`, `portada-*.png` | Navegación de visita, administración y trabajadora en cinco resoluciones | 24 de 24 escenarios, cero excepciones JavaScript registradas | Interfaz y roles |
+| `catalogo-admin.cjs` | Alta y edición de servicios y productos, stock, personal y configuración | 16 operaciones de administración verificadas en Chrome y SQL | Gestión del estudio |
 
 Las capturas y las transcripciones nuevas se generan localmente en `.qa-local/`. El repositorio incluye las pruebas y las [métricas de modelos](../evidencias-ia/medicion-recepcion.json). Los resultados conversacionales evalúan los casos de esta suite. La evaluación con mensajes reales anonimizados sigue pendiente.
+
+El catálogo detenido devolvió 504 mientras portada y configuración devolvieron 200. La consulta de perfil sin sesión conservó 401. La recuperación dejó los siete contenedores saludables. Las cuentas de ejecución verificadas fueron `yulisa_auth`, `yulisa_catalog` y `yulisa_legacy`.
+
+Al reiniciar el contenedor SQL se conservaron los 54 servicios, los 36 productos y los dos pedidos de demostración entregados. Las consultas de servicios y productos, y la salud de LÍA, respondieron 200 después del reinicio.
 
 ## Comandos
 
@@ -27,6 +37,14 @@ $env:NODE_PATH = (Resolve-Path backend/node_modules).Path
 node --env-file=backend/.env.demo --env-file=.env.qa --test tests/integration/microservicios.cjs backend/tests/lia.integracion.cjs services/catalog-service/tests/servicio-precio.unit.cjs
 node tests/conversations/recepcion.cjs
 node tests/e2e/precios.cjs
+node --env-file=backend/.env.demo --env-file=.env.qa tests/e2e/reserva-browser.cjs
+node --env-file=backend/.env.demo --env-file=.env.qa backend/tests/reservas.integracion.cjs
+node --env-file=backend/.env.demo --env-file=.env.qa tests/e2e/bolsa.cjs --compra-demo --administrar-demo
+node --env-file=backend/.env.demo --env-file=.env.qa tests/e2e/sistema.cjs
+node --env-file=backend/.env.demo --env-file=.env.qa tests/e2e/catalogo-admin.cjs
+Push-Location backend
+node --env-file=.env.demo tests/tienda.integracion.cjs
+Pop-Location
 ```
 
 Para repetir la comprobación de permisos sin modificar registros, ejecuta dentro del SQL aislado.

@@ -3,9 +3,9 @@ const path = require("node:path");
 const fs = require("node:fs/promises");
 const { randomUUID } = require("node:crypto");
 const { sql, poolPromise } = require("../src/config/database");
-const archivos = require("../src/config/archivos");
+const limpiarVoucherDemo = require("./limpiar-voucher-demo.cjs");
 
-const base = "http://127.0.0.1:3000";
+const base = process.env.YULISA_QA_URL || "http://127.0.0.1:3000";
 const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jO2QAAAAASUVORK5CYII=", "base64");
 const marca = "QA reserva " + randomUUID();
 const resultados = [];
@@ -83,12 +83,11 @@ async function main() {
             DELETE d FROM cita_detalle d JOIN citas c ON c.id_cita=d.id_cita WHERE c.observaciones=@marca;
             DELETE FROM citas WHERE observaciones=@marca;
             COMMIT;`);
-        for (const { voucher_url } of limpieza.recordset || []) {
-            const nombre = /^\/uploads\/vouchers\/([a-f0-9-]{36}\.png)$/.exec(voucher_url || "")?.[1];
-            if (nombre) await fs.unlink(path.join(archivos.uploads, "vouchers", nombre));
-        }
+        for (const { voucher_url } of limpieza.recordset || []) await limpiarVoucherDemo(voucher_url);
     }
-    const evidencia = path.resolve(__dirname, "../../docs/qa/reservas-api.json");
+    const salida = path.resolve(process.env.YULISA_QA_DIR || path.join(__dirname, "../../.qa-local"));
+    const evidencia = path.join(salida, "reservas-api.json");
+    await fs.mkdir(salida, { recursive: true });
     await fs.writeFile(evidencia, JSON.stringify(resultados, null, 2) + "\n");
     console.log(`${resultados.length} comprobaciones de reservas y adelantos. Datos y archivos de prueba retirados.`);
 }

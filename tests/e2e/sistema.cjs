@@ -111,7 +111,7 @@ conChrome(async ({ ancho, ir, hasta, click, llenar, js, captura, red, excepcione
     await caso("Permisos de visitante", "Inventario y laboratorio rechazan solicitudes sin sesión", async () => {
         assert.equal(await status("/api/productos/inventario"), 401);
         assert.equal(await status("/api/lia/lab/evaluacion"), 401);
-        await cdp("Page.navigate", { url: "http://localhost:3000/admin.html" });
+        await cdp("Page.navigate", { url: (process.env.YULISA_QA_URL || "http://localhost:3000") + "/admin.html" });
         await hasta("location.pathname === '/login.html'");
     });
     await caso("Bolsa de visitante antes de entrar", "La visita conserva una selección independiente", async () => {
@@ -222,7 +222,7 @@ conChrome(async ({ ancho, ir, hasta, click, llenar, js, captura, red, excepcione
         await anotar("trabajador.html");
         assert.equal(await status("/api/lia/lab/evaluacion", true), 403);
         await click('main a[href="admin-citas.html"]');
-        await hasta("location.pathname === '/admin-citas.html' && !document.querySelector('body').classList.contains('eq-validando')");
+        await hasta("location.pathname === '/admin-citas.html' && document.readyState === 'complete' && !document.body.classList.contains('eq-validando')");
         await click('#vistas-agenda [data-vista="todas"]');
         await hasta("document.querySelector('#mensaje').textContent.includes('No hay citas') || document.querySelector('#lista-citas tr')");
         assert.ok(await js("Array.from(document.querySelectorAll('[data-solo-admin]')).every(e=>e.hidden)"));

@@ -3,7 +3,7 @@ const { randomUUID } = require("node:crypto");
 const { readFile, writeFile, mkdir } = require("node:fs/promises");
 const path = require("node:path");
 
-const base = "http://127.0.0.1:3000";
+const base = process.env.YULISA_QA_URL || "http://127.0.0.1:3000";
 const salida = path.resolve("docs/qa");
 const archivo = path.join(salida, "estabilidad.json");
 const dormir = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

@@ -16,8 +16,16 @@ const secreto = () => randomBytes(32).toString("hex");
 const marca = "QA TIENDA " + randomBytes(4).toString("hex");
 
 async function main() {
+    assert.equal(process.env.DB_PORT, "14330", "Solo se permiten pruebas en el contenedor aislado.");
     const pool = await poolPromise;
-    assert.equal((await pool.request().query("SELECT DB_NAME() AS nombre")).recordset[0].nombre, "YulisaSpaDB");
+    const { recordset: [base] } = await pool.request().query(`
+        SELECT DB_NAME() AS nombre,
+            CASE WHEN EXISTS (SELECT 1 FROM dbo.configuracion WHERE descripcion_hero = N'Entorno de desarrollo')
+                AND EXISTS (SELECT 1 FROM dbo.clientes WHERE email = 'clienta@example.test' AND dni = '00000002')
+            THEN 1 ELSE 0 END AS demo;
+    `);
+    assert.equal(base.nombre, "YulisaSpaDB");
+    assert.equal(base.demo, 1, "La prueba requiere los registros de la base de demostración.");
     const sesiones = (await pool.request().query(`
         SELECT u.id_usuario,u.id_rol FROM dbo.usuarios u
         LEFT JOIN dbo.trabajadores t ON t.id_usuario=u.id_usuario
