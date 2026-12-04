@@ -108,6 +108,7 @@ async function cargarConfiguracionPortada() {
         if (!respuesta.ok) return;
         const config = await respuesta.json();
         if (!config) return;
+        document.getElementById("aviso-servicios-demo").hidden = config.descripcion_hero !== "Entorno de desarrollo";
         const campos = {
             subtitulo_hero: "subtitulo-hero",
             titulo_hero: "titulo-filosofia",
@@ -128,14 +129,19 @@ async function cargarConfiguracionPortada() {
 }
 
 function categoriaServicio(servicio) {
-    if (typeof servicio.categoria === "string" && servicio.categoria.trim()) return servicio.categoria.trim();
+    const indicada = typeof servicio.categoria === "string" ? servicio.categoria.trim() : "";
+    const alias = normalizarCatalogo(indicada);
+    if (alias === "faciales") return "Tratamientos faciales";
+    if (alias === "unas") return "Manicure y uñas";
+    if (indicada) return indicada;
     const nombre = normalizarCatalogo(servicio.nombre);
     const descripcion = normalizarCatalogo(servicio.descripcion);
     if (/pestana|lifting de pestanas/.test(nombre)) return "Pestañas";
     if (/ceja|microblading|laminado|henna|perfilado/.test(nombre)) return "Cejas";
-    if (/manic|pedic|\bunas?\b|acrilic|esmalt|podolog/.test(nombre)) return "Uñas";
-    if (/facial|rostro|piel/.test(nombre + " " + descripcion)) return "Faciales";
-    if (/cabello|capilar|alisado|tinte|peinad|corte|lacead|ondulad|color|keratina|cepillad|botox/.test(nombre)) return "Cabello";
+    if (/pedic|podolog|\bpies?\b/.test(nombre)) return "Pedicure y cuidado de pies";
+    if (/manic|\bunas?\b|acrilic|esmalt/.test(nombre)) return "Manicure y uñas";
+    if (/facial|rostro|piel/.test(nombre + " " + descripcion)) return "Tratamientos faciales";
+    if (/cabello|capilar|alisado|tinte|peinad|corte|lacead|ondulad|color|keratina|cepillad|balayage/.test(nombre)) return "Cabello";
     return "Otros tratamientos";
 }
 
@@ -161,10 +167,8 @@ function crearImagen(foto, alFallar) {
 function portadaServicio(servicio) {
     const visual = document.createElement("div");
     visual.className = "servicio-visual";
-    const marcador = document.createElement("img");
-    marcador.src = "assets/branding/isotipo-taupe.png";
-    marcador.alt = "";
-    marcador.className = "servicio-marca";
+    const marcador = iconoCategoria(presentacionCategorias[categoriaServicio(servicio)]?.icono || "destello");
+    marcador.classList.add("servicio-marca");
     visual.append(marcador);
 
     const agregarFoto = (foto) => {
@@ -187,11 +191,14 @@ function portadaServicio(servicio) {
 }
 
 const presentacionCategorias = {
-    Cabello: { icono: "cabello", texto: "Cuidado y acabado" },
-    Faciales: { icono: "facial", texto: "Cuidado del rostro" },
+    Cabello: { icono: "cabello", texto: "Especialidad capilar" },
+    "Tratamientos faciales": { icono: "facial", texto: "Cuidado del rostro" },
     Cejas: { icono: "mirada", texto: "Diseño y definición", galeria: "assets/tratamientos/cejas-despues-2.webp" },
     Pestañas: { icono: "mirada", texto: "Tratamientos para la mirada" },
-    Uñas: { icono: "destello", texto: "Manos y uñas", galeria: "assets/salon/estacion-unas.webp" }
+    "Manicure y uñas": { icono: "destello", texto: "Cuidado de manos", galeria: "assets/salon/estacion-unas.webp" },
+    "Pedicure y cuidado de pies": { icono: "destello", texto: "Cuidado y esmaltado" },
+    Bienestar: { icono: "destello", texto: "Rituales corporales", galeria: "assets/salon/interior.webp" },
+    Maquillaje: { icono: "facial", texto: "Acabados para ocasiones especiales" }
 };
 
 function iconoCategoria(nombre) {

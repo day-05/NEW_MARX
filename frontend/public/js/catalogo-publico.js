@@ -26,6 +26,8 @@ function fotoCatalogo(registro, tipo) {
 function fotoReferencia(servicio) {
     const nombre = normalizarCatalogo(servicio.nombre);
     if (/\balisad[oa]s?\b/.test(nombre)) return "assets/tratamientos/cabello-despues.webp";
+    if (/\b(?:diseno|modelado|perfilado)\b.*\bcejas\b/.test(nombre)) return "assets/tratamientos/cejas-despues-1.webp";
+    if (/\bmanicure\b/.test(nombre)) return "assets/salon/estacion-unas.webp";
     return null;
 }
 

@@ -36,7 +36,7 @@ async function main() {
     const pool = await poolPromise;
     const datosDemo = await pool.request().query(`SELECT DB_NAME() AS base,
         (SELECT TOP 1 id_cliente FROM clientes WHERE dni='00000002' AND email='clienta@example.test') AS id,
-        (SELECT TOP 1 id_servicio FROM servicios WHERE nombre=N'Manicure clásica' AND descripcion LIKE 'Demo%') AS servicio,
+        (SELECT TOP 1 id_servicio FROM servicios WHERE nombre=N'Manicure clásica' AND estado=1) AS servicio,
         (SELECT TOP 1 descripcion_hero FROM configuracion) AS marca;`);
     const demo = datosDemo.recordset[0];
     assert.equal(demo.base, "YulisaSpaDB");
