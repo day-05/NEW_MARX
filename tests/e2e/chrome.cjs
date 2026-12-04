@@ -98,9 +98,19 @@ async function conChrome(ejecutar) {
             e.dispatchEvent(new Event('change', { bubbles: true }));
         })()`);
         const captura = async (nombre) => {
-            const { data } = await cdp("Page.captureScreenshot", { format: "png" });
-            await mkdir(salida, { recursive: true });
-            await writeFile(path.join(salida, nombre), Buffer.from(data, "base64"));
+            await js(`(() => {
+                const estilo = document.createElement('style');
+                estilo.id = 'qa-proteger-credenciales';
+                estilo.textContent = 'input[type=password], input[name=clave], input[name=codigo] { visibility: hidden !important; }';
+                document.head.append(estilo);
+            })()`);
+            try {
+                const { data } = await cdp("Page.captureScreenshot", { format: "png" });
+                await mkdir(salida, { recursive: true });
+                await writeFile(path.join(salida, nombre), Buffer.from(data, "base64"));
+            } finally {
+                await js("document.querySelector('#qa-proteger-credenciales')?.remove()");
+            }
         };
         for (const dominio of ["Runtime", "Page", "Network"]) await cdp(dominio + ".enable");
         await ejecutar({ js, ir, hasta, click, llenar, captura, red, excepciones, cdp,

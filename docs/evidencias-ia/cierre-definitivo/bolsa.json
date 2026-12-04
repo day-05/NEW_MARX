@@ -1,0 +1,17 @@
+{
+  "aprobado": true,
+  "comprobaciones": [
+    "navegación",
+    "recarga",
+    "varios artículos",
+    "aumento",
+    "reducción",
+    "stock",
+    "subtotal",
+    "quitar",
+    "vaciar",
+    "cotización"
+  ],
+  "compra_demo": true,
+  "entrega_demo": true
+}

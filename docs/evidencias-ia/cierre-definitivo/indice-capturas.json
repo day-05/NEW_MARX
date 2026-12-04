@@ -1,0 +1,161 @@
+{
+  "base": "http://127.0.0.1:3090",
+  "capturas": [
+    {
+      "archivo": "portal-principal.png",
+      "ruta": "/index.html",
+      "descripcion": "Portal real de la demo"
+    },
+    {
+      "archivo": "catalogo-servicios.png",
+      "ruta": "/index.html",
+      "descripcion": "Servicios y precios cargados desde SQL demo"
+    },
+    {
+      "archivo": "lia-recomendacion-presupuesto.png",
+      "ruta": "/index.html",
+      "descripcion": "Recomendación real dentro de las restricciones"
+    },
+    {
+      "archivo": "formulario-reserva.png",
+      "ruta": "/reservar.html",
+      "descripcion": "Formulario inicial de reserva"
+    },
+    {
+      "archivo": "portal-clientes.png",
+      "ruta": "/mis-citas.html",
+      "descripcion": "Entrada al portal de titularidad presencial"
+    },
+    {
+      "archivo": "tienda-productos.png",
+      "ruta": "/tienda.html",
+      "descripcion": "Catálogo de productos ficticios"
+    },
+    {
+      "archivo": "carrito.png",
+      "ruta": "/tienda.html",
+      "descripcion": "Carrito abierto con un producto ficticio"
+    },
+    {
+      "archivo": "panel-administrativo.png",
+      "ruta": "/admin.html",
+      "descripcion": "Panel de administración demo"
+    },
+    {
+      "archivo": "agenda.png",
+      "ruta": "/admin-citas.html",
+      "descripcion": "Vista administrativa autorizada"
+    },
+    {
+      "archivo": "inventario.png",
+      "ruta": "/admin-productos.html",
+      "descripcion": "Vista administrativa autorizada"
+    },
+    {
+      "archivo": "laboratorio-general.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Laboratorio con una traza operativa real"
+    },
+    {
+      "archivo": "laboratorio-etapa-1.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "PLN y clasificación"
+    },
+    {
+      "archivo": "laboratorio-etapa-2.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Objetivo y plan"
+    },
+    {
+      "archivo": "laboratorio-etapa-3.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Sistema experto y utilidad"
+    },
+    {
+      "archivo": "laboratorio-etapa-4.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Greedy y A* · búsqueda real"
+    },
+    {
+      "archivo": "laboratorio-etapa-5.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Inferencia operativa · presupuesto"
+    },
+    {
+      "archivo": "laboratorio-etapa-6.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Inferencia operativa · tiempo"
+    },
+    {
+      "archivo": "clasificacion-softmax.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Sustitución numérica operativa"
+    },
+    {
+      "archivo": "mamdani-centroide.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Sustitución numérica operativa"
+    },
+    {
+      "archivo": "sugeno-resultado.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Sustitución numérica operativa"
+    },
+    {
+      "archivo": "busqueda-greedy.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Búsqueda operativa greedy"
+    },
+    {
+      "archivo": "busqueda-astar.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Búsqueda operativa astar"
+    },
+    {
+      "archivo": "mamdani-fase-1.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Fase operativa Mamdani 1"
+    },
+    {
+      "archivo": "mamdani-fase-2.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Fase operativa Mamdani 2"
+    },
+    {
+      "archivo": "mamdani-fase-3.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Fase operativa Mamdani 3"
+    },
+    {
+      "archivo": "mamdani-fase-4.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Fase operativa Mamdani 4"
+    },
+    {
+      "archivo": "comparacion-clasificadores.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Métricas persistidas de los cuatro clasificadores"
+    },
+    {
+      "archivo": "matriz-confusion.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Matriz del clasificador y conjunto seleccionados"
+    },
+    {
+      "archivo": "pertenencia-triangular.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Simulación didáctica de pertenencia triangular"
+    },
+    {
+      "archivo": "pertenencia-trapezoidal.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Simulación didáctica de pertenencia trapezoidal"
+    },
+    {
+      "archivo": "pertenencia-gaussiana.png",
+      "ruta": "/lia-lab.html",
+      "descripcion": "Simulación didáctica de pertenencia gaussiana"
+    }
+  ],
+  "excepciones": []
+}

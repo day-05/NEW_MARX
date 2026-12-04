@@ -1,0 +1,120 @@
+{
+    "fecha_utc":  "2026-12-04T10:08:41.4153352Z",
+    "revision":  "db7543415e71ec6f9470bb174f005970ab7ef97f",
+    "archivos":  [
+                     {
+                         "servicio":  "frontend",
+                         "archivo":  "frontend/public/index.html",
+                         "sha256":  "cbb17c5dbbf8d46baa3559e95cf426e8b098b8bdc4a87a61a11d08514a580e87",
+                         "coincide":  true
+                     },
+                     {
+                         "servicio":  "frontend",
+                         "archivo":  "frontend/public/js/lia.js",
+                         "sha256":  "85318f4ef64c4baa65b8c7a634226b3f8a3f6990687fd09743cc014e618f9975",
+                         "coincide":  true
+                     },
+                     {
+                         "servicio":  "frontend",
+                         "archivo":  "frontend/public/js/lia-lab.js",
+                         "sha256":  "5e9a000a0e66084e8976c282259cffbfdc49e2063fa55c79fcd1e2b22fe07cd3",
+                         "coincide":  true
+                     },
+                     {
+                         "servicio":  "gateway",
+                         "archivo":  "gateway/src/rutas.js",
+                         "sha256":  "e2d7ff23805009237f28f929c17946d4e6459840e7123aa1c18d4890775023c8",
+                         "coincide":  true
+                     },
+                     {
+                         "servicio":  "agenda-service",
+                         "archivo":  "backend/src/repositories/citas.repository.js",
+                         "sha256":  "9901721072856f1bb7eadcdc6f7b438edfd6c1faf0fa6fee60c4866b372572fe",
+                         "coincide":  true
+                     },
+                     {
+                         "servicio":  "clientes-service",
+                         "archivo":  "backend/src/routes/portal-cliente.routes.js",
+                         "sha256":  "42a9534695141651d6a3897b29e00b9748d84fe7c78129f45ef6e2b798e38966",
+                         "coincide":  true
+                     },
+                     {
+                         "servicio":  "auth-service",
+                         "archivo":  "services/auth-service/src/utils/auth.js",
+                         "sha256":  "04ac721867c1764e3fdb9b4e8f7876d70c25b3b18210afcf5dd59830169cc63f",
+                         "coincide":  true
+                     },
+                     {
+                         "servicio":  "catalog-service",
+                         "archivo":  "services/catalog-service/src/repositories/servicios.repository.js",
+                         "sha256":  "16fe58ca714b751fd069349a1e54080a25774f3a9a24c539a74e3f1500f2e086",
+                         "coincide":  true
+                     },
+                     {
+                         "servicio":  "backend",
+                         "archivo":  "backend/src/app.js",
+                         "sha256":  "734a9aec7fbf2847976dd5b720223e58be1a75c3f27feafaa95de914ef77b081",
+                         "coincide":  true
+                     },
+                     {
+                         "servicio":  "lia",
+                         "archivo":  "lia-service/agente.py",
+                         "sha256":  "1666d43d7df09c70f244a68b4bcae038a4ec7381fa39c4b9ae43073c41fe90f6",
+                         "coincide":  true
+                     },
+                     {
+                         "servicio":  "lia",
+                         "archivo":  "lia-service/modelo.joblib",
+                         "sha256":  "45c29bdaec79ae26e58e0b73c27800450eee9b2afe355d9c6f0620546d1f33d1",
+                         "coincide":  true
+                     }
+                 ],
+    "javascript_http_identico":  true,
+    "contenedores":  [
+                         {
+                             "Service":  "agenda-service",
+                             "Health":  "healthy",
+                             "State":  "running"
+                         },
+                         {
+                             "Service":  "auth-service",
+                             "Health":  "healthy",
+                             "State":  "running"
+                         },
+                         {
+                             "Service":  "backend",
+                             "Health":  "healthy",
+                             "State":  "running"
+                         },
+                         {
+                             "Service":  "catalog-service",
+                             "Health":  "healthy",
+                             "State":  "running"
+                         },
+                         {
+                             "Service":  "clientes-service",
+                             "Health":  "healthy",
+                             "State":  "running"
+                         },
+                         {
+                             "Service":  "frontend",
+                             "Health":  "healthy",
+                             "State":  "running"
+                         },
+                         {
+                             "Service":  "gateway",
+                             "Health":  "healthy",
+                             "State":  "running"
+                         },
+                         {
+                             "Service":  "lia",
+                             "Health":  "healthy",
+                             "State":  "running"
+                         },
+                         {
+                             "Service":  "sql",
+                             "Health":  "healthy",
+                             "State":  "running"
+                         }
+                     ]
+}
