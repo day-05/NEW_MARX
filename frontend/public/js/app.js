@@ -172,7 +172,8 @@ function portadaServicio(servicio) {
     visual.append(marcador);
 
     const agregarFoto = (foto) => {
-        const nota = foto.referencia ? textoElemento("span", "De nuestra galería", "servicio-referencia") : null;
+        const nota = foto.referencia ? textoElemento("span", "De nuestra galería", "servicio-referencia")
+            : foto.ilustrativa ? textoElemento("span", "Imagen ilustrativa", "servicio-referencia") : null;
         const imagen = crearImagen(foto, () => {
             imagen.remove();
             nota?.remove();

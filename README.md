@@ -36,6 +36,8 @@ node --env-file=backend/.env.demo --env-file=.env.qa tests/integration/datos-com
 
 Se puede repetir: no duplica clientes ni citas. Solo contiene datos ficticios `example.test`; los accesos privados de cada instalación siguen fuera de Git.
 
+Las ilustraciones proporcionadas para el catálogo están organizadas en `frontend/public/assets/catalogo/servicios/` y `frontend/public/assets/catalogo/productos/` (WebP). Se muestran automáticamente en servicios, reservas y tienda para nombres coincidentes, sin escribir rutas en SQL. Una fotografía propia subida desde administración tiene prioridad. **Son ilustraciones, no fotografías de clientas ni resultados reales**; la galería de transformaciones reales permanece separada. Verifica la correspondencia con `node tests/integration/imagenes-catalogo.cjs` con la demo en marcha.
+
 Para poblar **pagos, boletas, más citas y pedidos de tienda**, ejecuta después el segundo seed. Es una simulación académica, **no representa cobros, vouchers ni boletas fiscales reales**:
 
 ```powershell

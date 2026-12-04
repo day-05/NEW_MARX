@@ -18,7 +18,7 @@
     function imagen(p, cargar = "lazy") {
         const foto = fotoCatalogo(p, "productos");
         return foto
-            ? `<img class="foto-producto" src="${escapar(foto.src)}" alt="${escapar(p.nombre)}" loading="${cargar}" width="400" height="360">`
+            ? `<img class="foto-producto" src="${escapar(foto.src)}" alt="${escapar((foto.ilustrativa ? 'Ilustración de ' : '') + p.nombre)}" loading="${cargar}" width="400" height="360">`
             : sinFoto();
     }
 
@@ -44,6 +44,7 @@
         $("productos-tienda").innerHTML = visibles.map((p) => `<article class="tarjeta-producto">
             <button class="marco-producto" type="button" data-detalle="${p.id_producto}" aria-label="Ver detalle de ${escapar(p.nombre)}">${imagen(p)}</button>
             <div class="cuerpo-producto">
+                ${fotoCatalogo(p, "productos")?.ilustrativa ? '<p class="rotulo-tienda">Imagen ilustrativa</p>' : ''}
                 ${p.categoria ? `<p class="rotulo-tienda">${escapar(p.categoria)}</p>` : ""}
                 <h3><button type="button" data-detalle="${p.id_producto}">${escapar(p.nombre)}</button></h3>
                 ${informacion(p)}
@@ -176,6 +177,7 @@
             $("detalle-producto").innerHTML = `<div class="marco-producto">${imagen(p, "eager")}</div>
                 <div class="cuerpo-producto">
                     ${p.categoria ? `<p class="rotulo-tienda">${escapar(p.categoria)}</p>` : ""}
+                    ${fotoCatalogo(p, "productos")?.ilustrativa ? '<p class="rotulo-tienda">Imagen ilustrativa</p>' : ''}
                     <h2 id="detalle-titulo">${escapar(p.nombre)}</h2>
                     ${informacion(p)}
                     <p class="descripcion-producto">${p.presentacion ? `<strong>Presentación</strong> ${escapar(p.presentacion)}` : "Formato y contenido por confirmar con el estudio."}</p>
