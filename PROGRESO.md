@@ -330,3 +330,9 @@ Los modelos, datasets y algoritmos se conservaron. Las mediciones previas se cit
 
 - Se organizaron los 101 WebP proporcionados en `frontend/public/assets/catalogo/{servicios,productos}` y se conservó la nota de procedencia de servicios en `ORIGEN_SERVICIOS.txt`. Los 54 servicios y 36 productos activos tienen coincidencia por nombre normalizado. Se priorizan fotos propias previamente subidas; registros nuevos sin ilustración conservan su presentación alternativa.
 - Las ilustraciones generadas no se muestran como transformaciones reales: servicios y tienda incluyen el aviso «Imagen ilustrativa». Se reconstruyó solo el contenedor frontend conservando TLS local. La prueba de catálogo validó archivos y prioridad de imágenes; Chrome móvil verificó carga, etiquetas, ancho y ausencia de errores JS, con capturas privadas en `.qa-local/`.
+
+## Agenda diaria y pedidos ampliados - 4 de diciembre de 2026
+
+- `database/seeds/agenda-diaria-demo.sql` garantiza al menos una cita vigente por día en los próximos 30 días; solo crea solicitudes `PENDIENTE` con una clienta sintética y un servicio de precio fijo, sin pagos ni confirmaciones. `tests/integration/agenda-diaria-demo.cjs` verifica los 30 días y la ausencia de duplicados.
+- `database/seeds/pedidos-adicionales-demo.sql` agrega 3 pedidos `D-` pendientes hasta completar 15, sin pagos, boletas ni movimientos de inventario. `tests/integration/pedidos-15-demo.cjs` valida conteos, importes y coherencia.
+- `docs/BLOG_LEVANTAR_SISTEMA.md` reúne los pasos de instalación, los seeds y las cuentas ficticias de demostración. Las claves publicadas son solo para la demo local en `127.0.0.1`; `.env.demo` y `.env.qa` siguen fuera de Git.

@@ -34,7 +34,7 @@ docker compose -p yulisaspa-integracion --env-file .env.demo exec -T sql bash -e
 node --env-file=backend/.env.demo --env-file=.env.qa tests/integration/datos-compartidos-demo.cjs
 ```
 
-Se puede repetir: no duplica clientes ni citas. Solo contiene datos ficticios `example.test`; los accesos privados de cada instalación siguen fuera de Git.
+Se puede repetir: no duplica clientes ni citas. Solo contiene datos ficticios `example.test`; las cuentas de demostración documentadas abajo son ficticias y el archivo `.env.qa` de cada instalación sigue fuera de Git.
 
 Las ilustraciones proporcionadas para el catálogo están organizadas en `frontend/public/assets/catalogo/servicios/` y `frontend/public/assets/catalogo/productos/` (WebP). Se muestran automáticamente en servicios, reservas y tienda para nombres coincidentes, sin escribir rutas en SQL. Una fotografía propia subida desde administración tiene prioridad. **Son ilustraciones, no fotografías de clientas ni resultados reales**; la galería de transformaciones reales permanece separada. Verifica la correspondencia con `node tests/integration/imagenes-catalogo.cjs` con la demo en marcha.
 
@@ -48,9 +48,29 @@ node --env-file=backend/.env.demo --env-file=.env.qa tests/integration/operacion
 
 Añade 20 citas sintéticas (8 atendidas históricas, 8 futuras confirmadas y 4 pendientes), 20 adelantos de simulación (4 pendientes), 8 boletas `DEMO-CITA-`, 12 pedidos `D-` (8 pagados de demostración y 4 pendientes), 8 pagos y 8 boletas `BD-` de tienda. Los datos quedan visibles en las pantallas de administración; los pedidos demo no descuentan inventario. Los pagos demo de tienda apuntan al comprobante ilustrativo incorporado en la aplicación, no a un voucher. Repetir el seed no duplica filas; si la carga está incompleta, se detiene en vez de corregir o borrar datos. **No uses ni exportes estos importes como ventas reales** ni ejecutes el seed fuera de la base aislada.
 
+Para completar la agenda y la tienda de la demo, carga después estos dos seeds. También son repetibles y solo escriben en la base aislada:
+
+```powershell
+docker compose -p yulisaspa-integracion --env-file .env.demo cp database/seeds/pedidos-adicionales-demo.sql sql:/tmp/pedidos-adicionales-demo.sql
+docker compose -p yulisaspa-integracion --env-file .env.demo exec -T sql bash -ec 'export SQLCMDPASSWORD=$MSSQL_SA_PASSWORD; /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -f 65001 -d YulisaSpaDB -i /tmp/pedidos-adicionales-demo.sql'
+docker compose -p yulisaspa-integracion --env-file .env.demo cp database/seeds/agenda-diaria-demo.sql sql:/tmp/agenda-diaria-demo.sql
+docker compose -p yulisaspa-integracion --env-file .env.demo exec -T sql bash -ec 'export SQLCMDPASSWORD=$MSSQL_SA_PASSWORD; /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -f 65001 -d YulisaSpaDB -i /tmp/agenda-diaria-demo.sql'
+```
+
+`pedidos-adicionales-demo.sql` agrega 3 pedidos `D-` pendientes hasta completar **15**; `agenda-diaria-demo.sql` garantiza **al menos una cita por día durante 30 días**. Ninguno registra pagos ni movimientos de inventario.
+
+### Cuentas de demostración
+
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Administración | `admin@salonbelleza.com` | `Admin123` |
+| Trabajadora | `ana@salonbelleza.com` | `Ana123` |
+
+Son cuentas ficticias para la demo local en `127.0.0.1`. No las reutilices en otro entorno ni expongas la aplicación públicamente. La guía completa para levantar el sistema está en [docs/BLOG_LEVANTAR_SISTEMA.md](docs/BLOG_LEVANTAR_SISTEMA.md).
+
 Ejecuta `/demo/base.sql` una vez en un volumen nuevo. El script aborta si encuentra una base existente. Los scripts del catálogo y modalidades se pueden repetir en la base de demostración. Para volver a iniciar el proyecto, conserva los archivos `.env.demo`, define `WEB_PORT=3090` como en el ejemplo e inicia el perfil completo. Abre `http://127.0.0.1:3090/index.html`. Nginx entrega el frontend y reenvía `/api` y `/uploads` al gateway. Solo se publican en loopback el frontend y el SQL aislado, en el puerto 14330. [Arquitectura y propiedad actual de dominios](docs/arquitectura/README.md)
 
-En una instalación nueva, `preparar-accesos-demo.cjs` prepara dos cuentas ficticias y guarda su acceso en `.env.qa`, un archivo privado local. Si ese archivo contiene correos y contraseñas diferenciados para administración y trabajadora, el script los aplica sin publicarlos. Consulta allí los datos vigentes de esta computadora; no publiques ese archivo. Ejecuta la inicialización de usuarios SQL antes de arrancar el perfil completo, pues cada servicio utiliza una cuenta de alcance limitado.
+En una instalación nueva, `preparar-accesos-demo.cjs` prepara dos cuentas ficticias y guarda su acceso en `.env.qa`, un archivo privado local. Si ese archivo contiene correos y contraseñas diferenciados para administración y trabajadora, el script los aplica; el archivo sigue siendo privado y no se publica. Consulta allí los datos vigentes de cada computadora. Ejecuta la inicialización de usuarios SQL antes de arrancar el perfil completo, pues cada servicio utiliza una cuenta de alcance limitado.
 
 Los archivos de clientes del contenedor se guardan en el volumen `backend-data`. Los archivos de la ejecución local previa están en `backend/.demo-data`. Al cambiar entre ambas ejecuciones los registros de SQL pueden hacer referencia a adjuntos del otro almacenamiento. Usa el mismo modo de ejecución durante un recorrido de pago y consulta de comprobantes.
 
