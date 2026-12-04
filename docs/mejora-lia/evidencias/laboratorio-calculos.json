@@ -1,0 +1,14 @@
+{
+  "entorno": "Chrome local y SQL de demostración",
+  "documentos_idf": 384,
+  "terminos_comprobados": 16,
+  "utilidad": 0.7160884353741497,
+  "nodos_astar_verificados": 3,
+  "graficas_por_inferencia": 4,
+  "precondiciones_pendientes": true,
+  "centroide_y_sugeno_coinciden_con_motor": true,
+  "anchos_probados_px": [
+    1280,
+    390
+  ]
+}

@@ -51,6 +51,24 @@ def describir_objetivo(objetivo, memoria, traza, salida):
         precondiciones.append({"condicion": "Alternativa factible", "estado": "cumplida" if traza.get("seleccion") else
                               "incumplida" if evaluadas else "sin evaluar", "valor": sum(a["factible"] for a in evaluadas)})
         logrado = bool(traza.get("seleccion"))
+    elif traza.get("resolucion_catalogo", {}).get("accion") in {"ficha", "ficha_contextual", "comparar_items", "stock"}:
+        res = traza["resolucion_catalogo"]
+        deseado = "Responder con información publicada de los elementos resueltos."
+        herramientas = {h["herramienta"]: h["estado"] for h in traza["herramientas"]}
+        fuente = res["dominio"]
+        precondiciones = [
+            {"condicion": "Catálogo activo consultado", "estado": "cumplida" if herramientas.get(fuente) == "ok" else "sin confirmar"},
+            {"condicion": "Elementos identificados", "estado": "cumplida" if res["elegidos"] else "pendiente",
+             "valor": [i["nombre"] for i in res["elegidos"]]},
+        ]
+        if res["accion"] == "stock":
+            precondiciones.append({"condicion": "Cotización de existencias",
+                                   "estado": "cumplida" if herramientas.get("cotizar_stock") == "ok" else "sin confirmar"})
+        logrado = all(c["estado"] == "cumplida" for c in precondiciones)
+    elif objetivo == "aclarar_catalogo":
+        deseado = "Pedir una distinción antes de elegir un elemento."
+        precondiciones.append({"condicion": "Coincidencia inequívoca", "estado": "pendiente"})
+        logrado = False
     else:
         deseado = "Responder la consulta o solicitar el dato que falte."
         logrado = None

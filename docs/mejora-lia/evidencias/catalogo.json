@@ -1,0 +1,1949 @@
+{
+  "procedimiento": "Catálogo leído de API. Agenda y cotización reproducidas con transporte controlado.",
+  "conteos_catalogo": {
+    "servicios": 54,
+    "productos": 36
+  },
+  "antes_bf3e52f": {
+    "metricas": {
+      "servicios": {
+        "exacto": {
+          "aprobados": 0,
+          "evaluados": 54
+        },
+        "grafia": {
+          "aprobados": 0,
+          "evaluados": 54
+        },
+        "abreviado": {
+          "aprobados": 0,
+          "evaluados": 54
+        },
+        "errata": {
+          "aprobados": 0,
+          "evaluados": 54
+        },
+        "existencia": {
+          "aprobados": 0,
+          "evaluados": 54
+        },
+        "precio": {
+          "aprobados": 54,
+          "evaluados": 54
+        },
+        "comparacion": {
+          "aprobados": 0,
+          "evaluados": 54
+        },
+        "duracion": {
+          "aprobados": 54,
+          "evaluados": 54
+        },
+        "disponibilidad": {
+          "aprobados": 11,
+          "evaluados": 54
+        },
+        "reserva": {
+          "aprobados": 54,
+          "evaluados": 54
+        },
+        "recomendacion": {
+          "aprobados": 53,
+          "evaluados": 54
+        }
+      },
+      "productos": {
+        "exacto": {
+          "aprobados": 28,
+          "evaluados": 36
+        },
+        "grafia": {
+          "aprobados": 28,
+          "evaluados": 36
+        },
+        "abreviado": {
+          "aprobados": 13,
+          "evaluados": 36
+        },
+        "errata": {
+          "aprobados": 0,
+          "evaluados": 36
+        },
+        "existencia": {
+          "aprobados": 28,
+          "evaluados": 36
+        },
+        "precio": {
+          "aprobados": 28,
+          "evaluados": 36
+        },
+        "comparacion": {
+          "aprobados": 0,
+          "evaluados": 36
+        },
+        "stock": {
+          "aprobados": 36,
+          "evaluados": 36
+        },
+        "descripcion": {
+          "aprobados": 0,
+          "evaluados": 36
+        },
+        "recomendacion": {
+          "aprobados": 30,
+          "evaluados": 36
+        },
+        "combinacion": {
+          "aprobados": 28,
+          "evaluados": 36
+        }
+      }
+    },
+    "conversaciones_completas": 18,
+    "conversaciones_evaluadas": 28,
+    "latencia_motor": {
+      "turnos": 1030,
+      "media_ms": 2.33,
+      "mediana_ms": 2.16,
+      "p95_ms": 3.61
+    },
+    "casos_aprobados": 445,
+    "casos_evaluados": 990
+  },
+  "despues": {
+    "metricas": {
+      "servicios": {
+        "exacto": {
+          "aprobados": 54,
+          "evaluados": 54
+        },
+        "grafia": {
+          "aprobados": 54,
+          "evaluados": 54
+        },
+        "abreviado": {
+          "aprobados": 54,
+          "evaluados": 54
+        },
+        "errata": {
+          "aprobados": 54,
+          "evaluados": 54
+        },
+        "existencia": {
+          "aprobados": 54,
+          "evaluados": 54
+        },
+        "precio": {
+          "aprobados": 54,
+          "evaluados": 54
+        },
+        "comparacion": {
+          "aprobados": 54,
+          "evaluados": 54
+        },
+        "duracion": {
+          "aprobados": 54,
+          "evaluados": 54
+        },
+        "disponibilidad": {
+          "aprobados": 54,
+          "evaluados": 54
+        },
+        "reserva": {
+          "aprobados": 54,
+          "evaluados": 54
+        },
+        "recomendacion": {
+          "aprobados": 54,
+          "evaluados": 54
+        }
+      },
+      "productos": {
+        "exacto": {
+          "aprobados": 36,
+          "evaluados": 36
+        },
+        "grafia": {
+          "aprobados": 36,
+          "evaluados": 36
+        },
+        "abreviado": {
+          "aprobados": 36,
+          "evaluados": 36
+        },
+        "errata": {
+          "aprobados": 36,
+          "evaluados": 36
+        },
+        "existencia": {
+          "aprobados": 36,
+          "evaluados": 36
+        },
+        "precio": {
+          "aprobados": 36,
+          "evaluados": 36
+        },
+        "comparacion": {
+          "aprobados": 36,
+          "evaluados": 36
+        },
+        "stock": {
+          "aprobados": 36,
+          "evaluados": 36
+        },
+        "descripcion": {
+          "aprobados": 36,
+          "evaluados": 36
+        },
+        "recomendacion": {
+          "aprobados": 36,
+          "evaluados": 36
+        },
+        "combinacion": {
+          "aprobados": 36,
+          "evaluados": 36
+        }
+      }
+    },
+    "conversaciones_completas": 28,
+    "conversaciones_evaluadas": 28,
+    "latencia_motor": {
+      "turnos": 1030,
+      "media_ms": 2.73,
+      "mediana_ms": 2.64,
+      "p95_ms": 3.45
+    },
+    "casos_aprobados": 990,
+    "casos_evaluados": 990
+  },
+  "decisiones": {
+    "pares_evaluados": {
+      "servicios": 1431,
+      "productos": 630
+    },
+    "rankings_por_categoria": 63,
+    "rutas_factibles_greedy_y_astar": 70
+  },
+  "identificacion_exacta": {
+    "servicios": {
+      "antes": 0,
+      "despues": 54
+    },
+    "productos": {
+      "antes": 28,
+      "despues": 36
+    }
+  },
+  "matriz": [
+    {
+      "dominio": "servicios",
+      "id": 3002,
+      "nombre": "Alisado",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3032,
+      "nombre": "Alisado orgánico",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3035,
+      "nombre": "Babylights",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3010,
+      "nombre": "Balayage",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3031,
+      "nombre": "Botox capilar",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3009,
+      "nombre": "Corte y peinado",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3048,
+      "nombre": "Dermaplaning estético",
+      "categoria": "Tratamientos faciales",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3026,
+      "nombre": "Diagnóstico capilar estético",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3005,
+      "nombre": "Diseño de cejas",
+      "categoria": "Cejas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3014,
+      "nombre": "Diseño de cejas con henna",
+      "categoria": "Cejas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3012,
+      "nombre": "Diseño personalizado de cejas",
+      "categoria": "Cejas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3038,
+      "nombre": "Esmaltado semipermanente",
+      "categoria": "Manicure y uñas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3049,
+      "nombre": "Evaluación estética facial",
+      "categoria": "Tratamientos faciales",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3051,
+      "nombre": "Exfoliación corporal",
+      "categoria": "Bienestar",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3045,
+      "nombre": "Exfoliación e hidratación de pies",
+      "categoria": "Pedicure y cuidado de pies",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3022,
+      "nombre": "Extensiones clásicas de pestañas",
+      "categoria": "Pestañas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3023,
+      "nombre": "Extensiones híbridas de pestañas",
+      "categoria": "Pestañas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3008,
+      "nombre": "Hidratación capilar",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3028,
+      "nombre": "Hidratación capilar profunda",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3047,
+      "nombre": "Hidratación facial",
+      "categoria": "Tratamientos faciales",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3018,
+      "nombre": "Hybrid Brows",
+      "categoria": "Cejas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3006,
+      "nombre": "Laminado de cejas",
+      "categoria": "Cejas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3027,
+      "nombre": "Lavado y brushing",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3020,
+      "nombre": "Lifting de pestañas",
+      "categoria": "Pestañas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3021,
+      "nombre": "Lifting de pestañas con tinte",
+      "categoria": "Pestañas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3046,
+      "nombre": "Limpieza facial profunda",
+      "categoria": "Tratamientos faciales",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3007,
+      "nombre": "Limpieza facial suave",
+      "categoria": "Tratamientos faciales",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3003,
+      "nombre": "Manicure clásica",
+      "categoria": "Manicure y uñas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3037,
+      "nombre": "Manicure spa",
+      "categoria": "Manicure y uñas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3053,
+      "nombre": "Maquillaje para novias",
+      "categoria": "Maquillaje",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3052,
+      "nombre": "Maquillaje social",
+      "categoria": "Maquillaje",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3050,
+      "nombre": "Masaje relajante",
+      "categoria": "Bienestar",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3036,
+      "nombre": "Matización capilar",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3015,
+      "nombre": "Microblading",
+      "categoria": "Cejas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3016,
+      "nombre": "Micropigmentación de cejas",
+      "categoria": "Cejas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 2003,
+      "nombre": "Modelado de cejas",
+      "categoria": "Cejas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3042,
+      "nombre": "Nail Art personalizado",
+      "categoria": "Manicure y uñas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3033,
+      "nombre": "Nanoplastia capilar",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3029,
+      "nombre": "Nutrición capilar",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3043,
+      "nombre": "Pedicure clásica",
+      "categoria": "Pedicure y cuidado de pies",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3044,
+      "nombre": "Pedicure con semipermanente",
+      "categoria": "Pedicure y cuidado de pies",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3004,
+      "nombre": "Pedicure spa",
+      "categoria": "Pedicure y cuidado de pies",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3013,
+      "nombre": "Perfilado de cejas",
+      "categoria": "Cejas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3041,
+      "nombre": "Polygel para uñas",
+      "categoria": "Manicure y uñas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3017,
+      "nombre": "Powder Brows",
+      "categoria": "Cejas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3030,
+      "nombre": "Reconstrucción capilar",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3025,
+      "nombre": "Retiro profesional de extensiones",
+      "categoria": "Pestañas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3019,
+      "nombre": "Retoque de micropigmentación",
+      "categoria": "Cejas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3034,
+      "nombre": "Retoque de raíces",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3040,
+      "nombre": "Soft Gel para uñas",
+      "categoria": "Manicure y uñas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3011,
+      "nombre": "Tinte semipermanente",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 2006,
+      "nombre": "Tratamiento facial personalizado",
+      "categoria": "Tratamientos faciales",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3039,
+      "nombre": "Uñas acrílicas",
+      "categoria": "Manicure y uñas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "servicios",
+      "id": 3024,
+      "nombre": "Volumen ruso de pestañas",
+      "categoria": "Pestañas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "duracion": true,
+        "disponibilidad": true,
+        "reserva": true,
+        "recomendacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 5,
+      "nombre": "Aceite capilar",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 1,
+      "nombre": "Aceite capilar extra",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 15,
+      "nombre": "Aceite para cutículas",
+      "categoria": "Uñas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 10,
+      "nombre": "Acondicionador hidratante",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 16,
+      "nombre": "Base protectora de uñas",
+      "categoria": "Uñas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 23,
+      "nombre": "Cepillo angular para cejas",
+      "categoria": "Cejas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 24,
+      "nombre": "Cepillo reutilizable para pestañas",
+      "categoria": "Pestañas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 20,
+      "nombre": "Crema de peinado ligera",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 14,
+      "nombre": "Crema hidratante facial",
+      "categoria": "Rostro",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 34,
+      "nombre": "Crema nutritiva para pies",
+      "categoria": "Cuidado corporal",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 30,
+      "nombre": "Crema reparadora para manos",
+      "categoria": "Uñas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 2,
+      "nombre": "Esmalte rosado",
+      "categoria": "Uñas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 8,
+      "nombre": "Esmalte verde",
+      "categoria": "Uñas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 25,
+      "nombre": "Espuma de limpieza para pestañas",
+      "categoria": "Pestañas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 27,
+      "nombre": "Espuma limpiadora suave",
+      "categoria": "Rostro",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 33,
+      "nombre": "Exfoliante corporal de grano fino",
+      "categoria": "Cuidado corporal",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 13,
+      "nombre": "Gel limpiador facial",
+      "categoria": "Rostro",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 21,
+      "nombre": "Gel transparente para cejas",
+      "categoria": "Cejas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 38,
+      "nombre": "Kit básico de cejas",
+      "categoria": "Accesorios y kits",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 36,
+      "nombre": "Kit de cuidado capilar en casa",
+      "categoria": "Accesorios y kits",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 37,
+      "nombre": "Kit estético de manos",
+      "categoria": "Accesorios y kits",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 22,
+      "nombre": "Lápiz biselado para cejas",
+      "categoria": "Cejas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 32,
+      "nombre": "Lima de vidrio para uñas",
+      "categoria": "Uñas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 35,
+      "nombre": "Loción corporal ligera",
+      "categoria": "Cuidado corporal",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 12,
+      "nombre": "Mascarilla capilar hidratante",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 4,
+      "nombre": "Mascarilla facial",
+      "categoria": "Rostro",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 28,
+      "nombre": "Mascarilla facial humectante",
+      "categoria": "Rostro",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 18,
+      "nombre": "Mascarilla nutritiva de sellado",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 11,
+      "nombre": "Protector térmico capilar",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 26,
+      "nombre": "Rizador de pestañas",
+      "categoria": "Pestañas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 29,
+      "nombre": "Sérum facial hidratante",
+      "categoria": "Rostro",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 19,
+      "nombre": "Sérum para puntas",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 17,
+      "nombre": "Shampoo hidratante sin sulfatos",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 6,
+      "nombre": "Shampoo para cabello tratado",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 9,
+      "nombre": "Shampoo suave",
+      "categoria": "Cabello",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    },
+    {
+      "dominio": "productos",
+      "id": 31,
+      "nombre": "Top coat de acabado brillante",
+      "categoria": "Uñas",
+      "casos": {
+        "exacto": true,
+        "grafia": true,
+        "abreviado": true,
+        "errata": true,
+        "existencia": true,
+        "precio": true,
+        "comparacion": true,
+        "stock": true,
+        "descripcion": true,
+        "recomendacion": true,
+        "combinacion": true
+      }
+    }
+  ]
+}

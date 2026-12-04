@@ -9,6 +9,8 @@ from herramientas import Negocio
 from laboratorio import describir_objetivo, inspeccionar_modelo
 from nlp import entidades, normalizar, tipos_producto
 from dialogo import ambigua_manos_pies, categoria, categoria_item, presentar
+from catalogo import resolver_menciones
+from orientacion import DETALLE, DURACION, PRECIO, categoria_publicada, orientar
 
 UMBRAL = .20
 SALUDO = re.compile(r"\b(?:hola|holaa+|hey|que tal|buen dia|buenos dias|buenas tardes|buenas noches)\b")
@@ -37,30 +39,6 @@ def saludo_hora(ahora):
     return "Buenas noches"
 
 
-def menciones(texto, catalogo, *, recomendar_categoria=False):
-    singular = re.sub(r"\b(shampoo|mascarilla|acondicionador)s\b", r"\1", texto)
-    singular = re.sub(r"\b(shampoo) suaves\b", r"\1 suave", singular)
-    coincidencias = []
-    for item in catalogo:
-        nombre = re.sub(r"\s+\d{3,}$", "", normalizar(item.nombre))
-        if recomendar_categoria and nombre == "cejas":
-            continue
-        coincidencia = re.search(rf"(?<!\w){re.escape(nombre)}(?!\w)", singular)
-        if coincidencia:
-            coincidencias.append((coincidencia.start(), coincidencia.end(), item))
-    if coincidencias:
-        return [item for inicio, fin, item in sorted(coincidencias, key=lambda c: (c[0], -c[1])) if not any(
-            otro_inicio <= inicio and otro_fin >= fin and (otro_inicio, otro_fin) != (inicio, fin)
-            for otro_inicio, otro_fin, _ in coincidencias)]
-    palabras = set(re.findall(r"\w+", singular))
-    for rubro in ("manicure", "pedicure", "shampoo", "corte", "tinte", "laminado", "alisado", "balayage"):
-        if rubro in palabras:
-            opciones = [item for item in catalogo if re.search(rf"\b{rubro}\b", normalizar(item.nombre))]
-            if len(opciones) == 1:
-                return opciones
-    return []
-
-
 def objetivo_para(prediccion, confianza, texto, datos, estado):
     anterior = estado.get("objetivo")
     if re.search(r"\b(?:olvida todo|reiniciar|nueva conversacion|empezar de nuevo)\b", texto):
@@ -71,7 +49,7 @@ def objetivo_para(prediccion, confianza, texto, datos, estado):
         return "fuera_dominio"
     if re.search(r"\b(?:carrito|(?:mi|la) bolsa|bolsa de compras)\b", texto):
         return "bolsa"
-    if re.search(r"\b(?:mis (?:citas|reservas)|mi (?:cita|reserva)\b.*\b(?:correo|telefono)|client[ae] recurrente|verificar mi (?:correo|telefono|identidad)|(?:consultar|cancelar|reprogramar|cambiar) mi (?:cita|reserva))\b", texto):
+    if re.search(r"\b(?:mis (?:citas|reservas)|mi (?:cita|reserva)\b.*\b(?:correo|telefono)|client[ae] recurrente|verificar mi (?:correo|telefono|identidad)|(?:consulta(?:r)?|cancela(?:r)?|reprograma(?:r)?|cambia(?:r)?|anula(?:r)?) mi (?:cita|reserva))\b", texto):
         return "portal_cliente"
     if TOTAL.search(texto) and not datos.get("tipos_producto") and not categoria(texto):
         return "total"
@@ -289,18 +267,24 @@ async def responder(mensaje, estado, modelo, cliente, ahora=None, *, laboratorio
     anterior = estado.get("objetivo")
     herramientas = []
     negocio = Negocio(cliente, herramientas)
-    catalogo = None
-    if objetivo == "validar_solicitud" or (objetivo == "desconocido" and anterior in AGENDA
-            and estado.get("faltante") == "servicio" and re.search(r"\b[a-z]{4,}\b", texto)):
-        try:
-            catalogo = await negocio.catalogo()
-            hallados = menciones(texto, catalogo)
-            if hallados:
-                objetivo = anterior if anterior in AGENDA else "precio"
-            elif objetivo == "validar_solicitud":
-                objetivo = "fuera_dominio"
-        except RuntimeError:
-            objetivo = "catalogo_no_disponible"
+    objetivo, consulta = await orientar(objetivo, texto, datos, estado, negocio)
+    if consulta.modo == "general":
+        presupuesto_nuevo = estado.get("presupuesto") if not estado.get("dominio") else None
+        estado.clear()
+        if presupuesto_nuevo is not None:
+            estado["presupuesto"] = presupuesto_nuevo
+    if consulta.modo not in {"ambiguedad", None}:
+        estado.pop("_opciones_catalogo", None)
+    if consulta.modo != "ambiguedad" and objetivo not in {"desconocido", "catalogo_no_disponible"}:
+        estado.pop("_oferta_agenda", None)
+    if objetivo in AGENDA:
+        if "fecha" in datos and datos["fecha"] is None:
+            estado.pop("fecha", None)
+            estado["faltante"] = "fecha"
+        if "hora" not in datos and re.search(r"\b(?:\d{1,2}:\d{2}|\d{1,2}\s*(?:am|pm))\b", texto):
+            datos["hora"] = None
+            estado.pop("hora", None)
+            estado["faltante"] = "hora"
     if objetivo in {"reiniciar", "cancelar_objetivo", "gestionar_cita", "fuera_dominio", "despedida"}:
         anterior_respuesta = estado.get("_respuesta")
         estado.clear()
@@ -313,13 +297,14 @@ async def responder(mensaje, estado, modelo, cliente, ahora=None, *, laboratorio
         if objetivo not in AGENDA:
             for campo in ("fecha", "hora", "combinar"):
                 estado.pop(campo, None)
-        if anterior and (activo == "productos") != (anterior == "productos"):
+        dominio_nuevo = consulta.dominio or ("productos" if activo == "productos" else "servicios")
+        if estado.get("dominio") and dominio_nuevo != estado["dominio"]:
             for campo in ("ids", "preferencias", "cantidad", "presupuesto", "minutos", "estado_capilar",
                           "objetivo_estetico", "tipos_producto", "cantidades_producto", "rechazados", "ultima_recomendacion",
-                          "dominio", "mostrados", "categoria", "recomendados", "rapidez", "combinaciones_descartadas", "total", "saldo", "detalle_total", "alternativas_evaluadas"):
+                          "dominio", "mostrados", "categoria", "recomendados", "rapidez", "combinaciones_descartadas", "total", "saldo", "detalle_total", "alternativas_evaluadas", "seleccion_explicita"):
                 estado.pop(campo, None)
-    if datos.get("preferencias") and objetivo in {"recomendar_servicio", "productos"} and datos["preferencias"] != estado.get("preferencias"):
-        for campo in ("ids", "combinar", "estado_capilar", "rechazados"):
+    if datos.get("preferencias") and objetivo in {"recomendar_servicio", "productos"} and datos["preferencias"] != estado.get("preferencias") and consulta.modo != "ficha_contextual":
+        for campo in ("ids", "combinar", "estado_capilar", "rechazados", "seleccion_explicita"):
             estado.pop(campo, None)
     if activo == "productos" and datos.keys() & {"tipos_producto", "preferencias"} and (
             datos.get("tipos_producto", estado.get("tipos_producto")) != estado.get("tipos_producto")
@@ -335,13 +320,14 @@ async def responder(mensaje, estado, modelo, cliente, ahora=None, *, laboratorio
     traza = {"mensaje": mensaje, "normalizado": texto, "intencion": prediccion, "confianza": confianza,
              "objetivo": objetivo, "entidades": dict(datos), "plan": [], "herramientas": herramientas}
     if laboratorio:
+        traza["resolucion_catalogo"] = consulta.traza()
         traza.update(clasificacion=inspeccionar_modelo(modelo, texto, prob, documentos_modelo), estado_inicial=anterior_turno,
                      intencion_final=objetivo)
     try:
         salida = (respuesta("Tu acceso está verificado. En Mis citas puedes consultar y gestionar tus próximas citas." if cliente_verificado else
                             "Para acceder a tus citas, verifica en el portal tu correo o teléfono con el código que te entregue el estudio después de comprobar tu identidad.",
                             {"ruta": "mis-citas.html", "etiqueta": "Abrir Mis citas"})
-                  if objetivo == "portal_cliente" else await resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo))
+                  if objetivo == "portal_cliente" else await resolver(objetivo, texto, estado, negocio, ahora, traza, consulta))
     except RuntimeError:
         salida = respuesta("No pude consultar el sistema del estudio en este momento. Inténtalo de nuevo en unos minutos.")
     if objetivo not in {"reiniciar", "cancelar_objetivo", "gestionar_cita", "fuera_dominio", "despedida"}:
@@ -353,6 +339,9 @@ async def responder(mensaje, estado, modelo, cliente, ahora=None, *, laboratorio
     if objetivo in AGENDA | {"desconocido", "fuera_dominio"} and estado.get("_respuesta") == salida["respuesta"] and not salida.get("enlace"):
         salida = respuesta("Puedes decirme qué tratamiento, producto o dato del estudio buscas. Por ejemplo: «¿Cuánto cuesta el manicure?»")
     estado["_respuesta"] = salida["respuesta"]
+    if laboratorio:
+        traza["accion_final"] = {"tipo": consulta.modo or objetivo, "enlace": salida.get("enlace"),
+                                 "texto": salida["respuesta"]}
     traza["memoria"] = {k: v for k, v in estado.items() if k != "_respuesta"}
     if laboratorio:
         traza["estado_objetivo"] = describir_objetivo(objetivo, traza["memoria"], traza, salida)
@@ -403,7 +392,11 @@ async def resolver_productos(objetivo, texto, estado, negocio, catalogo, hallado
                         else "¿Qué tipo de producto buscas o qué te gustaría cuidar?")
             return respuesta(pregunta + opciones + limite, tienda)
 
-    grupos = [[item for item in pedidos if item in grupo] or grupo for grupo in por_tipo.values()]
+    if len(hallados) > 1:
+        tipos_elegidos = {tipo for item in hallados for tipo in tipos_producto(normalizar(item.nombre))}
+        grupos = [[item] for item in hallados] + [grupo for tipo, grupo in por_tipo.items() if tipo not in tipos_elegidos]
+    else:
+        grupos = [[item for item in pedidos if item in grupo] or grupo for grupo in por_tipo.values()]
     if grupos:
         cubiertos = {item.id for grupo in grupos for item in grupo}
         grupos.extend([item] for item in pedidos if item.id not in cubiertos)
@@ -411,6 +404,13 @@ async def resolver_productos(objetivo, texto, estado, negocio, catalogo, hallado
     candidatos = seleccion_previa or list({item.id: item for grupo in grupos for item in grupo}.values()) or catalogo
     cantidades = {item.id: next((unidades[tipo] for tipo in tipos_producto(normalizar(item.nombre)) if tipo in unidades),
                                cantidad if len(tipos) <= 1 or not unidades else 1) for item in candidatos}
+    if hallados:
+        for item in hallados:
+            nombre = re.escape(normalizar(item.nombre))
+            coincide = re.search(rf"\b(\d{{1,7}}|un[ao]?|dos|tres)\s+(?:unidades? de )?{nombre}\b", texto)
+            if coincide:
+                valor = coincide[1]
+                cantidades[item.id] = int(valor) if valor.isdecimal() else {"dos": 2, "tres": 3}.get(valor, 1)
     if any(not 1 <= n <= 99 for n in cantidades.values()):
         return respuesta("Indica entre 1 y 99 unidades por producto.", tienda)
     traza["plan"].append("Verificar existencias para las cantidades solicitadas")
@@ -423,7 +423,7 @@ async def resolver_productos(objetivo, texto, estado, negocio, catalogo, hallado
 
     por_id = {item.id: item for item in cotizados}
     grupos = [[por_id[item.id] for item in grupo] for grupo in grupos]
-    elegidos = [por_id[item.id] for item in seleccion_previa]
+    elegidos = [por_id[item.id] for item in (seleccion_previa or hallados)]
     traza["plan"].extend(["Aplicar restricciones y reglas", "Maximizar utilidad", "Explicar la selección"])
     seleccion, alternativas, busquedas = recomendar(cotizados, estado, producto=True, elegidos=elegidos, grupos=grupos,
                                                      cantidades=cantidades, detalle="clasificacion" in traza)
@@ -447,7 +447,61 @@ async def resolver_productos(objetivo, texto, estado, negocio, catalogo, hallado
     return respuesta(detalle + "." + razon, tienda)
 
 
-async def resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo=None):
+def fichas_catalogo(items, texto, producto):
+    precio, duracion = PRECIO.search(texto), DURACION.search(texto)
+    lineas = []
+    for item in items:
+        datos = [item.nombre]
+        if not duracion or precio or producto:
+            datos.append(item.precio_visible())
+        if not producto and (not precio or duracion):
+            datos.append(f"{item.minutos} min")
+        linea = " · ".join(datos) + "."
+        if DETALLE.search(texto) and item.descripcion:
+            linea += " " + item.descripcion
+        elif DETALLE.search(texto):
+            linea += " El catálogo todavía no publica una descripción."
+        lineas.append(linea)
+    return "\n".join(lineas)
+
+
+def recordar_catalogo(estado, traza, items, producto):
+    ids = [item.id for item in items]
+    if ids != estado.get("ids"):
+        for campo in ("total", "detalle_total", "saldo", "rechazados", "recomendados", "ultima_recomendacion"):
+            estado.pop(campo, None)
+    estado.update(ids=ids, seleccion_explicita=True, mostrados=ids)
+    traza["entidades"]["productos" if producto else "servicios"] = [item.nombre for item in items]
+    traza["plan"].append("Resolver elementos activos por nombre o aclarar la coincidencia")
+
+
+async def resolver(objetivo, texto, estado, negocio, ahora, traza, consulta):
+    catalogo = consulta.catalogo
+    if objetivo == "aclarar_catalogo":
+        if consulta.conflictos:
+            estado["_opciones_catalogo"] = {
+                dominio: [i["id"] for i in coincidencias["elegidos"] + coincidencias["opciones"]]
+                for dominio, coincidencias in consulta.conflictos.items()
+            }
+            return respuesta("Encontré coincidencias entre tratamientos y productos. ¿A cuál de los dos te refieres?")
+        opciones = consulta.resolucion.opciones
+        estado["_opciones_catalogo"] = {consulta.dominio: [i.id for i in opciones]}
+        nombres = "\n".join(f"• {i.nombre}" for i in opciones[:5])
+        cierre = " Puedes indicar una variante más específica." if len(opciones) > 5 else ""
+        return respuesta("Encontré varias coincidencias. ¿Cuál buscas?\n" + nombres + cierre)
+    if objetivo == "aclarar_referencia":
+        return respuesta("No encontré ese nombre en el catálogo activo. ¿Puedes precisar el tratamiento o producto?")
+    if objetivo == "declinar_agenda":
+        estado.pop("_oferta_agenda", None)
+        return respuesta("De acuerdo. ¿Quieres consultar otro tratamiento o producto?")
+    if objetivo == "descartar_seleccion":
+        excluir = {i.id for i in consulta.resolucion.elegidos}
+        if estado.get("dominio") == consulta.dominio:
+            estado["ids"] = [i for i in estado.get("ids", []) if i not in excluir]
+            for campo in ("recomendados", "ultima_recomendacion", "total", "detalle_total", "saldo"):
+                estado.pop(campo, None)
+        return respuesta("De acuerdo, dejo esa opción fuera. ¿Quieres ver otra alternativa?")
+
     if objetivo == "total":
         total = estado.get("total")
         if total is None:
@@ -470,20 +524,53 @@ async def resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo=None
     if objetivo == "aclarar_presupuesto":
         return respuesta("¿Quieres usar ese presupuesto para productos o para un tratamiento? Cuéntame qué necesitas.")
     if objetivo in RECUPERAR_CATALOGO | {"stock", "comparar"}:
-        producto = objetivo in {"productos", "stock"} or objetivo == "comparar" and (
-            estado.get("dominio") == "productos" or bool(traza["entidades"].get("tipos_producto")))
+        producto = consulta.dominio == "productos" if consulta.dominio else (
+            objetivo in {"productos", "stock"} or objetivo == "comparar" and (
+                estado.get("dominio") == "productos" or bool(traza["entidades"].get("tipos_producto"))))
         traza["plan"].append("Consultar catálogo del negocio")
-        if catalogo is None or producto:
+        if catalogo is None:
             catalogo = await negocio.catalogo(producto)
         estado["dominio"] = "productos" if producto else "servicios"
-        categoria_actual = categoria(texto)
+        hallados = consulta.resolucion.elegidos if consulta.resolucion else []
+        if hallados:
+            recordar_catalogo(estado, traza, hallados, producto)
+            categorias = {i.categoria_catalogo or categoria_item(i) for i in hallados}
+            if len(categorias) == 1:
+                estado["categoria"] = categorias.pop()
+            else:
+                estado.pop("categoria", None)
+        if consulta.modo in {"ficha", "ficha_contextual", "comparar_items"}:
+            items = hallados or [i for i in catalogo if i.id in estado.get("ids", [])]
+            if not items:
+                estado.pop("ids", None)
+                return respuesta("Esa opción ya no figura en el catálogo activo. ¿Quieres consultar otra?")
+            if consulta.modo == "ficha_contextual":
+                traza["entidades"]["productos" if producto else "servicios"] = [item.nombre for item in items]
+                if "resolucion_catalogo" in traza:
+                    traza["resolucion_catalogo"].update(metodos=["memoria_verificada"],
+                        elegidos=[{"id": item.id, "nombre": item.nombre} for item in items])
+            detalle = fichas_catalogo(items, texto, producto)
+            if consulta.modo == "comparar_items":
+                return respuesta("Estas son las diferencias publicadas:\n" + detalle)
+            if not producto and objetivo == "servicios" and all(i.modalidad_precio == "FIJO" for i in items):
+                estado["_oferta_agenda"] = True
+                detalle += " ¿Quieres consultar disponibilidad?"
+            return respuesta(detalle, {"ruta": "tienda.html", "etiqueta": "Abrir la tienda"} if producto else None)
+        if consulta.modo == "general":
+            categorias = list(dict.fromkeys(i.categoria_catalogo or categoria_item(i) for i in catalogo))
+            resumen = ", ".join(categorias)
+            enlace = {"ruta": "tienda.html" if producto else "index.html#servicios", "etiqueta": "Ver catálogo"}
+            limite = f" Tomaré en cuenta tu presupuesto de {importe(estado['presupuesto'])}." if estado.get("presupuesto") is not None else ""
+            return respuesta(f"Puedes explorar {resumen}. ¿Qué categoría te interesa?{limite}", enlace)
+        categoria_actual = categoria_publicada(texto, catalogo) or categoria(texto)
         if objetivo == "comparar":
             alcance = categoria_actual or estado.get("categoria")
             mostrados = set(estado.get("mostrados", []))
             preferencias = estado.get("preferencias", [])
             presupuesto = estado.get("presupuesto")
             criterios = {"caro": "mayor precio fijo", "barato": "menor precio fijo", "rapido": "menor duración"}
-            candidatos = [item for item in catalogo if (categoria_item(item) == alcance if alcance else not mostrados or item.id in mostrados)
+            candidatos = [item for item in catalogo if ((item.categoria_catalogo or categoria_item(item)) == alcance
+                          if alcance else not mostrados or item.id in mostrados)
                           and (alcance or not preferencias or item.categoria in preferencias)
                           and (not estado.get("tipos_producto") or not producto or set(tipos_producto(normalizar(item.nombre))) & set(estado["tipos_producto"]))
                           and (presupuesto is None or item.modalidad_precio == "FIJO" and item.costo <= presupuesto)]
@@ -500,7 +587,11 @@ async def resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo=None
             mejor = sorted(candidatos, key=lambda item: item.minutos if rapido else item.costo, reverse=mayor and not rapido)[0]
             return respuesta(f"Por {criterios[clave]}: {mejor.nombre}. {mejor.precio_visible()}"
                              + (f" · {mejor.minutos} min." if not producto else "."))
-        navegar = objetivo == "servicios" or producto and objetivo != "stock" and not estado.get("tipos_producto") and not ALTERNATIVA.search(texto) and not re.search(r"\b(?:recomienda\w*|sugiere\w*|comprar|cuesta|precio)\b", texto) and not (estado.keys() & {"presupuesto", "cantidad", "estado_capilar"}) and (categoria_actual or "todo" in texto)
+        navegar = not hallados and (consulta.modo == "categoria" or objetivo == "servicios" or producto and objetivo != "stock"
+                    and not estado.get("tipos_producto") and not ALTERNATIVA.search(texto)
+                    and not re.search(r"\b(?:recomienda\w*|sugiere\w*|comprar|cuesta|precio)\b", texto)
+                    and not (estado.keys() & {"presupuesto", "cantidad", "estado_capilar"})
+                    and (categoria_actual or "todo" in texto))
         if navegar:
             if objetivo == "servicios" and ambigua_manos_pies(texto):
                 opciones = [i for i in catalogo if categoria_item(i) in
@@ -522,19 +613,17 @@ async def resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo=None
                 estado.pop("_aclarando", None)
             elif re.search(r"\bservicios\b", texto):
                 estado.pop("categoria", None)
-            candidatos = [i for i in catalogo if not estado.get("categoria") or categoria_item(i) == estado["categoria"]]
+            candidatos = [i for i in catalogo if categoria_actual and
+                          ((i.categoria_catalogo or categoria_item(i)) == categoria_actual or categoria_item(i) == categoria_actual)]
+            if not categoria_actual:
+                categorias = ", ".join(dict.fromkeys(i.categoria_catalogo or categoria_item(i) for i in catalogo))
+                return respuesta(f"¿Qué tratamiento te interesa? El catálogo incluye {categorias}.",
+                                 {"ruta": "index.html#servicios", "etiqueta": "Ver catálogo"})
             estado["mostrados"] = [i.id for i in candidatos]
             return respuesta(presentar(candidatos, producto), {"ruta": "tienda.html" if producto else "index.html#servicios", "etiqueta": "Ver catálogo"})
-        hallados = menciones(texto, catalogo, recomendar_categoria=objetivo == "recomendar_servicio")
         if producto:
             return await resolver_productos(objetivo, texto, estado, negocio, catalogo, hallados, traza)
-        if hallados:
-            if set(estado.get("ids", [])) != {i.id for i in hallados}:
-                estado.pop("total", None)
-                estado.pop("detalle_total", None)
-            estado["ids"] = [i.id for i in hallados]
-            traza["entidades"]["productos" if producto else "servicios"] = [i.nombre for i in hallados]
-        elif ALTERNATIVA.search(texto):
+        if not hallados and ALTERNATIVA.search(texto):
             anteriores = estado.get("ultima_recomendacion")
             if anteriores and re.search(r"\bmas (?:barat[oa]|economic[oa])\b", texto):
                 limite = max(0, anteriores["costo_centimos"] - 1)
@@ -555,14 +644,11 @@ async def resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo=None
                         elegidos = []
                 estado["categoria"] = categoria_actual
             if not elegidos and estado.get("categoria"):
-                opciones = [i for i in catalogo if categoria_item(i) == estado["categoria"]]
-                if len(opciones) == 1:
-                    elegidos = opciones
-                    estado["ids"] = [i.id for i in opciones]
+                opciones = [i for i in catalogo if (i.categoria_catalogo or categoria_item(i)) == estado["categoria"]]
             return await reservar(negocio, estado, elegidos, ahora, traza, opciones)
         if objetivo == "recomendar_servicio":
             traza["plan"].extend(["Aplicar restricciones y reglas", "Maximizar utilidad", "Explicar la selección"])
-            if "presupuesto" in traza["entidades"] and not hallados:
+            if "presupuesto" in traza["entidades"] and not hallados and not estado.get("seleccion_explicita"):
                 elegidos = []
             seleccion, alternativas, busquedas = recomendar(catalogo, estado, elegidos=elegidos, detalle="clasificacion" in traza)
             registrar_seleccion(traza, seleccion, alternativas, busquedas)
@@ -572,15 +658,18 @@ async def resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo=None
             estado["recomendados"] = seleccion["ids"]
             estado["ultima_recomendacion"] = {k: seleccion[k] for k in ("ids", "nombres", "costo_centimos")}
             estado["ids"] = seleccion["ids"]
+            if not hallados:
+                estado.pop("seleccion_explicita", None)
             detalle = f"Te sugiero {', '.join(seleccion['nombres'])} por {importe(seleccion['costo_centimos'])}. Duración estimada: {seleccion['minutos']} min."
             if "R5" in seleccion["reglas"]:
                 detalle += " Priorizo la hidratación por lo que comentas sobre tu cabello."
             if estado.get("presupuesto") is not None:
                 detalle += f" Entra en tu presupuesto de {importe(estado['presupuesto'])}."
             return respuesta(detalle + " Si quieres revisar la agenda, dime la fecha y la hora.")
-        if objetivo == "duracion" and not elegidos:
-            return respuesta("¿De qué servicio quieres saber la duración?")
-        candidatos = (elegidos or catalogo) if objetivo != "servicios" else catalogo
+        if objetivo in {"precio", "duracion"} and not elegidos:
+            atributo = "la duración" if objetivo == "duracion" else "el precio"
+            return respuesta(f"¿De qué tratamiento quieres saber {atributo}?")
+        candidatos = elegidos or catalogo
         return respuesta(formato_catalogo(candidatos) or "Por ahora no hay servicios activos en el catálogo.",
                          {"ruta": "index.html#servicios", "etiqueta": "Ver todos los servicios"})
     if objetivo in {"horarios", "ubicacion", "humano"}:

@@ -37,7 +37,8 @@ def ambigua_manos_pies(texto):
 def presentar(items, producto=False):
     grupos = {}
     for item in items:
-        grupos.setdefault(categoria_item(item), []).append(item)
+        nombre = item.categoria_catalogo if producto and item.categoria_catalogo else categoria_item(item)
+        grupos.setdefault(nombre, []).append(item)
     bloques = []
     for nombre, opciones in grupos.items():
         lineas = [nombre]

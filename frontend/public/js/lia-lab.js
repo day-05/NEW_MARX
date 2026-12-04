@@ -106,6 +106,7 @@
         const pln = etapa("PLN y clasificación");
         const c = t.clasificacion;
         presentar(pln, { Original: t.mensaje, Normalizado: t.normalizado, Tokens: c?.tokens, Entidades: t.entidades,
+            "Resolución del catálogo activo": t.resolucion_catalogo,
             Predicción: t.intencion, "Intención final por contexto": t.intencion_final, Contexto: t.memoria });
         if (c) {
             const principales = c.caracteristicas;
@@ -124,7 +125,8 @@
         }
         const objetivo = etapa("Objetivo y plan");
         const meta = t.estado_objetivo;
-        presentar(objetivo, { Objetivo: t.objetivo, "Estado inicial": t.estado_inicial, "Estado deseado": meta?.deseado,
+        presentar(objetivo, { Objetivo: t.objetivo, "Estado inicial": t.estado_inicial, "Estado actualizado": t.memoria, "Estado deseado": meta?.deseado,
+            "Acción final": t.accion_final,
             "Plan previsto": t.plan, "Herramientas ejecutadas": t.herramientas.map(h => `${h.herramienta} · ${h.estado}`),
             Restricciones: { presupuesto: t.memoria.presupuesto, minutos: t.memoria.minutos }, Faltantes: t.memoria.faltante,
             Resultado: meta?.logrado == null ? salida.textContent : `${meta.logrado ? "Objetivo alcanzado" : "Objetivo pendiente"} · ${salida.textContent}` });

@@ -1,0 +1,13 @@
+{
+  "alcance": "Chrome local y Docker, secuencial. Tiempo desde envío hasta detección del render.",
+  "turnos": 20,
+  "http_200": 20,
+  "por_debajo_de_3_s": 20,
+  "media_ms": 91.31,
+  "mediana_ms": 91.64,
+  "p95_ms": 93.8,
+  "capturas": [
+    "lia-ficha-cambio.png",
+    "lia-laboratorio-resolucion.png"
+  ]
+}

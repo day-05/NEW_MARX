@@ -1,0 +1,70 @@
+{
+  "despedida": [
+    "Listo por mi parte, nos leemos en otra ocasión",
+    "Hasta la próxima, termino la conversación por aquí"
+  ],
+  "disponibilidad": [
+    "Para el jueves a media tarde todavía se puede hacer una consulta de turno",
+    "Habrá un huequito a las cinco el próximo viernes"
+  ],
+  "duracion": [
+    "En cuántos minutos se completa un masaje relajante",
+    "De cuánto rato debo disponer para el brushing"
+  ],
+  "fuera_dominio": [
+    "Es posible reparar aquí una licuadora que ya no prende",
+    "Necesito información para renovar mi brevete de moto"
+  ],
+  "gestionar_cita": [
+    "La cita que ya figura a mi nombre necesito moverla al sábado",
+    "Cómo dejo sin efecto la hora que ya confirmé con ustedes"
+  ],
+  "horarios": [
+    "Hasta qué hora mantienen abierto el estudio los feriados",
+    "Atienden de corrido o hay un receso al mediodía"
+  ],
+  "humano": [
+    "Prefiero explicarle mi caso a alguien del equipo de atención",
+    "Me facilitan un medio para conversar con la encargada"
+  ],
+  "pagos": [
+    "Se valida el adelanto al instante o lo revisan después",
+    "Qué archivo debo adjuntar para acreditar el abono"
+  ],
+  "pedido": [
+    "Dónde reviso si mi compra en la tienda quedó lista para el recojo",
+    "La bolsa que compré ayer tiene un código para rastrear la entrega"
+  ],
+  "precio": [
+    "A cómo sale el diseño de cejas con henna por separado",
+    "El precio publicado del alisado ya es definitivo o se calcula al evaluar"
+  ],
+  "productos": [
+    "En la tienda me interesa un protector térmico para llevar",
+    "Busco algo en frasco para cuidar las puntas en casa"
+  ],
+  "promociones": [
+    "Para una primera visita están dando alguna oferta especial",
+    "Hay algún beneficio por venir en grupo esta semana"
+  ],
+  "recomendar_servicio": [
+    "Tengo ochenta soles y quiero salir con las manos arregladas en menos de una hora",
+    "Mi cabello está reseco y me gustaría algo suave, qué tratamiento conviene"
+  ],
+  "reserva": [
+    "Sepárame el corte y peinado para el martes por favor",
+    "Quiero dejar solicitada una cita de maquillaje para mi evento"
+  ],
+  "saludo": [
+    "Qué tal LÍA, muy buenas tardes por allá",
+    "Buenas, recién estoy entrando al sitio"
+  ],
+  "servicios": [
+    "Qué tipos de lifting realizan en el estudio",
+    "Me pueden contar qué tratamientos de pies ofrecen"
+  ],
+  "ubicacion": [
+    "Me indican en qué parte de Huánuco queda el local",
+    "Cuál es una referencia para llegar al estudio desde la plaza"
+  ]
+}

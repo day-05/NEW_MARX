@@ -344,3 +344,10 @@ Los modelos, datasets y algoritmos se conservaron. Las mediciones previas se cit
 - `tests/e2e/demo-offline.cjs` abre `index.html` con Chrome sobre `file://` y verifica portada con servicios e imágenes, respuesta de LÍA, tienda con producto agregado, reserva con servicio real y panel de administración tras iniciar sesión. Resultado: aprobado, sin excepciones JS ni recursos locales con error.
 - `YulisaSpa-Demo-CD.zip` (7 MB) se genera localmente; la carpeta y el zip quedaron en `.gitignore`. `compose.zip` sigue sin rastrear y no se publicó. No se modificaron la base de datos ni los contenedores.
 - Límites: los datos están congelados; las acciones son simuladas y no persisten. Las claves publicadas son solo para la demo local. No se probó en un equipo sin Chrome/Edge ni desde una unidad óptica real.
+
+## Mejora de resolución dinámica y diálogo de LÍA
+
+- Rama independiente desde bf3e52f. V3, corpus y métricas históricas conservados. La nueva evaluación de frases sintéticas dio 30 de 34 aciertos y F1 macro de 0,8588.
+- Resolución de fichas, variantes, comparaciones y seguimiento por contexto usando el catálogo activo. Disponibilidad y comercio conservan los contratos reales y la gestión de citas sigue en el portal autorizado.
+- Verificados los 54 servicios y 36 productos en 990 comprobaciones y 28 diálogos. La evaluación de utilidad recorrió 2061 pares y 63 rankings de categorías. Se comprobó el laboratorio en Chrome y la respuesta de 20 turnos de la demo en menos de tres segundos.
+- Metodología, archivos, límites, capturas y reproducción en [docs/mejora-lia/README.md](docs/mejora-lia/README.md).
