@@ -16,6 +16,7 @@ RECUPERAR_CATALOGO = {"servicios", "precio", "duracion", "recomendar_servicio", 
 ALTERNATIVA = re.compile(r"\b(?:alternativas?|otr[ao]s? (?:opcion(?:es)?|cosas?|productos?|tratamientos?)|algo (?:mejor|distinto|diferente)|no quiero es[ea]|mas barat[oa]|mas economic[oa])\b")
 COMPARACION = re.compile(r"\b(?:mas (car[oa]|barat[oa]|rapid[oa]|exclusiv[oa])|de (mayor|menor) precio|premium|exclusiv[oa]s?)\b")
 STOCK = re.compile(r"\b(?:stock|existencias?|agotad[oa]s?|quedan unidades|hay unidades)\b")
+TOTAL = re.compile(r"\b(?:en total|cuanto (?:gastaria|pagaria|me queda)|(?:cual es|dime|calcula) (?:el|mi) (?:total|saldo)|suma de (?:ambos|todos))\b|^\W*(?:el )?(?:total|saldo|subtotal)\W*$")
 PEDIDO_ABIERTO = re.compile(r"\b(?:quiero|quisiera|necesito|busco|dame|vendeme)\s+(?:(?:un[ao]?s?|el|la|los|las)\s+)?[a-z]{3,}\b")
 REFERENCIA_NEGOCIO = re.compile(r"\b(?:tratamientos?|servicios?|productos?|estudio|citas?|turnos?|reserv\w+|agenda\w*|horarios?|cupos?|pedidos?|pagos?|precios?|contacto|direccion|promociones?)\b")
 CANCELAR_OBJETIVO = re.compile(r"^(?:mejor\s+)?(?:cancela(?:lo|la|r)?|olvidalo|dejalo|ya no quiero|ya no deseo|no sigamos|no quiero continuar)(?:\s+(?:esto|eso|lo anterior|(?:agendar|reservar)(?: (?:una|la) cita)?))?(?:\s+por favor)?$")
@@ -69,6 +70,8 @@ def objetivo_para(prediccion, confianza, texto, datos, estado):
         return "fuera_dominio"
     if re.search(r"\b(?:carrito|(?:mi|la) bolsa|bolsa de compras)\b", texto):
         return "bolsa"
+    if TOTAL.search(texto) and not datos.get("tipos_producto") and not categoria(texto):
+        return "total"
     if re.search(r"\b(?:recuerdas|que me recomendaste|que me sugeriste)\b", texto):
         return "recordar"
     if re.search(r"\btrabajadoras?\b", texto) and re.search(r"\b(?:disponible|disponibilidad|atiende)n?s?\b", texto):
@@ -84,6 +87,8 @@ def objetivo_para(prediccion, confianza, texto, datos, estado):
     if re.search(r"\b(?:productos?|cosmeticos?)\b", texto) or datos.get("tipos_producto"):
         return "productos"
     if re.search(r"\b(?:reservar|agendar|agenda|agendame|aparta|separa)\b", texto):
+        return "reserva"
+    if categoria(texto) and re.search(r"\b(?:hacerme|realizarme|atenderme)\b", texto):
         return "reserva"
     if re.search(r"\b(?:separo|separar|sacar)\b.*\bcita\b", texto):
         return "reserva"
@@ -113,7 +118,7 @@ def objetivo_para(prediccion, confianza, texto, datos, estado):
         return "productos" if estado.get("dominio") == "productos" else "servicios"
     if re.search(r"\b(?:cupo|disponibilidad|ocupad[oa]|turno libre)\b", texto):
         return "disponibilidad"
-    if anterior == "productos" and "cantidad" in datos:
+    if datos.keys() & {"presupuesto", "cantidad"} and estado.get("dominio") == "productos":
         return "productos"
     if prediccion == "fuera_dominio" and confianza >= UMBRAL and not datos.get("preferencias"):
         return "fuera_dominio"
@@ -143,11 +148,24 @@ def objetivo_para(prediccion, confianza, texto, datos, estado):
         return "disponibilidad" if {"fecha", "hora"} & datos.keys() else "desconocido"
     if not datos and not REFERENCIA_NEGOCIO.search(texto) and re.fullmatch(r"\W*\w{1,3}\W*", texto) and not SALUDO.search(texto):
         return "desconocido"
-    return prediccion if confianza >= UMBRAL else "desconocido"
+    return prediccion if confianza >= UMBRAL and prediccion not in {"gestionar_cita", "estado_cita"} else "desconocido"
 
 
 def registrar_seleccion(traza, seleccion, alternativas, busquedas=()):
     traza.update(pesos=PESOS, alternativas=alternativas, seleccion=seleccion, busquedas=busquedas)
+
+
+def actualizar_importes(estado, traza):
+    if "alternativas" in traza:
+        estado["alternativas_evaluadas"] = len(traza["alternativas"])
+    seleccion = traza.get("seleccion")
+    if seleccion:
+        estado["total"] = seleccion["costo_centimos"]
+        estado["detalle_total"] = dict(zip(seleccion["nombres"], seleccion["unidades"]))
+    if estado.get("presupuesto") is not None and estado.get("total") is not None:
+        estado["saldo"] = estado["presupuesto"] - estado["total"]
+    else:
+        estado.pop("saldo", None)
 
 
 def formato_catalogo(items):
@@ -294,7 +312,7 @@ async def responder(mensaje, estado, modelo, cliente, ahora=None):
         if anterior and (activo == "productos") != (anterior == "productos"):
             for campo in ("ids", "preferencias", "cantidad", "presupuesto", "minutos", "estado_capilar",
                           "objetivo_estetico", "tipos_producto", "cantidades_producto", "rechazados", "ultima_recomendacion",
-                          "dominio", "mostrados", "categoria", "recomendados", "rapidez", "combinaciones_descartadas"):
+                          "dominio", "mostrados", "categoria", "recomendados", "rapidez", "combinaciones_descartadas", "total", "saldo", "detalle_total", "alternativas_evaluadas"):
                 estado.pop(campo, None)
     if datos.get("preferencias") and objetivo in {"recomendar_servicio", "productos"} and datos["preferencias"] != estado.get("preferencias"):
         for campo in ("ids", "combinar", "estado_capilar", "rechazados"):
@@ -302,7 +320,7 @@ async def responder(mensaje, estado, modelo, cliente, ahora=None):
     if activo == "productos" and datos.keys() & {"tipos_producto", "preferencias"} and (
             datos.get("tipos_producto", estado.get("tipos_producto")) != estado.get("tipos_producto")
             or datos.get("preferencias", estado.get("preferencias")) != estado.get("preferencias")):
-        for campo in ("ids", "tipos_producto", "cantidades_producto", "cantidad", "combinaciones_descartadas", "ultima_recomendacion", "recomendados", "categoria", "mostrados", "combinar"):
+        for campo in ("ids", "tipos_producto", "cantidades_producto", "cantidad", "combinaciones_descartadas", "ultima_recomendacion", "recomendados", "categoria", "mostrados", "combinar", "total", "saldo", "detalle_total"):
             estado.pop(campo, None)
     elif activo == "productos" and "cantidad" in datos and "cantidades_producto" not in datos:
         estado.pop("cantidades_producto", None)
@@ -316,6 +334,9 @@ async def responder(mensaje, estado, modelo, cliente, ahora=None):
         salida = await resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo)
     except RuntimeError:
         salida = respuesta("No pude consultar el sistema del estudio en este momento. Inténtalo de nuevo en unos minutos.")
+    if objetivo not in {"reiniciar", "cancelar_objetivo", "gestionar_cita", "fuera_dominio", "despedida"}:
+        estado["intencion"] = prediccion
+    actualizar_importes(estado, traza)
     if (primer_turno and objetivo not in {"saludo", "reiniciar", "despedida"}
             and SALUDO.search(texto) and not SALUDO.search(salida["respuesta"])):
         salida["respuesta"] = f"¡{saludo_hora(ahora)}! " + salida["respuesta"]
@@ -344,6 +365,9 @@ async def resolver_productos(objetivo, texto, estado, negocio, catalogo, hallado
     pedidos = hallados or recordados
     if hallados:
         traza["entidades"]["productos"] = [item.nombre for item in hallados]
+        if not ids.issuperset(item.id for item in hallados):
+            estado.pop("total", None)
+            estado.pop("detalle_total", None)
         estado["ids"] = [item.id for item in hallados]
     if len(tipos) > 4:
         return respuesta("Para comparar opciones, indica hasta cuatro tipos de productos a la vez.", tienda)
@@ -411,6 +435,14 @@ async def resolver_productos(objetivo, texto, estado, negocio, catalogo, hallado
 
 
 async def resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo=None):
+    if objetivo == "total":
+        total = estado.get("total")
+        if total is None:
+            return respuesta("Aún necesito una selección con precio definido para calcular el total. ¿Qué deseas incluir?")
+        items = ", ".join(f"{n} × {nombre}" for nombre, n in estado["detalle_total"].items())
+        saldo = estado.get("saldo")
+        detalle = "" if saldo is None else (f" Te quedarían {importe(saldo)}." if saldo >= 0 else f" Supera tu presupuesto en {importe(-saldo)}.")
+        return respuesta(f"El último cálculo para {items} fue {importe(total)}.{detalle}")
     if objetivo == "bolsa":
         return respuesta("Puedes ver tu carrito en Mi bolsa.", {"ruta": "tienda.html?bolsa=1", "etiqueta": "Abrir mi bolsa"})
     if objetivo == "equipo":
@@ -484,6 +516,9 @@ async def resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo=None
         if producto:
             return await resolver_productos(objetivo, texto, estado, negocio, catalogo, hallados, traza)
         if hallados:
+            if set(estado.get("ids", [])) != {i.id for i in hallados}:
+                estado.pop("total", None)
+                estado.pop("detalle_total", None)
             estado["ids"] = [i.id for i in hallados]
             traza["entidades"]["productos" if producto else "servicios"] = [i.nombre for i in hallados]
         elif ALTERNATIVA.search(texto):
@@ -499,6 +534,12 @@ async def resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo=None
         if objetivo in AGENDA:
             opciones = []
             if categoria_actual:
+                if categoria_actual != estado.get("categoria"):
+                    estado.pop("total", None)
+                    estado.pop("detalle_total", None)
+                    if not hallados:
+                        estado.pop("ids", None)
+                        elegidos = []
                 estado["categoria"] = categoria_actual
             if not elegidos and estado.get("categoria"):
                 opciones = [i for i in catalogo if categoria_item(i) == estado["categoria"]]

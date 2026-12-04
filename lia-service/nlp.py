@@ -24,7 +24,7 @@ def entidades(texto, hoy):
     datos = {}
     monto = r"(\d{1,7}(?:[.,]\d{1,2})?)(?!\d|[.,:]\d)"
     presupuesto = re.search(
-        rf"(?:s/\.?|presupuesto(?: (?:de|es|ahora))?|hasta|maximo(?: de)?)\s*{monto}|{monto}\s*soles?\b",
+        rf"(?:s/\.?|presupuesto(?: (?:de|es|ahora))?|hasta|maximo(?: de)?)\s*{monto}|{monto}\s*(?:soles?|so)\b",
         texto,
     )
     if presupuesto:

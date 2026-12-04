@@ -59,6 +59,14 @@ async function main() {
     assert(Math.abs(seleccion.utilidad - Object.entries(pesos).reduce((u, [k, p]) => u + p * seleccion.criterios[k], 0)) < 1e-10);
     assert(alternativas.some(a => a.reglas.includes("R2")));
 
+    const ajustado = await comprar("Tengo 155 so", "productos");
+    assert.equal(ajustado.traza.memoria.presupuesto, 15500);
+    assert.deepEqual(ajustado.traza.seleccion.ids, seleccion.ids);
+    const total = await comprar("¿Cuánto gastaría en total?", "total");
+    assert.equal(total.traza.memoria.total, seleccion.costo_centimos);
+    assert.equal(total.traza.memoria.saldo, 15500 - seleccion.costo_centimos);
+    assert.match(total.respuesta, new RegExp((seleccion.costo_centimos / 100).toFixed(2)));
+
     const stock = await comprar("¿Quedan unidades?", "stock");
     assert(stock.traza.herramientas.some(h => h.herramienta === "cotizar_stock" && h.http === 200));
     assert(seleccion.nombres.every(nombre => stock.respuesta.includes(nombre)));
@@ -66,7 +74,13 @@ async function main() {
     const otra = await comprar("¿Me sugieres algo diferente?", "productos");
     assert.notDeepEqual(otra.traza.seleccion.ids, seleccion.ids);
     assert.match(otra.traza.seleccion.nombres.join(" "), /shampoo.*mascarilla/i);
-    assert(otra.traza.seleccion.costo_centimos <= 18000);
+    assert(otra.traza.seleccion.costo_centimos <= 15500);
+    const cambio = await comprar("Quiero hacerme las cejas", "reserva");
+    assert.equal(cambio.traza.memoria.dominio, "servicios");
+    assert.equal(cambio.traza.memoria.total, undefined);
+    const fecha = await comprar("Mañana a las tres de la tarde", "reserva");
+    assert.equal(fecha.traza.memoria.hora, "15:00");
+    assert.match(fecha.traza.memoria.fecha, /^\d{4}-\d\d-\d\d$/);
     const agotado = await conversacion()("¿Hay existencias de la mascarilla capilar hidratante?", "stock");
     assert.match(agotado.respuesta, /Mascarilla capilar hidratante: sin existencias suficientes/i);
 

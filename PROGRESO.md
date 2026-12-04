@@ -239,3 +239,8 @@ Se reiniciaron Express y FastAPI. Se compiló el código Python de LÍA con comp
 - Desde `93899f8` se reprodujeron recomendaciones sin preferencias, alternativas que cambiaban de dominio, pérdida del segundo producto y consultas de stock que respondían con promociones. LÍA aclara el objetivo antes de recomendar, conserva el presupuesto y los tipos solicitados, y compara dentro de la categoría consultada.
 - El motor extrae varios tipos y sus cantidades, cotiza existencias en la API de tienda y evalúa el costo acumulado y la utilidad de cada combinación. Las alternativas excluyen la combinación descartada y pueden conservar un componente válido. La exclusividad queda sin clasificación hasta que el catálogo disponga de ese atributo.
 - Pasaron 20 pruebas Python y 13 turnos focalizados con la base demo. Se reprodujeron las frases reportadas en el chat público. Chrome confirmó clasificación, objetivo, reglas, utilidad, Greedy, A*, Mamdani y Sugeno en el laboratorio. [Alcance de las técnicas y reproducción](docs/evidencias-ia/validacion-recepcion.md)
+
+## Encargo prioritario · 4 de diciembre de 2026
+
+- Se sincronizó la rama desde `1197ee2`. En la sección 3 se corrigieron los montos coloquiales, los cambios explícitos de objetivo a tratamiento y la recuperación de total y saldo por sesión. La derivación de citas requiere una referencia explícita.
+- Pasaron 20 pruebas del motor y 17 turnos focalizados, con presupuesto abreviado, total, saldo, combinación y fecha/hora coloquiales. Chrome verificó la traza. [Estado del encargo](docs/ESTADO_EJECUCION_PROMPT.md)
