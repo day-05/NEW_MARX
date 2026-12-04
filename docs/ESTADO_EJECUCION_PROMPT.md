@@ -24,3 +24,11 @@ Numeración de [PROMPT_PRIORITARIO_FINALIZACION.md](PROMPT_PRIORITARIO_FINALIZAC
 | 7–9 | Verificadas | Cálculos TF-IDF y softmax, métricas por clase y sustitución difusa. Pasaron 19 turnos, portal y auditoría con JWT, y 20 mediciones del widget. Los hashes de las imágenes ejecutadas coincidieron. |
 | 10–11 | Verificadas con alcance | Matriz de 18 requisitos e informe técnico final. 14 cumplidos, 3 parciales y 1 no evaluado. |
 | 12–14 | Preparadas para relevo | Seguridad publicada en `7d76388`. El bloque inmediato se identifica como `docs: cerrar trazabilidad y verificar cálculos de LÍA`. Consultar `git log -1` y el hash remoto. |
+
+## Seguimiento académico
+
+| Sección | Estado | Verificación y siguiente acción |
+| --- | --- | --- |
+| 1 | Verificada | Base remota `736b5f1`. `laboratorio.py`, `decision.py` y `lia-lab.*` completan IDF, objetivos, normalización, selección de nodos y etapas de Mamdani. Seis pruebas del motor, Chrome a 1280/390 y cotejo de archivos ejecutados. |
+| 2–3 | Verificadas con alcance | Se conservaron RF-08, RF-09, RNF-06 y sus pruebas anteriores. Se revisaron acceso sin sesión y permisos SQL sin repetir las suites de agenda y latencia. |
+| 4–5 | Documentadas | Informe, matriz y evidencia reproducible. El último bloque se identifica con `git log -1` y se coteja en GitHub. Los próximos pasos de producción están en el prompt de continuación. |

@@ -6,7 +6,7 @@ Alcance de verificación al 4 de diciembre de 2026. Las pruebas utilizan Docker 
 | --- | --- | --- | --- | --- |
 | MS-RF-01 | Catálogo completo de servicios | `catalog-service`, `GET /api/servicios`, 54 tratamientos demo y tres modalidades | [Chrome y datos](qa/recepcion.md) | Cumplido en demo. Catálogo comercial sujeto a aprobación del estudio. |
 | MS-RF-02 | Filtro por categoría y precio | `app.js`, categorías y máximo de precio fijo en `/index.html` | [Prueba en Chrome](../tests/e2e/precios.cjs) | Cumplido. Rangos y cotizaciones se muestran al retirar el filtro fijo. |
-| MS-RF-03 | Combinaciones dentro del presupuesto | `decision.py`, R1 y utilidad, `POST /api/lia/chat` | [Traza operativa](evidencias-ia/traza-laboratorio-local.json) | Cumplido. |
+| MS-RF-03 | Combinaciones dentro del presupuesto | `decision.py`, R1 y utilidad, `POST /api/lia/chat` | [Cálculos verificados en Chrome](evidencias-ia/laboratorio-calculos.json) · [Traza operativa](evidencias-ia/traza-laboratorio-local.json) | Cumplido. |
 | MS-RF-04 | Disponibilidad por colaborador y servicio | `/api/citas/verificar-reserva` calcula duración real y admite trabajadora activa | [Prueba en SQL](../backend/tests/reservas.integracion.cjs) | Parcial. La consulta filtra cruces por trabajadora. El registro revalida la agenda global y falta el vínculo de especialidad por servicio. |
 | MS-RF-05 | Registro sin colisiones | `crearCita` consulta bajo bloqueo de fecha, `POST /api/citas` | [Dos solicitudes concurrentes](../backend/tests/reservas.integracion.cjs) | Cumplido. |
 | MS-RF-06 | Reprogramación con revalidación | `modificarAgenda`, `PATCH /api/citas/:id/agenda` y `PATCH /api/portal-cliente/citas/:id`. Conserva duración y pagos | [Portal](../tests/integration/portal-cliente.cjs) · [Agenda](../tests/e2e/reserva-browser.cjs) | Cumplido para administración y citas futuras de la titular. |
@@ -24,5 +24,7 @@ Alcance de verificación al 4 de diciembre de 2026. Las pruebas utilizan Docker 
 | MS-RNF-07 | Disponibilidad del 99 % en atención | Compose tiene healthchecks y reinicio `unless-stopped` | [Tiempos de recuperación](evidencias-ia/recuperacion-cierre.json) | No evaluado para el objetivo del 99 %. Se comprobó recuperación sin pérdida de datos. |
 
 **Totales** · 14 cumplidos en el alcance documentado, 3 parciales, 0 no cumplidos y 1 no evaluado para su objetivo final.
+
+El seguimiento conservó los resultados de 17 turnos, 24 controles de agenda y la muestra de 20 de 20 consultas con p95 de 172 ms. La demostración conserva RF-08, RF-09 y RNF-06 desde los bloques de titularidad y auditoría publicados después de `84feb67`. La regresión fue focalizada en los cálculos y los controles de acceso. [Muestra histórica de latencia](evidencias-ia/latencia-widget-local.json) · [Estado de ejecución](ESTADO_EJECUCION_PROMPT.md)
 
 Auth y Catalog son servicios separados. Agenda/Citas y Clientes siguen en Express y comparten SQL con los dominios transaccionales. La extracción de consultas de disponibilidad es el primer corte previsto. [Responsabilidades y dependencias](arquitectura/README.md)

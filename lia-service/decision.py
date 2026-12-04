@@ -79,7 +79,7 @@ def incompatible(items):
         termino in n for n in nombres for termino in ("tinte", "balayage", "coloracion"))
 
 
-def evaluar(items, estado, cantidad=1, disponible=None, cantidades=None):
+def evaluar(items, estado, cantidad=1, disponible=None, cantidades=None, *, detalle=False):
     referencias = [item.referencia for item in items]
     unidades = [cantidades.get(item.id, cantidad) if cantidades else cantidad for item in items]
     costo_minimo = sum(valor * n for valor, n in zip(referencias, unidades) if valor is not None)
@@ -101,7 +101,8 @@ def evaluar(items, estado, cantidad=1, disponible=None, cantidades=None):
     if costo is None or any(item.modalidad_precio != "FIJO" for item in items):
         reglas.append("R7")
     preferidas = set(estado.get("preferencias", []))
-    cobertura = len(preferidas.intersection(item.categoria for item in items)) / len(preferidas) if preferidas else 1
+    coincidencias = len(preferidas.intersection(item.categoria for item in items))
+    cobertura = coincidencias / len(preferidas) if preferidas else 1
     hidratacion = estado.get("estado_capilar") == "seco" and any(
         "hidrat" in normalizar(item.nombre + " " + item.descripcion) for item in items)
     alisar = estado.get("objetivo_estetico") == "alisar"
@@ -123,11 +124,21 @@ def evaluar(items, estado, cantidad=1, disponible=None, cantidades=None):
     }
     factible = not any(r != "R5" for r in reglas)
     estado_precio = ("requiere_cotizacion" if costo is None else "estimada") if "R7" in reglas else "fijo"
-    return {"ids": [item.id for item in items], "nombres": [item.nombre for item in items], "unidades": unidades, "costo_centimos": costo,
+    resultado = {"ids": [item.id for item in items], "nombres": [item.nombre for item in items], "unidades": unidades, "costo_centimos": costo,
             "minutos": minutos, "criterios": criterios, "reglas": reglas, "factible": factible,
             "estado_precio": estado_precio, "precios": [item.precio_visible() for item in items],
             "difusa": {"presupuesto": difusa_presupuesto, "tiempo": difusa_tiempo},
             "utilidad": sum(PESOS[c] * v for c, v in criterios.items()) if factible else None}
+    if detalle:
+        resultado["entradas_criterios"] = {
+            "compatibilidad": {"cabello": estado.get("estado_capilar"), "objetivo_estetico": estado.get("objetivo_estetico"),
+                                "coincide_hidratacion": hidratacion},
+            "presupuesto": {"costo_centimos": costo, "limite_centimos": presupuesto, "holgura": holgura_presupuesto},
+            "preferencias": {"coincidencias": coincidencias, "solicitadas": len(preferidas)},
+            "disponibilidad": {"verificada": disponible, "stock_por_item": [item.stock for item in items]},
+            "duracion": {"minutos": minutos, "limite": limite, "holgura": holgura_tiempo, "rapidez": bool(estado.get("rapidez"))},
+        }
+    return resultado
 
 
 def buscar(items, objetivos, estado, algoritmo, detalle=False):
@@ -196,7 +207,7 @@ def recomendar(items, estado, *, producto=False, elegidos=(), grupos=(), cantida
     else:
         candidatos = ((i,) for i in items)
     descartadas = {tuple(ids) for ids in estado.get("combinaciones_descartadas", [])} if producto else set()
-    alternativas = [evaluar(grupo, estado, cantidad, True if producto and all(i.stock for i in grupo) else None, cantidades)
+    alternativas = [evaluar(grupo, estado, cantidad, True if producto and all(i.stock for i in grupo) else None, cantidades, detalle=detalle)
                     for grupo in candidatos if len({i.id for i in grupo}) == len(grupo)
                     and tuple(sorted(i.id for i in grupo)) not in descartadas
                     and (elegidos or not preferencias or all(i.categoria in preferencias for i in grupo))]

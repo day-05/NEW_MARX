@@ -53,6 +53,7 @@ class Diagnostico(Salida):
 @asynccontextmanager
 async def ciclo(app):
     app.state.modelo = joblib.load(MODELO)
+    app.state.documentos_modelo = json.loads(EVIDENCIA.read_text(encoding="utf-8")).get("entrenamiento") if EVIDENCIA.is_file() else None
     app.state.sesiones = OrderedDict()
     app.state.token = os.environ.get("LIA_INTERNAL_TOKEN", "")
     async with httpx.AsyncClient(base_url=os.environ.get("NEGOCIO_URL", "http://127.0.0.1:3000"),
@@ -88,7 +89,8 @@ async def turno(entrada, laboratorio=False):
         sesiones[clave] = (monotonic(), estado, bloqueo)
         sesiones.move_to_end(clave)
         return await responder(entrada.mensaje, estado, app.state.modelo, app.state.cliente,
-                               laboratorio=laboratorio, cliente_verificado=entrada.cliente_verificado and not laboratorio)
+                               laboratorio=laboratorio, cliente_verificado=entrada.cliente_verificado and not laboratorio,
+                               documentos_modelo=app.state.documentos_modelo if laboratorio else None)
 
 
 @app.get("/health")

@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 from decision import PESOS, evaluar, recomendar
 from herramientas import Negocio
-from laboratorio import inspeccionar_modelo
+from laboratorio import describir_objetivo, inspeccionar_modelo
 from nlp import entidades, normalizar, tipos_producto
 from dialogo import ambigua_manos_pies, categoria, categoria_item, presentar
 
@@ -200,7 +200,7 @@ async def reservar(negocio, estado, elegidos, ahora, traza, opciones=()):
                          + detalle + " ¿Qué tratamiento quieres consultar?")
     if len(elegidos) > 4:
         return respuesta("Puedo consultar hasta cuatro tratamientos a la vez. Indica cuáles prefieres.")
-    seleccion = evaluar(elegidos, estado)
+    seleccion = evaluar(elegidos, estado, detalle="clasificacion" in traza)
     if not seleccion["factible"]:
         registrar_seleccion(traza, None, [seleccion])
         return respuesta(motivos_sin_opcion([seleccion]))
@@ -240,7 +240,7 @@ async def reservar(negocio, estado, elegidos, ahora, traza, opciones=()):
         estado.pop("hora")
         return respuesta("El tratamiento terminaría al día siguiente. ¿Puedes indicar una hora más temprana?")
     disponible = await negocio.disponibilidad(elegidos, fecha, hora)
-    evaluada = evaluar(elegidos, estado, disponible=disponible)
+    evaluada = evaluar(elegidos, estado, disponible=disponible, detalle="clasificacion" in traza)
     registrar_seleccion(traza, evaluada if disponible else None, [evaluada])
     if not disponible:
         estado["faltante"] = "hora"
@@ -273,7 +273,7 @@ def motivos_sin_opcion(alternativas):
         "No encontré una opción en el catálogo para esa selección. Puedes probar otra categoría o tratamiento.")
 
 
-async def responder(mensaje, estado, modelo, cliente, ahora=None, *, laboratorio=False, cliente_verificado=False):
+async def responder(mensaje, estado, modelo, cliente, ahora=None, *, laboratorio=False, cliente_verificado=False, documentos_modelo=None):
     inicio = perf_counter()
     anterior_turno = {k: v for k, v in estado.items() if not k.startswith("_")} if laboratorio else None
     ahora = ahora or datetime.now(ZoneInfo("America/Lima"))
@@ -335,7 +335,7 @@ async def responder(mensaje, estado, modelo, cliente, ahora=None, *, laboratorio
     traza = {"mensaje": mensaje, "normalizado": texto, "intencion": prediccion, "confianza": confianza,
              "objetivo": objetivo, "entidades": dict(datos), "plan": [], "herramientas": herramientas}
     if laboratorio:
-        traza.update(clasificacion=inspeccionar_modelo(modelo, texto, prob), estado_inicial=anterior_turno,
+        traza.update(clasificacion=inspeccionar_modelo(modelo, texto, prob, documentos_modelo), estado_inicial=anterior_turno,
                      intencion_final=objetivo)
     try:
         salida = (respuesta("Tu acceso está verificado. En Mis citas puedes consultar y gestionar tus próximas citas." if cliente_verificado else
@@ -354,6 +354,8 @@ async def responder(mensaje, estado, modelo, cliente, ahora=None, *, laboratorio
         salida = respuesta("Puedes decirme qué tratamiento, producto o dato del estudio buscas. Por ejemplo: «¿Cuánto cuesta el manicure?»")
     estado["_respuesta"] = salida["respuesta"]
     traza["memoria"] = {k: v for k, v in estado.items() if k != "_respuesta"}
+    if laboratorio:
+        traza["estado_objetivo"] = describir_objetivo(objetivo, traza["memoria"], traza, salida)
     traza["tiempo_ms"] = round((perf_counter() - inicio) * 1000, 2)
     return salida, traza
 
@@ -423,7 +425,8 @@ async def resolver_productos(objetivo, texto, estado, negocio, catalogo, hallado
     grupos = [[por_id[item.id] for item in grupo] for grupo in grupos]
     elegidos = [por_id[item.id] for item in seleccion_previa]
     traza["plan"].extend(["Aplicar restricciones y reglas", "Maximizar utilidad", "Explicar la selección"])
-    seleccion, alternativas, busquedas = recomendar(cotizados, estado, producto=True, elegidos=elegidos, grupos=grupos, cantidades=cantidades)
+    seleccion, alternativas, busquedas = recomendar(cotizados, estado, producto=True, elegidos=elegidos, grupos=grupos,
+                                                     cantidades=cantidades, detalle="clasificacion" in traza)
     registrar_seleccion(traza, seleccion, alternativas, busquedas)
     if not seleccion:
         if alternativa and previa and not alternativas:

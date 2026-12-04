@@ -44,10 +44,35 @@ const LabMatematica = (() => {
         return chart;
     }
 
+    function intersecciones(series, pertenencia) {
+        const cruces = [];
+        for (let a = 0; a < series.length; a++) {
+            for (let b = a + 1; b < series.length; b++) {
+                for (let i = 0; i < universo.length; i++) {
+                    const diferencia = series[a][i] - series[b][i];
+                    const anterior = i ? series[a][i - 1] - series[b][i - 1] : 0;
+                    const x = Math.abs(diferencia) < 1e-10 ? universo[i] : anterior * diferencia < 0 ?
+                        universo[i - 1] + .01 * anterior / (anterior - diferencia) : null;
+                    if (x === null || pertenencia(x, centros[a]) < 1e-8) continue;
+                    cruces.push(`${etiquetas[a]} / ${etiquetas[b]} en x=${f(x)}, μ≈${f(pertenencia(x, centros[a]))}`);
+                }
+            }
+        }
+        return cruces;
+    }
+
+    function etapaDifusa(titulo, series, marca) {
+        const figura = dom("figure");
+        figura.append(dom("figcaption", titulo), curvas(series, titulo, marca));
+        return figura;
+    }
+
     function inferencia(entrada, familia, destino, tabla, operativo = null) {
         const pertenencia = familias[familia];
+        const entradas = centros.map(c => universo.map(x => pertenencia(x, c)));
         const fuerzas = centros.map(c => pertenencia(entrada, c));
-        const recortes = consecuentes.map((c, i) => universo.map(x => Math.min(fuerzas[i], tri(x, c, .2))));
+        const salidas = consecuentes.map(c => universo.map(x => tri(x, c, .2)));
+        const recortes = salidas.map((serie, i) => serie.map(y => Math.min(fuerzas[i], y)));
         const agregado = universo.map((_, i) => Math.max(...recortes.map(s => s[i])));
         const numM = agregado.reduce((s, y, i) => s + y * universo[i], 0);
         const denM = agregado.reduce((s, y) => s + y, 0);
@@ -58,15 +83,31 @@ const LabMatematica = (() => {
         tabla(cuadro, ["Regla", "Sustitución numérica", "μ(x) y fuerza", "Consecuente z", "μ × z"], centros.map((c, i) =>
             [etiquetas[i], sustituir[familia](entrada, c), f(fuerzas[i]), f(consecuentes[i]), f(fuerzas[i] * consecuentes[i])]), "Fuzzificación y activación");
         cuadro.dataset.valoresDifusos = JSON.stringify({ mamdani: numM / denM, sugeno: numS / denS });
+        const fases = dom("div");
+        fases.className = "lab-fases-difusas";
+        fases.append(etapaDifusa("1. Fuzzificación en la entrada x", entradas, entrada),
+            etapaDifusa("2. Salidas triangulares antes del recorte", salidas),
+            etapaDifusa("3. Implicación por mínimo", recortes),
+            etapaDifusa("4. Máximo agregado y centroide", [agregado], numM / denM));
+        const selector = dom("input");
+        Object.assign(selector, { type: "range", min: "0", max: "1", step: ".01", value: ".50" });
+        selector.setAttribute("aria-label", "Punto de salida Mamdani");
+        const punto = dom("output");
+        const mostrarPunto = () => {
+            const i = Math.round(Number(selector.value) * 100);
+            punto.textContent = `y=${f(universo[i])} · máx(${recortes.map(s => f(s[i])).join(", ")})=${f(agregado[i])} · y×μ=${f(universo[i] * agregado[i])}`;
+        };
+        selector.addEventListener("input", mostrarPunto);
+        mostrarPunto();
         destino.replaceChildren(dom("p", `Universo [0, 1]. μ(x) = ${formulas[familia]}. Centros 0, 0,5 y 1.`),
-            curvas(centros.map(c => universo.map(x => pertenencia(x, c))), "Funciones de entrada. Marrón justa, verde moderada, morado amplia.", entrada), cuadro,
+            cuadro, fases,
             dom("p", "Mamdani recorta cada salida triangular con min(μ, salida) y agrega por máximo. Las salidas tienen centros 0,2, 0,5 y 0,8 y semiancho 0,2."),
-            curvas([...recortes, agregado], "Recortes por regla y máximo agregado en negro.", numM / denM),
+            dom("p", "Inspecciona un sumando del centroide"), selector, punto,
             dom("p", `Centroide con 101 puntos. Σ y·μ(y) / Σ μ(y) = ${f(numM)} / ${f(denM)} = ${f(numM / denM)}.`),
             dom("p", `Sugeno de orden cero. Σ fuerza·z / Σ fuerza = ${f(numS)} / ${f(denS)} = ${f(numS / denS)}.`),
             dom("p", "Un resultado mayor representa más holgura. El presupuesto y el tiempo aún se aplican como límites obligatorios."));
         if (operativo) destino.append(dom("p", `Valores devueltos por el motor. Mamdani ${f(operativo.mamdani)} · Sugeno ${f(operativo.sugeno)}.`));
-        else destino.append(dom("p", "Intersecciones relevantes en x≈0,25 y x≈0,75. Las curvas contiguas se igualan en esos puntos."));
+        else destino.append(dom("p", `Cruces positivos en los puntos muestreados · ${intersecciones(entradas, pertenencia).join("; ")}.`));
     }
 
     function simulador(destino, tabla) {

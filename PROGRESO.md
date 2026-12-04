@@ -272,3 +272,9 @@ Se reiniciaron Express y FastAPI. Se compiló el código Python de LÍA con comp
 - El laboratorio completa la sustitución de frecuencia, IDF, norma L2 y softmax. Incluye métricas por clase y sustituciones numéricas según la familia de pertenencia. Chrome y la API verificaron 19 turnos focalizados. Ningún mensaje coincide textualmente con los 384 ejemplos de entrenamiento tras la normalización textual utilizada en la comparación.
 - Se comprobaron los hashes de Nginx, Express y LÍA dentro de los contenedores. Los siete quedaron saludables. La última medición del widget obtuvo 20/20 en ≤3 s, mediana de 69,5 ms y p95 de 120 ms en loopback sin carga. El portal y su auditoría pasaron la regresión con el nuevo JWT.
 - La matriz queda en 14 cumplidos dentro del alcance demostrado, 3 parciales, 0 no cumplidos y 1 no evaluado para el objetivo de 99 %. [Matriz](docs/MATRIZ_TRAZABILIDAD_REQUERIMIENTOS.md) · [Informe técnico](docs/INFORMACION_FINAL_INFORME.md)
+
+## Seguimiento académico del laboratorio · secciones 1–5
+
+- GitHub y la copia local coincidían en `736b5f1`. Se conservaron los bloques de titularidad, alta de clientes, auditoría y seguridad publicados después de `84feb67`.
+- Las visualizaciones incorporan el IDF suavizado, precondiciones observadas, entradas de normalización de utilidad y selección del nodo expandido. Mamdani ahora separa las cuatro etapas gráficas y permite inspeccionar un sumando del centroide. La simulación calcula cruces positivos de cada familia.
+- Se verificaron seis pruebas del motor y el laboratorio en Chrome a 1280 y 390 píxeles. Se cotejaron 16 características de TF-IDF, el cálculo de utilidad, el nodo y las listas de A*, y Mamdani/Sugeno contra el motor. Docker sirvió los archivos de la revisión. [Evidencia](docs/evidencias-ia/laboratorio-calculos.json)

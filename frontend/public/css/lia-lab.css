@@ -15,9 +15,13 @@ main:has(#lab-formulario) pre { max-height: 23rem; overflow: auto; white-space: 
 .lab-etapa > h3 { margin: 0 0 .6rem; }
 .lab-etapa dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .3rem .7rem; }
 .lab-etapa dd { margin: 0; overflow-wrap: anywhere; }
-.lab-etapa input[type="range"], #lab-simulador input[type="range"] { display: block; width: min(24rem, 100%); }
+.lab-etapa input[type="range"], #lab-simulador input[type="range"] { display: block; width: min(24rem, 100%); accent-color: #8b5a35; }
 .lab-etapa svg, #lab-simulador svg { display: block; width: 100%; max-width: 45rem; color: #684327; }
 .lab-barra { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(4rem, 2fr) auto; align-items: center; gap: .4rem; font-size: .8rem; }
 .lab-barra progress { width: 100%; accent-color: #8b5a35; }
 .lab-controles { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-block: .5rem; }
 .lab-etapa p, #lab-simulador p { margin-block: .55rem; }
+.lab-fases-difusas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.lab-fases-difusas figure { margin: 0; border: 1px solid var(--eq-borde); padding: .5rem; }
+.lab-fases-difusas figcaption { font-size: .85rem; font-weight: 600; }
+@media (max-width: 660px) { .lab-fases-difusas { grid-template-columns: minmax(0, 1fr); } }

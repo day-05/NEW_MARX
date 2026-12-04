@@ -110,8 +110,10 @@
         if (c) {
             const principales = c.caracteristicas;
             pln.append(dom("p", "TF-IDF = frecuencia del término × IDF aprendido / norma L2. Cada rama de palabras o caracteres tiene su propia norma."));
-            grilla(pln, ["Característica", "TF × IDF / L2", "TF-IDF", "Coeficiente", "Aporte"], principales.map(a =>
-                [a.termino, `${a.tf} × ${f(a.idf)} / ${f(a.norma)}`, f(a.tfidf), f(a.coeficiente), f(a.aporte)]),
+            if (c.documentos_idf) pln.append(dom("p", `IDF suavizado = ln((1+N)/(1+DF)) + 1. N=${c.documentos_idf}. DF se obtiene del IDF persistido.`));
+            grilla(pln, ["Característica", "IDF suavizado", "TF × IDF / L2", "TF-IDF", "Coeficiente", "Aporte"], principales.map(a =>
+                [a.termino, a.df == null ? f(a.idf) : `ln(${1 + c.documentos_idf}/${1 + a.df}) + 1 = ${f(a.idf)}`,
+                    `${a.tf} × ${f(a.idf)} / ${f(a.norma)}`, f(a.tfidf), f(a.coeficiente), f(a.aporte)]),
                 `Mayores aportes de ${c.activas} características activas`);
             pln.append(dom("p", `Puntuación de la clase predicha = intercepto + Σ TF-IDF·coeficiente = ${f(c.intercepto)} + ${f(c.suma_aportes)} = ${f(c.intercepto + c.suma_aportes)}.`));
             const mayor = Math.max(...c.clases.map(a => a.puntuacion));
@@ -121,16 +123,19 @@
             grilla(pln, ["Intención", "Puntuación", "Probabilidad"], c.clases.map(a => [a.intencion, f(a.puntuacion), f(a.probabilidad)]), "Salida del clasificador operativo");
         }
         const objetivo = etapa("Objetivo y plan");
-        presentar(objetivo, { Objetivo: t.objetivo, "Estado inicial": t.estado_inicial, "Estado deseado": t.plan.at(-1) || "Responder la consulta",
-            Precondiciones: t.plan.slice(0, -1), Acciones: t.herramientas.map(h => `${h.herramienta} · ${h.estado}`),
-            Restricciones: { presupuesto: t.memoria.presupuesto, minutos: t.memoria.minutos },
-            Faltantes: t.memoria.faltante, Resultado: salida.textContent });
+        const meta = t.estado_objetivo;
+        presentar(objetivo, { Objetivo: t.objetivo, "Estado inicial": t.estado_inicial, "Estado deseado": meta?.deseado,
+            "Plan previsto": t.plan, "Herramientas ejecutadas": t.herramientas.map(h => `${h.herramienta} · ${h.estado}`),
+            Restricciones: { presupuesto: t.memoria.presupuesto, minutos: t.memoria.minutos }, Faltantes: t.memoria.faltante,
+            Resultado: meta?.logrado == null ? salida.textContent : `${meta.logrado ? "Objetivo alcanzado" : "Objetivo pendiente"} · ${salida.textContent}` });
+        if (meta?.precondiciones.length) grilla(objetivo, ["Precondición", "Estado observado", "Valor"],
+            meta.precondiciones.map(c => [c.condicion, c.estado, c.valor == null ? "—" : JSON.stringify(c.valor)]), "Precondiciones del objetivo");
         if (t.alternativas?.length) {
             const panel = etapa("Sistema experto y utilidad");
             const orden = [...t.alternativas].sort((a, b) => (b.utilidad ?? -1) - (a.utilidad ?? -1) || (a.costo_centimos ?? Infinity) - (b.costo_centimos ?? Infinity));
             const lista = dom("select");
             lista.setAttribute("aria-label", "Alternativa para inspeccionar");
-            orden.forEach((a, i) => lista.add(new Option(`${i + 1}. ${a.nombres.join(" + ")} · ${a.factible ? f(a.utilidad) : "Descartada"}`, i)));
+            orden.forEach((a, i) => lista.add(new Option(`${a.factible ? `${i + 1}.` : "Descartada ·"} ${a.nombres.join(" + ")} ${a.factible ? `· ${f(a.utilidad)}` : ""}`, i)));
             panel.append(dom("p", `Ganadora · ${t.seleccion?.nombres.join(" + ") || "Ninguna alternativa factible"}`), lista);
             const detalle = dom("div");
             panel.append(detalle);
@@ -138,13 +143,25 @@
                 const a = orden[Number(lista.value)];
                 detalle.replaceChildren();
                 presentar(detalle, { Hechos: { importe_en_centimos: a.costo_centimos, minutos: a.minutos, unidades: a.unidades,
-                    disponibilidad: a.criterios.disponibilidad === .5 ? "No consultada" : Boolean(a.criterios.disponibilidad), preferencias: t.memoria.preferencias },
+                    stock_por_item: a.entradas_criterios?.disponibilidad.stock_por_item, preferencias: t.memoria.preferencias },
                     "Reglas activas": a.reglas.map(k => `${k} · ${reglasVigentes[k]?.condicion || ""} → ${reglasVigentes[k]?.consecuencia || ""}`),
                     "Reglas sin activación": Object.keys(reglasVigentes).filter(k => !a.reglas.includes(k)),
                     Acción: a.factible ? "Ordenar por utilidad" : "Excluir del ranking" });
-                const filas = Object.entries(t.pesos).map(([nombre, peso]) => [nombre, f(a.criterios[nombre]), f(peso), f(a.criterios[nombre] * peso)]);
-                grilla(detalle, ["Criterio", "Normalizado [0,1]", "Peso", "Producto"], filas, "Suma ponderada de los criterios");
-                if (a.factible) detalle.append(dom("p", `${filas.map(r => r[3]).join(" + ")} ≈ ${f(a.utilidad)}`));
+                const e = a.entradas_criterios;
+                const normalizar = e ? {
+                    compatibilidad: `Ajuste por necesidad · ${e.compatibilidad.objetivo_estetico || e.compatibilidad.cabello || "Sin necesidad específica"}. R5 ${e.compatibilidad.coincide_hidratacion ? "activa" : "inactiva"}.`,
+                    presupuesto: e.presupuesto.holgura == null ? "0,5 por falta de presupuesto o importe" : `Mamdani con holgura máx(0, 1 − costo/límite) = ${f(e.presupuesto.holgura)}. Costo ${e.presupuesto.costo_centimos}, límite ${e.presupuesto.limite_centimos} en céntimos.`,
+                    preferencias: e.preferencias.solicitadas ? `${e.preferencias.coincidencias} coincidencias / ${e.preferencias.solicitadas} solicitadas` : "1 sin preferencias explícitas",
+                    disponibilidad: e.disponibilidad.verificada == null ? "0,5 sin señal binaria en este criterio. R2 evalúa el stock de cada artículo." : `Resultado observado · ${e.disponibilidad.verificada ? "verdadero → 1" : "falso → 0"}`,
+                    duracion: e.duracion.holgura != null ? `Sugeno con holgura máx(0, 1 − ${e.duracion.minutos}/${e.duracion.limite}) = ${f(e.duracion.holgura)}` :
+                        e.duracion.rapidez ? `1 / (1 + ${e.duracion.minutos}/60)` : "0,5 sin límite de tiempo ni preferencia de rapidez",
+                } : {};
+                if (e?.presupuesto.limite_centimos === 0 && e.presupuesto.holgura !== null) normalizar.presupuesto = "Mamdani con holgura 0 para límite cero.";
+                if (e?.duracion.limite === 0) normalizar.duracion = "Sugeno con holgura 0 para límite cero.";
+                const filas = Object.entries(t.pesos).map(([nombre, peso]) => [nombre, normalizar[nombre] || "—",
+                    f(a.criterios[nombre]), f(peso), f(a.criterios[nombre] * peso)]);
+                grilla(detalle, ["Criterio", "Entrada y normalización", "Normalizado [0,1]", "Peso", "Producto"], filas, "Suma ponderada de los criterios");
+                if (a.factible) detalle.append(dom("p", `${filas.map(r => r.at(-1)).join(" + ")} ≈ ${f(a.utilidad)}`));
             };
             lista.addEventListener("change", pintar);
             pintar();
@@ -157,13 +174,17 @@
             const pasos = dom("input");
             Object.assign(pasos, { type: "range", min: "1", step: "1", value: "1" });
             pasos.setAttribute("aria-label", "Iteración de búsqueda");
+            const nodo = dom("select");
+            nodo.setAttribute("aria-label", "Nodo expandido para inspeccionar");
             const detalle = dom("div");
-            panel.append(algoritmo, pasos, detalle);
+            panel.append(algoritmo, nodo, pasos, detalle);
             const pintar = () => {
                 const b = t.busquedas[Number(algoritmo.value)];
                 pasos.max = String(b.pasos?.length || 1);
+                nodo.value = pasos.value;
                 detalle.replaceChildren();
                 presentar(detalle, { Categorías: b.objetivos, "Heurística h(n)": "Suma de mínimos por categoría pendiente.", Mínimos: b.minimos,
+                    "Regla de selección": b.algoritmo === "A*" ? "Menor f(n) = g(n) + h(n)." : "Menor h(n).",
                     Resultado: b.solucion, Explorados: b.explorados, "Tiempo (ms)": f(b.ms) });
                 const p = b.pasos?.[Number(pasos.value) - 1];
                 if (!p) return;
@@ -173,9 +194,16 @@
                     grilla(detalle, ["Camino", "g", "h", "f", "Prioridad"], nodos.map(n => [n.ids.join(" → ") || "Inicio", n.g, n.h, n.f, n.prioridad]), titulo);
                 }
             };
-            algoritmo.addEventListener("change", () => { pasos.value = "1"; pintar(); });
+            const seleccionar = () => {
+                const b = t.busquedas[Number(algoritmo.value)];
+                nodo.replaceChildren(...(b.pasos || []).map((p, i) => new Option(`${i + 1}. ${p.nodo.ids.join(" → ") || "Inicio"}`, i + 1)));
+                pasos.value = "1";
+                pintar();
+            };
+            algoritmo.addEventListener("change", seleccionar);
+            nodo.addEventListener("change", () => { pasos.value = nodo.value; pintar(); });
             pasos.addEventListener("input", pintar);
-            pintar();
+            seleccionar();
         }
         for (const [criterio, dato] of Object.entries(t.seleccion?.difusa || {})) {
             if (!dato) continue;
