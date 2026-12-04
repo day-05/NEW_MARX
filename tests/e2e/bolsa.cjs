@@ -26,7 +26,9 @@ conChrome(async ({ ancho, ir, hasta, click, llenar, js, captura, red, excepcione
         assert.ok(enlace, "La portada perdió el acceso a Mi bolsa al navegar desde la tienda.");
         return;
     }
+    await hasta("document.querySelector('[data-enlace-bolsa]')?.getAttribute('aria-label') === 'Mi bolsa, 1 unidad'");
     await click("[data-enlace-bolsa]");
+    await hasta("location.pathname === '/tienda.html' && new URLSearchParams(location.search).has('bolsa')");
     await hasta("document.querySelector('#dialogo-bolsa')?.open && document.querySelector('#lineas-bolsa').textContent.includes('Shampoo suave')");
     await click("#dialogo-bolsa [data-cerrar]");
     await click("#abrir-bolsa");
