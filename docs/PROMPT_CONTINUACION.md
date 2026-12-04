@@ -4,4 +4,4 @@ Usa `feature/finalizacion-yulisaspa` en `.integracion`. Sincroniza con avance r�
 
 Usa exclusivamente el Compose aislado de demostración. Respeta las rutas y los datos originales. Actualiza el estado, PROGRESO y RELEVO después de cada bloque, prueba el cambio de forma focalizada y verifica en GitHub el commit de la rama de trabajo.
 
-El encargo anterior terminó en `84feb67`. El cierre definitivo verificó identificación presencial, auditoría persistente y recuperación local. La sección 2 quedó publicada en `6ea41df`. El siguiente bloque es la sección 4. Verifica JWT donde corresponde, HTTPS local y cifrado en reposo. Conserva las evidencias y la [matriz](MATRIZ_TRAZABILIDAD_REQUERIMIENTOS.md).
+El encargo anterior terminó en `84feb67`. El cierre verificó identificación (`6ea41df`), auditoría y recuperación (`5d17f9f`) y seguridad local. El bloque siguiente son las secciones 6–11. Comprueba el detalle académico del laboratorio, documenta las fronteras de Agenda y Clientes y actualiza la matriz y las evidencias.

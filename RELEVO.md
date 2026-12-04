@@ -31,6 +31,8 @@ El acceso a `/mis-citas.html` usa correo o teléfono y un código de un solo uso
 
 La auditoría se abre en el detalle de una cita en Agenda. Las transacciones nuevas registran tipo de actor, operación, fecha, estado y resultado en SQL. Aplica primero `004_auditoria_citas_demo.sql` mediante el script del README. La recuperación medida queda en [evidencias](docs/evidencias-ia/recuperacion-cierre.json).
 
+El HTTPS de demostración está en el puerto 3443. `scripts/tls-demo.ps1` genera certificados locales y se verifica con `tests/integration/seguridad-cierre.cjs`. Si expira una sesión de equipo después de 30 minutos, inicia sesión de nuevo. [Alcance de seguridad](docs/SEGURIDAD_CIERRE_LOCAL.md)
+
 El [encargo prioritario](docs/PROMPT_PRIORITARIO_FINALIZACION.md) verificó contexto, laboratorio y los controles nuevos de agenda. La memoria conserva el total y el saldo de la selección. La prueba focalizada verificó 17 turnos. [Continuación](docs/PROMPT_CONTINUACION.md)
 
 Para mostrar el recorrido del laboratorio, consulta «Junta tratamientos de cabello y uñas con S/ 85 y 90 minutos». Permite inspeccionar los valores operativos de las cuatro técnicas numéricas. Las funciones trapezoidal y gaussiana están en la simulación didáctica independiente.

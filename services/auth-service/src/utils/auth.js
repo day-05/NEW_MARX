@@ -37,7 +37,7 @@ function crearToken(usuario) {
         },
         JWT_SECRET,
         {
-            expiresIn: "8h"
+            expiresIn: "30m", algorithm: "HS256"
         }
     );
 }
@@ -49,7 +49,7 @@ function crearToken(usuario) {
 
 function verificarToken(token) {
 
-    return jwt.verify(token, JWT_SECRET);
+    return jwt.verify(token, JWT_SECRET, { algorithms: ["HS256"], maxAge: "30m" });
 }
 
 

@@ -3,17 +3,18 @@ import json
 import os
 from collections import OrderedDict
 from contextlib import asynccontextmanager
-from secrets import compare_digest
+import re
 from time import monotonic
 from uuid import UUID
 
 import httpx
 import joblib
 from fastapi import FastAPI, Header, HTTPException
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import BaseModel, ConfigDict, StringConstraints, field_validator
 from typing import Annotated
 
 from agente import responder
+from auth_interna import autorizado
 from decision import REGLAS, membresias
 from entrenar import EVIDENCIA, MODELO
 
@@ -26,6 +27,13 @@ class Entrada(BaseModel):
     mensaje: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=400)]
     sesion: UUID
     cliente_verificado: bool = False
+
+    @field_validator("mensaje")
+    @classmethod
+    def validar_mensaje(cls, mensaje):
+        if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", mensaje):
+            raise ValueError("El mensaje contiene un carácter de control.")
+        return mensaje
 
 
 class Enlace(BaseModel):
@@ -56,9 +64,8 @@ async def ciclo(app):
 app = FastAPI(title="LÍA · Motor inteligente", lifespan=ciclo)
 
 
-def comprobar_token(token):
-    esperado = app.state.token
-    if not esperado or not token or not compare_digest(token.encode(), esperado.encode()):
+def comprobar_token(token, scope):
+    if not autorizado(token, app.state.token, scope):
         raise HTTPException(403, "Acceso interno requerido")
 
 
@@ -90,20 +97,21 @@ async def health():
 
 
 @app.post("/chat", response_model=Salida)
-async def chat(entrada: Entrada):
+async def chat(entrada: Entrada, authorization: Annotated[str | None, Header()] = None):
+    comprobar_token(authorization, "POST:/chat")
     salida, _ = await turno(entrada)
     return salida
 
 
 @app.post("/lab/chat", response_model=Diagnostico)
-async def lab_chat(entrada: Entrada, x_lia_token: Annotated[str | None, Header()] = None):
-    comprobar_token(x_lia_token)
+async def lab_chat(entrada: Entrada, authorization: Annotated[str | None, Header()] = None):
+    comprobar_token(authorization, "POST:/lab/chat")
     salida, traza = await turno(entrada, laboratorio=True)
     return {**salida, "traza": traza}
 
 
 @app.get("/lab/evaluacion")
-async def lab_evaluacion(x_lia_token: Annotated[str | None, Header()] = None):
-    comprobar_token(x_lia_token)
+async def lab_evaluacion(authorization: Annotated[str | None, Header()] = None):
+    comprobar_token(authorization, "GET:/lab/evaluacion")
     return {"evaluacion": json.loads(EVIDENCIA.read_text(encoding="utf-8")), "reglas": REGLAS,
             "membresias": [{"x": i / 20, "grados": membresias(i / 20)} for i in range(21)]}

@@ -1,0 +1,8 @@
+services:
+  frontend:
+    ports:
+      - "127.0.0.1:3443:443"
+    volumes:
+      - ./frontend/nginx-tls-local.conf:/etc/nginx/yulisa-tls/local.conf:ro
+      - ./.qa-local/tls/server.pem:/etc/nginx/yulisa-certs/server.pem:ro
+      - ./.qa-local/tls/server.key:/etc/nginx/yulisa-certs/server.key:ro

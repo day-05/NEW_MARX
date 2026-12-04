@@ -260,3 +260,8 @@ Se reiniciaron Express y FastAPI. Se compiló el código Python de LÍA con comp
 - La sección 2 quedó publicada en `6ea41df`. La migración `004` creó una bitácora SQL con permisos de inserción y lectura para Express y denegación de edición y borrado. El respaldo de la base demo pasó `RESTORE VERIFYONLY` antes de aplicar el cambio. Las mutaciones de cita y el registro se guardan en la misma transacción. LÍA registra solo la autorización de acceso, con identificador de actor y origen.
 - Actores de administración consultan la bitácora desde Agenda. Chrome verificó el historial de reprogramación y adelanto. La prueba comprobó acceso denegado a trabajadoras, estados anterior y posterior, y los eventos de origen LÍA y portal.
 - Se comprobó persistencia tras reiniciar SQL y Express. Con LÍA detenida, su salud devolvió 503 y Catalog conservó 200. Se midió recuperación de LÍA en 2,27 s, SQL hasta catálogo en 20,10 s y Express hasta API en 4,36 s. La bitácora y 54 servicios conservaron sus datos. [Evidencia](docs/evidencias-ia/recuperacion-cierre.json)
+
+## Seguridad · cierre sección 4
+
+- Auditoría y recuperación se publicaron en `5d17f9f`. Los JWT de equipo vencen en 30 minutos y los JWT Express → LÍA en 30 segundos. Las pruebas verificaron expiración, firma, audiencia y alcance, rechazo de texto de control y aislamiento de sesiones.
+- HTTPS local negoció TLS 1.3 para el portal y la API con verificación de CA explícita. SQL reportó TDE desactivado y no se pudo verificar el cifrado del volumen. La comunicación interna y la recuperación de claves de datos siguen pendientes para otro entorno. [Seguridad](docs/SEGURIDAD_CIERRE_LOCAL.md)

@@ -19,4 +19,5 @@ Numeración de [PROMPT_PRIORITARIO_FINALIZACION.md](PROMPT_PRIORITARIO_FINALIZAC
 | 2 | Verificada en demo | Migración `003`, `portal-cliente.routes.js`, `mis-citas.html`, puente de LÍA. Respaldo comprobado y `tests/integration/portal-cliente.cjs` aprobado. |
 | 3 | Verificada | Migración `004`, repositorio y visualización en Agenda. `portal-cliente.cjs --auditoria`, `reserva-browser.cjs --auditoria` y recuperación validan permisos, cambios y persistencia. |
 | 5 | Verificada para recuperación | LÍA devolvió 503 en la parada y Catalog mantuvo 200. Reinicios medidos de LÍA, SQL y Express. La ventana de observación no certifica 99 %. |
-| 4 | Siguiente | Validar JWT de vida corta entre Express y LÍA, rechazo antes de NLU, TLS local y estado del cifrado en reposo. |
+| 4 | Verificada con alcance | JWT, entrada NLU y TLS 1.3 comprobados por `seguridad-cierre.cjs` y las pruebas unitarias. TDE figura en `0`; protección del volumen sin verificar. Auditoría publicada en `5d17f9f`. |
+| 6–11 | Siguientes | Completar la revisión puntual del laboratorio, actualizar arquitectura y matriz y generar evidencias finales. |

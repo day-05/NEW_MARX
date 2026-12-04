@@ -1,4 +1,5 @@
 const express = require("express");
+const jwt = require("jsonwebtoken");
 const { verificarAutenticacion, verificarRol } = require("../middlewares/auth.middleware");
 const { clienteDePortal } = require("../utils/auth");
 const auditoria = require("../repositories/auditoria-citas.repository");
@@ -12,7 +13,9 @@ const puente = (ruta, laboratorio = false) => async (req, res) => {
     const payload = req.method === "POST" ? req.body : null;
     if (req.method === "POST" && (
         typeof payload?.mensaje !== "string" || !payload.mensaje.trim() || payload.mensaje.length > 400 ||
-        typeof payload.sesion !== "string" || !sesionValida.test(payload.sesion)
+        /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(payload.mensaje) ||
+        typeof payload.sesion !== "string" || !sesionValida.test(payload.sesion) ||
+        Object.keys(payload).some(campo => !["mensaje", "sesion"].includes(campo))
     )) {
         return res.status(400).json({ ok: false, mensaje: "Envía un mensaje de 1 a 400 caracteres y una sesión válida." });
     }
@@ -20,7 +23,12 @@ const puente = (ruta, laboratorio = false) => async (req, res) => {
         const servicio = process.env.LIA_URL || "http://127.0.0.1:8001";
         const cliente = !laboratorio && payload ? clienteDePortal(req) : null;
         const headers = { "Content-Type": "application/json" };
-        if (laboratorio) headers["X-Lia-Token"] = process.env.LIA_INTERNAL_TOKEN || "";
+        if (ruta !== "/health") {
+            const token = jwt.sign({ scope: `${req.method}:${ruta}` }, process.env.LIA_INTERNAL_TOKEN, {
+                algorithm: "HS256", expiresIn: 30, issuer: "yulisaspa-express", audience: "yulisaspa-lia"
+            });
+            headers.Authorization = `Bearer ${token}`;
+        }
         const respuesta = await fetch(new URL(ruta, servicio), {
             method: req.method,
             headers,

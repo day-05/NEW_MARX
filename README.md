@@ -30,6 +30,8 @@ Los archivos de clientes del contenedor se guardan en el volumen `backend-data`.
 
 ## Desarrollo y verificación
 
+El portal HTTPS de demostración se habilita con `& .\scripts\tls-demo.ps1`. La prueba de confianza usa la CA local y mantiene la verificación del certificado activa. [Alcance y comprobación de seguridad](docs/SEGURIDAD_CIERRE_LOCAL.md)
+
 Los comandos para ejecutar los procesos sin contenedores y las suites previas están en [RELEVO.md](RELEVO.md). Espera a que `/api/lia/health` responda antes de ejecutar las pruebas conversacionales.
 
 ```powershell
