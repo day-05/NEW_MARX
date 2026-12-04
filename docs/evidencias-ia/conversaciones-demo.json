@@ -1,0 +1,4277 @@
+[
+  {
+    "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 min\n\nCejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 min\n\nTratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 min\n\nManicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 min\n\nPedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 min",
+    "enlace": {
+      "ruta": "index.html#servicios",
+      "etiqueta": "Ver catálogo"
+    },
+    "traza": {
+      "mensaje": "¿Qué servicios ofrecen?",
+      "normalizado": "¿que servicios ofrecen?",
+      "intencion": "servicios",
+      "confianza": 0.9259160222061259,
+      "objetivo": "servicios",
+      "entidades": {},
+      "plan": [
+        "Consultar catálogo del negocio"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "servicios",
+          "estado": "ok",
+          "http": 200
+        }
+      ],
+      "memoria": {
+        "objetivo": "servicios",
+        "dominio": "servicios",
+        "mostrados": [
+          3002,
+          3010,
+          2003,
+          3009,
+          3005,
+          3008,
+          3006,
+          3007,
+          3003,
+          4006,
+          4007,
+          4008,
+          4009,
+          3004,
+          3011,
+          2006
+        ]
+      },
+      "tiempo_ms": 52.57
+    }
+  },
+  {
+    "respuesta": "• alisado · S/ 250.00 · 120 min",
+    "enlace": {
+      "ruta": "index.html#servicios",
+      "etiqueta": "Ver todos los servicios"
+    },
+    "traza": {
+      "mensaje": "¿Cuánto demora el alisado?",
+      "normalizado": "¿cuanto demora el alisado?",
+      "intencion": "duracion",
+      "confianza": 0.8998551104003285,
+      "objetivo": "duracion",
+      "entidades": {
+        "preferencias": [
+          "cabello"
+        ],
+        "objetivo_estetico": "alisar",
+        "servicios": [
+          "alisado"
+        ]
+      },
+      "plan": [
+        "Consultar catálogo del negocio"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "servicios",
+          "estado": "ok",
+          "http": 200
+        }
+      ],
+      "memoria": {
+        "preferencias": [
+          "cabello"
+        ],
+        "objetivo_estetico": "alisar",
+        "objetivo": "duracion",
+        "dominio": "servicios",
+        "ids": [
+          3002
+        ]
+      },
+      "tiempo_ms": 52.82
+    }
+  },
+  {
+    "respuesta": "Te sugiero Hidratación capilar por S/ 55.00. Duración estimada: 40 min. Priorizo la hidratación por lo que comentas sobre tu cabello. Entra en tu presupuesto de S/ 60.00. Si quieres revisar la agenda, dime la fecha y la hora.",
+    "enlace": null,
+    "traza": {
+      "mensaje": "Recomiéndame algo para cabello seco con S/ 60",
+      "normalizado": "recomiendame algo para cabello seco con s/ 60",
+      "intencion": "recomendar_servicio",
+      "confianza": 0.9592705168317264,
+      "objetivo": "recomendar_servicio",
+      "entidades": {
+        "presupuesto": 6000,
+        "preferencias": [
+          "cabello"
+        ],
+        "estado_capilar": "seco"
+      },
+      "plan": [
+        "Consultar catálogo del negocio",
+        "Aplicar restricciones y reglas",
+        "Maximizar utilidad",
+        "Explicar la selección"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "servicios",
+          "estado": "ok",
+          "http": 200
+        }
+      ],
+      "pesos": {
+        "compatibilidad": 0.4,
+        "presupuesto": 0.2,
+        "preferencias": 0.15,
+        "disponibilidad": 0.15,
+        "duracion": 0.1
+      },
+      "alternativas": [
+        {
+          "ids": [
+            3002
+          ],
+          "nombres": [
+            "alisado"
+          ],
+          "costo_centimos": 25000,
+          "minutos": 120,
+          "criterios": {
+            "compatibilidad": 0.5,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3010
+          ],
+          "nombres": [
+            "Balayage"
+          ],
+          "costo_centimos": 18000,
+          "minutos": 150,
+          "criterios": {
+            "compatibilidad": 0.5,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3009
+          ],
+          "nombres": [
+            "Corte y peinado"
+          ],
+          "costo_centimos": 4500,
+          "minutos": 35,
+          "criterios": {
+            "compatibilidad": 0.5,
+            "presupuesto": 0.3499999999999999,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0.25,
+              "grados": {
+                "justa": 0.5,
+                "moderada": 0.5,
+                "amplia": 0
+              },
+              "mamdani": 0.3499999999999999,
+              "sugeno": 0.35
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.545
+        },
+        {
+          "ids": [
+            3008
+          ],
+          "nombres": [
+            "Hidratación capilar"
+          ],
+          "costo_centimos": 5500,
+          "minutos": 40,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.2681446111869028,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R5"
+          ],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0.08333333333333337,
+              "grados": {
+                "justa": 0.8333333333333333,
+                "moderada": 0.16666666666666674,
+                "amplia": 0
+              },
+              "mamdani": 0.2681446111869028,
+              "sugeno": 0.25
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.7286289222373806
+        },
+        {
+          "ids": [
+            3011
+          ],
+          "nombres": [
+            "Tinte semipermanente"
+          ],
+          "costo_centimos": 9000,
+          "minutos": 90,
+          "criterios": {
+            "compatibilidad": 0.5,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            2006
+          ],
+          "nombres": [
+            "Tratamiento capilar nutritivo"
+          ],
+          "costo_centimos": 50000,
+          "minutos": 120,
+          "criterios": {
+            "compatibilidad": 0.5,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        }
+      ],
+      "seleccion": {
+        "ids": [
+          3008
+        ],
+        "nombres": [
+          "Hidratación capilar"
+        ],
+        "costo_centimos": 5500,
+        "minutos": 40,
+        "criterios": {
+          "compatibilidad": 1,
+          "presupuesto": 0.2681446111869028,
+          "preferencias": 1,
+          "disponibilidad": 0.5,
+          "duracion": 0.5
+        },
+        "reglas": [
+          "R5"
+        ],
+        "factible": true,
+        "difusa": {
+          "presupuesto": {
+            "entrada": 0.08333333333333337,
+            "grados": {
+              "justa": 0.8333333333333333,
+              "moderada": 0.16666666666666674,
+              "amplia": 0
+            },
+            "mamdani": 0.2681446111869028,
+            "sugeno": 0.25
+          },
+          "tiempo": null
+        },
+        "utilidad": 0.7286289222373806
+      },
+      "busquedas": [],
+      "memoria": {
+        "presupuesto": 6000,
+        "preferencias": [
+          "cabello"
+        ],
+        "estado_capilar": "seco",
+        "objetivo": "recomendar_servicio",
+        "dominio": "servicios",
+        "recomendados": [
+          3008
+        ],
+        "ultima_recomendacion": {
+          "ids": [
+            3008
+          ],
+          "nombres": [
+            "Hidratación capilar"
+          ],
+          "costo_centimos": 5500
+        },
+        "ids": [
+          3008
+        ]
+      },
+      "tiempo_ms": 53.6
+    }
+  },
+  {
+    "respuesta": "No encontré una alternativa que cumpla con el presupuesto.",
+    "enlace": null,
+    "traza": {
+      "mensaje": "Ahora solo tengo 20 soles",
+      "normalizado": "ahora solo tengo 20 soles",
+      "intencion": "recomendar_servicio",
+      "confianza": 0.46848615028647733,
+      "objetivo": "recomendar_servicio",
+      "entidades": {
+        "presupuesto": 2000
+      },
+      "plan": [
+        "Consultar catálogo del negocio",
+        "Aplicar restricciones y reglas",
+        "Maximizar utilidad",
+        "Explicar la selección"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "servicios",
+          "estado": "ok",
+          "http": 200
+        }
+      ],
+      "pesos": {
+        "compatibilidad": 0.4,
+        "presupuesto": 0.2,
+        "preferencias": 0.15,
+        "disponibilidad": 0.15,
+        "duracion": 0.1
+      },
+      "alternativas": [
+        {
+          "ids": [
+            3002
+          ],
+          "nombres": [
+            "alisado"
+          ],
+          "costo_centimos": 25000,
+          "minutos": 120,
+          "criterios": {
+            "compatibilidad": 0.5,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3010
+          ],
+          "nombres": [
+            "Balayage"
+          ],
+          "costo_centimos": 18000,
+          "minutos": 150,
+          "criterios": {
+            "compatibilidad": 0.5,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3009
+          ],
+          "nombres": [
+            "Corte y peinado"
+          ],
+          "costo_centimos": 4500,
+          "minutos": 35,
+          "criterios": {
+            "compatibilidad": 0.5,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3008
+          ],
+          "nombres": [
+            "Hidratación capilar"
+          ],
+          "costo_centimos": 5500,
+          "minutos": 40,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1",
+            "R5"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3011
+          ],
+          "nombres": [
+            "Tinte semipermanente"
+          ],
+          "costo_centimos": 9000,
+          "minutos": 90,
+          "criterios": {
+            "compatibilidad": 0.5,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            2006
+          ],
+          "nombres": [
+            "Tratamiento capilar nutritivo"
+          ],
+          "costo_centimos": 50000,
+          "minutos": 120,
+          "criterios": {
+            "compatibilidad": 0.5,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        }
+      ],
+      "seleccion": null,
+      "busquedas": [],
+      "memoria": {
+        "presupuesto": 2000,
+        "preferencias": [
+          "cabello"
+        ],
+        "estado_capilar": "seco",
+        "objetivo": "recomendar_servicio",
+        "dominio": "servicios",
+        "ultima_recomendacion": {
+          "ids": [
+            3008
+          ],
+          "nombres": [
+            "Hidratación capilar"
+          ],
+          "costo_centimos": 5500
+        },
+        "ids": [
+          3008
+        ]
+      },
+      "tiempo_ms": 46.49
+    }
+  },
+  {
+    "respuesta": "Te sugiero Manicure clásica por S/ 30.00. Duración estimada: 35 min. Entra en tu presupuesto de S/ 40.00. Si quieres revisar la agenda, dime la fecha y la hora.",
+    "enlace": null,
+    "traza": {
+      "mensaje": "Mejor para uñas, hasta S/ 40",
+      "normalizado": "mejor para unas, hasta s/ 40",
+      "intencion": "despedida",
+      "confianza": 0.4869862122545751,
+      "objetivo": "recomendar_servicio",
+      "entidades": {
+        "presupuesto": 4000,
+        "preferencias": [
+          "unas"
+        ]
+      },
+      "plan": [
+        "Consultar catálogo del negocio",
+        "Aplicar restricciones y reglas",
+        "Maximizar utilidad",
+        "Explicar la selección"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "servicios",
+          "estado": "ok",
+          "http": 200
+        }
+      ],
+      "pesos": {
+        "compatibilidad": 0.4,
+        "presupuesto": 0.2,
+        "preferencias": 0.15,
+        "disponibilidad": 0.15,
+        "duracion": 0.1
+      },
+      "alternativas": [
+        {
+          "ids": [
+            3003
+          ],
+          "nombres": [
+            "Manicure clásica"
+          ],
+          "costo_centimos": 3000,
+          "minutos": 35,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.3499999999999999,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0.25,
+              "grados": {
+                "justa": 0.5,
+                "moderada": 0.5,
+                "amplia": 0
+              },
+              "mamdani": 0.3499999999999999,
+              "sugeno": 0.35
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.745
+        },
+        {
+          "ids": [
+            4006
+          ],
+          "nombres": [
+            "Manicure francesa"
+          ],
+          "costo_centimos": 4000,
+          "minutos": 45,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.715
+        },
+        {
+          "ids": [
+            4007
+          ],
+          "nombres": [
+            "Manicure semipermanente"
+          ],
+          "costo_centimos": 6000,
+          "minutos": 60,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            4008
+          ],
+          "nombres": [
+            "Pedicure clásica"
+          ],
+          "costo_centimos": 3500,
+          "minutos": 40,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.2928571428571428,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0.125,
+              "grados": {
+                "justa": 0.75,
+                "moderada": 0.25,
+                "amplia": 0
+              },
+              "mamdani": 0.2928571428571428,
+              "sugeno": 0.275
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.7335714285714285
+        },
+        {
+          "ids": [
+            4009
+          ],
+          "nombres": [
+            "Pedicure semipermanente"
+          ],
+          "costo_centimos": 6500,
+          "minutos": 65,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3004
+          ],
+          "nombres": [
+            "Pedicure spa"
+          ],
+          "costo_centimos": 5000,
+          "minutos": 50,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        }
+      ],
+      "seleccion": {
+        "ids": [
+          3003
+        ],
+        "nombres": [
+          "Manicure clásica"
+        ],
+        "costo_centimos": 3000,
+        "minutos": 35,
+        "criterios": {
+          "compatibilidad": 1,
+          "presupuesto": 0.3499999999999999,
+          "preferencias": 1,
+          "disponibilidad": 0.5,
+          "duracion": 0.5
+        },
+        "reglas": [],
+        "factible": true,
+        "difusa": {
+          "presupuesto": {
+            "entrada": 0.25,
+            "grados": {
+              "justa": 0.5,
+              "moderada": 0.5,
+              "amplia": 0
+            },
+            "mamdani": 0.3499999999999999,
+            "sugeno": 0.35
+          },
+          "tiempo": null
+        },
+        "utilidad": 0.745
+      },
+      "busquedas": [],
+      "memoria": {
+        "presupuesto": 4000,
+        "preferencias": [
+          "unas"
+        ],
+        "objetivo": "recomendar_servicio",
+        "dominio": "servicios",
+        "ultima_recomendacion": {
+          "ids": [
+            3003
+          ],
+          "nombres": [
+            "Manicure clásica"
+          ],
+          "costo_centimos": 3000
+        },
+        "recomendados": [
+          3003
+        ],
+        "ids": [
+          3003
+        ]
+      },
+      "tiempo_ms": 50.76
+    }
+  },
+  {
+    "respuesta": "Te sugiero Corte y peinado, Manicure clásica por S/ 75.00. Duración estimada: 70 min. Entra en tu presupuesto de S/ 85.00. Si quieres revisar la agenda, dime la fecha y la hora.",
+    "enlace": null,
+    "traza": {
+      "mensaje": "Combina dos tratamientos de cabello y uñas hasta S/ 85",
+      "normalizado": "combina dos tratamientos de cabello y unas hasta s/ 85",
+      "intencion": "recomendar_servicio",
+      "confianza": 0.8075510847507202,
+      "objetivo": "recomendar_servicio",
+      "entidades": {
+        "presupuesto": 8500,
+        "preferencias": [
+          "cabello",
+          "unas"
+        ],
+        "combinar": true
+      },
+      "plan": [
+        "Consultar catálogo del negocio",
+        "Aplicar restricciones y reglas",
+        "Maximizar utilidad",
+        "Explicar la selección"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "servicios",
+          "estado": "ok",
+          "http": 200
+        }
+      ],
+      "pesos": {
+        "compatibilidad": 0.4,
+        "presupuesto": 0.2,
+        "preferencias": 0.15,
+        "disponibilidad": 0.15,
+        "duracion": 0.1
+      },
+      "alternativas": [
+        {
+          "ids": [
+            3002,
+            3003
+          ],
+          "nombres": [
+            "alisado",
+            "Manicure clásica"
+          ],
+          "costo_centimos": 28000,
+          "minutos": 155,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3002,
+            4006
+          ],
+          "nombres": [
+            "alisado",
+            "Manicure francesa"
+          ],
+          "costo_centimos": 29000,
+          "minutos": 165,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3002,
+            4007
+          ],
+          "nombres": [
+            "alisado",
+            "Manicure semipermanente"
+          ],
+          "costo_centimos": 31000,
+          "minutos": 180,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3002,
+            4008
+          ],
+          "nombres": [
+            "alisado",
+            "Pedicure clásica"
+          ],
+          "costo_centimos": 28500,
+          "minutos": 160,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3002,
+            4009
+          ],
+          "nombres": [
+            "alisado",
+            "Pedicure semipermanente"
+          ],
+          "costo_centimos": 31500,
+          "minutos": 185,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3002,
+            3004
+          ],
+          "nombres": [
+            "alisado",
+            "Pedicure spa"
+          ],
+          "costo_centimos": 30000,
+          "minutos": 170,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3010,
+            3003
+          ],
+          "nombres": [
+            "Balayage",
+            "Manicure clásica"
+          ],
+          "costo_centimos": 21000,
+          "minutos": 185,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3010,
+            4006
+          ],
+          "nombres": [
+            "Balayage",
+            "Manicure francesa"
+          ],
+          "costo_centimos": 22000,
+          "minutos": 195,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3010,
+            4007
+          ],
+          "nombres": [
+            "Balayage",
+            "Manicure semipermanente"
+          ],
+          "costo_centimos": 24000,
+          "minutos": 210,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3010,
+            4008
+          ],
+          "nombres": [
+            "Balayage",
+            "Pedicure clásica"
+          ],
+          "costo_centimos": 21500,
+          "minutos": 190,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3010,
+            4009
+          ],
+          "nombres": [
+            "Balayage",
+            "Pedicure semipermanente"
+          ],
+          "costo_centimos": 24500,
+          "minutos": 215,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3010,
+            3004
+          ],
+          "nombres": [
+            "Balayage",
+            "Pedicure spa"
+          ],
+          "costo_centimos": 23000,
+          "minutos": 200,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3009,
+            3003
+          ],
+          "nombres": [
+            "Corte y peinado",
+            "Manicure clásica"
+          ],
+          "costo_centimos": 7500,
+          "minutos": 70,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.2887755102040819,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0.11764705882352944,
+              "grados": {
+                "justa": 0.7647058823529411,
+                "moderada": 0.23529411764705888,
+                "amplia": 0
+              },
+              "mamdani": 0.2887755102040819,
+              "sugeno": 0.2705882352941177
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.7327551020408164
+        },
+        {
+          "ids": [
+            3009,
+            4006
+          ],
+          "nombres": [
+            "Corte y peinado",
+            "Manicure francesa"
+          ],
+          "costo_centimos": 8500,
+          "minutos": 80,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.715
+        },
+        {
+          "ids": [
+            3009,
+            4007
+          ],
+          "nombres": [
+            "Corte y peinado",
+            "Manicure semipermanente"
+          ],
+          "costo_centimos": 10500,
+          "minutos": 95,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3009,
+            4008
+          ],
+          "nombres": [
+            "Corte y peinado",
+            "Pedicure clásica"
+          ],
+          "costo_centimos": 8000,
+          "minutos": 75,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.25129081245254375,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0.05882352941176472,
+              "grados": {
+                "justa": 0.8823529411764706,
+                "moderada": 0.11764705882352944,
+                "amplia": 0
+              },
+              "mamdani": 0.25129081245254375,
+              "sugeno": 0.23529411764705885
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.7252581624905088
+        },
+        {
+          "ids": [
+            3009,
+            4009
+          ],
+          "nombres": [
+            "Corte y peinado",
+            "Pedicure semipermanente"
+          ],
+          "costo_centimos": 11000,
+          "minutos": 100,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3009,
+            3004
+          ],
+          "nombres": [
+            "Corte y peinado",
+            "Pedicure spa"
+          ],
+          "costo_centimos": 9500,
+          "minutos": 85,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3008,
+            3003
+          ],
+          "nombres": [
+            "Hidratación capilar",
+            "Manicure clásica"
+          ],
+          "costo_centimos": 8500,
+          "minutos": 75,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.715
+        },
+        {
+          "ids": [
+            3008,
+            4006
+          ],
+          "nombres": [
+            "Hidratación capilar",
+            "Manicure francesa"
+          ],
+          "costo_centimos": 9500,
+          "minutos": 85,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3008,
+            4007
+          ],
+          "nombres": [
+            "Hidratación capilar",
+            "Manicure semipermanente"
+          ],
+          "costo_centimos": 11500,
+          "minutos": 100,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3008,
+            4008
+          ],
+          "nombres": [
+            "Hidratación capilar",
+            "Pedicure clásica"
+          ],
+          "costo_centimos": 9000,
+          "minutos": 80,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3008,
+            4009
+          ],
+          "nombres": [
+            "Hidratación capilar",
+            "Pedicure semipermanente"
+          ],
+          "costo_centimos": 12000,
+          "minutos": 105,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3008,
+            3004
+          ],
+          "nombres": [
+            "Hidratación capilar",
+            "Pedicure spa"
+          ],
+          "costo_centimos": 10500,
+          "minutos": 90,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3003,
+            3011
+          ],
+          "nombres": [
+            "Manicure clásica",
+            "Tinte semipermanente"
+          ],
+          "costo_centimos": 12000,
+          "minutos": 125,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3003,
+            2006
+          ],
+          "nombres": [
+            "Manicure clásica",
+            "Tratamiento capilar nutritivo"
+          ],
+          "costo_centimos": 53000,
+          "minutos": 155,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            4006,
+            3011
+          ],
+          "nombres": [
+            "Manicure francesa",
+            "Tinte semipermanente"
+          ],
+          "costo_centimos": 13000,
+          "minutos": 135,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            4006,
+            2006
+          ],
+          "nombres": [
+            "Manicure francesa",
+            "Tratamiento capilar nutritivo"
+          ],
+          "costo_centimos": 54000,
+          "minutos": 165,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            4007,
+            3011
+          ],
+          "nombres": [
+            "Manicure semipermanente",
+            "Tinte semipermanente"
+          ],
+          "costo_centimos": 15000,
+          "minutos": 150,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            4007,
+            2006
+          ],
+          "nombres": [
+            "Manicure semipermanente",
+            "Tratamiento capilar nutritivo"
+          ],
+          "costo_centimos": 56000,
+          "minutos": 180,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            4008,
+            3011
+          ],
+          "nombres": [
+            "Pedicure clásica",
+            "Tinte semipermanente"
+          ],
+          "costo_centimos": 12500,
+          "minutos": 130,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            4008,
+            2006
+          ],
+          "nombres": [
+            "Pedicure clásica",
+            "Tratamiento capilar nutritivo"
+          ],
+          "costo_centimos": 53500,
+          "minutos": 160,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            4009,
+            3011
+          ],
+          "nombres": [
+            "Pedicure semipermanente",
+            "Tinte semipermanente"
+          ],
+          "costo_centimos": 15500,
+          "minutos": 155,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            4009,
+            2006
+          ],
+          "nombres": [
+            "Pedicure semipermanente",
+            "Tratamiento capilar nutritivo"
+          ],
+          "costo_centimos": 56500,
+          "minutos": 185,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3004,
+            3011
+          ],
+          "nombres": [
+            "Pedicure spa",
+            "Tinte semipermanente"
+          ],
+          "costo_centimos": 14000,
+          "minutos": 140,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3004,
+            2006
+          ],
+          "nombres": [
+            "Pedicure spa",
+            "Tratamiento capilar nutritivo"
+          ],
+          "costo_centimos": 55000,
+          "minutos": 170,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        }
+      ],
+      "seleccion": {
+        "ids": [
+          3009,
+          3003
+        ],
+        "nombres": [
+          "Corte y peinado",
+          "Manicure clásica"
+        ],
+        "costo_centimos": 7500,
+        "minutos": 70,
+        "criterios": {
+          "compatibilidad": 1,
+          "presupuesto": 0.2887755102040819,
+          "preferencias": 1,
+          "disponibilidad": 0.5,
+          "duracion": 0.5
+        },
+        "reglas": [],
+        "factible": true,
+        "difusa": {
+          "presupuesto": {
+            "entrada": 0.11764705882352944,
+            "grados": {
+              "justa": 0.7647058823529411,
+              "moderada": 0.23529411764705888,
+              "amplia": 0
+            },
+            "mamdani": 0.2887755102040819,
+            "sugeno": 0.2705882352941177
+          },
+          "tiempo": null
+        },
+        "utilidad": 0.7327551020408164
+      },
+      "busquedas": [
+        {
+          "algoritmo": "Greedy",
+          "solucion": {
+            "ids": [
+              3009,
+              3003
+            ],
+            "costo_centimos": 7500
+          },
+          "explorados": 3,
+          "estados": [
+            {
+              "ids": [],
+              "g": 0,
+              "prioridad": 7500
+            },
+            {
+              "ids": [
+                3009
+              ],
+              "g": 4500,
+              "prioridad": 3000
+            },
+            {
+              "ids": [
+                3009,
+                3003
+              ],
+              "g": 7500,
+              "prioridad": 0
+            }
+          ],
+          "ms": 15.649800014216453
+        },
+        {
+          "algoritmo": "A*",
+          "solucion": {
+            "ids": [
+              3009,
+              3003
+            ],
+            "costo_centimos": 7500
+          },
+          "explorados": 3,
+          "estados": [
+            {
+              "ids": [],
+              "g": 0,
+              "prioridad": 7500
+            },
+            {
+              "ids": [
+                3009
+              ],
+              "g": 4500,
+              "prioridad": 7500
+            },
+            {
+              "ids": [
+                3009,
+                3003
+              ],
+              "g": 7500,
+              "prioridad": 7500
+            }
+          ],
+          "ms": 13.624999963212758
+        }
+      ],
+      "memoria": {
+        "presupuesto": 8500,
+        "preferencias": [
+          "cabello",
+          "unas"
+        ],
+        "combinar": true,
+        "objetivo": "recomendar_servicio",
+        "dominio": "servicios",
+        "recomendados": [
+          3009,
+          3003
+        ],
+        "ultima_recomendacion": {
+          "ids": [
+            3009,
+            3003
+          ],
+          "nombres": [
+            "Corte y peinado",
+            "Manicure clásica"
+          ],
+          "costo_centimos": 7500
+        },
+        "ids": [
+          3009,
+          3003
+        ]
+      },
+      "tiempo_ms": 155.44
+    }
+  },
+  {
+    "respuesta": "Te sugiero Diseño de cejas por S/ 25.00. Duración estimada: 20 min. Entra en tu presupuesto de S/ 60.00. Si quieres revisar la agenda, dime la fecha y la hora.",
+    "enlace": null,
+    "traza": {
+      "mensaje": "Recomiéndame un tratamiento de cejas, tengo 25 minutos y S/ 60",
+      "normalizado": "recomiendame un tratamiento de cejas, tengo 25 minutos y s/ 60",
+      "intencion": "recomendar_servicio",
+      "confianza": 0.748093386247772,
+      "objetivo": "recomendar_servicio",
+      "entidades": {
+        "presupuesto": 6000,
+        "minutos": 25,
+        "preferencias": [
+          "cejas"
+        ]
+      },
+      "plan": [
+        "Consultar catálogo del negocio",
+        "Aplicar restricciones y reglas",
+        "Maximizar utilidad",
+        "Explicar la selección"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "servicios",
+          "estado": "ok",
+          "http": 200
+        }
+      ],
+      "pesos": {
+        "compatibilidad": 0.4,
+        "presupuesto": 0.2,
+        "preferencias": 0.15,
+        "disponibilidad": 0.15,
+        "duracion": 0.1
+      },
+      "alternativas": [
+        {
+          "ids": [
+            2003
+          ],
+          "nombres": [
+            "cejas"
+          ],
+          "costo_centimos": 5000,
+          "minutos": 40,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.3137899818949912,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.2
+          },
+          "reglas": [
+            "R4"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0.16666666666666663,
+              "grados": {
+                "justa": 0.6666666666666667,
+                "moderada": 0.33333333333333326,
+                "amplia": 0
+              },
+              "mamdani": 0.3137899818949912,
+              "sugeno": 0.3
+            },
+            "tiempo": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            }
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            3005
+          ],
+          "nombres": [
+            "Diseño de cejas"
+          ],
+          "costo_centimos": 2500,
+          "minutos": 20,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.5681446111869018,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.31999999999999995
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0.5833333333333333,
+              "grados": {
+                "justa": 0,
+                "moderada": 0.8333333333333335,
+                "amplia": 0.16666666666666652
+              },
+              "mamdani": 0.5681446111869018,
+              "sugeno": 0.5499999999999999
+            },
+            "tiempo": {
+              "entrada": 0.19999999999999996,
+              "grados": {
+                "justa": 0.6000000000000001,
+                "moderada": 0.3999999999999999,
+                "amplia": 0
+              },
+              "mamdani": 0.3288359788359792,
+              "sugeno": 0.31999999999999995
+            }
+          },
+          "utilidad": 0.7706289222373804
+        },
+        {
+          "ids": [
+            3006
+          ],
+          "nombres": [
+            "Laminado de cejas"
+          ],
+          "costo_centimos": 6500,
+          "minutos": 45,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.2
+          },
+          "reglas": [
+            "R1",
+            "R4"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            }
+          },
+          "utilidad": null
+        }
+      ],
+      "seleccion": {
+        "ids": [
+          3005
+        ],
+        "nombres": [
+          "Diseño de cejas"
+        ],
+        "costo_centimos": 2500,
+        "minutos": 20,
+        "criterios": {
+          "compatibilidad": 1,
+          "presupuesto": 0.5681446111869018,
+          "preferencias": 1,
+          "disponibilidad": 0.5,
+          "duracion": 0.31999999999999995
+        },
+        "reglas": [],
+        "factible": true,
+        "difusa": {
+          "presupuesto": {
+            "entrada": 0.5833333333333333,
+            "grados": {
+              "justa": 0,
+              "moderada": 0.8333333333333335,
+              "amplia": 0.16666666666666652
+            },
+            "mamdani": 0.5681446111869018,
+            "sugeno": 0.5499999999999999
+          },
+          "tiempo": {
+            "entrada": 0.19999999999999996,
+            "grados": {
+              "justa": 0.6000000000000001,
+              "moderada": 0.3999999999999999,
+              "amplia": 0
+            },
+            "mamdani": 0.3288359788359792,
+            "sugeno": 0.31999999999999995
+          }
+        },
+        "utilidad": 0.7706289222373804
+      },
+      "busquedas": [],
+      "memoria": {
+        "presupuesto": 6000,
+        "minutos": 25,
+        "preferencias": [
+          "cejas"
+        ],
+        "objetivo": "recomendar_servicio",
+        "dominio": "servicios",
+        "recomendados": [
+          3005
+        ],
+        "ultima_recomendacion": {
+          "ids": [
+            3005
+          ],
+          "nombres": [
+            "Diseño de cejas"
+          ],
+          "costo_centimos": 2500
+        },
+        "ids": [
+          3005
+        ]
+      },
+      "tiempo_ms": 47.68
+    }
+  },
+  {
+    "respuesta": "Para combinar alisado con coloración, el equipo debe evaluar los tratamientos antes de agendarlos.",
+    "enlace": null,
+    "traza": {
+      "mensaje": "Quiero combinar alisado y balayage",
+      "normalizado": "quiero combinar alisado y balayage",
+      "intencion": "precio",
+      "confianza": 0.22126582096621478,
+      "objetivo": "recomendar_servicio",
+      "entidades": {
+        "preferencias": [
+          "cabello"
+        ],
+        "objetivo_estetico": "alisar",
+        "combinar": true,
+        "servicios": [
+          "alisado",
+          "Balayage"
+        ]
+      },
+      "plan": [
+        "Consultar catálogo del negocio",
+        "Aplicar restricciones y reglas",
+        "Maximizar utilidad",
+        "Explicar la selección"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "servicios",
+          "estado": "ok",
+          "http": 200
+        }
+      ],
+      "pesos": {
+        "compatibilidad": 0.4,
+        "presupuesto": 0.2,
+        "preferencias": 0.15,
+        "disponibilidad": 0.15,
+        "duracion": 0.1
+      },
+      "alternativas": [
+        {
+          "ids": [
+            3002,
+            3010
+          ],
+          "nombres": [
+            "alisado",
+            "Balayage"
+          ],
+          "costo_centimos": 43000,
+          "minutos": 270,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.5,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R3"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": null,
+            "tiempo": null
+          },
+          "utilidad": null
+        }
+      ],
+      "seleccion": null,
+      "busquedas": [],
+      "memoria": {
+        "preferencias": [
+          "cabello"
+        ],
+        "objetivo_estetico": "alisar",
+        "combinar": true,
+        "objetivo": "recomendar_servicio",
+        "dominio": "servicios",
+        "ids": [
+          3002,
+          3010
+        ]
+      },
+      "tiempo_ms": 41.5
+    }
+  },
+  {
+    "respuesta": "Te sugiero Shampoo suave por S/ 56.00 (2 unidades). Entra en tu presupuesto de S/ 60.00. La tienda vuelve a validar el stock al comprar.",
+    "enlace": {
+      "ruta": "tienda.html",
+      "etiqueta": "Abrir la tienda"
+    },
+    "traza": {
+      "mensaje": "Quiero dos shampoos suaves hasta S/ 60",
+      "normalizado": "quiero dos shampoos suaves hasta s/ 60",
+      "intencion": "despedida",
+      "confianza": 0.2953564267315659,
+      "objetivo": "productos",
+      "entidades": {
+        "presupuesto": 6000,
+        "cantidad": 2,
+        "preferencias": [
+          "cabello"
+        ],
+        "combinar": true,
+        "productos": [
+          "Shampoo suave"
+        ]
+      },
+      "plan": [
+        "Consultar catálogo del negocio",
+        "Aplicar restricciones y reglas",
+        "Maximizar utilidad",
+        "Explicar la selección"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "productos",
+          "estado": "ok",
+          "http": 200
+        },
+        {
+          "herramienta": "cotizar_stock",
+          "estado": "ok",
+          "http": 200
+        }
+      ],
+      "pesos": {
+        "compatibilidad": 0.4,
+        "presupuesto": 0.2,
+        "preferencias": 0.15,
+        "disponibilidad": 0.15,
+        "duracion": 0.1
+      },
+      "alternativas": [
+        {
+          "ids": [
+            9
+          ],
+          "nombres": [
+            "Shampoo suave"
+          ],
+          "costo_centimos": 5600,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.2569111424541609,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0.06666666666666665,
+              "grados": {
+                "justa": 0.8666666666666667,
+                "moderada": 0.1333333333333333,
+                "amplia": 0
+              },
+              "mamdani": 0.2569111424541609,
+              "sugeno": 0.24
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.8013822284908323
+        }
+      ],
+      "seleccion": {
+        "ids": [
+          9
+        ],
+        "nombres": [
+          "Shampoo suave"
+        ],
+        "costo_centimos": 5600,
+        "minutos": 0,
+        "criterios": {
+          "compatibilidad": 1,
+          "presupuesto": 0.2569111424541609,
+          "preferencias": 1,
+          "disponibilidad": 1,
+          "duracion": 0.5
+        },
+        "reglas": [],
+        "factible": true,
+        "difusa": {
+          "presupuesto": {
+            "entrada": 0.06666666666666665,
+            "grados": {
+              "justa": 0.8666666666666667,
+              "moderada": 0.1333333333333333,
+              "amplia": 0
+            },
+            "mamdani": 0.2569111424541609,
+            "sugeno": 0.24
+          },
+          "tiempo": null
+        },
+        "utilidad": 0.8013822284908323
+      },
+      "busquedas": [],
+      "memoria": {
+        "presupuesto": 6000,
+        "cantidad": 2,
+        "preferencias": [
+          "cabello"
+        ],
+        "combinar": true,
+        "objetivo": "productos",
+        "dominio": "productos",
+        "tipo_producto": "shampoo",
+        "ids": [
+          9
+        ],
+        "recomendados": [
+          9
+        ],
+        "ultima_recomendacion": {
+          "ids": [
+            9
+          ],
+          "nombres": [
+            "Shampoo suave"
+          ],
+          "costo_centimos": 5600
+        }
+      },
+      "tiempo_ms": 84
+    }
+  },
+  {
+    "respuesta": "Indica cuántas unidades quieres comprar, entre 1 y 99.",
+    "enlace": null,
+    "traza": {
+      "mensaje": "Quiero 100 unidades de shampoo suave",
+      "normalizado": "quiero 100 unidades de shampoo suave",
+      "intencion": "productos",
+      "confianza": 0.7598887906974401,
+      "objetivo": "productos",
+      "entidades": {
+        "cantidad": 100,
+        "preferencias": [
+          "cabello"
+        ],
+        "productos": [
+          "Shampoo suave"
+        ]
+      },
+      "plan": [
+        "Consultar catálogo del negocio",
+        "Aplicar restricciones y reglas",
+        "Maximizar utilidad",
+        "Explicar la selección"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "productos",
+          "estado": "ok",
+          "http": 200
+        }
+      ],
+      "memoria": {
+        "cantidad": 100,
+        "preferencias": [
+          "cabello"
+        ],
+        "objetivo": "productos",
+        "dominio": "productos",
+        "tipo_producto": "shampoo",
+        "ids": [
+          9
+        ]
+      },
+      "tiempo_ms": 54.11
+    }
+  },
+  {
+    "respuesta": "La tienda no tiene existencias suficientes para lo que pediste.",
+    "enlace": null,
+    "traza": {
+      "mensaje": "¿Hay mascarilla capilar hidratante?",
+      "normalizado": "¿hay mascarilla capilar hidratante?",
+      "intencion": "productos",
+      "confianza": 0.6104293762035952,
+      "objetivo": "productos",
+      "entidades": {
+        "preferencias": [
+          "cabello"
+        ],
+        "productos": [
+          "Mascarilla capilar hidratante"
+        ]
+      },
+      "plan": [
+        "Consultar catálogo del negocio",
+        "Aplicar restricciones y reglas",
+        "Maximizar utilidad",
+        "Explicar la selección"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "productos",
+          "estado": "ok",
+          "http": 200
+        }
+      ],
+      "pesos": {
+        "compatibilidad": 0.4,
+        "presupuesto": 0.2,
+        "preferencias": 0.15,
+        "disponibilidad": 0.15,
+        "duracion": 0.1
+      },
+      "alternativas": [
+        {
+          "ids": [
+            12
+          ],
+          "nombres": [
+            "Mascarilla capilar hidratante"
+          ],
+          "costo_centimos": 3600,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.5,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R2"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": null,
+            "tiempo": null
+          },
+          "utilidad": null
+        }
+      ],
+      "seleccion": null,
+      "busquedas": [],
+      "memoria": {
+        "preferencias": [
+          "cabello"
+        ],
+        "objetivo": "productos",
+        "dominio": "productos",
+        "tipo_producto": "mascarilla",
+        "ids": [
+          12
+        ]
+      },
+      "tiempo_ms": 56.18
+    }
+  },
+  {
+    "respuesta": "Te sugiero Aceite capilar, Shampoo suave por S/ 46.00. Entra en tu presupuesto de S/ 60.00. La tienda vuelve a validar el stock al comprar.",
+    "enlace": {
+      "ruta": "tienda.html",
+      "etiqueta": "Abrir la tienda"
+    },
+    "traza": {
+      "mensaje": "Combina dos productos para cabello por 60 soles",
+      "normalizado": "combina dos productos para cabello por 60 soles",
+      "intencion": "recomendar_servicio",
+      "confianza": 0.5224767801848762,
+      "objetivo": "productos",
+      "entidades": {
+        "presupuesto": 6000,
+        "preferencias": [
+          "cabello"
+        ],
+        "combinar": true
+      },
+      "plan": [
+        "Consultar catálogo del negocio",
+        "Aplicar restricciones y reglas",
+        "Maximizar utilidad",
+        "Explicar la selección"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "productos",
+          "estado": "ok",
+          "http": 200
+        }
+      ],
+      "pesos": {
+        "compatibilidad": 0.4,
+        "presupuesto": 0.2,
+        "preferencias": 0.15,
+        "disponibilidad": 0.15,
+        "duracion": 0.1
+      },
+      "alternativas": [
+        {
+          "ids": [
+            5,
+            1
+          ],
+          "nombres": [
+            "Aceite capilar",
+            "Aceite capilar extra"
+          ],
+          "costo_centimos": 5297,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.28850545889433327,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0.11716666666666664,
+              "grados": {
+                "justa": 0.7656666666666667,
+                "moderada": 0.23433333333333328,
+                "amplia": 0
+              },
+              "mamdani": 0.28850545889433327,
+              "sugeno": 0.2703
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.8077010917788667
+        },
+        {
+          "ids": [
+            5,
+            10
+          ],
+          "nombres": [
+            "Aceite capilar",
+            "Acondicionador hidratante"
+          ],
+          "costo_centimos": 5000,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.3137899818949912,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0.16666666666666663,
+              "grados": {
+                "justa": 0.6666666666666667,
+                "moderada": 0.33333333333333326,
+                "amplia": 0
+              },
+              "mamdani": 0.3137899818949912,
+              "sugeno": 0.3
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.8127579963789984
+        },
+        {
+          "ids": [
+            5,
+            12
+          ],
+          "nombres": [
+            "Aceite capilar",
+            "Mascarilla capilar hidratante"
+          ],
+          "costo_centimos": 5400,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.27857142857142875,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R2"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0.09999999999999998,
+              "grados": {
+                "justa": 0.8,
+                "moderada": 0.19999999999999996,
+                "amplia": 0
+              },
+              "mamdani": 0.27857142857142875,
+              "sugeno": 0.26
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            5,
+            11
+          ],
+          "nombres": [
+            "Aceite capilar",
+            "Protector térmico capilar"
+          ],
+          "costo_centimos": 5700,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.24473684210526267,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0.050000000000000044,
+              "grados": {
+                "justa": 0.8999999999999999,
+                "moderada": 0.10000000000000009,
+                "amplia": 0
+              },
+              "mamdani": 0.24473684210526267,
+              "sugeno": 0.23000000000000004
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.7989473684210526
+        },
+        {
+          "ids": [
+            5,
+            6
+          ],
+          "nombres": [
+            "Aceite capilar",
+            "Shampoo Profesional"
+          ],
+          "costo_centimos": 5300,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.28822393822393794,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0.1166666666666667,
+              "grados": {
+                "justa": 0.7666666666666666,
+                "moderada": 0.2333333333333334,
+                "amplia": 0
+              },
+              "mamdani": 0.28822393822393794,
+              "sugeno": 0.27
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.8076447876447876
+        },
+        {
+          "ids": [
+            5,
+            9
+          ],
+          "nombres": [
+            "Aceite capilar",
+            "Shampoo suave"
+          ],
+          "costo_centimos": 4600,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.343027309703661,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0.23333333333333328,
+              "grados": {
+                "justa": 0.5333333333333334,
+                "moderada": 0.46666666666666656,
+                "amplia": 0
+              },
+              "mamdani": 0.343027309703661,
+              "sugeno": 0.33999999999999997
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.8186054619407322
+        },
+        {
+          "ids": [
+            1,
+            10
+          ],
+          "nombres": [
+            "Aceite capilar extra",
+            "Acondicionador hidratante"
+          ],
+          "costo_centimos": 6697,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            1,
+            12
+          ],
+          "nombres": [
+            "Aceite capilar extra",
+            "Mascarilla capilar hidratante"
+          ],
+          "costo_centimos": 7097,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1",
+            "R2"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            1,
+            11
+          ],
+          "nombres": [
+            "Aceite capilar extra",
+            "Protector térmico capilar"
+          ],
+          "costo_centimos": 7397,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            1,
+            6
+          ],
+          "nombres": [
+            "Aceite capilar extra",
+            "Shampoo Profesional"
+          ],
+          "costo_centimos": 6997,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            1,
+            9
+          ],
+          "nombres": [
+            "Aceite capilar extra",
+            "Shampoo suave"
+          ],
+          "costo_centimos": 6297,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            10,
+            12
+          ],
+          "nombres": [
+            "Acondicionador hidratante",
+            "Mascarilla capilar hidratante"
+          ],
+          "costo_centimos": 6800,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1",
+            "R2"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            10,
+            11
+          ],
+          "nombres": [
+            "Acondicionador hidratante",
+            "Protector térmico capilar"
+          ],
+          "costo_centimos": 7100,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            10,
+            6
+          ],
+          "nombres": [
+            "Acondicionador hidratante",
+            "Shampoo Profesional"
+          ],
+          "costo_centimos": 6700,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            10,
+            9
+          ],
+          "nombres": [
+            "Acondicionador hidratante",
+            "Shampoo suave"
+          ],
+          "costo_centimos": 6000,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": 0.79
+        },
+        {
+          "ids": [
+            12,
+            11
+          ],
+          "nombres": [
+            "Mascarilla capilar hidratante",
+            "Protector térmico capilar"
+          ],
+          "costo_centimos": 7500,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1",
+            "R2"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            12,
+            6
+          ],
+          "nombres": [
+            "Mascarilla capilar hidratante",
+            "Shampoo Profesional"
+          ],
+          "costo_centimos": 7100,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1",
+            "R2"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            12,
+            9
+          ],
+          "nombres": [
+            "Mascarilla capilar hidratante",
+            "Shampoo suave"
+          ],
+          "costo_centimos": 6400,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 0.5,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1",
+            "R2"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            11,
+            6
+          ],
+          "nombres": [
+            "Protector térmico capilar",
+            "Shampoo Profesional"
+          ],
+          "costo_centimos": 7400,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            11,
+            9
+          ],
+          "nombres": [
+            "Protector térmico capilar",
+            "Shampoo suave"
+          ],
+          "costo_centimos": 6700,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        },
+        {
+          "ids": [
+            6,
+            9
+          ],
+          "nombres": [
+            "Shampoo Profesional",
+            "Shampoo suave"
+          ],
+          "costo_centimos": 6300,
+          "minutos": 0,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.19999999999999996,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R1"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": {
+              "entrada": 0,
+              "grados": {
+                "justa": 1,
+                "moderada": 0,
+                "amplia": 0
+              },
+              "mamdani": 0.19999999999999996,
+              "sugeno": 0.2
+            },
+            "tiempo": null
+          },
+          "utilidad": null
+        }
+      ],
+      "seleccion": {
+        "ids": [
+          5,
+          9
+        ],
+        "nombres": [
+          "Aceite capilar",
+          "Shampoo suave"
+        ],
+        "costo_centimos": 4600,
+        "minutos": 0,
+        "criterios": {
+          "compatibilidad": 1,
+          "presupuesto": 0.343027309703661,
+          "preferencias": 1,
+          "disponibilidad": 1,
+          "duracion": 0.5
+        },
+        "reglas": [],
+        "factible": true,
+        "difusa": {
+          "presupuesto": {
+            "entrada": 0.23333333333333328,
+            "grados": {
+              "justa": 0.5333333333333334,
+              "moderada": 0.46666666666666656,
+              "amplia": 0
+            },
+            "mamdani": 0.343027309703661,
+            "sugeno": 0.33999999999999997
+          },
+          "tiempo": null
+        },
+        "utilidad": 0.8186054619407322
+      },
+      "busquedas": [],
+      "memoria": {
+        "presupuesto": 6000,
+        "preferencias": [
+          "cabello"
+        ],
+        "combinar": true,
+        "objetivo": "productos",
+        "dominio": "productos",
+        "recomendados": [
+          5,
+          9
+        ],
+        "ultima_recomendacion": {
+          "ids": [
+            5,
+            9
+          ],
+          "nombres": [
+            "Aceite capilar",
+            "Shampoo suave"
+          ],
+          "costo_centimos": 4600
+        }
+      },
+      "tiempo_ms": 83.9
+    }
+  },
+  {
+    "respuesta": "Puedo ayudarte con tratamientos, productos, precios y citas del estudio. ¿Qué quieres consultar?",
+    "enlace": null,
+    "traza": {
+      "mensaje": "¿Qué tiempo hará mañana en Lima?",
+      "normalizado": "¿que tiempo hara manana en lima?",
+      "intencion": "duracion",
+      "confianza": 0.5749583749811891,
+      "objetivo": "fuera_dominio",
+      "entidades": {
+        "fecha": "2026-12-04"
+      },
+      "plan": [],
+      "herramientas": [],
+      "memoria": {},
+      "tiempo_ms": 7.77
+    }
+  },
+  {
+    "respuesta": "Consulta tu pedido con el número y la clave privada en Seguimiento. Escribe la clave solo en esa página.",
+    "enlace": {
+      "ruta": "seguimiento.html",
+      "etiqueta": "Consultar mi pedido"
+    },
+    "traza": {
+      "mensaje": "¿Dónde veo mi pedido?",
+      "normalizado": "¿donde veo mi pedido?",
+      "intencion": "pedido",
+      "confianza": 0.9157589346909677,
+      "objetivo": "pedido",
+      "entidades": {},
+      "plan": [],
+      "herramientas": [],
+      "memoria": {},
+      "tiempo_ms": 7.57
+    }
+  },
+  {
+    "respuesta": "¿Qué tratamiento quieres consultar? Por ejemplo, manicure o balayage.",
+    "enlace": null,
+    "traza": {
+      "mensaje": "Quiero agendar una cita",
+      "normalizado": "quiero agendar una cita",
+      "intencion": "reserva",
+      "confianza": 0.9838364089196926,
+      "objetivo": "reserva",
+      "entidades": {},
+      "plan": [
+        "Consultar catálogo del negocio",
+        "Identificar servicios",
+        "Obtener fecha y hora",
+        "Consultar agenda",
+        "Ofrecer formulario"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "servicios",
+          "estado": "ok",
+          "http": 200
+        }
+      ],
+      "memoria": {
+        "objetivo": "reserva",
+        "dominio": "servicios",
+        "faltante": "servicio"
+      },
+      "tiempo_ms": 38.13
+    }
+  },
+  {
+    "respuesta": "¿Para qué fecha quieres consultar Manicure clásica? Por ejemplo, mañana o 21/12.",
+    "enlace": null,
+    "traza": {
+      "mensaje": "manicure clásica",
+      "normalizado": "manicure clasica",
+      "intencion": "precio",
+      "confianza": 0.26963580853691693,
+      "objetivo": "reserva",
+      "entidades": {
+        "preferencias": [
+          "unas"
+        ],
+        "servicios": [
+          "Manicure clásica"
+        ]
+      },
+      "plan": [
+        "Consultar catálogo del negocio",
+        "Identificar servicios",
+        "Obtener fecha y hora",
+        "Consultar agenda",
+        "Ofrecer formulario"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "servicios",
+          "estado": "ok",
+          "http": 200
+        }
+      ],
+      "memoria": {
+        "objetivo": "reserva",
+        "dominio": "servicios",
+        "faltante": "fecha",
+        "preferencias": [
+          "unas"
+        ],
+        "ids": [
+          3003
+        ]
+      },
+      "tiempo_ms": 35.53
+    }
+  },
+  {
+    "respuesta": "La agenda indica un cruce el 2030-01-10 a las 11:00. ¿Consultamos otra hora?",
+    "enlace": null,
+    "traza": {
+      "mensaje": "10/01/2030 a las 11:00",
+      "normalizado": "10/01/2030 a las 11:00",
+      "intencion": "disponibilidad",
+      "confianza": 0.4979041916549525,
+      "objetivo": "reserva",
+      "entidades": {
+        "fecha": "2030-01-10",
+        "hora": "11:00"
+      },
+      "plan": [
+        "Consultar catálogo del negocio",
+        "Identificar servicios",
+        "Obtener fecha y hora",
+        "Consultar agenda",
+        "Ofrecer formulario"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "servicios",
+          "estado": "ok",
+          "http": 200
+        },
+        {
+          "herramienta": "configuracion",
+          "estado": "ok",
+          "http": 200
+        },
+        {
+          "herramienta": "configuracion",
+          "estado": "ok",
+          "http": 200
+        },
+        {
+          "herramienta": "agenda",
+          "estado": "ok",
+          "http": 200,
+          "disponible": false
+        }
+      ],
+      "pesos": {
+        "compatibilidad": 0.4,
+        "presupuesto": 0.2,
+        "preferencias": 0.15,
+        "disponibilidad": 0.15,
+        "duracion": 0.1
+      },
+      "alternativas": [
+        {
+          "ids": [
+            3003
+          ],
+          "nombres": [
+            "Manicure clásica"
+          ],
+          "costo_centimos": 3000,
+          "minutos": 35,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.5,
+            "preferencias": 1,
+            "disponibilidad": 0,
+            "duracion": 0.5
+          },
+          "reglas": [
+            "R6"
+          ],
+          "factible": false,
+          "difusa": {
+            "presupuesto": null,
+            "tiempo": null
+          },
+          "utilidad": null
+        }
+      ],
+      "seleccion": null,
+      "busquedas": [],
+      "memoria": {
+        "objetivo": "reserva",
+        "dominio": "servicios",
+        "faltante": "hora",
+        "preferencias": [
+          "unas"
+        ],
+        "ids": [
+          3003
+        ],
+        "fecha": "2030-01-10"
+      },
+      "tiempo_ms": 117.2
+    }
+  },
+  {
+    "respuesta": "La agenda indica disponibilidad el 2030-01-10 a las 13:30 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.",
+    "enlace": {
+      "ruta": "reservar.html?fecha=2030-01-10&hora=13%3A30&servicios=3003",
+      "etiqueta": "Continuar a la reserva"
+    },
+    "traza": {
+      "mensaje": "13:30",
+      "normalizado": "13:30",
+      "intencion": "productos",
+      "confianza": 0.14090723194291319,
+      "objetivo": "reserva",
+      "entidades": {
+        "hora": "13:30"
+      },
+      "plan": [
+        "Consultar catálogo del negocio",
+        "Identificar servicios",
+        "Obtener fecha y hora",
+        "Consultar agenda",
+        "Ofrecer formulario"
+      ],
+      "herramientas": [
+        {
+          "herramienta": "servicios",
+          "estado": "ok",
+          "http": 200
+        },
+        {
+          "herramienta": "configuracion",
+          "estado": "ok",
+          "http": 200
+        },
+        {
+          "herramienta": "configuracion",
+          "estado": "ok",
+          "http": 200
+        },
+        {
+          "herramienta": "agenda",
+          "estado": "ok",
+          "http": 200,
+          "disponible": true
+        }
+      ],
+      "pesos": {
+        "compatibilidad": 0.4,
+        "presupuesto": 0.2,
+        "preferencias": 0.15,
+        "disponibilidad": 0.15,
+        "duracion": 0.1
+      },
+      "alternativas": [
+        {
+          "ids": [
+            3003
+          ],
+          "nombres": [
+            "Manicure clásica"
+          ],
+          "costo_centimos": 3000,
+          "minutos": 35,
+          "criterios": {
+            "compatibilidad": 1,
+            "presupuesto": 0.5,
+            "preferencias": 1,
+            "disponibilidad": 1,
+            "duracion": 0.5
+          },
+          "reglas": [],
+          "factible": true,
+          "difusa": {
+            "presupuesto": null,
+            "tiempo": null
+          },
+          "utilidad": 0.8500000000000001
+        }
+      ],
+      "seleccion": {
+        "ids": [
+          3003
+        ],
+        "nombres": [
+          "Manicure clásica"
+        ],
+        "costo_centimos": 3000,
+        "minutos": 35,
+        "criterios": {
+          "compatibilidad": 1,
+          "presupuesto": 0.5,
+          "preferencias": 1,
+          "disponibilidad": 1,
+          "duracion": 0.5
+        },
+        "reglas": [],
+        "factible": true,
+        "difusa": {
+          "presupuesto": null,
+          "tiempo": null
+        },
+        "utilidad": 0.8500000000000001
+      },
+      "busquedas": [],
+      "memoria": {
+        "objetivo": "reserva",
+        "dominio": "servicios",
+        "preferencias": [
+          "unas"
+        ],
+        "ids": [
+          3003
+        ],
+        "fecha": "2030-01-10",
+        "hora": "13:30"
+      },
+      "tiempo_ms": 129.93
+    }
+  }
+]

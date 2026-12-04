@@ -1,0 +1,62 @@
+[
+  {
+    "pregunta": "¿Qué servicios tiene?",
+    "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 min\n\nCejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 min\n\nTratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 min\n\nManicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 min\n\nPedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo"
+  },
+  {
+    "pregunta": "Hola, buenos días, ¿para las uñas?",
+    "respuesta": "Tenemos servicios de manicure y pedicure. ¿Buscas un tratamiento para las manos o para los pies?\n\nManicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 min\n\nPedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo"
+  },
+  {
+    "pregunta": "Para las uñas.",
+    "respuesta": "Estas son las opciones de manicure y pedicure.\n\nManicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 min\n\nPedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo"
+  },
+  {
+    "pregunta": "Para el cabello.",
+    "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo"
+  },
+  {
+    "pregunta": "Sí, quiero para pediquiur.",
+    "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo"
+  },
+  {
+    "pregunta": "Para los pies.",
+    "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo"
+  },
+  {
+    "pregunta": "¿Cómo separo una cita?",
+    "respuesta": "Elige el tratamiento para revisar la agenda. Después puedes registrar tus datos y el adelanto en el formulario.\n\nPedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 min"
+  },
+  {
+    "pregunta": "Para las uñas del pie.",
+    "respuesta": "Elige el tratamiento para revisar la agenda. Después puedes registrar tus datos y el adelanto en el formulario.\n\nPedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 min"
+  },
+  {
+    "pregunta": "¿El más caro?",
+    "respuesta": "Pedicure y cuidado de pies\n• Pedicure semipermanente · S/ 65.00 · 65 minVer catálogo"
+  },
+  {
+    "pregunta": "Todo para el cabello.",
+    "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo"
+  },
+  {
+    "pregunta": "¿Tiene libre a las 11 pm?",
+    "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?"
+  },
+  {
+    "pregunta": "Manicure.",
+    "respuesta": "Elige el tratamiento para revisar la agenda. Después puedes registrar tus datos y el adelanto en el formulario.\n\nManicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 min"
+  },
+  {
+    "pregunta": "Para mañana.",
+    "respuesta": "Elige el tratamiento para revisar la agenda. Después puedes registrar tus datos y el adelanto en el formulario. Ya tengo 2026-12-04.\n\nManicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 min"
+  },
+  {
+    "pregunta": "3 de la tarde.",
+    "respuesta": "Elige el tratamiento para revisar la agenda. Después puedes registrar tus datos y el adelanto en el formulario. Ya tengo 2026-12-04 15:00.\n\nManicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 min"
+  },
+  {
+    "pregunta": "3 pm.",
+    "respuesta": "Elige el tratamiento para revisar la agenda. Después puedes registrar tus datos y el adelanto en el formulario. Ya tengo 2026-12-04 15:00.\n\nManicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 min"
+  }
+]

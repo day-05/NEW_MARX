@@ -1,58 +1,45 @@
+const fs = require("node:fs/promises");
+const path = require("node:path");
+const { randomUUID } = require("node:crypto");
 const pagosRepository = require("../repositories/pagos.repository");
+const { comprobarReserva } = require("../utils/auth");
+const carpetaVouchers = path.join(require("../config/archivos").uploads, "vouchers");
+
 async function registrarPago(req, res) {
+    const { id_cita, metodo_pago, monto } = req.body || {};
+    const cita = Number(id_cita);
+    const metodo = typeof metodo_pago === "string" ? metodo_pago.trim().toUpperCase() : "";
+    if (!Number.isInteger(cita) || cita <= 0 || cita > 2147483647 || !metodo || metodo.length > 30 ||
+        !/^\d{1,8}(?:\.\d{1,2})?$/.test(String(monto)) || Number(monto) <= 0) {
+        return res.status(400).json({ ok: false, mensaje: "Indica la cita, el método y un monto válido." });
+    }
+    if (metodo === "YAPE" && !req.file) {
+        return res.status(400).json({ ok: false, mensaje: "Adjunta el comprobante del adelanto." });
+    }
+    if (!comprobarReserva(req, "adelanto-cita", cita)) {
+        return res.status(403).json({ ok: false, mensaje: "La autorización del adelanto venció o corresponde a otra cita." });
+    }
+    let destino, guardado = false;
     try {
-        // Imprimir en consola para depuración
-        console.log("--- DATOS RECIBIDOS ---");
-        console.log("BODY:", req.body);
-        console.log("FILE:", req.file);
-        const { id_cita, metodo_pago, monto } = req.body;
-        // =========================
-        // VALIDACIONES
-        // =========================
-        if (!id_cita) {
-            return res.status(400).json({
-                ok: false,
-                mensaje: "El id de la cita es obligatorio."
-            });
+        let voucher_url = null;
+        if (req.file) {
+            const nombre = randomUUID() + "." + req.file.extension;
+            await fs.mkdir(carpetaVouchers, { recursive: true });
+            await fs.writeFile(path.join(carpetaVouchers, nombre), req.file.buffer, { flag: "wx" });
+            destino = path.join(carpetaVouchers, nombre);
+            voucher_url = "/uploads/vouchers/" + nombre;
         }
-        if (!metodo_pago) {
-            return res.status(400).json({
-                ok: false,
-                mensaje: "El método de pago es obligatorio."
-            });
+        const datos = await pagosRepository.registrarPago({ id_cita: cita, metodo_pago: metodo, monto: Number(monto), voucher_url });
+        if (!datos) {
+            return res.status(409).json({ ok: false, mensaje: "La cita no admite otro adelanto en este momento." });
         }
-        if (
-            monto === undefined ||
-            monto === null ||
-            Number(monto) <= 0
-        ) {
-            return res.status(400).json({
-                ok: false,
-                mensaje: "El monto debe ser mayor que cero."
-            });
-        }
-        // =========================
-        // REGISTRAR PAGO
-        // =========================
-        const pago = await pagosRepository.registrarPago({
-            id_cita: Number(id_cita),
-            metodo_pago: metodo_pago.trim().toUpperCase(),
-            monto: Number(monto),
-            voucher_url: req.file
-                ? `/uploads/vouchers/${req.file.filename}`
-                : null
-        });
-        res.status(201).json({
-            ok: true,
-            mensaje: "Pago registrado correctamente. Pendiente de validación.",
-            datos: pago
-        });
+        guardado = true;
+        return res.status(201).json({ ok: true, mensaje: "Pago registrado. Pendiente de validación.", datos: { id_pago: datos.id_pago } });
     } catch (error) {
-        console.error("Error registrando pago:", error);
-        res.status(500).json({
-            ok: false,
-            mensaje: "Error interno al registrar el pago."
-        });
+        console.error("Error registrando pago:", error.code || error.name);
+        return res.status(500).json({ ok: false, mensaje: "No pudimos registrar el pago." });
+    } finally {
+        if (destino && !guardado) await fs.unlink(destino).catch(() => {});
     }
 }
 async function obtenerPagosPendientes(req, res) {

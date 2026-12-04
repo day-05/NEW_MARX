@@ -1,0 +1,327 @@
+{
+  "saludo": {
+    "entrenamiento": [
+      "Qué tal, Lía",
+      "Hola holita",
+      "Buen día, un gusto",
+      "Buenos días amiga",
+      "Buenas, recién llego",
+      "Hey, saludos",
+      "Hola desde la sierra",
+      "Qué gusto saludarte",
+      "Buenasss Lía",
+      "Holii"
+    ],
+    "independiente": [
+      "Buen día, Lía, ¿estás por ahí?",
+      "Oye, buenas",
+      "Hola, encantada"
+    ]
+  },
+  "despedida": {
+    "entrenamiento": [
+      "Hasta prontito",
+      "Me despido, cuídate",
+      "Nos vemos al rato",
+      "Vale, adiós",
+      "Un gusto y hasta después",
+      "Chau, ya terminé",
+      "Gracias por tu ayuda, hasta luego",
+      "Te dejo por hoy",
+      "Que pases buena tarde, adiós",
+      "Hasta la otra, un abrazo"
+    ],
+    "independiente": [
+      "Nos vemos en unos días",
+      "Gracias, me retiro. Chau",
+      "Ya acabé la consulta, hasta pronto"
+    ]
+  },
+  "servicios": {
+    "entrenamiento": [
+      "Pásame lo que ofrecen en servicios",
+      "Quiero ver todos los rituales del salón",
+      "Qué tratamientos de belleza figuran en su catálogo",
+      "Me muestras su lista de servicios",
+      "Necesito ver la variedad de tratamientos",
+      "Qué tipo de servicios puedo elegir",
+      "Qué opciones de atención tiene este estudio",
+      "Muestra los tratamientos que realizan",
+      "Tienen un catálogo de servicios estéticos",
+      "Quiero explorar todos sus tratamientos"
+    ],
+    "independiente": [
+      "¿Me pasas el listado completo de servicios?",
+      "¿Qué tienen para hacerme en el estudio?",
+      "¿Puedo ver sus tratamientos de belleza?"
+    ]
+  },
+  "precio": {
+    "entrenamiento": [
+      "En cuánto está el trabajo de cejas",
+      "Cuanto sta el precio del manicure",
+      "Qué valor tiene su tinte",
+      "Cobran cuánto por el corte",
+      "Costo aproximado de esa hidratación",
+      "Qué vale el peinado",
+      "Qué inversión implica el alisado",
+      "A cómo trabajan el pedicure",
+      "Quiero el importe del facial",
+      "A cuántos soles hacen el corte"
+    ],
+    "independiente": [
+      "¿A cuántos soles cotizan el pedicure spa?",
+      "Dime lo que se paga por el corte y peinado",
+      "¿Qué valor tiene su tratamiento de hidratación?"
+    ]
+  },
+  "duracion": {
+    "entrenamiento": [
+      "Cuántas horas tendré que estar ahí para ese corte",
+      "Me dices el tiempo aproximado que toma la pedicura",
+      "Duración aproximada de un facial",
+      "Se tarda más de una hora con el laminado",
+      "Cuántos minutos dura el ritual",
+      "Cuánto suele tardar la cita de tinte",
+      "Tiempo que se emplea en un esmaltado",
+      "Acabo en cuánto tiempo si me hago el corte",
+      "Es largo el procedimiento de alisado",
+      "Qué duración debo considerar para el balayage"
+    ],
+    "independiente": [
+      "¿Me indicas en cuántos minutos queda lista la manicura?",
+      "¿Qué tiempo toma una hidratación capilar?",
+      "¿Cuánto se extiende normalmente el procedimiento facial?"
+    ]
+  },
+  "recomendar_servicio": {
+    "entrenamiento": [
+      "Qué puedo hacerme para un evento con 90 soles",
+      "Quisiera algo para arreglar mi cabello seco",
+      "Qué tratamiento me serviría si tengo el pelo opaco",
+      "Sugiere un servicio para cuidar mi rostro",
+      "Me alcanza para algo de uñas con cuarenta soles",
+      "Qué alternativas de belleza me convienen antes de una reunión",
+      "Juntar dos rituales para cabello y rostro con un tope",
+      "Apóyame a escoger un tratamiento rápido de cejas",
+      "Dime qué me puedo hacer sin gastar mucho",
+      "Con un tope de precio, escoge uno de sus rituales"
+    ],
+    "independiente": [
+      "De sus servicios, ¿cuál me conviene si tengo el pelo reseco?",
+      "Quiero una propuesta de tratamiento que entre en mi tope de gasto",
+      "Ayúdame con dos rituales que pueda hacerme en la misma visita"
+    ]
+  },
+  "productos": {
+    "entrenamiento": [
+      "Me interesa comprar un cosmético para hidratación",
+      "Qué artículos tienen para llevar a casa",
+      "Tienen unidades de su crema facial",
+      "Qué me venden para un cabello tinturado",
+      "Venden shampoo sin perfume",
+      "Quiero llevarme frascos de acondicionador",
+      "Algún artículo de tienda que me convenga para las uñas",
+      "Qué puedo meter en mi bolsa de compras",
+      "Busco algo de su inventario de productos",
+      "Me gustaría comprar un producto para acompañar el corte"
+    ],
+    "independiente": [
+      "¿Qué cosméticos se pueden llevar del estudio?",
+      "¿Quedan frascos de su protector capilar?",
+      "Quiero adquirir algo de cuidado facial en su tienda"
+    ]
+  },
+  "disponibilidad": {
+    "entrenamiento": [
+      "¿Tienen algún espacio para atenderme a determinada hora?",
+      "Queda libre un turno antes de comer",
+      "Puedes comprobar si la agenda tiene un cruce",
+      "Hay un huequito para pasado mañana",
+      "Cabe una atención hoy por la tarde",
+      "Ese horario tiene disponibilidad real",
+      "La agenda del salón está ocupada ese día",
+      "Puedo encontrar un espacio antes de las cinco",
+      "Cuándo habría un turno libre para el facial",
+      "Comprueba si queda sitio en agenda para hoy"
+    ],
+    "independiente": [
+      "¿Hay alguna hora desocupada este fin de semana?",
+      "¿Sigue disponible el turno de las cuatro?",
+      "Revisa si existe espacio en la agenda para el jueves"
+    ]
+  },
+  "reserva": {
+    "entrenamiento": [
+      "Me gustaría dejar una cita solicitada",
+      "Deseo agendar atención en el estudio",
+      "Por favor ayúdame a preparar mi reserva",
+      "Quiero solicitar horario para hacerme las cejas",
+      "Voy a apartar una visita para tratamiento",
+      "Quiero programarme una sesión de pedicure",
+      "Me anotas para un esmerado corte",
+      "Indícame cómo pedir una cita nueva",
+      "Quiero dejar apartada una cita para mañana",
+      "Quisiera ingresar una solicitud de reserva"
+    ],
+    "independiente": [
+      "¿Puedo pedir una nueva cita desde aquí?",
+      "Quisiera agendar una visita para depilarme las cejas",
+      "Quiero sacar turno para un tratamiento del cabello"
+    ]
+  },
+  "gestionar_cita": {
+    "entrenamiento": [
+      "Tengo cita y deseo cambiarla",
+      "Suspendan la cita que ya tenía",
+      "Quiero dejar sin efecto la reserva hecha",
+      "Me salió un problema, pasa mi cita a otro día",
+      "Corrige la hora de mi cita agendada",
+      "Solicito anular el turno reservado",
+      "Me es imposible llegar a la cita, ¿la puedo mover?",
+      "Puedes pasar a otro día la visita ya programada",
+      "Anulación de mi cita existente",
+      "Necesito postergar una reserva que hice ayer"
+    ],
+    "independiente": [
+      "¿A quién le pido un cambio de fecha en la cita que ya registré?",
+      "Mejor doy de baja el turno que tenía apalabrado",
+      "¿Puedo aplazar la reserva que ya pagué?"
+    ]
+  },
+  "pedido": {
+    "entrenamiento": [
+      "Mi compra ya salió para recojo",
+      "Me gustaría ver el avance del pedido que hice",
+      "Qué estado tiene la orden que generé",
+      "Dentro de cuánto puedo retirar mi compra ya pagada",
+      "Dónde meto el código de seguimiento",
+      "Quiero consultar el pedido registrado",
+      "Recibieron el comprobante de mi orden",
+      "La orden ya figura lista en la tienda",
+      "Me dicen cómo comprobar mi compra",
+      "Dónde verifico el pedido antes de recoger"
+    ],
+    "independiente": [
+      "¿Cómo rastreo la compra que hice desde su tienda?",
+      "¿Se puede ver si mi orden ya figura aprobada?",
+      "Quiero verificar el estado del pedido que mandé anteayer"
+    ]
+  },
+  "horarios": {
+    "entrenamiento": [
+      "Hasta qué hora tienen abierto el local",
+      "Hora de inicio y cierre del salón",
+      "Me dicen el horario normal de trabajo",
+      "Cuándo abren sus puertas al público",
+      "Su horario en día de semana cuál es",
+      "Trabajan durante la mañana",
+      "Abren temprano el fin de semana",
+      "El local cierra antes de las ocho",
+      "Cuál es el horario que publicaron",
+      "Me podrían decir las horas de atención del estudio"
+    ],
+    "independiente": [
+      "¿El horario habitual incluye la tarde?",
+      "¿Cuándo empiezan a recibir al público?",
+      "¿En qué horas permanece abierto el salón?"
+    ]
+  },
+  "ubicacion": {
+    "entrenamiento": [
+      "Me mandas la referencia para ubicar el local",
+      "En qué zona tienen su estudio",
+      "Indícame la calle del salón",
+      "Cuál es la dirección de su local en Huánuco",
+      "Cómo puedo ubicar tu dirección",
+      "La sede queda cerca a qué lugar",
+      "Me pasas el mapa para llegar",
+      "Dónde está el establecimiento",
+      "Cuál es su dirección física",
+      "Comparte la ubicación del negocio"
+    ],
+    "independiente": [
+      "¿Dónde se encuentra físicamente la peluquería?",
+      "¿Cuál es la calle y el número del estudio?",
+      "¿Me mandan una referencia de la ubicación?"
+    ]
+  },
+  "promociones": {
+    "entrenamiento": [
+      "Hoy cuentan con precio promocional",
+      "Estoy buscando una rebaja en tratamientos",
+      "¿Habrá una promo por temporada?",
+      "Quiero aplicar un cupón al pagar",
+      "Se viene alguna campaña con descuentos",
+      "Tienen ofertas especiales para el sábado",
+      "Existe un descuento para clientas nuevas",
+      "Me dices qué promociones están disponibles",
+      "Puedo comprar con una rebaja si llevo dos",
+      "Quisiera saber si tienen ofertas de belleza"
+    ],
+    "independiente": [
+      "¿Pusieron alguna rebaja en el catálogo por fiestas?",
+      "¿Puedo aprovechar algún descuento esta semana?",
+      "¿Hay beneficio promocional por primera visita?"
+    ]
+  },
+  "pagos": {
+    "entrenamiento": [
+      "Con qué puedo hacer el abono de la cita",
+      "Es obligatorio yape para separar horario",
+      "Dónde se deposita para el adelanto",
+      "Qué opciones existen para abonar",
+      "Cómo adjunto el depósito de la reserva",
+      "Cuál es el importe a adelantar",
+      "Me dejan pagar con billetera móvil",
+      "Qué forma de abono usan en el salón",
+      "Cómo presento el comprobante del pago",
+      "Puedo dejar una parte pagada"
+    ],
+    "independiente": [
+      "¿Qué modalidades aceptan para pagar mi reserva?",
+      "¿El comprobante se carga en la página al abonar?",
+      "¿Cómo se maneja el primer abono por la cita?"
+    ]
+  },
+  "humano": {
+    "entrenamiento": [
+      "Prefiero que me oriente una persona",
+      "Puedes darme su contacto directo",
+      "Me gustaría escribirle a la recepción por WhatsApp",
+      "Quiero comunicarme con el equipo del estudio",
+      "Necesito una asesora real del salón",
+      "Quién me atiende por teléfono",
+      "Pásame su número para hablar",
+      "Quisiera conversarlo con una trabajadora",
+      "Cómo puedo hablar con personal del estudio",
+      "Dame su correo de contacto"
+    ],
+    "independiente": [
+      "¿Podría conversar directamente con alguien del salón?",
+      "¿Comparten un número para recibir atención personal?",
+      "Necesito el correo para comunicarme con recepción"
+    ]
+  },
+  "fuera_dominio": {
+    "entrenamiento": [
+      "A cuántos goles quedó el partido de hoy",
+      "Qué nota conseguí en el examen de historia",
+      "Explícame el teorema de Pitágoras",
+      "Se pronostican lluvias en Cusco",
+      "Quisiera comprar una entrada para el cine",
+      "Puedo saber la temperatura de hoy en Arequipa",
+      "Dime el precio actual del dólar",
+      "Muéstrame los horarios del bus interprovincial",
+      "Qué modelo de laptop me recomiendas",
+      "Quiero reservar pasajes de avión",
+      "Dónde puedo encontrar un ferretero",
+      "Dame el resultado del torneo"
+    ],
+    "independiente": [
+      "¿A la selección le fue bien en fútbol?",
+      "¿Qué necesito para preparar un ceviche?",
+      "¿Va a llover el próximo fin de semana?"
+    ]
+  }
+}

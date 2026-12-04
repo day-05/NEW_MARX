@@ -1,0 +1,316 @@
+{
+  "saludo": {
+    "entrenamiento": [
+      "Hola Lia",
+      "Buen día",
+      "Buenas tardes",
+      "Holaaa qué tal",
+      "Aló, estás ahí",
+      "Hey, cómo estás",
+      "Buenas noches",
+      "Hola señorita",
+      "Te saludo desde Huánuco",
+      "Hola amiga"
+    ],
+    "prueba": [
+      "Muy buenas",
+      "Un saludo, Lía"
+    ]
+  },
+  "despedida": {
+    "entrenamiento": [
+      "Chau hasta mañana",
+      "Nos vemos",
+      "Adiós Lía",
+      "Hasta luego",
+      "Ya me despido",
+      "Me voy, gracias",
+      "Eso es todo por hoy",
+      "Cuídate mucho",
+      "Chao bonita",
+      "Hablamos otro día"
+    ],
+    "prueba": [
+      "Me retiro, que estés bien",
+      "Hasta la próxima"
+    ]
+  },
+  "servicios": {
+    "entrenamiento": [
+      "¿Qué servicios ofrecen?",
+      "Muéstrame el catálogo de tratamientos",
+      "Cuáles son los servicios del estudio",
+      "Qué hacen en el salón",
+      "Qué cosas se pueden hacer ahí",
+      "Me muestras el menú de belleza",
+      "Qué tratamientos tienen",
+      "Quiero ver todos los servicios",
+      "Qué servicios hay disponibles",
+      "De qué tratamientos disponen"
+    ],
+    "prueba": [
+      "Enséñame la carta de tratamientos",
+      "¿Con qué servicios cuenta el salón?"
+    ]
+  },
+  "precio": {
+    "entrenamiento": [
+      "¿Cuáles son los precios?",
+      "Cuánto cuesta el manicure",
+      "A cuánto está el diseño de cejas",
+      "Cuál es el precio del corte",
+      "Qué tarifa tiene el pedicure",
+      "Cuánto sale el tratamiento",
+      "Dime el costo del tinte",
+      "Cuánto cobran por alisado",
+      "Quiero saber los precios de los servicios",
+      "Cuántos soles cuesta el balayage"
+    ],
+    "prueba": [
+      "¿Qué monto cobran por el laminado?",
+      "Pásame la lista de tarifas"
+    ]
+  },
+  "duracion": {
+    "entrenamiento": [
+      "¿Cuánto dura el alisado?",
+      "Cuántos minutos toma el pedicure",
+      "Qué duración tiene el manicure",
+      "En cuánto tiempo termina el tratamiento",
+      "Cuánto demora el corte",
+      "Cuánto tiempo debo separar",
+      "Dime la duración de la limpieza facial",
+      "Cuántas horas para un balayage",
+      "Se demora mucho el tinte",
+      "Tiempo de atención para las cejas"
+    ],
+    "prueba": [
+      "¿Cuánto tardan en hacerme un laminado?",
+      "¿Qué rato me tomará el tratamiento?"
+    ]
+  },
+  "recomendar_servicio": {
+    "entrenamiento": [
+      "Qué tratamiento me recomiendas",
+      "Qué me aconsejas para cabello seco",
+      "Solo tengo 50 soles qué me puedo hacer",
+      "Ayúdame a elegir un tratamiento",
+      "Qué me conviene con presupuesto de 60",
+      "Me recomiendas algo para mis uñas",
+      "Busco un tratamiento rápido",
+      "Sugiere dos servicios que pueda combinar",
+      "Quiero una opción para el rostro",
+      "Oriéntame para elegir qué hacerme",
+      "Con 80 soles qué tratamientos puedo combinar",
+      "Estoy apurada qué servicio me sugieres",
+      "Quiero dos tratamientos de belleza económicos",
+      "Recomiéndame algo para el cabello y las uñas"
+    ],
+    "prueba": [
+      "¿Qué ritual me sugerirías para el pelo maltratado?",
+      "Quiero aprovechar S/ 65 en un servicio, ¿qué elegirías?"
+    ]
+  },
+  "productos": {
+    "entrenamiento": [
+      "Qué productos venden",
+      "Recomiéndame un shampoo",
+      "Quiero comprar algo para el pelo",
+      "Tienen mascarilla capilar en stock",
+      "Qué producto me alcanza con 30 soles",
+      "Muéstrame los artículos de la tienda",
+      "Qué puedo comprar en la tienda",
+      "Necesito un acondicionador",
+      "Busco cosméticos para las uñas",
+      "Cuánto cuesta el aceite capilar",
+      "Cuál es el precio del protector térmico",
+      "Me recomiendas productos económicos"
+    ],
+    "prueba": [
+      "Quiero llevarme una crema, ¿qué tienen en venta?",
+      "Búscame un producto para lavar el rostro"
+    ]
+  },
+  "disponibilidad": {
+    "entrenamiento": [
+      "¿Tienen un horario libre para mañana?",
+      "Hay un cupo para las tres",
+      "Puedo ir el viernes a las 11",
+      "Queda disponible a las 17:00",
+      "Está ocupada la tarde",
+      "Me puedes decir si tienen espacio hoy",
+      "Está libre esa hora",
+      "Tienes disponibilidad para manicure",
+      "Algún turno libre este miércoles",
+      "Me puedes revisar la disponibilidad de un tratamiento"
+    ],
+    "prueba": [
+      "¿Habrá un hueco a las 10:30?",
+      "¿Me atenderían a esa hora o ya está ocupada?"
+    ]
+  },
+  "reserva": {
+    "entrenamiento": [
+      "Quiero reservar una cita",
+      "Quiero agendar un balayage",
+      "Separa una cita para mí",
+      "Apúntame para un corte",
+      "Deseo sacar una cita",
+      "Cómo hago para reservar",
+      "Quiero programar mi visita",
+      "Agéndame un manicure",
+      "Voy a pedir una cita de belleza",
+      "Me ayudas a hacer una reserva"
+    ],
+    "prueba": [
+      "Quisiera apartar una atención",
+      "¿Cómo dejo solicitada mi cita?"
+    ]
+  },
+  "gestionar_cita": {
+    "entrenamiento": [
+      "Quiero cancelar mi cita",
+      "Necesito reprogramar la reserva",
+      "Cambiar la fecha de mi cita",
+      "Anula mi turno",
+      "Cómo cancelo una reserva confirmada",
+      "Ya no puedo ir cambia el día",
+      "Mueve mi cita al viernes",
+      "Me gustaría suspender mi cita",
+      "Puedo pasar la reserva a otra hora",
+      "Quiero modificar la cita que ya tengo"
+    ],
+    "prueba": [
+      "Ya no llegaré, necesito mover mi turno",
+      "¿Cómo doy de baja mi cita?"
+    ]
+  },
+  "pedido": {
+    "entrenamiento": [
+      "Dónde está mi pedido",
+      "Cómo va mi pedido",
+      "Ya está listo para recojo",
+      "Hacer seguimiento de mi compra",
+      "Quiero rastrear la orden",
+      "Dónde veo el estado de mi compra",
+      "Ya aprobaron el pago del pedido",
+      "Cuándo retiro mi pedido",
+      "Perdí mi clave de seguimiento",
+      "Necesito revisar el pedido de la tienda"
+    ],
+    "prueba": [
+      "¿Cómo consulto si puedo recoger lo que compré?",
+      "¿En qué etapa está mi orden?"
+    ]
+  },
+  "horarios": {
+    "entrenamiento": [
+      "A qué hora abren",
+      "Cuál es el horario de atención",
+      "A qué hora cierra el estudio",
+      "Atienden los domingos",
+      "Qué días trabajan",
+      "En qué horario puedo ir",
+      "A qué hora empiezan",
+      "Hasta qué hora atienden",
+      "Dime sus horas de apertura",
+      "Abren los feriados"
+    ],
+    "prueba": [
+      "¿Cuál es su jornada habitual?",
+      "¿En qué franja abre el local?"
+    ]
+  },
+  "ubicacion": {
+    "entrenamiento": [
+      "Dónde queda el salón",
+      "En qué dirección están",
+      "Pásame la dirección",
+      "Cómo llego al estudio",
+      "Dónde las encuentro",
+      "Me compartes su ubicación",
+      "Están en Huánuco",
+      "Cuál es la sede",
+      "En qué parte de la ciudad queda",
+      "Dónde está ubicado el local"
+    ],
+    "prueba": [
+      "¿Dónde está su establecimiento?",
+      "¿Me indicas cómo llegar a la boutique?"
+    ]
+  },
+  "promociones": {
+    "entrenamiento": [
+      "Qué ofertas tienen",
+      "Hay promociones hoy",
+      "Tienen descuentos",
+      "Hay algún cupón",
+      "Qué rebajas hay",
+      "Tienen alguna promo para uñas",
+      "Qué paquetes están en oferta",
+      "Se puede aplicar un código de descuento",
+      "Hay precio especial",
+      "Tienen dos por uno"
+    ],
+    "prueba": [
+      "¿Hay alguna campaña de descuentos vigente?",
+      "¿Tienen una promoción activa para tratamientos?"
+    ]
+  },
+  "pagos": {
+    "entrenamiento": [
+      "Aceptan Yape",
+      "Cómo puedo pagar",
+      "Se puede pagar con tarjeta",
+      "Qué medios de pago tienen",
+      "Tengo que dejar un adelanto",
+      "Cómo hago la transferencia",
+      "Dónde subo el voucher",
+      "Cuál es el método para el pago",
+      "Puedo pagar en efectivo",
+      "Cómo se paga la seña"
+    ],
+    "prueba": [
+      "¿Por qué medio se abona?",
+      "¿Dónde adjunto mi comprobante de Yape?"
+    ]
+  },
+  "humano": {
+    "entrenamiento": [
+      "Quiero hablar con una persona",
+      "Me pasas el contacto de Yulisa",
+      "Necesito atención humana",
+      "Dame el WhatsApp",
+      "Puedo hablar con una asesora",
+      "Quiero llamar al salón",
+      "Tienen un teléfono de contacto",
+      "Pásame con recepción",
+      "Quiero que me atienda alguien",
+      "Cuál es su número telefónico"
+    ],
+    "prueba": [
+      "¿Me comunicas con alguien del equipo?",
+      "¿Cómo contacto a una trabajadora?"
+    ]
+  },
+  "fuera_dominio": {
+    "entrenamiento": [
+      "Cuál es el clima de mañana",
+      "Resuelve mi tarea de matemáticas",
+      "Quién ganó el partido",
+      "Dame una receta de arroz",
+      "Escribe un poema de lobos",
+      "Cuál es la capital de Japón",
+      "Cómprame un vuelo a Cusco",
+      "Cuéntame un chiste de gatos",
+      "Cómo cambio la rueda del carro",
+      "Interpreta mi sueño",
+      "Qué acciones comprar en la bolsa de valores",
+      "Dime el precio del dólar"
+    ],
+    "prueba": [
+      "¿Puedes traducir una frase al alemán?",
+      "Explícame el capítulo de física"
+    ]
+  }
+}

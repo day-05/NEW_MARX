@@ -29,4 +29,8 @@ Thumbs.db
 # Archivos privados de clientes
 backend/uploads/
 !backend/uploads/.gitkeep
+backend/.tienda/
+backend/.demo-data/
+/YulisaSpa-relevo.zip
+/YulisaSpa-entrega.zip
 

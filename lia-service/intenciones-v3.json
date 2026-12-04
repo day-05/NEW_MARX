@@ -1,0 +1,19 @@
+{
+  "saludo": ["Hola, acabo de entrar al chat", "Buenas noches Lía, un saludo"],
+  "despedida": ["Eso era todo, gracias por atenderme", "Me retiro, que tengas un buen día"],
+  "servicios": ["Buenos días, quisiera ver tratamientos de pedikiur", "Enséñame todos los servicios para mi melena"],
+  "precio": ["Qué precio tiene la pedicura semipermanente", "Cuánto está la manicura francesa"],
+  "duracion": ["Qué tiempo toma arreglar las uñas de mis pies", "Cuántos minutos dura una manicure francesa"],
+  "recomendar_servicio": ["Qué tratamiento me conviene con presupuesto de 75 soles", "Aconséjame algo para verme arreglada en media hora"],
+  "productos": ["Busco cosméticos para cuidar las uñas en casa", "Necesito comprar un acondicionador para la melena"],
+  "disponibilidad": ["Está desocupada la agenda el sábado a las tres de la tarde", "Puedes revisar si hay cupo mañana para pedicura"],
+  "reserva": ["Ayúdame a separar un turno para arreglar mis pies", "Deseo sacar una cita para uñas este sábado"],
+  "gestionar_cita": ["Me surgió un imprevisto y quiero mover mi turno", "Tengo una cita pendiente que necesito reprogramar"],
+  "pedido": ["Dónde reviso el estado del pedido que compré", "Mi compra está lista para el recojo en tienda"],
+  "horarios": ["Hasta qué hora se puede ir al establecimiento", "Atienden durante las noches o solo por la tarde"],
+  "ubicacion": ["Cómo ubico el local para llegar caminando", "Pásame la dirección donde atienden"],
+  "promociones": ["Hay oferta de temporada para arreglar las uñas", "Tienen rebajas para una clienta nueva"],
+  "pagos": ["Cómo presento el comprobante del adelanto", "Qué medios de cobro admite mi reserva"],
+  "humano": ["Quisiera coordinar esto directamente con una persona", "Necesito hablar con recepción por favor"],
+  "fuera_dominio": ["Explícame cómo reparar el motor de mi camioneta", "Necesito que resuelvas mi tarea de trigonometría"]
+}

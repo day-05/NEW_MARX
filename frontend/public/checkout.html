@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Revisar compra | Yulisa González — Estudio de Belleza</title>
+    <link rel="icon" href="assets/branding/isotipo-dorado.png" type="image/png">
+    <link rel="stylesheet" href="css/ambiente.css">
+    <link rel="stylesheet" href="css/tienda.css">
+    <script src="js/catalogo-publico.js" defer></script>
+    <script src="js/tienda-comun.js" defer></script>
+    <script src="js/tienda-pago.js" defer></script>
+    <script src="js/checkout.js" defer></script>
+</head>
+<body>
+    <header class="cabecera-tienda">
+        <div class="contenedor cabecera-interior">
+            <a href="index.html" class="marca-tienda"><img src="assets/branding/firma-crema.png" alt="Yulisa González — Estudio de Belleza" width="156" height="56"></a>
+            <nav aria-label="Navegación de compra"><a href="tienda.html">Tienda</a>
+                <a href="tienda.html?bolsa=1" data-enlace-bolsa>Mi bolsa <span>0</span></a></nav>
+        </div>
+    </header>
+    <main class="contenedor checkout-tienda recorrido-compra">
+        <header class="cabecera-recorrido">
+            <div><p class="rotulo-tienda">Tienda del estudio · Recojo presencial</p>
+                <h1>Finaliza tu <em>compra</em></h1></div>
+            <a href="seguimiento.html">Mis pedidos</a>
+        </header>
+        <ol class="pasos-compra" aria-label="Pasos del checkout">
+            <li data-paso="1" aria-current="step"><span>1</span> Bolsa</li>
+            <li data-paso="2"><span>2</span> Datos personales</li>
+            <li data-paso="3"><span>3</span> Pago</li>
+            <li data-paso="4"><span>4</span> Confirmación</li>
+        </ol>
+        <p class="aviso-demo" id="modo-demo" hidden>Modo demostración · Pedido e importe de práctica, sin transferencia.</p>
+        <div class="checkout-columnas">
+            <div class="checkout-entrega">
+                <section class="bloque-tienda etapa-compra" data-etapa="1">
+                    <p class="rotulo-tienda">Tu selección</p><h2>Bolsa de compras</h2>
+                    <div class="modalidad-compra"><span aria-hidden="true">↗</span><div><strong>Recojo en el estudio</strong>
+                        <p>Consulta el estado de tu pedido antes de acercarte al estudio.</p></div></div>
+                    <p id="estado-yape" class="nota-tienda" role="status">Comprobando la modalidad de pago…</p>
+                    <div class="acciones-tienda">
+                        <button type="button" id="ir-datos" class="boton-tienda" disabled>Continuar con mis datos</button>
+                        <a id="activar-demo" class="boton-tienda secundario" hidden>Probar compra en demostración</a>
+                        <a href="tienda.html" class="enlace-seguimiento">Editar selección</a>
+                    </div>
+                </section>
+                <form class="bloque-tienda etapa-compra" id="datos-compra" data-etapa="2" hidden>
+                    <p class="rotulo-tienda">Identificación y contacto</p><h2>Datos para el recojo</h2>
+                    <p id="aviso-datos-demo" class="aviso-demo" hidden>Usa los datos de ejemplo. La tienda guarda el pedido como demostración.</p>
+                    <div class="campos-compra">
+                        <label>DNI<input name="dni" inputmode="numeric" autocomplete="off" required pattern="[0-9]{8}" maxlength="8"></label>
+                        <label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required minlength="7" maxlength="20"></label>
+                        <label>Nombres<input name="nombres" autocomplete="given-name" required maxlength="100"></label>
+                        <label>Apellidos<input name="apellidos" autocomplete="family-name" required maxlength="100"></label>
+                        <label class="campo-completo">Correo electrónico (opcional)<input name="email" type="email" autocomplete="email" maxlength="150"></label>
+                    </div>
+                    <label class="consentir-compra"><input name="consentimiento" type="checkbox" required> Acepto que el estudio use mis datos para preparar el pedido y coordinar su recojo.</label>
+                    <div class="acciones-tienda"><button type="submit" class="boton-tienda" id="enviar-pedido" disabled>Crear pedido e ir a pago</button>
+                        <button type="button" class="boton-tienda secundario" id="volver-bolsa">Volver a la bolsa</button></div>
+                    <p id="estado-pedido" role="status"></p>
+                </form>
+                <form class="bloque-tienda etapa-compra" id="pago-checkout" data-etapa="3" hidden></form>
+                <section class="bloque-tienda etapa-compra confirmacion-compra" data-etapa="4" hidden>
+                    <p class="rotulo-tienda">Confirmación de envío</p><h2>Tu pedido está registrado</h2>
+                    <p id="confirmacion-numero" class="numero-compra"></p><p id="confirmacion-estado"></p>
+                    <p id="confirmacion-mensaje">El estudio revisará el comprobante antes de preparar el pedido.</p>
+                    <a class="boton-tienda" href="seguimiento.html" id="seguir-pedido">Consultar mi pedido</a>
+                    <details id="datos-seguimiento"><summary>Guardar mi clave privada</summary><code id="confirmacion-clave"></code></details>
+                </section>
+            </div>
+            <section class="bloque-tienda checkout-resumen" aria-labelledby="titulo-resumen">
+                <p class="rotulo-tienda">Recojo presencial</p><h2 id="titulo-resumen">Resumen de compra</h2>
+                <p id="estado-checkout" role="status">Verificando precios y disponibilidad…</p>
+                <div id="productos-checkout"></div>
+                <p class="fila-total" id="total-checkout" hidden><span>Total en soles</span><strong></strong></p>
+                <button type="button" class="boton-tienda secundario" id="revisar-checkout" hidden>Volver a verificar</button>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

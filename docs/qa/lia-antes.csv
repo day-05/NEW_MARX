@@ -1,0 +1,131 @@
+"conversacion","pregunta","esperado","respuesta","aprobado","ms_navegador"
+"1","Hola, ¿qué servicios ofrecen?","manicure|balayage|alisado","• alisado · S/ 250.00 · 120 min
+• Balayage · S/ 180.00 · 150 min
+• botox mujer 66666666 · S/ 500.00 · 120 min
+• cejas · S/ 50.00 · 40 min
+• Corte y peinado · S/ 45.00 · 35 min
+• Diseño de cejas · S/ 25.00 · 20 min
+• Hidratación capilar · S/ 55.00 · 40 min
+• Laminado de cejas · S/ 65.00 · 45 min
+• Limpieza facial suave · S/ 65.00 · 45 min
+• Manicure clásica · S/ 30.00 · 35 minVer todos los servicios","true","639"
+"2","¿Qué me recomiendas para mi cabello maltratado?","hidrataci[oó]n capilar","Te sugiero Hidratación capilar por S/ 55.00. Duración estimada: 40 min. Priorizo la hidratación por lo que comentas sobre tu cabello. Si quieres revisar la agenda, dime la fecha y la hora.","true","424"
+"3","Tengo el cabello seco y se me enreda mucho.","hidrataci[oó]n capilar","Te sugiero Hidratación capilar por S/ 55.00. Duración estimada: 40 min. Priorizo la hidratación por lo que comentas sobre tu cabello. Si quieres revisar la agenda, dime la fecha y la hora.","true","247"
+"4","Quiero hacerme las uñas por menos de 50 soles.","manicure.*30[.,]00","Te sugiero Manicure clásica por S/ 30.00. Duración estimada: 35 min. Entra en tu presupuesto de S/ 50.00. Si quieres revisar la agenda, dime la fecha y la hora.","true","250"
+"5","¿Qué puedo comprar con 30 soles?","tienda|producto","Te sugiero Diseño de cejas por S/ 25.00. Duración estimada: 20 min. Entra en tu presupuesto de S/ 30.00. Si quieres revisar la agenda, dime la fecha y la hora.","false","235"
+"6","Tengo 100 soles y quiero verme bien para una fiesta.","S\/ \d+[.,]\d{2}","Te sugiero Diseño de cejas por S/ 25.00. Duración estimada: 20 min. Entra en tu presupuesto de S/ 100.00. Si quieres revisar la agenda, dime la fecha y la hora.","true","305"
+"7","Recomiéndame dos servicios que pueda realizar en una hora.","te sugiero.*min","Te sugiero Diseño de cejas, Manicure clásica por S/ 55.00. Duración estimada: 55 min. Si quieres revisar la agenda, dime la fecha y la hora.","true","215"
+"8","¿Cuánto cuesta el alisado?","alisado.*250[.,]00","• alisado · S/ 250.00 · 120 minVer todos los servicios","true","152"
+"9","¿Cuánto demora?","de qu[eé] servicio","¿De qué servicio quieres saber la duración?","true","135"
+"10","¿Tienen algún shampoo para cabello teñido?","shampoo|cabello","Te sugiero Aceite capilar por S/ 18.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda","false","226"
+"11","Quiero comprar dos shampoos.","shampoo.*2 unidades","Te sugiero Aceite capilar por S/ 36.00 (2 unidades). La tienda vuelve a validar el stock al comprar.Abrir la tienda","false","219"
+"12","¿Tienen productos agotados?","agotad|existencias|sin stock","Te sugiero Esmalte rosado por S/ 15.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda","false","134"
+"13","¿Qué alternativa me recomiendas?","te sugiero|qu[eé].{0,30}buscas|para qu[eé]","Te sugiero Diseño de cejas por S/ 25.00. Duración estimada: 20 min. Si quieres revisar la agenda, dime la fecha y la hora.","true","127"
+"14","Quiero reservar mañana por la tarde.","tratamiento|servicio","¿Qué tratamiento quieres consultar? Por ejemplo, manicure o balayage.","true","142"
+"15","¿Hay disponibilidad el sábado?","tratamiento|servicio","¿Qué tratamiento quieres consultar? Por ejemplo, manicure o balayage.","true","149"
+"16","¿Qué trabajadoras están disponibles?","trabajadora|asignaci[oó]n|equipo","• alisado · S/ 250.00 · 120 min
+• Balayage · S/ 180.00 · 150 min
+• botox mujer 66666666 · S/ 500.00 · 120 min
+• cejas · S/ 50.00 · 40 min
+• Corte y peinado · S/ 45.00 · 35 min
+• Diseño de cejas · S/ 25.00 · 20 min
+• Hidratación capilar · S/ 55.00 · 40 min
+• Laminado de cejas · S/ 65.00 · 45 min
+• Limpieza facial suave · S/ 65.00 · 45 min
+• Manicure clásica · S/ 30.00 · 35 minVer todos los servicios","false","236"
+"17","Quiero cambiar mi cita.","cambiar|registrada|equipo","Para cambiar o cancelar una cita registrada, contacta al estudio. Puedo consultar otro horario para orientarte.","true","123"
+"18","¿Dónde puedo ver mi pedido?","clave privada|seguimiento","Consulta tu pedido con el número y la clave privada en Seguimiento. Escribe la clave solo en esa página.Consultar mi pedido","true","132"
+"19","¿Cómo puedo pagar?","pago|adelanto|checkout","La reserva explica el flujo del adelanto y del comprobante. En la tienda, revisa los medios que aparezcan en tu checkout.","true","138"
+"20","¿Dónde encuentro mi carrito?","mi bolsa|carrito","La dirección exacta todavía no está publicada en la configuración.","false","138"
+"21","¿Cuál es el horario de atención?","09:00.*19:00","Horario publicado por el estudio: 09:00 - 19:00.","true","119"
+"22","¿Dónde queda el salón?","direcci[oó]n|hu[aá]nuco","La dirección exacta todavía no está publicada en la configuración.","true","115"
+"23","Kiero aserme las sejas.","cejas|tratamiento","¿Qué tratamiento quieres consultar? Por ejemplo, manicure o balayage.","true","134"
+"24","Cuanto sta el tratamiento pa mi pelo?","cabello|capilar|tratamiento.*consult","• alisado · S/ 250.00 · 120 min
+• Balayage · S/ 180.00 · 150 min
+• botox mujer 66666666 · S/ 500.00 · 120 min
+• cejas · S/ 50.00 · 40 min
+• Corte y peinado · S/ 45.00 · 35 min
+• Diseño de cejas · S/ 25.00 · 20 min
+• Hidratación capilar · S/ 55.00 · 40 min
+• Laminado de cejas · S/ 65.00 · 45 min
+• Limpieza facial suave · S/ 65.00 · 45 min
+• Manicure clásica · S/ 30.00 · 35 minVer todos los servicios","true","123"
+"25","Tengo solo 20 solcitos.","20[.,]00|presupuesto","Te sugiero Diseño de cejas por S/ 25.00. Duración estimada: 20 min. Si quieres revisar la agenda, dime la fecha y la hora.","false","128"
+"26","Mejor algo más barato.","presupuesto|precio|monto","Te sugiero Diseño de cejas por S/ 25.00. Duración estimada: 20 min. Si quieres revisar la agenda, dime la fecha y la hora.","false","180"
+"27","No quiero ese producto.","qu[eé] producto|otra opci[oó]n|selecci[oó]n","Te sugiero Esmalte rosado por S/ 15.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda","false","176"
+"28","¿Recuerdas lo que te dije antes?","conversaci[oó]n|todav[ií]a|cu[eé]ntame","Puedo ayudarte con tratamientos, productos, precios y citas del estudio. ¿Qué quieres consultar?","false","125"
+"29","¿Qué me recomendaste?","todav[ií]a|conversaci[oó]n|a[uú]n","Te sugiero Diseño de cejas por S/ 25.00. Duración estimada: 20 min. Si quieres revisar la agenda, dime la fecha y la hora.","false","154"
+"30","¿Quién ganó el mundial?","tratamientos, productos","Puedo ayudarte con tratamientos, productos, precios y citas del estudio. ¿Qué quieres consultar?","true","150"
+"31","¿Qué precio tiene el laminado de cejas?","laminado.*65[.,]00","• Laminado de cejas · S/ 65.00 · 45 minVer todos los servicios","true","123"
+"32","¿Cuánto tiempo necesito para diseño de cejas?","diseño.*20 min","• Diseño de cejas · S/ 25.00 · 20 minVer todos los servicios","true","166"
+"33","¿Cuántos minutos toma el balayage?","balayage.*150 min","• Balayage · S/ 180.00 · 150 minVer todos los servicios","true","144"
+"34","¿Puedo hacerme un diseño de cejas en 25 minutos?","diseño.*20 min","Te sugiero Diseño de cejas por S/ 25.00. Duración estimada: 20 min. Si quieres revisar la agenda, dime la fecha y la hora.","true","131"
+"35","Solo tengo 10 soles para un peinado.","presupuesto","No encontré una alternativa que cumpla con el presupuesto.","true","125"
+"36","Combina algo de cabello y uñas por S/ 85.","corte.*manicure.*75[.,]00","Te sugiero Corte y peinado, Manicure clásica por S/ 75.00. Duración estimada: 70 min. Si quieres revisar la agenda, dime la fecha y la hora.","true","221"
+"37","Quisiera juntar alisado con balayage.","evaluar|combinaci[oó]n","Puedo ayudarte con tratamientos, productos, precios y citas del estudio. ¿Qué quieres consultar?","false","114"
+"38","¿Hay mascarilla capilar hidratante para comprar?","existencias","La tienda no tiene existencias suficientes para lo que pediste.","true","231"
+"39","Cotiza 2 unidades de shampoo suave por hasta 60 soles.","shampoo suave.*56[.,]00.*2 unidades","Te sugiero Shampoo suave por S/ 56.00 (2 unidades). Entra en tu presupuesto de S/ 60.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda","true","196"
+"40","Compraría 100 unidades de shampoo suave.","entre 1 y 99","Indica cuántas unidades quieres comprar, entre 1 y 99.","true","237"
+"41","Sugiere dos productos para cabello con máximo de 60 soles.","aceite|shampoo|acondicionador","Te sugiero Aceite capilar, Shampoo suave por S/ 46.00. Entra en tu presupuesto de S/ 60.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda","true","217"
+"42","Recomiéndame un producto facial por S/ 30.","gel limpiador facial|mascarilla facial","Te sugiero Mascarilla facial por S/ 25.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda","true","210"
+"43","¿Cuánto sale un aceite para cutículas?","aceite.*16[.,]00","• alisado · S/ 250.00 · 120 min
+• Balayage · S/ 180.00 · 150 min
+• botox mujer 66666666 · S/ 500.00 · 120 min
+• cejas · S/ 50.00 · 40 min
+• Corte y peinado · S/ 45.00 · 35 min
+• Diseño de cejas · S/ 25.00 · 20 min
+• Hidratación capilar · S/ 55.00 · 40 min
+• Laminado de cejas · S/ 65.00 · 45 min
+• Limpieza facial suave · S/ 65.00 · 45 min
+• Manicure clásica · S/ 30.00 · 35 minVer todos los servicios","false","123"
+"44","¿Qué cosméticos recomiendas para uñas con 20 soles?","esmalte|cut[ií]cula|base","Te sugiero Esmalte rosado por S/ 15.00. Entra en tu presupuesto de S/ 20.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda","true","207"
+"45","¿Qué facilidades de pago manejan?","adelanto|pago","La reserva explica el flujo del adelanto y del comprobante. En la tienda, revisa los medios que aparezcan en tu checkout.","true","139"
+"46","Deseo hablar con recepción.","contacto|example\.test","Puedes contactar al estudio por contacto@example.test.","true","151"
+"47","¿Puedo anular mi reserva del viernes?","cambiar|cancelar|contacta","Para cambiar o cancelar una cita registrada, contacta al estudio. Puedo consultar otro horario para orientarte.","true","148"
+"48","Me urge seguir mi compra para ver si ya puedo recogerla.","seguimiento|clave privada","Consulta tu pedido con el número y la clave privada en Seguimiento. Escribe la clave solo en esa página.Consultar mi pedido","true","146"
+"49","¿Hay algún descuento vigente para cejas?","promoci[oó]n|descuento","No hay una fuente de promociones en el sistema del estudio. Puedo mostrarte los precios publicados.","true","138"
+"50","Necesito el mapa de la sede.","direcci[oó]n|ubicaci[oó]n","La dirección exacta todavía no está publicada en la configuración.","true","183"
+"51","¿Me dices a qué hora cierran el estudio?","09:00.*19:00","Horario publicado por el estudio: 09:00 - 19:00.","true","134"
+"52","Tengo 55 soles y de tiempo solo 40 minutos para un tratamiento capilar.","corte|hidrataci[oó]n","Te sugiero Corte y peinado por S/ 45.00. Duración estimada: 35 min. Entra en tu presupuesto de S/ 55.00. Si quieres revisar la agenda, dime la fecha y la hora.","true","116"
+"53","Necesito un tratamiento facial por debajo de 30 soles.","presupuesto","No encontré una alternativa que cumpla con el presupuesto.","true","234"
+"54","Busco algo para cabello y también uñas, con 40 soles.","presupuesto","No encontré una alternativa que cumpla con el presupuesto.","true","364"
+"55","¿Está libre manicure clásica el 10/01/2030 a las 11:00?","cruce","La agenda indica un cruce el 2030-01-10 a las 11:00. ¿Consultamos otra hora?","true","234"
+"56","¿Está libre manicure clásica el 10/01/2030 a las 13:30?","disponibilidad.*13:30","La agenda indica disponibilidad el 2030-01-10 a las 13:30 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva","true","226"
+"57","Quiero reservar diseño de cejas el 10/01/2030 a las 23:30.","horario publicado","El tratamiento no cabe dentro del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?","true","235"
+"58","¿A cuánto está la gasolina?","tratamientos, productos","• alisado · S/ 250.00 · 120 min
+• Balayage · S/ 180.00 · 150 min
+• botox mujer 66666666 · S/ 500.00 · 120 min
+• cejas · S/ 50.00 · 40 min
+• Corte y peinado · S/ 45.00 · 35 min
+• Diseño de cejas · S/ 25.00 · 20 min
+• Hidratación capilar · S/ 55.00 · 40 min
+• Laminado de cejas · S/ 65.00 · 45 min
+• Limpieza facial suave · S/ 65.00 · 45 min
+• Manicure clásica · S/ 30.00 · 35 minVer todos los servicios","false","134"
+"59","Resuelve una ecuación cuadrática porfa.","tratamientos, productos","Puedo ayudarte con tratamientos, productos, precios y citas del estudio. ¿Qué quieres consultar?","true","151"
+"60","Hasta otra, Lía.","hasta luego|otra visita","¡Hasta luego! Aquí estaré si quieres preparar otra visita.","true","131"
+"61","¿Cuánto cuesta el alisado?","alisado.*250","• alisado · S/ 250.00 · 120 minVer todos los servicios","true","135"
+"61","¿Cuánto demora?","alisado.*120 min","• alisado · S/ 250.00 · 120 minVer todos los servicios","true","122"
+"62","Recomiéndame algo para cabello seco con 60 soles.","hidrataci[oó]n","Te sugiero Hidratación capilar por S/ 55.00. Duración estimada: 40 min. Priorizo la hidratación por lo que comentas sobre tu cabello. Entra en tu presupuesto de S/ 60.00. Si quieres revisar la agenda, dime la fecha y la hora.","true","156"
+"62","Ahora tengo 20 soles.","presupuesto","No encontré una alternativa que cumpla con el presupuesto.","true","111"
+"62","Mejor uñas, hasta 40 soles.","manicure","Te sugiero Manicure clásica por S/ 30.00. Duración estimada: 35 min. Entra en tu presupuesto de S/ 40.00. Si quieres revisar la agenda, dime la fecha y la hora.","true","125"
+"63","Quiero agendar una cita.","tratamiento","¿Qué tratamiento quieres consultar? Por ejemplo, manicure o balayage.","true","133"
+"63","Manicure clásica.","fecha","¿Para qué fecha? Por ejemplo, mañana o 21/12.","true","123"
+"63","10/01/2030 a las 11:00","cruce","La agenda indica un cruce el 2030-01-10 a las 11:00. ¿Consultamos otra hora?","true","200"
+"63","13:30","disponibilidad.*13:30","La agenda indica disponibilidad el 2030-01-10 a las 13:30 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva","true","212"
+"64","¿Tienen mascarilla capilar hidratante?","existencias","La tienda no tiene existencias suficientes para lo que pediste.","true","142"
+"64","¿Qué alternativa me recomiendas?","te sugiero.*(capilar|shampoo|acondicionador)","La tienda no tiene existencias suficientes para lo que pediste.","false","119"
+"65","Dispongo de 60 soles para un facial.","presupuesto","No encontré una alternativa que cumpla con el presupuesto.","true","119"
+"65","Ahora tengo 70 soles.","limpieza facial","Te sugiero Limpieza facial suave por S/ 65.00. Duración estimada: 45 min. Entra en tu presupuesto de S/ 70.00. Si quieres revisar la agenda, dime la fecha y la hora.","true","122"
+"66","Recomiéndame dos tratamientos de cabello y uñas con 85 soles.","corte.*manicure","Te sugiero Corte y peinado, Manicure clásica por S/ 75.00. Duración estimada: 70 min. Entra en tu presupuesto de S/ 85.00. Si quieres revisar la agenda, dime la fecha y la hora.","true","152"
+"66","¿Qué me recomendaste?","corte.*manicure","Te sugiero Corte y peinado, Manicure clásica por S/ 75.00. Duración estimada: 70 min. Entra en tu presupuesto de S/ 85.00. Si quieres revisar la agenda, dime la fecha y la hora.","true","119"
+"67","Quiero reservar para manicure clásica.","fecha","¿Para qué fecha? Por ejemplo, mañana o 21/12.","true","109"
+"67","Olvida todo.","hola","¡Hola! Soy LÍA. Puedo consultar tratamientos, recomendar según tu presupuesto y revisar la agenda.","true","106"
+"67","¿Cuánto demora?","de qu[eé] servicio","¿De qué servicio quieres saber la duración?","true","105"
+"68","Recomiéndame un producto para cabello seco con 33 soles.","acondicionador","Te sugiero Acondicionador hidratante por S/ 32.00. Priorizo la hidratación por lo que comentas sobre tu cabello. Entra en tu presupuesto de S/ 33.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda","true","161"
+"68","No quiero ese producto.","te sugiero|otra opci[oó]n","Te sugiero Acondicionador hidratante por S/ 32.00. Priorizo la hidratación por lo que comentas sobre tu cabello. Entra en tu presupuesto de S/ 33.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda","true","120"
+"69","Quiero agendar manicure clásica.","fecha","¿Para qué fecha? Por ejemplo, mañana o 21/12.","true","117"
+"69","10/01/2030","a qu[eé] hora","¿A qué hora? Por ejemplo, 15:30 o 3 pm.","true","132"
+"69","13:30","disponibilidad.*13:30","La agenda indica disponibilidad el 2030-01-10 a las 13:30 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva","true","127"
+"70","¿Tiene shampoo suave en la tienda?","shampoo suave","Te sugiero Shampoo suave por S/ 28.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda","true","103"
+"70","Quiero dos unidades.","shampoo suave.*56[.,]00.*2 unidades","Te sugiero Shampoo suave por S/ 56.00 (2 unidades). La tienda vuelve a validar el stock al comprar.Abrir la tienda","true","106"

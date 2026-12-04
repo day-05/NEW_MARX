@@ -1,0 +1,5357 @@
+{
+  "dataset": "sintético en español peruano",
+  "version": "v3",
+  "sha256_extension": "333c70ab6e44b482780401e2e98bd64b2aae70ad490370a2505ff56b243e64c2",
+  "sha256_dataset": "3799e78d3915dd405c2b764168da33863e3f668f385ec2f985036361e5d65ca1",
+  "sha256_ampliacion": "07c05d97503e2eb1dbac62fe2ccef4bfd3382e9f702bdf7a98390c67042504e6",
+  "sklearn": "1.6.1",
+  "semilla": 42,
+  "entrenamiento": 384,
+  "prueba": 34,
+  "prueba_independiente": 51,
+  "etiquetas": [
+    "despedida",
+    "disponibilidad",
+    "duracion",
+    "fuera_dominio",
+    "gestionar_cita",
+    "horarios",
+    "humano",
+    "pagos",
+    "pedido",
+    "precio",
+    "productos",
+    "promociones",
+    "recomendar_servicio",
+    "reserva",
+    "saludo",
+    "servicios",
+    "ubicacion"
+  ],
+  "modelos": {
+    "Regresión logística": {
+      "accuracy": 0.8529411764705882,
+      "f1_macro": 0.8470588235294118,
+      "por_clase": {
+        "despedida": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "disponibilidad": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "duracion": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "fuera_dominio": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "gestionar_cita": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "horarios": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "humano": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "pagos": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "pedido": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "precio": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "productos": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "promociones": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "recomendar_servicio": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "reserva": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "saludo": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "servicios": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "ubicacion": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "accuracy": 0.8529411764705882,
+        "macro avg": {
+          "precision": 0.9117647058823529,
+          "recall": 0.8529411764705882,
+          "f1-score": 0.8470588235294118,
+          "support": 34.0
+        },
+        "weighted avg": {
+          "precision": 0.9117647058823529,
+          "recall": 0.8529411764705882,
+          "f1-score": 0.8470588235294118,
+          "support": 34.0
+        }
+      },
+      "matriz": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "inferencia_ms_por_mensaje": 0.3566764712826732,
+      "predicciones": [
+        {
+          "mensaje": "Muy buenas",
+          "esperada": "saludo",
+          "predicha": "saludo"
+        },
+        {
+          "mensaje": "Un saludo, Lía",
+          "esperada": "saludo",
+          "predicha": "saludo"
+        },
+        {
+          "mensaje": "Me retiro, que estés bien",
+          "esperada": "despedida",
+          "predicha": "despedida"
+        },
+        {
+          "mensaje": "Hasta la próxima",
+          "esperada": "despedida",
+          "predicha": "despedida"
+        },
+        {
+          "mensaje": "Enséñame la carta de tratamientos",
+          "esperada": "servicios",
+          "predicha": "servicios"
+        },
+        {
+          "mensaje": "¿Con qué servicios cuenta el salón?",
+          "esperada": "servicios",
+          "predicha": "servicios"
+        },
+        {
+          "mensaje": "¿Qué monto cobran por el laminado?",
+          "esperada": "precio",
+          "predicha": "precio"
+        },
+        {
+          "mensaje": "Pásame la lista de tarifas",
+          "esperada": "precio",
+          "predicha": "ubicacion"
+        },
+        {
+          "mensaje": "¿Cuánto tardan en hacerme un laminado?",
+          "esperada": "duracion",
+          "predicha": "duracion"
+        },
+        {
+          "mensaje": "¿Qué rato me tomará el tratamiento?",
+          "esperada": "duracion",
+          "predicha": "recomendar_servicio"
+        },
+        {
+          "mensaje": "¿Qué ritual me sugerirías para el pelo maltratado?",
+          "esperada": "recomendar_servicio",
+          "predicha": "recomendar_servicio"
+        },
+        {
+          "mensaje": "Quiero aprovechar S/ 65 en un servicio, ¿qué elegirías?",
+          "esperada": "recomendar_servicio",
+          "predicha": "recomendar_servicio"
+        },
+        {
+          "mensaje": "Quiero llevarme una crema, ¿qué tienen en venta?",
+          "esperada": "productos",
+          "predicha": "productos"
+        },
+        {
+          "mensaje": "Búscame un producto para lavar el rostro",
+          "esperada": "productos",
+          "predicha": "productos"
+        },
+        {
+          "mensaje": "¿Habrá un hueco a las 10:30?",
+          "esperada": "disponibilidad",
+          "predicha": "disponibilidad"
+        },
+        {
+          "mensaje": "¿Me atenderían a esa hora o ya está ocupada?",
+          "esperada": "disponibilidad",
+          "predicha": "disponibilidad"
+        },
+        {
+          "mensaje": "Quisiera apartar una atención",
+          "esperada": "reserva",
+          "predicha": "reserva"
+        },
+        {
+          "mensaje": "¿Cómo dejo solicitada mi cita?",
+          "esperada": "reserva",
+          "predicha": "gestionar_cita"
+        },
+        {
+          "mensaje": "Ya no llegaré, necesito mover mi turno",
+          "esperada": "gestionar_cita",
+          "predicha": "gestionar_cita"
+        },
+        {
+          "mensaje": "¿Cómo doy de baja mi cita?",
+          "esperada": "gestionar_cita",
+          "predicha": "gestionar_cita"
+        },
+        {
+          "mensaje": "¿Cómo consulto si puedo recoger lo que compré?",
+          "esperada": "pedido",
+          "predicha": "pedido"
+        },
+        {
+          "mensaje": "¿En qué etapa está mi orden?",
+          "esperada": "pedido",
+          "predicha": "pedido"
+        },
+        {
+          "mensaje": "¿Cuál es su jornada habitual?",
+          "esperada": "horarios",
+          "predicha": "ubicacion"
+        },
+        {
+          "mensaje": "¿En qué franja abre el local?",
+          "esperada": "horarios",
+          "predicha": "horarios"
+        },
+        {
+          "mensaje": "¿Dónde está su establecimiento?",
+          "esperada": "ubicacion",
+          "predicha": "ubicacion"
+        },
+        {
+          "mensaje": "¿Me indicas cómo llegar a la boutique?",
+          "esperada": "ubicacion",
+          "predicha": "ubicacion"
+        },
+        {
+          "mensaje": "¿Hay alguna campaña de descuentos vigente?",
+          "esperada": "promociones",
+          "predicha": "promociones"
+        },
+        {
+          "mensaje": "¿Tienen una promoción activa para tratamientos?",
+          "esperada": "promociones",
+          "predicha": "promociones"
+        },
+        {
+          "mensaje": "¿Por qué medio se abona?",
+          "esperada": "pagos",
+          "predicha": "pagos"
+        },
+        {
+          "mensaje": "¿Dónde adjunto mi comprobante de Yape?",
+          "esperada": "pagos",
+          "predicha": "pagos"
+        },
+        {
+          "mensaje": "¿Me comunicas con alguien del equipo?",
+          "esperada": "humano",
+          "predicha": "humano"
+        },
+        {
+          "mensaje": "¿Cómo contacto a una trabajadora?",
+          "esperada": "humano",
+          "predicha": "humano"
+        },
+        {
+          "mensaje": "¿Puedes traducir una frase al alemán?",
+          "esperada": "fuera_dominio",
+          "predicha": "disponibilidad"
+        },
+        {
+          "mensaje": "Explícame el capítulo de física",
+          "esperada": "fuera_dominio",
+          "predicha": "fuera_dominio"
+        }
+      ],
+      "f1_macro_cv": [
+        0.7641920171331936,
+        0.762354638825227,
+        0.7864485188014599,
+        0.6659304747540041,
+        0.7899117222646633
+      ],
+      "entrenamiento_ms": 670.8027999848127,
+      "independiente": {
+        "accuracy": 0.9019607843137255,
+        "f1_macro": 0.8777310924369748,
+        "por_clase": {
+          "despedida": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "disponibilidad": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "duracion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "fuera_dominio": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "gestionar_cita": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "horarios": {
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1-score": 0.75,
+            "support": 3.0
+          },
+          "humano": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "pagos": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "pedido": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "precio": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "productos": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 3.0
+          },
+          "promociones": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "recomendar_servicio": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 3.0
+          },
+          "reserva": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "saludo": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "servicios": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "ubicacion": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 3.0
+          },
+          "accuracy": 0.9019607843137255,
+          "macro avg": {
+            "precision": 0.8735294117647059,
+            "recall": 0.9019607843137254,
+            "f1-score": 0.8777310924369748,
+            "support": 51.0
+          },
+          "weighted avg": {
+            "precision": 0.8735294117647058,
+            "recall": 0.9019607843137255,
+            "f1-score": 0.8777310924369748,
+            "support": 51.0
+          }
+        },
+        "matriz": [
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ]
+        ],
+        "inferencia_ms_por_mensaje": 0.337611764039406,
+        "predicciones": [
+          {
+            "mensaje": "Buen día, Lía, ¿estás por ahí?",
+            "esperada": "saludo",
+            "predicha": "saludo"
+          },
+          {
+            "mensaje": "Oye, buenas",
+            "esperada": "saludo",
+            "predicha": "saludo"
+          },
+          {
+            "mensaje": "Hola, encantada",
+            "esperada": "saludo",
+            "predicha": "saludo"
+          },
+          {
+            "mensaje": "Nos vemos en unos días",
+            "esperada": "despedida",
+            "predicha": "despedida"
+          },
+          {
+            "mensaje": "Gracias, me retiro. Chau",
+            "esperada": "despedida",
+            "predicha": "despedida"
+          },
+          {
+            "mensaje": "Ya acabé la consulta, hasta pronto",
+            "esperada": "despedida",
+            "predicha": "despedida"
+          },
+          {
+            "mensaje": "¿Me pasas el listado completo de servicios?",
+            "esperada": "servicios",
+            "predicha": "servicios"
+          },
+          {
+            "mensaje": "¿Qué tienen para hacerme en el estudio?",
+            "esperada": "servicios",
+            "predicha": "servicios"
+          },
+          {
+            "mensaje": "¿Puedo ver sus tratamientos de belleza?",
+            "esperada": "servicios",
+            "predicha": "servicios"
+          },
+          {
+            "mensaje": "¿A cuántos soles cotizan el pedicure spa?",
+            "esperada": "precio",
+            "predicha": "precio"
+          },
+          {
+            "mensaje": "Dime lo que se paga por el corte y peinado",
+            "esperada": "precio",
+            "predicha": "precio"
+          },
+          {
+            "mensaje": "¿Qué valor tiene su tratamiento de hidratación?",
+            "esperada": "precio",
+            "predicha": "precio"
+          },
+          {
+            "mensaje": "¿Me indicas en cuántos minutos queda lista la manicura?",
+            "esperada": "duracion",
+            "predicha": "duracion"
+          },
+          {
+            "mensaje": "¿Qué tiempo toma una hidratación capilar?",
+            "esperada": "duracion",
+            "predicha": "duracion"
+          },
+          {
+            "mensaje": "¿Cuánto se extiende normalmente el procedimiento facial?",
+            "esperada": "duracion",
+            "predicha": "duracion"
+          },
+          {
+            "mensaje": "De sus servicios, ¿cuál me conviene si tengo el pelo reseco?",
+            "esperada": "recomendar_servicio",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "Quiero una propuesta de tratamiento que entre en mi tope de gasto",
+            "esperada": "recomendar_servicio",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "Ayúdame con dos rituales que pueda hacerme en la misma visita",
+            "esperada": "recomendar_servicio",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "¿Qué cosméticos se pueden llevar del estudio?",
+            "esperada": "productos",
+            "predicha": "productos"
+          },
+          {
+            "mensaje": "¿Quedan frascos de su protector capilar?",
+            "esperada": "productos",
+            "predicha": "productos"
+          },
+          {
+            "mensaje": "Quiero adquirir algo de cuidado facial en su tienda",
+            "esperada": "productos",
+            "predicha": "productos"
+          },
+          {
+            "mensaje": "¿Hay alguna hora desocupada este fin de semana?",
+            "esperada": "disponibilidad",
+            "predicha": "horarios"
+          },
+          {
+            "mensaje": "¿Sigue disponible el turno de las cuatro?",
+            "esperada": "disponibilidad",
+            "predicha": "disponibilidad"
+          },
+          {
+            "mensaje": "Revisa si existe espacio en la agenda para el jueves",
+            "esperada": "disponibilidad",
+            "predicha": "disponibilidad"
+          },
+          {
+            "mensaje": "¿Puedo pedir una nueva cita desde aquí?",
+            "esperada": "reserva",
+            "predicha": "reserva"
+          },
+          {
+            "mensaje": "Quisiera agendar una visita para depilarme las cejas",
+            "esperada": "reserva",
+            "predicha": "reserva"
+          },
+          {
+            "mensaje": "Quiero sacar turno para un tratamiento del cabello",
+            "esperada": "reserva",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "¿A quién le pido un cambio de fecha en la cita que ya registré?",
+            "esperada": "gestionar_cita",
+            "predicha": "gestionar_cita"
+          },
+          {
+            "mensaje": "Mejor doy de baja el turno que tenía apalabrado",
+            "esperada": "gestionar_cita",
+            "predicha": "gestionar_cita"
+          },
+          {
+            "mensaje": "¿Puedo aplazar la reserva que ya pagué?",
+            "esperada": "gestionar_cita",
+            "predicha": "gestionar_cita"
+          },
+          {
+            "mensaje": "¿Cómo rastreo la compra que hice desde su tienda?",
+            "esperada": "pedido",
+            "predicha": "pedido"
+          },
+          {
+            "mensaje": "¿Se puede ver si mi orden ya figura aprobada?",
+            "esperada": "pedido",
+            "predicha": "pedido"
+          },
+          {
+            "mensaje": "Quiero verificar el estado del pedido que mandé anteayer",
+            "esperada": "pedido",
+            "predicha": "pedido"
+          },
+          {
+            "mensaje": "¿El horario habitual incluye la tarde?",
+            "esperada": "horarios",
+            "predicha": "horarios"
+          },
+          {
+            "mensaje": "¿Cuándo empiezan a recibir al público?",
+            "esperada": "horarios",
+            "predicha": "horarios"
+          },
+          {
+            "mensaje": "¿En qué horas permanece abierto el salón?",
+            "esperada": "horarios",
+            "predicha": "horarios"
+          },
+          {
+            "mensaje": "¿Dónde se encuentra físicamente la peluquería?",
+            "esperada": "ubicacion",
+            "predicha": "ubicacion"
+          },
+          {
+            "mensaje": "¿Cuál es la calle y el número del estudio?",
+            "esperada": "ubicacion",
+            "predicha": "ubicacion"
+          },
+          {
+            "mensaje": "¿Me mandan una referencia de la ubicación?",
+            "esperada": "ubicacion",
+            "predicha": "ubicacion"
+          },
+          {
+            "mensaje": "¿Pusieron alguna rebaja en el catálogo por fiestas?",
+            "esperada": "promociones",
+            "predicha": "promociones"
+          },
+          {
+            "mensaje": "¿Puedo aprovechar algún descuento esta semana?",
+            "esperada": "promociones",
+            "predicha": "promociones"
+          },
+          {
+            "mensaje": "¿Hay beneficio promocional por primera visita?",
+            "esperada": "promociones",
+            "predicha": "promociones"
+          },
+          {
+            "mensaje": "¿Qué modalidades aceptan para pagar mi reserva?",
+            "esperada": "pagos",
+            "predicha": "pagos"
+          },
+          {
+            "mensaje": "¿El comprobante se carga en la página al abonar?",
+            "esperada": "pagos",
+            "predicha": "pagos"
+          },
+          {
+            "mensaje": "¿Cómo se maneja el primer abono por la cita?",
+            "esperada": "pagos",
+            "predicha": "pagos"
+          },
+          {
+            "mensaje": "¿Podría conversar directamente con alguien del salón?",
+            "esperada": "humano",
+            "predicha": "humano"
+          },
+          {
+            "mensaje": "¿Comparten un número para recibir atención personal?",
+            "esperada": "humano",
+            "predicha": "humano"
+          },
+          {
+            "mensaje": "Necesito el correo para comunicarme con recepción",
+            "esperada": "humano",
+            "predicha": "humano"
+          },
+          {
+            "mensaje": "¿A la selección le fue bien en fútbol?",
+            "esperada": "fuera_dominio",
+            "predicha": "ubicacion"
+          },
+          {
+            "mensaje": "¿Qué necesito para preparar un ceviche?",
+            "esperada": "fuera_dominio",
+            "predicha": "productos"
+          },
+          {
+            "mensaje": "¿Va a llover el próximo fin de semana?",
+            "esperada": "fuera_dominio",
+            "predicha": "horarios"
+          }
+        ]
+      }
+    },
+    "Naive Bayes": {
+      "accuracy": 0.8235294117647058,
+      "f1_macro": 0.8196078431372548,
+      "por_clase": {
+        "despedida": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "disponibilidad": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 2.0
+        },
+        "duracion": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "fuera_dominio": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "gestionar_cita": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "horarios": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "humano": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "pagos": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "pedido": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "precio": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "productos": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "promociones": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "recomendar_servicio": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 2.0
+        },
+        "reserva": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "saludo": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "servicios": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "ubicacion": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "accuracy": 0.8235294117647058,
+        "macro avg": {
+          "precision": 0.872549019607843,
+          "recall": 0.8235294117647058,
+          "f1-score": 0.8196078431372548,
+          "support": 34.0
+        },
+        "weighted avg": {
+          "precision": 0.872549019607843,
+          "recall": 0.8235294117647058,
+          "f1-score": 0.8196078431372548,
+          "support": 34.0
+        }
+      },
+      "matriz": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "inferencia_ms_por_mensaje": 0.2669558812425855,
+      "predicciones": [
+        {
+          "mensaje": "Muy buenas",
+          "esperada": "saludo",
+          "predicha": "saludo"
+        },
+        {
+          "mensaje": "Un saludo, Lía",
+          "esperada": "saludo",
+          "predicha": "saludo"
+        },
+        {
+          "mensaje": "Me retiro, que estés bien",
+          "esperada": "despedida",
+          "predicha": "despedida"
+        },
+        {
+          "mensaje": "Hasta la próxima",
+          "esperada": "despedida",
+          "predicha": "despedida"
+        },
+        {
+          "mensaje": "Enséñame la carta de tratamientos",
+          "esperada": "servicios",
+          "predicha": "servicios"
+        },
+        {
+          "mensaje": "¿Con qué servicios cuenta el salón?",
+          "esperada": "servicios",
+          "predicha": "servicios"
+        },
+        {
+          "mensaje": "¿Qué monto cobran por el laminado?",
+          "esperada": "precio",
+          "predicha": "precio"
+        },
+        {
+          "mensaje": "Pásame la lista de tarifas",
+          "esperada": "precio",
+          "predicha": "ubicacion"
+        },
+        {
+          "mensaje": "¿Cuánto tardan en hacerme un laminado?",
+          "esperada": "duracion",
+          "predicha": "duracion"
+        },
+        {
+          "mensaje": "¿Qué rato me tomará el tratamiento?",
+          "esperada": "duracion",
+          "predicha": "recomendar_servicio"
+        },
+        {
+          "mensaje": "¿Qué ritual me sugerirías para el pelo maltratado?",
+          "esperada": "recomendar_servicio",
+          "predicha": "recomendar_servicio"
+        },
+        {
+          "mensaje": "Quiero aprovechar S/ 65 en un servicio, ¿qué elegirías?",
+          "esperada": "recomendar_servicio",
+          "predicha": "servicios"
+        },
+        {
+          "mensaje": "Quiero llevarme una crema, ¿qué tienen en venta?",
+          "esperada": "productos",
+          "predicha": "productos"
+        },
+        {
+          "mensaje": "Búscame un producto para lavar el rostro",
+          "esperada": "productos",
+          "predicha": "productos"
+        },
+        {
+          "mensaje": "¿Habrá un hueco a las 10:30?",
+          "esperada": "disponibilidad",
+          "predicha": "promociones"
+        },
+        {
+          "mensaje": "¿Me atenderían a esa hora o ya está ocupada?",
+          "esperada": "disponibilidad",
+          "predicha": "disponibilidad"
+        },
+        {
+          "mensaje": "Quisiera apartar una atención",
+          "esperada": "reserva",
+          "predicha": "reserva"
+        },
+        {
+          "mensaje": "¿Cómo dejo solicitada mi cita?",
+          "esperada": "reserva",
+          "predicha": "reserva"
+        },
+        {
+          "mensaje": "Ya no llegaré, necesito mover mi turno",
+          "esperada": "gestionar_cita",
+          "predicha": "gestionar_cita"
+        },
+        {
+          "mensaje": "¿Cómo doy de baja mi cita?",
+          "esperada": "gestionar_cita",
+          "predicha": "gestionar_cita"
+        },
+        {
+          "mensaje": "¿Cómo consulto si puedo recoger lo que compré?",
+          "esperada": "pedido",
+          "predicha": "pedido"
+        },
+        {
+          "mensaje": "¿En qué etapa está mi orden?",
+          "esperada": "pedido",
+          "predicha": "pedido"
+        },
+        {
+          "mensaje": "¿Cuál es su jornada habitual?",
+          "esperada": "horarios",
+          "predicha": "ubicacion"
+        },
+        {
+          "mensaje": "¿En qué franja abre el local?",
+          "esperada": "horarios",
+          "predicha": "horarios"
+        },
+        {
+          "mensaje": "¿Dónde está su establecimiento?",
+          "esperada": "ubicacion",
+          "predicha": "ubicacion"
+        },
+        {
+          "mensaje": "¿Me indicas cómo llegar a la boutique?",
+          "esperada": "ubicacion",
+          "predicha": "ubicacion"
+        },
+        {
+          "mensaje": "¿Hay alguna campaña de descuentos vigente?",
+          "esperada": "promociones",
+          "predicha": "promociones"
+        },
+        {
+          "mensaje": "¿Tienen una promoción activa para tratamientos?",
+          "esperada": "promociones",
+          "predicha": "promociones"
+        },
+        {
+          "mensaje": "¿Por qué medio se abona?",
+          "esperada": "pagos",
+          "predicha": "pagos"
+        },
+        {
+          "mensaje": "¿Dónde adjunto mi comprobante de Yape?",
+          "esperada": "pagos",
+          "predicha": "pagos"
+        },
+        {
+          "mensaje": "¿Me comunicas con alguien del equipo?",
+          "esperada": "humano",
+          "predicha": "humano"
+        },
+        {
+          "mensaje": "¿Cómo contacto a una trabajadora?",
+          "esperada": "humano",
+          "predicha": "humano"
+        },
+        {
+          "mensaje": "¿Puedes traducir una frase al alemán?",
+          "esperada": "fuera_dominio",
+          "predicha": "disponibilidad"
+        },
+        {
+          "mensaje": "Explícame el capítulo de física",
+          "esperada": "fuera_dominio",
+          "predicha": "fuera_dominio"
+        }
+      ],
+      "f1_macro_cv": [
+        0.7227315168491638,
+        0.7315253374076903,
+        0.7901578813343518,
+        0.7086749851455734,
+        0.805165096341567
+      ],
+      "entrenamiento_ms": 90.75570001732558,
+      "independiente": {
+        "accuracy": 0.9215686274509803,
+        "f1_macro": 0.8957983193277311,
+        "por_clase": {
+          "despedida": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "disponibilidad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "duracion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "fuera_dominio": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "gestionar_cita": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "horarios": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 3.0
+          },
+          "humano": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "pagos": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "pedido": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "precio": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "productos": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 3.0
+          },
+          "promociones": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "recomendar_servicio": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 3.0
+          },
+          "reserva": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "saludo": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "servicios": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "ubicacion": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 3.0
+          },
+          "accuracy": 0.9215686274509803,
+          "macro avg": {
+            "precision": 0.8823529411764706,
+            "recall": 0.9215686274509803,
+            "f1-score": 0.8957983193277311,
+            "support": 51.0
+          },
+          "weighted avg": {
+            "precision": 0.8823529411764706,
+            "recall": 0.9215686274509803,
+            "f1-score": 0.895798319327731,
+            "support": 51.0
+          }
+        },
+        "matriz": [
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ]
+        ],
+        "inferencia_ms_por_mensaje": 0.3015039210189499,
+        "predicciones": [
+          {
+            "mensaje": "Buen día, Lía, ¿estás por ahí?",
+            "esperada": "saludo",
+            "predicha": "saludo"
+          },
+          {
+            "mensaje": "Oye, buenas",
+            "esperada": "saludo",
+            "predicha": "saludo"
+          },
+          {
+            "mensaje": "Hola, encantada",
+            "esperada": "saludo",
+            "predicha": "saludo"
+          },
+          {
+            "mensaje": "Nos vemos en unos días",
+            "esperada": "despedida",
+            "predicha": "despedida"
+          },
+          {
+            "mensaje": "Gracias, me retiro. Chau",
+            "esperada": "despedida",
+            "predicha": "despedida"
+          },
+          {
+            "mensaje": "Ya acabé la consulta, hasta pronto",
+            "esperada": "despedida",
+            "predicha": "despedida"
+          },
+          {
+            "mensaje": "¿Me pasas el listado completo de servicios?",
+            "esperada": "servicios",
+            "predicha": "servicios"
+          },
+          {
+            "mensaje": "¿Qué tienen para hacerme en el estudio?",
+            "esperada": "servicios",
+            "predicha": "servicios"
+          },
+          {
+            "mensaje": "¿Puedo ver sus tratamientos de belleza?",
+            "esperada": "servicios",
+            "predicha": "servicios"
+          },
+          {
+            "mensaje": "¿A cuántos soles cotizan el pedicure spa?",
+            "esperada": "precio",
+            "predicha": "precio"
+          },
+          {
+            "mensaje": "Dime lo que se paga por el corte y peinado",
+            "esperada": "precio",
+            "predicha": "precio"
+          },
+          {
+            "mensaje": "¿Qué valor tiene su tratamiento de hidratación?",
+            "esperada": "precio",
+            "predicha": "precio"
+          },
+          {
+            "mensaje": "¿Me indicas en cuántos minutos queda lista la manicura?",
+            "esperada": "duracion",
+            "predicha": "duracion"
+          },
+          {
+            "mensaje": "¿Qué tiempo toma una hidratación capilar?",
+            "esperada": "duracion",
+            "predicha": "duracion"
+          },
+          {
+            "mensaje": "¿Cuánto se extiende normalmente el procedimiento facial?",
+            "esperada": "duracion",
+            "predicha": "duracion"
+          },
+          {
+            "mensaje": "De sus servicios, ¿cuál me conviene si tengo el pelo reseco?",
+            "esperada": "recomendar_servicio",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "Quiero una propuesta de tratamiento que entre en mi tope de gasto",
+            "esperada": "recomendar_servicio",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "Ayúdame con dos rituales que pueda hacerme en la misma visita",
+            "esperada": "recomendar_servicio",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "¿Qué cosméticos se pueden llevar del estudio?",
+            "esperada": "productos",
+            "predicha": "productos"
+          },
+          {
+            "mensaje": "¿Quedan frascos de su protector capilar?",
+            "esperada": "productos",
+            "predicha": "productos"
+          },
+          {
+            "mensaje": "Quiero adquirir algo de cuidado facial en su tienda",
+            "esperada": "productos",
+            "predicha": "productos"
+          },
+          {
+            "mensaje": "¿Hay alguna hora desocupada este fin de semana?",
+            "esperada": "disponibilidad",
+            "predicha": "disponibilidad"
+          },
+          {
+            "mensaje": "¿Sigue disponible el turno de las cuatro?",
+            "esperada": "disponibilidad",
+            "predicha": "disponibilidad"
+          },
+          {
+            "mensaje": "Revisa si existe espacio en la agenda para el jueves",
+            "esperada": "disponibilidad",
+            "predicha": "disponibilidad"
+          },
+          {
+            "mensaje": "¿Puedo pedir una nueva cita desde aquí?",
+            "esperada": "reserva",
+            "predicha": "reserva"
+          },
+          {
+            "mensaje": "Quisiera agendar una visita para depilarme las cejas",
+            "esperada": "reserva",
+            "predicha": "reserva"
+          },
+          {
+            "mensaje": "Quiero sacar turno para un tratamiento del cabello",
+            "esperada": "reserva",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "¿A quién le pido un cambio de fecha en la cita que ya registré?",
+            "esperada": "gestionar_cita",
+            "predicha": "gestionar_cita"
+          },
+          {
+            "mensaje": "Mejor doy de baja el turno que tenía apalabrado",
+            "esperada": "gestionar_cita",
+            "predicha": "gestionar_cita"
+          },
+          {
+            "mensaje": "¿Puedo aplazar la reserva que ya pagué?",
+            "esperada": "gestionar_cita",
+            "predicha": "gestionar_cita"
+          },
+          {
+            "mensaje": "¿Cómo rastreo la compra que hice desde su tienda?",
+            "esperada": "pedido",
+            "predicha": "pedido"
+          },
+          {
+            "mensaje": "¿Se puede ver si mi orden ya figura aprobada?",
+            "esperada": "pedido",
+            "predicha": "pedido"
+          },
+          {
+            "mensaje": "Quiero verificar el estado del pedido que mandé anteayer",
+            "esperada": "pedido",
+            "predicha": "pedido"
+          },
+          {
+            "mensaje": "¿El horario habitual incluye la tarde?",
+            "esperada": "horarios",
+            "predicha": "horarios"
+          },
+          {
+            "mensaje": "¿Cuándo empiezan a recibir al público?",
+            "esperada": "horarios",
+            "predicha": "horarios"
+          },
+          {
+            "mensaje": "¿En qué horas permanece abierto el salón?",
+            "esperada": "horarios",
+            "predicha": "horarios"
+          },
+          {
+            "mensaje": "¿Dónde se encuentra físicamente la peluquería?",
+            "esperada": "ubicacion",
+            "predicha": "ubicacion"
+          },
+          {
+            "mensaje": "¿Cuál es la calle y el número del estudio?",
+            "esperada": "ubicacion",
+            "predicha": "ubicacion"
+          },
+          {
+            "mensaje": "¿Me mandan una referencia de la ubicación?",
+            "esperada": "ubicacion",
+            "predicha": "ubicacion"
+          },
+          {
+            "mensaje": "¿Pusieron alguna rebaja en el catálogo por fiestas?",
+            "esperada": "promociones",
+            "predicha": "promociones"
+          },
+          {
+            "mensaje": "¿Puedo aprovechar algún descuento esta semana?",
+            "esperada": "promociones",
+            "predicha": "promociones"
+          },
+          {
+            "mensaje": "¿Hay beneficio promocional por primera visita?",
+            "esperada": "promociones",
+            "predicha": "promociones"
+          },
+          {
+            "mensaje": "¿Qué modalidades aceptan para pagar mi reserva?",
+            "esperada": "pagos",
+            "predicha": "pagos"
+          },
+          {
+            "mensaje": "¿El comprobante se carga en la página al abonar?",
+            "esperada": "pagos",
+            "predicha": "pagos"
+          },
+          {
+            "mensaje": "¿Cómo se maneja el primer abono por la cita?",
+            "esperada": "pagos",
+            "predicha": "pagos"
+          },
+          {
+            "mensaje": "¿Podría conversar directamente con alguien del salón?",
+            "esperada": "humano",
+            "predicha": "humano"
+          },
+          {
+            "mensaje": "¿Comparten un número para recibir atención personal?",
+            "esperada": "humano",
+            "predicha": "humano"
+          },
+          {
+            "mensaje": "Necesito el correo para comunicarme con recepción",
+            "esperada": "humano",
+            "predicha": "humano"
+          },
+          {
+            "mensaje": "¿A la selección le fue bien en fútbol?",
+            "esperada": "fuera_dominio",
+            "predicha": "ubicacion"
+          },
+          {
+            "mensaje": "¿Qué necesito para preparar un ceviche?",
+            "esperada": "fuera_dominio",
+            "predicha": "productos"
+          },
+          {
+            "mensaje": "¿Va a llover el próximo fin de semana?",
+            "esperada": "fuera_dominio",
+            "predicha": "horarios"
+          }
+        ]
+      }
+    },
+    "SVM lineal": {
+      "accuracy": 0.8529411764705882,
+      "f1_macro": 0.8470588235294118,
+      "por_clase": {
+        "despedida": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "disponibilidad": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "duracion": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "fuera_dominio": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "gestionar_cita": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "horarios": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "humano": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "pagos": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "pedido": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "precio": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "productos": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "promociones": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "recomendar_servicio": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "reserva": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "saludo": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "servicios": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "ubicacion": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "accuracy": 0.8529411764705882,
+        "macro avg": {
+          "precision": 0.9117647058823529,
+          "recall": 0.8529411764705882,
+          "f1-score": 0.8470588235294118,
+          "support": 34.0
+        },
+        "weighted avg": {
+          "precision": 0.9117647058823529,
+          "recall": 0.8529411764705882,
+          "f1-score": 0.8470588235294118,
+          "support": 34.0
+        }
+      },
+      "matriz": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "inferencia_ms_por_mensaje": 0.27288529535700734,
+      "predicciones": [
+        {
+          "mensaje": "Muy buenas",
+          "esperada": "saludo",
+          "predicha": "saludo"
+        },
+        {
+          "mensaje": "Un saludo, Lía",
+          "esperada": "saludo",
+          "predicha": "saludo"
+        },
+        {
+          "mensaje": "Me retiro, que estés bien",
+          "esperada": "despedida",
+          "predicha": "despedida"
+        },
+        {
+          "mensaje": "Hasta la próxima",
+          "esperada": "despedida",
+          "predicha": "despedida"
+        },
+        {
+          "mensaje": "Enséñame la carta de tratamientos",
+          "esperada": "servicios",
+          "predicha": "servicios"
+        },
+        {
+          "mensaje": "¿Con qué servicios cuenta el salón?",
+          "esperada": "servicios",
+          "predicha": "servicios"
+        },
+        {
+          "mensaje": "¿Qué monto cobran por el laminado?",
+          "esperada": "precio",
+          "predicha": "precio"
+        },
+        {
+          "mensaje": "Pásame la lista de tarifas",
+          "esperada": "precio",
+          "predicha": "ubicacion"
+        },
+        {
+          "mensaje": "¿Cuánto tardan en hacerme un laminado?",
+          "esperada": "duracion",
+          "predicha": "duracion"
+        },
+        {
+          "mensaje": "¿Qué rato me tomará el tratamiento?",
+          "esperada": "duracion",
+          "predicha": "recomendar_servicio"
+        },
+        {
+          "mensaje": "¿Qué ritual me sugerirías para el pelo maltratado?",
+          "esperada": "recomendar_servicio",
+          "predicha": "recomendar_servicio"
+        },
+        {
+          "mensaje": "Quiero aprovechar S/ 65 en un servicio, ¿qué elegirías?",
+          "esperada": "recomendar_servicio",
+          "predicha": "recomendar_servicio"
+        },
+        {
+          "mensaje": "Quiero llevarme una crema, ¿qué tienen en venta?",
+          "esperada": "productos",
+          "predicha": "productos"
+        },
+        {
+          "mensaje": "Búscame un producto para lavar el rostro",
+          "esperada": "productos",
+          "predicha": "productos"
+        },
+        {
+          "mensaje": "¿Habrá un hueco a las 10:30?",
+          "esperada": "disponibilidad",
+          "predicha": "disponibilidad"
+        },
+        {
+          "mensaje": "¿Me atenderían a esa hora o ya está ocupada?",
+          "esperada": "disponibilidad",
+          "predicha": "disponibilidad"
+        },
+        {
+          "mensaje": "Quisiera apartar una atención",
+          "esperada": "reserva",
+          "predicha": "reserva"
+        },
+        {
+          "mensaje": "¿Cómo dejo solicitada mi cita?",
+          "esperada": "reserva",
+          "predicha": "gestionar_cita"
+        },
+        {
+          "mensaje": "Ya no llegaré, necesito mover mi turno",
+          "esperada": "gestionar_cita",
+          "predicha": "gestionar_cita"
+        },
+        {
+          "mensaje": "¿Cómo doy de baja mi cita?",
+          "esperada": "gestionar_cita",
+          "predicha": "gestionar_cita"
+        },
+        {
+          "mensaje": "¿Cómo consulto si puedo recoger lo que compré?",
+          "esperada": "pedido",
+          "predicha": "pedido"
+        },
+        {
+          "mensaje": "¿En qué etapa está mi orden?",
+          "esperada": "pedido",
+          "predicha": "pedido"
+        },
+        {
+          "mensaje": "¿Cuál es su jornada habitual?",
+          "esperada": "horarios",
+          "predicha": "ubicacion"
+        },
+        {
+          "mensaje": "¿En qué franja abre el local?",
+          "esperada": "horarios",
+          "predicha": "horarios"
+        },
+        {
+          "mensaje": "¿Dónde está su establecimiento?",
+          "esperada": "ubicacion",
+          "predicha": "ubicacion"
+        },
+        {
+          "mensaje": "¿Me indicas cómo llegar a la boutique?",
+          "esperada": "ubicacion",
+          "predicha": "ubicacion"
+        },
+        {
+          "mensaje": "¿Hay alguna campaña de descuentos vigente?",
+          "esperada": "promociones",
+          "predicha": "promociones"
+        },
+        {
+          "mensaje": "¿Tienen una promoción activa para tratamientos?",
+          "esperada": "promociones",
+          "predicha": "promociones"
+        },
+        {
+          "mensaje": "¿Por qué medio se abona?",
+          "esperada": "pagos",
+          "predicha": "pagos"
+        },
+        {
+          "mensaje": "¿Dónde adjunto mi comprobante de Yape?",
+          "esperada": "pagos",
+          "predicha": "pagos"
+        },
+        {
+          "mensaje": "¿Me comunicas con alguien del equipo?",
+          "esperada": "humano",
+          "predicha": "humano"
+        },
+        {
+          "mensaje": "¿Cómo contacto a una trabajadora?",
+          "esperada": "humano",
+          "predicha": "humano"
+        },
+        {
+          "mensaje": "¿Puedes traducir una frase al alemán?",
+          "esperada": "fuera_dominio",
+          "predicha": "disponibilidad"
+        },
+        {
+          "mensaje": "Explícame el capítulo de física",
+          "esperada": "fuera_dominio",
+          "predicha": "fuera_dominio"
+        }
+      ],
+      "f1_macro_cv": [
+        0.7495289024700789,
+        0.7669934640522876,
+        0.7853205617911501,
+        0.7081509993274698,
+        0.7901918343094813
+      ],
+      "entrenamiento_ms": 133.31300002755597,
+      "independiente": {
+        "accuracy": 0.8823529411764706,
+        "f1_macro": 0.8609243697478992,
+        "por_clase": {
+          "despedida": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "disponibilidad": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "duracion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "fuera_dominio": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "gestionar_cita": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "horarios": {
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1-score": 0.75,
+            "support": 3.0
+          },
+          "humano": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "pagos": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "pedido": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "precio": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "productos": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "promociones": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "recomendar_servicio": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 3.0
+          },
+          "reserva": {
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.5714285714285714,
+            "support": 3.0
+          },
+          "saludo": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "servicios": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "ubicacion": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 3.0
+          },
+          "accuracy": 0.8823529411764706,
+          "macro avg": {
+            "precision": 0.8588235294117647,
+            "recall": 0.8823529411764706,
+            "f1-score": 0.8609243697478992,
+            "support": 51.0
+          },
+          "weighted avg": {
+            "precision": 0.8588235294117647,
+            "recall": 0.8823529411764706,
+            "f1-score": 0.8609243697478991,
+            "support": 51.0
+          }
+        },
+        "matriz": [
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ]
+        ],
+        "inferencia_ms_por_mensaje": 0.5884352950470558,
+        "predicciones": [
+          {
+            "mensaje": "Buen día, Lía, ¿estás por ahí?",
+            "esperada": "saludo",
+            "predicha": "saludo"
+          },
+          {
+            "mensaje": "Oye, buenas",
+            "esperada": "saludo",
+            "predicha": "saludo"
+          },
+          {
+            "mensaje": "Hola, encantada",
+            "esperada": "saludo",
+            "predicha": "saludo"
+          },
+          {
+            "mensaje": "Nos vemos en unos días",
+            "esperada": "despedida",
+            "predicha": "despedida"
+          },
+          {
+            "mensaje": "Gracias, me retiro. Chau",
+            "esperada": "despedida",
+            "predicha": "despedida"
+          },
+          {
+            "mensaje": "Ya acabé la consulta, hasta pronto",
+            "esperada": "despedida",
+            "predicha": "despedida"
+          },
+          {
+            "mensaje": "¿Me pasas el listado completo de servicios?",
+            "esperada": "servicios",
+            "predicha": "servicios"
+          },
+          {
+            "mensaje": "¿Qué tienen para hacerme en el estudio?",
+            "esperada": "servicios",
+            "predicha": "reserva"
+          },
+          {
+            "mensaje": "¿Puedo ver sus tratamientos de belleza?",
+            "esperada": "servicios",
+            "predicha": "servicios"
+          },
+          {
+            "mensaje": "¿A cuántos soles cotizan el pedicure spa?",
+            "esperada": "precio",
+            "predicha": "precio"
+          },
+          {
+            "mensaje": "Dime lo que se paga por el corte y peinado",
+            "esperada": "precio",
+            "predicha": "precio"
+          },
+          {
+            "mensaje": "¿Qué valor tiene su tratamiento de hidratación?",
+            "esperada": "precio",
+            "predicha": "precio"
+          },
+          {
+            "mensaje": "¿Me indicas en cuántos minutos queda lista la manicura?",
+            "esperada": "duracion",
+            "predicha": "duracion"
+          },
+          {
+            "mensaje": "¿Qué tiempo toma una hidratación capilar?",
+            "esperada": "duracion",
+            "predicha": "duracion"
+          },
+          {
+            "mensaje": "¿Cuánto se extiende normalmente el procedimiento facial?",
+            "esperada": "duracion",
+            "predicha": "duracion"
+          },
+          {
+            "mensaje": "De sus servicios, ¿cuál me conviene si tengo el pelo reseco?",
+            "esperada": "recomendar_servicio",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "Quiero una propuesta de tratamiento que entre en mi tope de gasto",
+            "esperada": "recomendar_servicio",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "Ayúdame con dos rituales que pueda hacerme en la misma visita",
+            "esperada": "recomendar_servicio",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "¿Qué cosméticos se pueden llevar del estudio?",
+            "esperada": "productos",
+            "predicha": "productos"
+          },
+          {
+            "mensaje": "¿Quedan frascos de su protector capilar?",
+            "esperada": "productos",
+            "predicha": "productos"
+          },
+          {
+            "mensaje": "Quiero adquirir algo de cuidado facial en su tienda",
+            "esperada": "productos",
+            "predicha": "productos"
+          },
+          {
+            "mensaje": "¿Hay alguna hora desocupada este fin de semana?",
+            "esperada": "disponibilidad",
+            "predicha": "horarios"
+          },
+          {
+            "mensaje": "¿Sigue disponible el turno de las cuatro?",
+            "esperada": "disponibilidad",
+            "predicha": "disponibilidad"
+          },
+          {
+            "mensaje": "Revisa si existe espacio en la agenda para el jueves",
+            "esperada": "disponibilidad",
+            "predicha": "disponibilidad"
+          },
+          {
+            "mensaje": "¿Puedo pedir una nueva cita desde aquí?",
+            "esperada": "reserva",
+            "predicha": "reserva"
+          },
+          {
+            "mensaje": "Quisiera agendar una visita para depilarme las cejas",
+            "esperada": "reserva",
+            "predicha": "reserva"
+          },
+          {
+            "mensaje": "Quiero sacar turno para un tratamiento del cabello",
+            "esperada": "reserva",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "¿A quién le pido un cambio de fecha en la cita que ya registré?",
+            "esperada": "gestionar_cita",
+            "predicha": "gestionar_cita"
+          },
+          {
+            "mensaje": "Mejor doy de baja el turno que tenía apalabrado",
+            "esperada": "gestionar_cita",
+            "predicha": "gestionar_cita"
+          },
+          {
+            "mensaje": "¿Puedo aplazar la reserva que ya pagué?",
+            "esperada": "gestionar_cita",
+            "predicha": "gestionar_cita"
+          },
+          {
+            "mensaje": "¿Cómo rastreo la compra que hice desde su tienda?",
+            "esperada": "pedido",
+            "predicha": "pedido"
+          },
+          {
+            "mensaje": "¿Se puede ver si mi orden ya figura aprobada?",
+            "esperada": "pedido",
+            "predicha": "pedido"
+          },
+          {
+            "mensaje": "Quiero verificar el estado del pedido que mandé anteayer",
+            "esperada": "pedido",
+            "predicha": "pedido"
+          },
+          {
+            "mensaje": "¿El horario habitual incluye la tarde?",
+            "esperada": "horarios",
+            "predicha": "horarios"
+          },
+          {
+            "mensaje": "¿Cuándo empiezan a recibir al público?",
+            "esperada": "horarios",
+            "predicha": "horarios"
+          },
+          {
+            "mensaje": "¿En qué horas permanece abierto el salón?",
+            "esperada": "horarios",
+            "predicha": "horarios"
+          },
+          {
+            "mensaje": "¿Dónde se encuentra físicamente la peluquería?",
+            "esperada": "ubicacion",
+            "predicha": "ubicacion"
+          },
+          {
+            "mensaje": "¿Cuál es la calle y el número del estudio?",
+            "esperada": "ubicacion",
+            "predicha": "ubicacion"
+          },
+          {
+            "mensaje": "¿Me mandan una referencia de la ubicación?",
+            "esperada": "ubicacion",
+            "predicha": "ubicacion"
+          },
+          {
+            "mensaje": "¿Pusieron alguna rebaja en el catálogo por fiestas?",
+            "esperada": "promociones",
+            "predicha": "promociones"
+          },
+          {
+            "mensaje": "¿Puedo aprovechar algún descuento esta semana?",
+            "esperada": "promociones",
+            "predicha": "promociones"
+          },
+          {
+            "mensaje": "¿Hay beneficio promocional por primera visita?",
+            "esperada": "promociones",
+            "predicha": "promociones"
+          },
+          {
+            "mensaje": "¿Qué modalidades aceptan para pagar mi reserva?",
+            "esperada": "pagos",
+            "predicha": "pagos"
+          },
+          {
+            "mensaje": "¿El comprobante se carga en la página al abonar?",
+            "esperada": "pagos",
+            "predicha": "pagos"
+          },
+          {
+            "mensaje": "¿Cómo se maneja el primer abono por la cita?",
+            "esperada": "pagos",
+            "predicha": "pagos"
+          },
+          {
+            "mensaje": "¿Podría conversar directamente con alguien del salón?",
+            "esperada": "humano",
+            "predicha": "humano"
+          },
+          {
+            "mensaje": "¿Comparten un número para recibir atención personal?",
+            "esperada": "humano",
+            "predicha": "humano"
+          },
+          {
+            "mensaje": "Necesito el correo para comunicarme con recepción",
+            "esperada": "humano",
+            "predicha": "humano"
+          },
+          {
+            "mensaje": "¿A la selección le fue bien en fútbol?",
+            "esperada": "fuera_dominio",
+            "predicha": "ubicacion"
+          },
+          {
+            "mensaje": "¿Qué necesito para preparar un ceviche?",
+            "esperada": "fuera_dominio",
+            "predicha": "reserva"
+          },
+          {
+            "mensaje": "¿Va a llover el próximo fin de semana?",
+            "esperada": "fuera_dominio",
+            "predicha": "horarios"
+          }
+        ]
+      }
+    },
+    "Random Forest": {
+      "accuracy": 0.5882352941176471,
+      "f1_macro": 0.5434173669467787,
+      "por_clase": {
+        "despedida": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1-score": 0.5714285714285714,
+          "support": 2.0
+        },
+        "disponibilidad": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "duracion": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "fuera_dominio": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 2.0
+        },
+        "gestionar_cita": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "horarios": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "humano": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "pagos": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "pedido": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 2.0
+        },
+        "precio": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "productos": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "promociones": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "recomendar_servicio": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1-score": 0.4,
+          "support": 2.0
+        },
+        "reserva": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 2.0
+        },
+        "saludo": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "servicios": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "ubicacion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "accuracy": 0.5882352941176471,
+        "macro avg": {
+          "precision": 0.5627450980392157,
+          "recall": 0.5882352941176471,
+          "f1-score": 0.5434173669467787,
+          "support": 34.0
+        },
+        "weighted avg": {
+          "precision": 0.5627450980392157,
+          "recall": 0.5882352941176471,
+          "f1-score": 0.5434173669467787,
+          "support": 34.0
+        }
+      },
+      "matriz": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "inferencia_ms_por_mensaje": 1.1005588235360955,
+      "predicciones": [
+        {
+          "mensaje": "Muy buenas",
+          "esperada": "saludo",
+          "predicha": "saludo"
+        },
+        {
+          "mensaje": "Un saludo, Lía",
+          "esperada": "saludo",
+          "predicha": "saludo"
+        },
+        {
+          "mensaje": "Me retiro, que estés bien",
+          "esperada": "despedida",
+          "predicha": "despedida"
+        },
+        {
+          "mensaje": "Hasta la próxima",
+          "esperada": "despedida",
+          "predicha": "despedida"
+        },
+        {
+          "mensaje": "Enséñame la carta de tratamientos",
+          "esperada": "servicios",
+          "predicha": "servicios"
+        },
+        {
+          "mensaje": "¿Con qué servicios cuenta el salón?",
+          "esperada": "servicios",
+          "predicha": "servicios"
+        },
+        {
+          "mensaje": "¿Qué monto cobran por el laminado?",
+          "esperada": "precio",
+          "predicha": "despedida"
+        },
+        {
+          "mensaje": "Pásame la lista de tarifas",
+          "esperada": "precio",
+          "predicha": "fuera_dominio"
+        },
+        {
+          "mensaje": "¿Cuánto tardan en hacerme un laminado?",
+          "esperada": "duracion",
+          "predicha": "duracion"
+        },
+        {
+          "mensaje": "¿Qué rato me tomará el tratamiento?",
+          "esperada": "duracion",
+          "predicha": "recomendar_servicio"
+        },
+        {
+          "mensaje": "¿Qué ritual me sugerirías para el pelo maltratado?",
+          "esperada": "recomendar_servicio",
+          "predicha": "recomendar_servicio"
+        },
+        {
+          "mensaje": "Quiero aprovechar S/ 65 en un servicio, ¿qué elegirías?",
+          "esperada": "recomendar_servicio",
+          "predicha": "servicios"
+        },
+        {
+          "mensaje": "Quiero llevarme una crema, ¿qué tienen en venta?",
+          "esperada": "productos",
+          "predicha": "productos"
+        },
+        {
+          "mensaje": "Búscame un producto para lavar el rostro",
+          "esperada": "productos",
+          "predicha": "productos"
+        },
+        {
+          "mensaje": "¿Habrá un hueco a las 10:30?",
+          "esperada": "disponibilidad",
+          "predicha": "disponibilidad"
+        },
+        {
+          "mensaje": "¿Me atenderían a esa hora o ya está ocupada?",
+          "esperada": "disponibilidad",
+          "predicha": "horarios"
+        },
+        {
+          "mensaje": "Quisiera apartar una atención",
+          "esperada": "reserva",
+          "predicha": "humano"
+        },
+        {
+          "mensaje": "¿Cómo dejo solicitada mi cita?",
+          "esperada": "reserva",
+          "predicha": "gestionar_cita"
+        },
+        {
+          "mensaje": "Ya no llegaré, necesito mover mi turno",
+          "esperada": "gestionar_cita",
+          "predicha": "gestionar_cita"
+        },
+        {
+          "mensaje": "¿Cómo doy de baja mi cita?",
+          "esperada": "gestionar_cita",
+          "predicha": "gestionar_cita"
+        },
+        {
+          "mensaje": "¿Cómo consulto si puedo recoger lo que compré?",
+          "esperada": "pedido",
+          "predicha": "recomendar_servicio"
+        },
+        {
+          "mensaje": "¿En qué etapa está mi orden?",
+          "esperada": "pedido",
+          "predicha": "pedido"
+        },
+        {
+          "mensaje": "¿Cuál es su jornada habitual?",
+          "esperada": "horarios",
+          "predicha": "despedida"
+        },
+        {
+          "mensaje": "¿En qué franja abre el local?",
+          "esperada": "horarios",
+          "predicha": "precio"
+        },
+        {
+          "mensaje": "¿Dónde está su establecimiento?",
+          "esperada": "ubicacion",
+          "predicha": "ubicacion"
+        },
+        {
+          "mensaje": "¿Me indicas cómo llegar a la boutique?",
+          "esperada": "ubicacion",
+          "predicha": "ubicacion"
+        },
+        {
+          "mensaje": "¿Hay alguna campaña de descuentos vigente?",
+          "esperada": "promociones",
+          "predicha": "promociones"
+        },
+        {
+          "mensaje": "¿Tienen una promoción activa para tratamientos?",
+          "esperada": "promociones",
+          "predicha": "servicios"
+        },
+        {
+          "mensaje": "¿Por qué medio se abona?",
+          "esperada": "pagos",
+          "predicha": "despedida"
+        },
+        {
+          "mensaje": "¿Dónde adjunto mi comprobante de Yape?",
+          "esperada": "pagos",
+          "predicha": "pedido"
+        },
+        {
+          "mensaje": "¿Me comunicas con alguien del equipo?",
+          "esperada": "humano",
+          "predicha": "humano"
+        },
+        {
+          "mensaje": "¿Cómo contacto a una trabajadora?",
+          "esperada": "humano",
+          "predicha": "humano"
+        },
+        {
+          "mensaje": "¿Puedes traducir una frase al alemán?",
+          "esperada": "fuera_dominio",
+          "predicha": "reserva"
+        },
+        {
+          "mensaje": "Explícame el capítulo de física",
+          "esperada": "fuera_dominio",
+          "predicha": "fuera_dominio"
+        }
+      ],
+      "f1_macro_cv": [
+        0.6081114963467905,
+        0.5870554282318988,
+        0.6361811391223157,
+        0.4943389943389943,
+        0.5067340963534734
+      ],
+      "entrenamiento_ms": 1940.8968999632634,
+      "independiente": {
+        "accuracy": 0.6862745098039216,
+        "f1_macro": 0.7092436974789917,
+        "por_clase": {
+          "despedida": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "disponibilidad": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "duracion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "fuera_dominio": {
+            "precision": 0.14285714285714285,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.2,
+            "support": 3.0
+          },
+          "gestionar_cita": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6666666666666666,
+            "support": 3.0
+          },
+          "horarios": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "humano": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "pagos": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6666666666666666,
+            "support": 3.0
+          },
+          "pedido": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "precio": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "productos": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 3.0
+          },
+          "promociones": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "recomendar_servicio": {
+            "precision": 0.25,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.2857142857142857,
+            "support": 3.0
+          },
+          "reserva": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6666666666666666,
+            "support": 3.0
+          },
+          "saludo": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "servicios": {
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.5714285714285714,
+            "support": 3.0
+          },
+          "ubicacion": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "accuracy": 0.6862745098039216,
+          "macro avg": {
+            "precision": 0.7584033613445378,
+            "recall": 0.6862745098039216,
+            "f1-score": 0.7092436974789917,
+            "support": 51.0
+          },
+          "weighted avg": {
+            "precision": 0.7584033613445379,
+            "recall": 0.6862745098039216,
+            "f1-score": 0.7092436974789917,
+            "support": 51.0
+          }
+        },
+        "matriz": [
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "inferencia_ms_por_mensaje": 0.6446784314261201,
+        "predicciones": [
+          {
+            "mensaje": "Buen día, Lía, ¿estás por ahí?",
+            "esperada": "saludo",
+            "predicha": "saludo"
+          },
+          {
+            "mensaje": "Oye, buenas",
+            "esperada": "saludo",
+            "predicha": "saludo"
+          },
+          {
+            "mensaje": "Hola, encantada",
+            "esperada": "saludo",
+            "predicha": "saludo"
+          },
+          {
+            "mensaje": "Nos vemos en unos días",
+            "esperada": "despedida",
+            "predicha": "despedida"
+          },
+          {
+            "mensaje": "Gracias, me retiro. Chau",
+            "esperada": "despedida",
+            "predicha": "despedida"
+          },
+          {
+            "mensaje": "Ya acabé la consulta, hasta pronto",
+            "esperada": "despedida",
+            "predicha": "despedida"
+          },
+          {
+            "mensaje": "¿Me pasas el listado completo de servicios?",
+            "esperada": "servicios",
+            "predicha": "servicios"
+          },
+          {
+            "mensaje": "¿Qué tienen para hacerme en el estudio?",
+            "esperada": "servicios",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "¿Puedo ver sus tratamientos de belleza?",
+            "esperada": "servicios",
+            "predicha": "servicios"
+          },
+          {
+            "mensaje": "¿A cuántos soles cotizan el pedicure spa?",
+            "esperada": "precio",
+            "predicha": "precio"
+          },
+          {
+            "mensaje": "Dime lo que se paga por el corte y peinado",
+            "esperada": "precio",
+            "predicha": "pagos"
+          },
+          {
+            "mensaje": "¿Qué valor tiene su tratamiento de hidratación?",
+            "esperada": "precio",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "¿Me indicas en cuántos minutos queda lista la manicura?",
+            "esperada": "duracion",
+            "predicha": "duracion"
+          },
+          {
+            "mensaje": "¿Qué tiempo toma una hidratación capilar?",
+            "esperada": "duracion",
+            "predicha": "duracion"
+          },
+          {
+            "mensaje": "¿Cuánto se extiende normalmente el procedimiento facial?",
+            "esperada": "duracion",
+            "predicha": "duracion"
+          },
+          {
+            "mensaje": "De sus servicios, ¿cuál me conviene si tengo el pelo reseco?",
+            "esperada": "recomendar_servicio",
+            "predicha": "servicios"
+          },
+          {
+            "mensaje": "Quiero una propuesta de tratamiento que entre en mi tope de gasto",
+            "esperada": "recomendar_servicio",
+            "predicha": "servicios"
+          },
+          {
+            "mensaje": "Ayúdame con dos rituales que pueda hacerme en la misma visita",
+            "esperada": "recomendar_servicio",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "¿Qué cosméticos se pueden llevar del estudio?",
+            "esperada": "productos",
+            "predicha": "productos"
+          },
+          {
+            "mensaje": "¿Quedan frascos de su protector capilar?",
+            "esperada": "productos",
+            "predicha": "fuera_dominio"
+          },
+          {
+            "mensaje": "Quiero adquirir algo de cuidado facial en su tienda",
+            "esperada": "productos",
+            "predicha": "productos"
+          },
+          {
+            "mensaje": "¿Hay alguna hora desocupada este fin de semana?",
+            "esperada": "disponibilidad",
+            "predicha": "fuera_dominio"
+          },
+          {
+            "mensaje": "¿Sigue disponible el turno de las cuatro?",
+            "esperada": "disponibilidad",
+            "predicha": "disponibilidad"
+          },
+          {
+            "mensaje": "Revisa si existe espacio en la agenda para el jueves",
+            "esperada": "disponibilidad",
+            "predicha": "disponibilidad"
+          },
+          {
+            "mensaje": "¿Puedo pedir una nueva cita desde aquí?",
+            "esperada": "reserva",
+            "predicha": "reserva"
+          },
+          {
+            "mensaje": "Quisiera agendar una visita para depilarme las cejas",
+            "esperada": "reserva",
+            "predicha": "reserva"
+          },
+          {
+            "mensaje": "Quiero sacar turno para un tratamiento del cabello",
+            "esperada": "reserva",
+            "predicha": "recomendar_servicio"
+          },
+          {
+            "mensaje": "¿A quién le pido un cambio de fecha en la cita que ya registré?",
+            "esperada": "gestionar_cita",
+            "predicha": "gestionar_cita"
+          },
+          {
+            "mensaje": "Mejor doy de baja el turno que tenía apalabrado",
+            "esperada": "gestionar_cita",
+            "predicha": "precio"
+          },
+          {
+            "mensaje": "¿Puedo aplazar la reserva que ya pagué?",
+            "esperada": "gestionar_cita",
+            "predicha": "gestionar_cita"
+          },
+          {
+            "mensaje": "¿Cómo rastreo la compra que hice desde su tienda?",
+            "esperada": "pedido",
+            "predicha": "fuera_dominio"
+          },
+          {
+            "mensaje": "¿Se puede ver si mi orden ya figura aprobada?",
+            "esperada": "pedido",
+            "predicha": "pedido"
+          },
+          {
+            "mensaje": "Quiero verificar el estado del pedido que mandé anteayer",
+            "esperada": "pedido",
+            "predicha": "pedido"
+          },
+          {
+            "mensaje": "¿El horario habitual incluye la tarde?",
+            "esperada": "horarios",
+            "predicha": "horarios"
+          },
+          {
+            "mensaje": "¿Cuándo empiezan a recibir al público?",
+            "esperada": "horarios",
+            "predicha": "fuera_dominio"
+          },
+          {
+            "mensaje": "¿En qué horas permanece abierto el salón?",
+            "esperada": "horarios",
+            "predicha": "horarios"
+          },
+          {
+            "mensaje": "¿Dónde se encuentra físicamente la peluquería?",
+            "esperada": "ubicacion",
+            "predicha": "fuera_dominio"
+          },
+          {
+            "mensaje": "¿Cuál es la calle y el número del estudio?",
+            "esperada": "ubicacion",
+            "predicha": "fuera_dominio"
+          },
+          {
+            "mensaje": "¿Me mandan una referencia de la ubicación?",
+            "esperada": "ubicacion",
+            "predicha": "ubicacion"
+          },
+          {
+            "mensaje": "¿Pusieron alguna rebaja en el catálogo por fiestas?",
+            "esperada": "promociones",
+            "predicha": "promociones"
+          },
+          {
+            "mensaje": "¿Puedo aprovechar algún descuento esta semana?",
+            "esperada": "promociones",
+            "predicha": "promociones"
+          },
+          {
+            "mensaje": "¿Hay beneficio promocional por primera visita?",
+            "esperada": "promociones",
+            "predicha": "promociones"
+          },
+          {
+            "mensaje": "¿Qué modalidades aceptan para pagar mi reserva?",
+            "esperada": "pagos",
+            "predicha": "pagos"
+          },
+          {
+            "mensaje": "¿El comprobante se carga en la página al abonar?",
+            "esperada": "pagos",
+            "predicha": "pagos"
+          },
+          {
+            "mensaje": "¿Cómo se maneja el primer abono por la cita?",
+            "esperada": "pagos",
+            "predicha": "gestionar_cita"
+          },
+          {
+            "mensaje": "¿Podría conversar directamente con alguien del salón?",
+            "esperada": "humano",
+            "predicha": "humano"
+          },
+          {
+            "mensaje": "¿Comparten un número para recibir atención personal?",
+            "esperada": "humano",
+            "predicha": "humano"
+          },
+          {
+            "mensaje": "Necesito el correo para comunicarme con recepción",
+            "esperada": "humano",
+            "predicha": "humano"
+          },
+          {
+            "mensaje": "¿A la selección le fue bien en fútbol?",
+            "esperada": "fuera_dominio",
+            "predicha": "ubicacion"
+          },
+          {
+            "mensaje": "¿Qué necesito para preparar un ceviche?",
+            "esperada": "fuera_dominio",
+            "predicha": "reserva"
+          },
+          {
+            "mensaje": "¿Va a llover el próximo fin de semana?",
+            "esperada": "fuera_dominio",
+            "predicha": "fuera_dominio"
+          }
+        ]
+      }
+    }
+  }
+}

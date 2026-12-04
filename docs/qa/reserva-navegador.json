@@ -1,0 +1,11 @@
+{
+  "aprobado": true,
+  "estados_cita": [
+    "PENDIENTE",
+    "CONFIRMADA",
+    "ATENDIDA"
+  ],
+  "estado_adelanto": "APROBADO",
+  "precio_catalogo": 30,
+  "boleta_generada": true
+}

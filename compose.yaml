@@ -1,0 +1,174 @@
+name: yulisaspa-demo
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Configura MSSQL_SA_PASSWORD en .env}
+    ports:
+      - "127.0.0.1:14330:1433"
+    volumes:
+      - sql-data:/var/opt/mssql
+      - ./database/seeds/YulisaSpaDB_Docker_Demo.sql:/demo/base.sql:ro
+      - ./database/seeds/catalogo-demo.sql:/demo/catalogo.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q 'SET NOCOUNT ON; SELECT 1' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  auth-service:
+    profiles: ["completo"]
+    build:
+      context: .
+      dockerfile: services/auth-service/Dockerfile
+    restart: unless-stopped
+    env_file: backend/.env.demo
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3001
+      DB_SERVER: sql
+      DB_PORT: 1433
+      INTERNAL_TOKEN: ${LIA_INTERNAL_TOKEN:?Configura el token interno}
+    expose:
+      - "3001"
+    mem_limit: 192m
+    depends_on:
+      sql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  catalog-service:
+    profiles: ["completo"]
+    build:
+      context: .
+      dockerfile: services/catalog-service/Dockerfile
+    restart: unless-stopped
+    env_file: backend/.env.demo
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3002
+      DB_SERVER: sql
+      DB_PORT: 1433
+      INTERNAL_TOKEN: ${LIA_INTERNAL_TOKEN:?Configura el token interno}
+      YULISA_DATA_DIR: /app/backend/.demo-data
+    expose:
+      - "3002"
+    mem_limit: 192m
+    volumes:
+      - backend-data:/app/backend/.demo-data
+    depends_on:
+      sql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3002/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    profiles: ["completo"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    env_file: backend/.env.demo
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      DB_SERVER: sql
+      DB_PORT: 1433
+      LIA_URL: http://lia:8001
+      INTERNAL_TOKEN: ${LIA_INTERNAL_TOKEN:?Configura el token interno}
+      DEMO_HABILITADO: "true"
+    expose:
+      - "3000"
+    mem_limit: 256m
+    volumes:
+      - backend-data:/app/backend/.demo-data
+    depends_on:
+      sql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/configuracion').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  gateway:
+    profiles: ["completo"]
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      AUTH_URL: http://auth-service:3001
+      CATALOG_URL: http://catalog-service:3002
+      LEGACY_URL: http://backend:3000
+      INTERNAL_TOKEN: ${LIA_INTERNAL_TOKEN:?Configura el token interno}
+    expose:
+      - "3000"
+    mem_limit: 128m
+    depends_on:
+      auth-service:
+        condition: service_healthy
+      catalog-service:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  frontend:
+    profiles: ["completo"]
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:80"
+    mem_limit: 64m
+    depends_on:
+      gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  lia:
+    profiles: ["completo"]
+    build:
+      context: .
+      dockerfile: lia-service/Dockerfile
+    restart: unless-stopped
+    environment:
+      NEGOCIO_URL: http://gateway:3000
+      LIA_INTERNAL_TOKEN: ${LIA_INTERNAL_TOKEN:?Configura el token interno}
+    expose:
+      - "8001"
+    mem_limit: 384m
+    depends_on:
+      gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  sql-data:
+  backend-data:

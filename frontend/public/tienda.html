@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tienda | Yulisa González — Estudio de Belleza</title>
+    <link rel="icon" href="assets/branding/isotipo-dorado.png" type="image/png">
+    <link rel="stylesheet" href="css/ambiente.css">
+    <link rel="stylesheet" href="css/tienda.css">
+    <script src="js/catalogo-publico.js" defer></script>
+    <script src="js/tienda-comun.js" defer></script>
+    <script src="js/tienda.js" defer></script>
+</head>
+<body>
+    <a class="salto-tienda" href="#catalogo">Ir al catálogo</a>
+    <header class="cabecera-tienda cabecera-catalogo">
+        <div class="contenedor cabecera-interior">
+            <a href="index.html" class="marca-tienda"><img src="assets/branding/firma-crema.png" alt="Yulisa González — Estudio de Belleza" width="156" height="56"></a>
+            <nav aria-label="Navegación de tienda">
+                <a href="seguimiento.html">Mis pedidos</a>
+                <button class="bolsa-boton" id="abrir-bolsa" type="button" aria-haspopup="dialog" aria-controls="dialogo-bolsa">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3zm4 2V6a3 3 0 0 1 6 0v4"/></svg>
+                    Mi bolsa <span id="contador-bolsa" aria-live="polite">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="portada-tienda" aria-labelledby="titulo-tienda">
+            <div class="contenedor portada-interior">
+                <div>
+                    <p class="rotulo-tienda">Tienda del estudio</p>
+                    <h1 id="titulo-tienda">Tu ritual <em>en casa</em></h1>
+                    <p>Explora nuestra selección de productos para continuar tu cuidado en casa.</p>
+                </div>
+                <img src="assets/branding/isotipo-dorado.png" alt="" width="220" height="220">
+            </div>
+        </section>
+
+        <section class="contenedor catalogo-tienda" id="catalogo" aria-labelledby="titulo-catalogo">
+            <div class="barra-catalogo">
+                <div>
+                    <h2 id="titulo-catalogo">Selección de belleza</h2>
+                    <p id="resultado-tienda" role="status"></p>
+                </div>
+                <label class="buscador-tienda" for="buscar-producto">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 6 6"/></svg>
+                    <input id="buscar-producto" type="search" placeholder="Buscar productos" maxlength="100">
+                </label>
+            </div>
+            <nav class="categorias-tienda" id="categorias-productos" aria-label="Categorías de productos"></nav>
+            <p id="estado-tienda" role="status">Cargando la selección del estudio…</p>
+            <button class="boton-tienda secundario" id="reintentar-tienda" type="button" hidden>Volver a intentar</button>
+            <div class="cuadricula-tienda" id="productos-tienda"></div>
+        </section>
+    </main>
+    <footer class="pie-tienda">
+        <div class="contenedor"><img src="assets/branding/isotipo-dorado.png" alt="" width="36" height="36"><a href="index.html">Yulisa González — Estudio de Belleza</a></div>
+    </footer>
+
+    <dialog class="detalle-tienda" id="dialogo-producto" aria-labelledby="detalle-titulo">
+        <button class="cerrar-tienda" type="button" data-cerrar aria-label="Cerrar detalle">×</button>
+        <div id="detalle-producto"></div>
+    </dialog>
+    <dialog class="bolsa-lateral" id="dialogo-bolsa" aria-labelledby="bolsa-titulo">
+        <header><div><p class="rotulo-tienda">Tu selección</p><h2 id="bolsa-titulo">Mi bolsa</h2></div><button class="cerrar-tienda" type="button" data-cerrar aria-label="Cerrar bolsa">×</button></header>
+        <div class="bolsa-contenido" id="lineas-bolsa"></div>
+        <footer>
+            <p id="aviso-bolsa" role="status" hidden></p>
+            <p class="fila-total"><span>Subtotal estimado</span><strong id="subtotal-bolsa">S/ 0.00</strong></p>
+            <button class="boton-tienda secundario" id="vaciar-bolsa" type="button" hidden>Vaciar bolsa</button>
+            <a class="boton-tienda" id="ir-checkout" href="checkout.html" hidden>Revisar compra</a>
+        </footer>
+    </dialog>
+</body>
+</html>

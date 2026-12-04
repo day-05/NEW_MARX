@@ -1,0 +1,10 @@
+﻿Archivado frontend\js\admin-config(1).js tras comprobar ausencia de referencias textuales y de seguimiento Git
+Archivado frontend\js\admin-config(2).js tras comprobar ausencia de referencias textuales y de seguimiento Git
+Archivado frontend\js\app(1).js tras comprobar ausencia de referencias textuales y de seguimiento Git
+Archivado frontend\js\reservar(1).js tras comprobar ausencia de referencias textuales y de seguimiento Git
+Archivado frontend\js\tienda(1).js tras comprobar ausencia de referencias textuales y de seguimiento Git
+Archivado frontend\js\tienda-comun(1).js tras comprobar ausencia de referencias textuales y de seguimiento Git
+Archivado frontend\js\tienda-pago(1).js tras comprobar ausencia de referencias textuales y de seguimiento Git
+Archivado frontend\js\tienda-seguimiento(1).js tras comprobar ausencia de referencias textuales y de seguimiento Git
+Archivado frontend\js\trabajador(1).js tras comprobar ausencia de referencias textuales y de seguimiento Git
+Archivado backend\src\app(1).js tras comprobar ausencia de referencias textuales y de seguimiento Git

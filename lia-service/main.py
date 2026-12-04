@@ -1,0 +1,107 @@
+import asyncio
+import json
+import os
+from collections import OrderedDict
+from contextlib import asynccontextmanager
+from secrets import compare_digest
+from time import monotonic
+from uuid import UUID
+
+import httpx
+import joblib
+from fastapi import FastAPI, Header, HTTPException
+from pydantic import BaseModel, ConfigDict, StringConstraints
+from typing import Annotated
+
+from agente import responder
+from decision import REGLAS, membresias
+from entrenar import EVIDENCIA, MODELO
+
+SESIONES_MAX = 500
+SESION_TTL = 1800
+
+
+class Entrada(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    mensaje: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=400)]
+    sesion: UUID
+
+
+class Enlace(BaseModel):
+    ruta: str
+    etiqueta: str
+
+
+class Salida(BaseModel):
+    respuesta: str
+    enlace: Enlace | None
+
+
+class Diagnostico(Salida):
+    traza: dict
+
+
+@asynccontextmanager
+async def ciclo(app):
+    app.state.modelo = joblib.load(MODELO)
+    app.state.sesiones = OrderedDict()
+    app.state.token = os.environ.get("LIA_INTERNAL_TOKEN", "")
+    async with httpx.AsyncClient(base_url=os.environ.get("NEGOCIO_URL", "http://127.0.0.1:3000"),
+                                 timeout=5, trust_env=False) as cliente:
+        app.state.cliente = cliente
+        yield
+
+
+app = FastAPI(title="LÍA · Motor inteligente", lifespan=ciclo)
+
+
+def comprobar_token(token):
+    esperado = app.state.token
+    if not esperado or not token or not compare_digest(token.encode(), esperado.encode()):
+        raise HTTPException(403, "Acceso interno requerido")
+
+
+async def turno(entrada, laboratorio=False):
+    sesiones = app.state.sesiones
+    clave = (laboratorio, entrada.sesion)
+    ahora = monotonic()
+    for ident, (instante, _, bloqueo) in list(sesiones.items()):
+        if ahora - instante > SESION_TTL and not bloqueo.locked():
+            sesiones.pop(ident)
+    if clave not in sesiones:
+        if len(sesiones) >= SESIONES_MAX:
+            libre = next((i for i, (_, _, b) in sesiones.items() if not b.locked()), None)
+            if libre is None:
+                raise HTTPException(503, "Sesiones ocupadas")
+            sesiones.pop(libre)
+        sesiones[clave] = (ahora, {}, asyncio.Lock())
+    _, estado, bloqueo = sesiones[clave]
+    async with bloqueo:
+        sesiones[clave] = (monotonic(), estado, bloqueo)
+        sesiones.move_to_end(clave)
+        return await responder(entrada.mensaje, estado, app.state.modelo, app.state.cliente)
+
+
+@app.get("/health")
+async def health():
+    return {"ok": True, "modelo": "Regresión logística con TF-IDF"}
+
+
+@app.post("/chat", response_model=Salida)
+async def chat(entrada: Entrada):
+    salida, _ = await turno(entrada)
+    return salida
+
+
+@app.post("/lab/chat", response_model=Diagnostico)
+async def lab_chat(entrada: Entrada, x_lia_token: Annotated[str | None, Header()] = None):
+    comprobar_token(x_lia_token)
+    salida, traza = await turno(entrada, laboratorio=True)
+    return {**salida, "traza": traza}
+
+
+@app.get("/lab/evaluacion")
+async def lab_evaluacion(x_lia_token: Annotated[str | None, Header()] = None):
+    comprobar_token(x_lia_token)
+    return {"evaluacion": json.loads(EVIDENCIA.read_text(encoding="utf-8")), "reglas": REGLAS,
+            "membresias": [{"x": i / 20, "grados": membresias(i / 20)} for i in range(21)]}

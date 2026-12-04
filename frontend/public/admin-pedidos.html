@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pedidos de tienda | Yulisa González</title>
+    <link rel="icon" href="assets/branding/isotipo-dorado.png" type="image/png">
+    <link rel="stylesheet" href="css/ambiente.css">
+    <link rel="stylesheet" href="css/equipo.css">
+    <link rel="stylesheet" href="css/tienda-admin.css">
+    <script src="js/equipo.js" defer></script>
+    <script src="js/catalogo-publico.js" defer></script>
+    <script src="js/tienda-comun.js" defer></script>
+    <script src="js/admin-pedidos.js" defer></script>
+</head>
+<body data-equipo="admin" data-titulo="Pedidos de tienda" data-bajada="Ventas de productos para recojo en el estudio.">
+    <main>
+        <nav class="eq-accesos pedidos-menu" aria-label="Operaciones de la tienda">
+            <button type="button" class="eq-secundario" data-vista="ordenes" aria-pressed="true">Pedidos</button>
+            <button type="button" class="eq-secundario" data-vista="categorias" aria-pressed="false">Categorías</button>
+            <button type="button" class="eq-secundario" data-vista="yape" aria-pressed="false">Yape</button>
+            <a class="eq-secundario" href="admin-productos.html">Productos e inventario</a>
+        </nav>
+        <section class="eq-superficie" id="ordenes" aria-labelledby="titulo-pedidos">
+            <header class="eq-flex"><div><p class="pedidos-rotulo">Operación de tienda</p><h2 id="titulo-pedidos">Pedidos para recojo</h2></div>
+                <div class="eq-accesos pedidos-modos" aria-label="Origen de pedidos">
+                    <button type="button" class="eq-secundario" data-modo="real" aria-pressed="true">Reales</button>
+                    <button type="button" class="eq-secundario" data-modo="demo" aria-pressed="false">Demostración</button>
+                </div>
+            </header>
+            <p id="aviso-demo-admin" class="pedidos-notificacion" hidden>Mostrando pedidos e importes de práctica. Se excluyen de las ventas y el inventario reales.</p>
+            <div class="pedidos-kpis" aria-label="Indicadores de pedidos">
+                <article><span>Pendientes de pago</span><strong data-indicador="pendientes">—</strong></article>
+                <article><span>Pagos por verificar</span><strong data-indicador="por_validar">—</strong></article>
+                <article><span>Pagados y en preparación</span><strong data-indicador="pagados">—</strong></article>
+                <article><span>Listos para recojo</span><strong data-indicador="listos">—</strong></article>
+                <article><span>Entregados</span><strong data-indicador="entregados">—</strong></article>
+            </div>
+            <p class="eq-nota" id="importe-pedidos"></p>
+            <div id="nuevos-pedidos" class="pedidos-notificacion eq-flex" hidden><span role="status">Hay pedidos nuevos.</span>
+                <button type="button" class="eq-secundario" id="ver-nuevos-pedidos">Actualizar bandeja</button></div>
+            <div class="eq-filtros pedidos-filtros">
+                <label>Clienta o número<input type="search" maxlength="120" id="buscar-pedidos" placeholder="Buscar pedidos"></label>
+                <label>Estado<select id="filtro-pedidos"><option value="">Todos</option>
+                    <option value="PENDIENTE_PAGO">Pendiente de pago</option>
+                    <option value="PENDIENTE_VALIDACION">Pendiente de validación</option>
+                    <option value="PAGADO">Pagado</option><option value="PREPARACION">En preparación</option><option value="LISTO_RECOJO">Listo para recojo</option>
+                    <option value="ENTREGADO">Entregado</option><option value="CANCELADO">Cancelado</option>
+                </select></label>
+                <label>Desde<input type="date" id="pedidos-desde"></label>
+                <label>Hasta<input type="date" id="pedidos-hasta"></label>
+                <button class="eq-secundario" type="button" id="recargar-pedidos">Actualizar</button>
+            </div>
+            <div class="eq-tabla"><table>
+                <thead><tr><th>Pedido</th><th>Clienta</th><th>Fecha (Lima)</th><th>Total</th><th>Estado</th><th>Boleta interna</th><th></th></tr></thead>
+                <tbody id="filas-pedidos"></tbody>
+            </table></div>
+            <p id="estado-pedidos" class="eq-nota" role="status"></p>
+        </section>
+        <section class="eq-superficie" id="categorias" aria-labelledby="titulo-categorias" hidden>
+            <h2 id="titulo-categorias">Categorías de productos</h2>
+            <form id="form-categoria" class="pedidos-form">
+                <label>Nombre<input name="nombre" required maxlength="100"></label>
+                <label class="pedido-check"><input name="activa" type="checkbox" checked> Visible en el catálogo</label>
+                <div class="eq-accesos"><button type="submit" class="eq-boton">Guardar categoría</button>
+                    <button type="reset" class="eq-secundario">Nueva categoría</button></div>
+            </form>
+            <div class="eq-tabla"><table><thead><tr><th>Nombre</th><th>Estado</th><th></th></tr></thead><tbody id="filas-categorias"></tbody></table></div>
+            <p id="estado-categorias" class="eq-nota" role="status"></p>
+        </section>
+        <section class="eq-superficie" id="yape" aria-labelledby="titulo-yape" hidden>
+            <h2 id="titulo-yape">Destino oficial de Yape</h2>
+            <p>Registra el titular, número y QR oficiales. La clienta los verá después de crear un pedido real.</p>
+            <p id="estado-yape-admin" class="eq-nota" role="status"></p>
+            <img id="qr-admin" class="pedido-qr" alt="QR de Yape configurado" width="160" height="160" hidden>
+            <form id="form-yape" class="pedidos-form">
+                <label>Titular de la cuenta<input name="titular" maxlength="100" required></label>
+                <label>Número oficial<input name="numero" inputmode="numeric" pattern="9[0-9]{8}" maxlength="9" required></label>
+                <label>Código QR oficial<input name="qr" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+                <div class="zona-pegar-qr" id="zona-pegar-qr" tabindex="0">También puedes copiar el QR original y pegar la imagen aquí.</div>
+                <p id="qr-seleccionado" class="eq-nota" role="status"></p>
+                <div class="eq-accesos"><button type="submit" class="eq-boton">Guardar destino</button>
+                    <button type="button" class="eq-secundario" id="deshabilitar-yape" hidden>Deshabilitar pagos</button></div>
+            </form>
+        </section>
+    </main>
+    <dialog id="detalle-pedido-admin" class="eq-editor pedidos-dialogo" aria-labelledby="dialogo-pedido-titulo">
+        <div class="eq-superficie">
+            <div class="eq-flex"><h2 id="dialogo-pedido-titulo">Detalle de pedido</h2>
+                <button type="button" class="eq-secundario" id="cerrar-pedido">Cerrar</button></div>
+            <div id="contenido-pedido-admin"></div>
+            <form id="accion-pedido" class="pedidos-form" hidden>
+                <h3 id="titulo-accion"></h3>
+                <label id="campo-referencia">Referencia<input name="referencia" maxlength="80"></label>
+                <label id="campo-motivo">Motivo<textarea name="motivo" maxlength="300" rows="3"></textarea></label>
+                <button type="submit" class="eq-boton">Guardar decisión</button>
+            </form>
+            <p id="respuesta-pedido-admin" class="eq-nota" role="status"></p>
+            <img id="vista-comprobante" class="vista-comprobante" alt="Comprobante de Yape remitido por la clienta" hidden>
+            <button class="eq-secundario" id="ampliar-comprobante" type="button" hidden>Ampliar comprobante</button>
+        </div>
+    </dialog>
+    <dialog id="comprobante-ampliado" class="eq-editor comprobante-ampliado" aria-label="Vista ampliada del comprobante"><div class="eq-superficie">
+        <button type="button" class="eq-secundario" id="cerrar-ampliado">Cerrar ampliación</button>
+        <img id="imagen-ampliada" alt="Comprobante ampliado">
+    </div></dialog>
+    <div id="boleta-impresion" class="solo-impresion"></div>
+</body>
+</html>

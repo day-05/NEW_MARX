@@ -1,0 +1,163 @@
+{
+  "casos": [
+    {
+      "nombre": "Responsive 1920×1080",
+      "esperado": "Portada, tienda, bolsa y reserva sin desborde horizontal",
+      "obtenido": "Portada, tienda, bolsa y reserva sin desborde horizontal",
+      "aprobado": true
+    },
+    {
+      "nombre": "Responsive 1366×768",
+      "esperado": "Portada, tienda, bolsa y reserva sin desborde horizontal",
+      "obtenido": "Portada, tienda, bolsa y reserva sin desborde horizontal",
+      "aprobado": true
+    },
+    {
+      "nombre": "Responsive 768×1024",
+      "esperado": "Portada, tienda, bolsa y reserva sin desborde horizontal",
+      "obtenido": "Portada, tienda, bolsa y reserva sin desborde horizontal",
+      "aprobado": true
+    },
+    {
+      "nombre": "Responsive 390×844",
+      "esperado": "Portada, tienda, bolsa y reserva sin desborde horizontal",
+      "obtenido": "Portada, tienda, bolsa y reserva sin desborde horizontal",
+      "aprobado": true
+    },
+    {
+      "nombre": "Responsive 360×800",
+      "esperado": "Portada, tienda, bolsa y reserva sin desborde horizontal",
+      "obtenido": "Portada, tienda, bolsa y reserva sin desborde horizontal",
+      "aprobado": true
+    },
+    {
+      "nombre": "Servicios, galería y chat en portada",
+      "esperado": "Catálogo cargado, visor abre/cierra y chat responde",
+      "obtenido": "Catálogo cargado, visor abre/cierra y chat responde",
+      "aprobado": true
+    },
+    {
+      "nombre": "Catálogo y búsqueda de tienda",
+      "esperado": "Filtra por rostro y abre el detalle del gel de S/ 26",
+      "obtenido": "Filtra por rostro y abre el detalle del gel de S/ 26",
+      "aprobado": true
+    },
+    {
+      "nombre": "LÍA abre una reserva real",
+      "esperado": "El formulario conserva fecha, hora y servicio después del enlace",
+      "obtenido": "El formulario conserva fecha, hora y servicio después del enlace",
+      "aprobado": true
+    },
+    {
+      "nombre": "Permisos de visitante",
+      "esperado": "Inventario y laboratorio rechazan solicitudes sin sesión",
+      "obtenido": "Inventario y laboratorio rechazan solicitudes sin sesión",
+      "aprobado": true
+    },
+    {
+      "nombre": "Bolsa de visitante antes de entrar",
+      "esperado": "La visita conserva una selección independiente",
+      "obtenido": "La visita conserva una selección independiente",
+      "aprobado": true
+    },
+    {
+      "nombre": "Acceso de administración",
+      "esperado": "Formulario de acceso válido y recurso privado disponible",
+      "obtenido": "Formulario de acceso válido y recurso privado disponible",
+      "aprobado": true
+    },
+    {
+      "nombre": "Separación de bolsa de administración",
+      "esperado": "La cuenta empieza vacía y conserva su propia selección",
+      "obtenido": "La cuenta empieza vacía y conserva su propia selección",
+      "aprobado": true
+    },
+    {
+      "nombre": "Agenda de administración",
+      "esperado": "Vista semanal y vista general muestran el turno ficticio y su detalle",
+      "obtenido": "Vista semanal y vista general muestran el turno ficticio y su detalle",
+      "aprobado": true
+    },
+    {
+      "nombre": "Editor de servicios",
+      "esperado": "El editor de un servicio conserva su precio y permite cerrar",
+      "obtenido": "El editor de un servicio conserva su precio y permite cerrar",
+      "aprobado": true
+    },
+    {
+      "nombre": "Gestión de productos e inventario",
+      "esperado": "Lista de inventario y formulario de producto con categorías",
+      "obtenido": "Lista de inventario y formulario de producto con categorías",
+      "aprobado": true
+    },
+    {
+      "nombre": "Gestión de trabajadoras",
+      "esperado": "Personal de demostración y apertura/cancelación del formulario",
+      "obtenido": "Personal de demostración y apertura/cancelación del formulario",
+      "aprobado": true
+    },
+    {
+      "nombre": "Gestión de pedidos y categorías",
+      "esperado": "Bandeja de demostración y categorías de la tienda visibles",
+      "obtenido": "Bandeja de demostración y categorías de la tienda visibles",
+      "aprobado": true
+    },
+    {
+      "nombre": "Boletas y adelantos",
+      "esperado": "Filtros de boletas y pestaña de adelantos operativos",
+      "obtenido": "Filtros de boletas y pestaña de adelantos operativos",
+      "aprobado": true
+    },
+    {
+      "nombre": "Configuración",
+      "esperado": "Formulario administrativo recibe el valor del salón de demostración",
+      "obtenido": "Formulario administrativo recibe el valor del salón de demostración",
+      "aprobado": true
+    },
+    {
+      "nombre": "Laboratorio de IA",
+      "esperado": "Cuatro métricas, conjunto independiente, búsqueda y tiempo reales",
+      "obtenido": "Cuatro métricas, conjunto independiente, búsqueda y tiempo reales",
+      "aprobado": true
+    },
+    {
+      "nombre": "Cierre de sesión de administración",
+      "esperado": "El visitante recupera su bolsa y pierde permisos de administrador",
+      "obtenido": "El visitante recupera su bolsa y pierde permisos de administrador",
+      "aprobado": true
+    },
+    {
+      "nombre": "Rol trabajadora y agenda",
+      "esperado": "Entra al panel, consulta citas propias y se bloquea el laboratorio",
+      "obtenido": "Entra al panel, consulta citas propias y se bloquea el laboratorio",
+      "aprobado": true
+    },
+    {
+      "nombre": "Separación de bolsa de trabajadora",
+      "esperado": "La segunda cuenta no ve la bolsa de la primera ni la de visitante",
+      "obtenido": "La segunda cuenta no ve la bolsa de la primera ni la de visitante",
+      "aprobado": true
+    },
+    {
+      "nombre": "Chat ante pérdida de conexión",
+      "esperado": "El chat muestra el error y permite enviar de nuevo al recuperar la conexión",
+      "obtenido": "El chat muestra el error y permite enviar de nuevo al recuperar la conexión",
+      "aprobado": true
+    }
+  ],
+  "excepciones": [],
+  "errores_http": [
+    {
+      "ruta": "/api/productos/inventario",
+      "status": 401
+    },
+    {
+      "ruta": "/api/lia/lab/evaluacion",
+      "status": 401
+    },
+    {
+      "ruta": "/api/lia/lab/evaluacion",
+      "status": 403
+    }
+  ]
+}

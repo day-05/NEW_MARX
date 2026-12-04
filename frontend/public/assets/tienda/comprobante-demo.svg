@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-labelledby="titulo">
+  <title id="titulo">Comprobante simulado. Sin transferencia</title>
+  <rect width="600" height="420" rx="16" fill="#fff7eb"/>
+  <rect width="600" height="82" fill="#342116"/>
+  <path d="M30 106H570M30 350H570" stroke="#c59b4b" stroke-width="2"/>
+  <text x="35" y="50" fill="#f8dfae" font-size="25" font-family="sans-serif">YULISA GONZÁLEZ · TIENDA</text>
+  <text x="35" y="163" fill="#2d1c13" font-size="35" font-family="serif">Comprobante simulado</text>
+  <text x="35" y="217" fill="#55361e" font-size="24" font-family="sans-serif">Modalidad: demostración universitaria</text>
+  <text x="35" y="262" fill="#55361e" font-size="24" font-family="sans-serif">Transferencia: ninguna</text>
+  <text x="35" y="327" fill="#925729" font-size="36" font-weight="bold" font-family="sans-serif">SIN VALIDEZ DE PAGO</text>
+  <text x="35" y="388" fill="#55361e" font-size="19" font-family="sans-serif">El estado se verifica en el panel administrativo.</text>
+</svg>

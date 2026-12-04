@@ -1,9 +1,19 @@
 const productosRepository = require("../repositories/productos.repository");
 
+function categoriaProducto(datos) {
+    if (datos.id_categoria === undefined) return {};
+    if (datos.id_categoria === "" || datos.id_categoria === null) return { id_categoria: null };
+    const id = Number(datos.id_categoria);
+    if (!/^\d+$/.test(String(datos.id_categoria)) || !Number.isInteger(id) || id < 1 || id > 2147483647) {
+        throw Object.assign(new Error("La categoría del producto no es válida."), { code: "PRODUCTO_CAMPO_NO_DISPONIBLE" });
+    }
+    return { id_categoria: id };
+}
+
 async function obtenerProductos(req, res) {
     try {
 
-        const productos = await productosRepository.obtenerProductos();
+        const productos = await productosRepository.obtenerProductos(true);
         const capacidades = await productosRepository.obtenerCapacidadesProductos();
 
         res.json({
@@ -23,6 +33,16 @@ async function obtenerProductos(req, res) {
         });
     }
 }
+async function obtenerProductosAtencion(req, res) {
+    try {
+        const productos = await productosRepository.obtenerProductos();
+        const datos = productos.map(({ id_producto, nombre, precio, stock }) => ({ id_producto, nombre, precio, stock }));
+        return res.json({ ok: true, datos, total: datos.length });
+    } catch {
+        return res.status(503).json({ ok: false, mensaje: "No pudimos cargar los productos de atención." });
+    }
+}
+
 async function crearProducto(req, res) {
     try {
 
@@ -85,7 +105,8 @@ async function crearProducto(req, res) {
             fecha_vencimiento: fecha_vencimiento ? fecha_vencimiento.trim() : null,
             precio_proveedor: precioProveedorNum, // ➕ NUEVO
             nombre_proveedor: nombre_proveedor ? nombre_proveedor.trim() : null, // ➕ NUEVO
-            imagen_url: imagen_url ? imagen_url.trim() : null
+            imagen_url: imagen_url ? imagen_url.trim() : null,
+            ...categoriaProducto(req.body)
         });
 
 
@@ -101,6 +122,7 @@ async function crearProducto(req, res) {
         if (error.code === "PRODUCTO_CAMPO_NO_DISPONIBLE") {
             return res.status(422).json({ ok: false, mensaje: error.message });
         }
+        if (error.number === 547) return res.status(422).json({ ok: false, mensaje: "Revisa la categoría y los datos del producto." });
         console.error("Error al crear producto:", error);
 
         res.status(500).json({
@@ -219,7 +241,8 @@ async function actualizarProducto(req, res) {
                     nombre_proveedor: nombre_proveedor ? nombre_proveedor.trim() : null,
                     imagen_url: imagen_url
                         ? imagen_url.trim()
-                        : null
+                        : null,
+                    ...categoriaProducto(req.body)
                 }
             );
 
@@ -245,6 +268,7 @@ async function actualizarProducto(req, res) {
         if (error.code === "PRODUCTO_CAMPO_NO_DISPONIBLE") {
             return res.status(422).json({ ok: false, mensaje: error.message });
         }
+        if (error.number === 547) return res.status(422).json({ ok: false, mensaje: "Revisa la categoría y los datos del producto." });
         console.error("Error al actualizar producto:", error);
 
         res.status(500).json({
@@ -301,6 +325,20 @@ async function desactivarProducto(req, res) {
         });
     }
 }
+async function reactivarProducto(req, res) {
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id) || id <= 0 || id > 2147483647) {
+        return res.status(400).json({ ok: false, mensaje: "El ID del producto no es válido." });
+    }
+    try {
+        const datos = await productosRepository.reactivarProducto(id);
+        if (!datos) return res.status(404).json({ ok: false, mensaje: "El producto no existe o ya está activo." });
+        return res.json({ ok: true, datos });
+    } catch {
+        return res.status(503).json({ ok: false, mensaje: "No pudimos reactivar el producto." });
+    }
+}
+
 async function registrarConsumoProducto(req, res) {
 
     try {
@@ -537,6 +575,8 @@ async function obtenerConsumosPorCita(req, res) {
     }
 }
 module.exports = {
+    reactivarProducto,
+    obtenerProductosAtencion,
     obtenerProductos,
     crearProducto,
     aumentarStock,

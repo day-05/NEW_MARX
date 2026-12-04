@@ -3,6 +3,20 @@ const { sql, poolPromise } = require("../config/database");
 const { verificarToken } = require("../utils/auth");
 
 async function verificarAutenticacion(req, res, next) {
+    // El gateway ya validó la sesión contra auth-service; no se vuelve a leer su tabla.
+    const interno = process.env.INTERNAL_TOKEN || "";
+    const id = Number(req.get("X-Usuario-Id"));
+    const rol = Number(req.get("X-Usuario-Rol"));
+    if (interno && req.get("X-Interno-Token") === interno &&
+        Number.isInteger(id) && id > 0 && [1, 2].includes(rol)) {
+        req.usuario = {
+            id_usuario: id,
+            id_rol: rol,
+            id_trabajador: Number(req.get("X-Trabajador-Id")) || null
+        };
+        return next();
+    }
+
     const encabezado = req.get("Authorization") || "";
     const coincidencia = /^Bearer (\S+)$/i.exec(encabezado);
     if (!coincidencia) {

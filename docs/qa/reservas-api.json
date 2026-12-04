@@ -1,0 +1,98 @@
+[
+  {
+    "nombre": "DNI privado para visitantes",
+    "esperado": 401,
+    "obtenido": 401,
+    "aprobado": true
+  },
+  {
+    "nombre": "Datos de cliente discordantes",
+    "esperado": 409,
+    "obtenido": 409,
+    "aprobado": true
+  },
+  {
+    "nombre": "Validación de cliente existente",
+    "esperado": 200,
+    "obtenido": 200,
+    "aprobado": true
+  },
+  {
+    "nombre": "Respuesta de cliente limitada al enlace de reserva",
+    "esperado": [
+      "id_cliente",
+      "token_reserva"
+    ],
+    "obtenido": [
+      "id_cliente",
+      "token_reserva"
+    ],
+    "aprobado": true
+  },
+  {
+    "nombre": "Cita sin autorización de cliente",
+    "esperado": 403,
+    "obtenido": 403,
+    "aprobado": true
+  },
+  {
+    "nombre": "Cantidad cero rechazada",
+    "esperado": 400,
+    "obtenido": 400,
+    "aprobado": true
+  },
+  {
+    "nombre": "Solo se registra una cita concurrente",
+    "esperado": [
+      201,
+      409
+    ],
+    "obtenido": [
+      201,
+      409
+    ],
+    "aprobado": true
+  },
+  {
+    "nombre": "Precio leído del catálogo y hora final persistida",
+    "esperado": {
+      "fin": "14:35:00",
+      "precio_unitario": 30
+    },
+    "obtenido": {
+      "fin": "14:35:00",
+      "precio_unitario": 30
+    },
+    "aprobado": true
+  },
+  {
+    "nombre": "Agenda ocupada después de guardar",
+    "esperado": false,
+    "obtenido": false,
+    "aprobado": true
+  },
+  {
+    "nombre": "Adelanto sin autorización",
+    "esperado": 403,
+    "obtenido": 403,
+    "aprobado": true
+  },
+  {
+    "nombre": "Adjunto inválido rechazado",
+    "esperado": 415,
+    "obtenido": 415,
+    "aprobado": true
+  },
+  {
+    "nombre": "Solo se registra un adelanto concurrente",
+    "esperado": [
+      201,
+      409
+    ],
+    "obtenido": [
+      201,
+      409
+    ],
+    "aprobado": true
+  }
+]

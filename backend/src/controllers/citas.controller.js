@@ -1,6 +1,22 @@
 const citasRepository =
     require("../repositories/citas.repository");
+const { comprobarReserva, firmarReserva } = require("../utils/auth");
+function serviciosValidos(servicios) {
+    return Array.isArray(servicios) && servicios.length >= 1 && servicios.length <= 30 &&
+        servicios.every((s) => Number.isInteger(s?.id_servicio) && s.id_servicio > 0 && s.id_servicio <= 2147483647 &&
+            Number.isInteger(s.cantidad) && s.cantidad >= 1 && s.cantidad <= 99) &&
+        new Set(servicios.map((s) => s.id_servicio)).size === servicios.length;
+}
+
+function momentoValido(fecha, hora) {
+    if (typeof fecha !== "string" || typeof hora !== "string" ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(fecha) || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(hora)) return false;
+    const fechaUtc = new Date(fecha + "T00:00:00Z");
+    return Number.isFinite(fechaUtc.valueOf()) && fechaUtc.toISOString().slice(0, 10) === fecha;
+}
+
 async function crearCita(req, res) {
+    res.set("Cache-Control", "no-store");
     try {
         const {
             id_cliente,
@@ -9,14 +25,15 @@ async function crearCita(req, res) {
             hora_inicio,
             observaciones,
             servicios
-        } = req.body;
+        } = req.body || {};
         // ==========================
         // VALIDACIONES
         // ==========================
         if (
-            !id_cliente ||
-            !fecha ||
-            !hora_inicio
+            !Number.isInteger(id_cliente) || id_cliente <= 0 || id_cliente > 2147483647 ||
+            !momentoValido(fecha, hora_inicio) ||
+            (id_trabajador != null && (!Number.isInteger(id_trabajador) || id_trabajador <= 0 || id_trabajador > 2147483647)) ||
+            (observaciones != null && (typeof observaciones !== "string" || observaciones.length > 500))
         ) {
             return res.status(400).json({
                 ok: false,
@@ -25,14 +42,16 @@ async function crearCita(req, res) {
             });
         }
         if (
-            !Array.isArray(servicios) ||
-            servicios.length === 0
+            !serviciosValidos(servicios)
         ) {
             return res.status(400).json({
                 ok: false,
                 mensaje:
                     "Debe seleccionar al menos un servicio."
             });
+        }
+        if (!comprobarReserva(req, "crear-cita", id_cliente)) {
+            return res.status(403).json({ ok: false, mensaje: "Verifica nuevamente tus datos para reservar." });
         }
         // ==========================
         // CREAR CITA
@@ -50,12 +69,15 @@ async function crearCita(req, res) {
             ok: true,
             mensaje:
                 "Cita registrada correctamente.",
-            datos: cita
+            datos: { ...cita, token_pago: firmarReserva("adelanto-cita", cita.id_cita) }
         });
     } catch (error) {
+        if (error.estado === 400 || error.estado === 409) {
+            return res.status(error.estado).json({ ok: false, mensaje: error.message });
+        }
         console.error(
             "Error al crear cita:",
-            error
+            error.code || error.name
         );
         res.status(500).json({
             ok: false,
@@ -155,10 +177,7 @@ async function verificarDisponibilidad(
                 });
         res.json({
             ok: true,
-            disponible:
-                citas.length === 0,
-            conflictos:
-                citas
+            disponible: citas.length === 0
         });
     } catch (error) {
         console.error(
@@ -298,15 +317,12 @@ async function verificarReservaCompleta(req, res) {
             fecha,
             hora_inicio,
             servicios
-        } = req.body;
+        } = req.body || {};
         // =========================
         // VALIDACIONES (Sin id_trabajador)
         // =========================
         if (
-            !fecha ||
-            !hora_inicio ||
-            !Array.isArray(servicios) ||
-            servicios.length === 0
+            !momentoValido(fecha, hora_inicio) || !serviciosValidos(servicios)
         ) {
             return res.status(400).json({
                 ok: false,
@@ -362,6 +378,9 @@ async function verificarReservaCompleta(req, res) {
                 hora_inicio,
                 duracionTotal
             );
+        if (Number(hora_inicio.slice(0, 2)) * 60 + Number(hora_inicio.slice(3)) + duracionTotal >= 1440) {
+            return res.json({ ok: true, disponible: false, mensaje: "El tratamiento terminaría al día siguiente." });
+        }
         // =========================
         // VERIFICAR DISPONIBILIDAD (Sin id_trabajador)
         // =========================
@@ -384,8 +403,7 @@ async function verificarReservaCompleta(req, res) {
             hora_inicio,
             hora_fin: horaFin,
             duracion_total_minutos: duracionTotal,
-            servicios: serviciosDB,
-            conflictos
+            servicios: serviciosDB
         });
     } catch (error) {
         console.error(

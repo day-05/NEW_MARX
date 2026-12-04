@@ -1,0 +1,69 @@
+{
+  "fecha": "2026-12-03",
+  "ejecutadas": 168,
+  "aprobadas": 168,
+  "fallidas": 0,
+  "porcentaje": 100,
+  "grupos": [
+    {
+      "grupo": "Conversaciones en Chrome",
+      "ejecutadas": 85,
+      "aprobadas": 85,
+      "fallidas": 0
+    },
+    {
+      "grupo": "Sistema en Chrome",
+      "ejecutadas": 24,
+      "aprobadas": 24,
+      "fallidas": 0
+    },
+    {
+      "grupo": "Integración de LÍA",
+      "ejecutadas": 18,
+      "aprobadas": 18,
+      "fallidas": 0
+    },
+    {
+      "grupo": "Operaciones administrativas",
+      "ejecutadas": 16,
+      "aprobadas": 16,
+      "fallidas": 0
+    },
+    {
+      "grupo": "API de reservas",
+      "ejecutadas": 12,
+      "aprobadas": 12,
+      "fallidas": 0
+    },
+    {
+      "grupo": "Unitarias",
+      "ejecutadas": 7,
+      "aprobadas": 7,
+      "fallidas": 0
+    },
+    {
+      "grupo": "Estabilidad",
+      "ejecutadas": 3,
+      "aprobadas": 3,
+      "fallidas": 0
+    },
+    {
+      "grupo": "Bolsa y compra en Chrome",
+      "ejecutadas": 1,
+      "aprobadas": 1,
+      "fallidas": 0
+    },
+    {
+      "grupo": "Reserva y atención en Chrome",
+      "ejecutadas": 1,
+      "aprobadas": 1,
+      "fallidas": 0
+    },
+    {
+      "grupo": "Tienda transaccional",
+      "ejecutadas": 1,
+      "aprobadas": 1,
+      "fallidas": 0
+    }
+  ]
+}

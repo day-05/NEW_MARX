@@ -1,0 +1,4841 @@
+{
+  "index.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Saltar al contenido",
+      "destino": "#contenido",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Yulisa González, inicio",
+      "destino": "#inicio",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Menú",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Inicio",
+      "destino": "#inicio",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Servicios",
+      "destino": "#servicios",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Transformaciones",
+      "destino": "#transformaciones",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Nuestro estudio",
+      "destino": "#estudio",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Tienda",
+      "destino": "tienda.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Reservar cita",
+      "destino": "#reserva",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Mi bolsa, 0 unidades",
+      "destino": "tienda.html?bolsa=1",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Reserva tu experiencia",
+      "destino": "#reserva",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Descubre nuestros tratamientos",
+      "destino": "#servicios",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ver mi selección",
+      "destino": "#reserva",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cabello",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Otros tratamientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cejas",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Faciales",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Uñas",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver todos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar alisado",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar Balayage",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar cejas",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar Corte y peinado",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar Diseño de cejas",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar Hidratación capilar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar Laminado de cejas",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar Limpieza facial suave",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar Manicure clásica",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar Manicure francesa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar Manicure semipermanente",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar Pedicure clásica",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar Pedicure semipermanente",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar Pedicure spa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar Tinte semipermanente",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Seleccionar Tratamiento capilar nutritivo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Cabello: ampliar foto de antes",
+      "destino": "assets/tratamientos/cabello-antes.webp",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Cabello: ampliar foto de después",
+      "destino": "assets/tratamientos/cabello-despues.webp",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Cejas, caso 1: ampliar foto de antes",
+      "destino": "assets/tratamientos/cejas-antes-1.webp",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Cejas, caso 1: ampliar foto de después",
+      "destino": "assets/tratamientos/cejas-despues-1.webp",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Cejas, caso 2: ampliar foto de antes",
+      "destino": "assets/tratamientos/cejas-antes-2.webp",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Cejas, caso 2: ampliar foto de después",
+      "destino": "assets/tratamientos/cejas-despues-2.webp",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Caso anterior",
+      "visible": false,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Caso siguiente",
+      "visible": false,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar foto",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Explorar tratamientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Duración del alisado",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Consultar precios",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Preparar mi cita",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "lia-abrir",
+      "etiqueta": "Conversar con LÍA",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Elige tus tratamientos",
+      "destino": "#servicios",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "fecha",
+      "etiqueta": "Fecha",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "hora_inicio",
+      "etiqueta": "Hora",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "btn-verificar-reserva",
+      "etiqueta": "Consultar disponibilidad",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "btn-confirmar-reserva",
+      "etiqueta": "Continuar con mis datos",
+      "destino": "reservar.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Explorar la tienda",
+      "destino": "tienda.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "reintentar-productos",
+      "etiqueta": "Volver a intentar",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Yulisa González, inicio",
+      "destino": "#inicio",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Servicios",
+      "destino": "#servicios",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Transformaciones",
+      "destino": "#transformaciones",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Nuestro estudio",
+      "destino": "#estudio",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Productos",
+      "destino": "#productos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "contacto-telefono",
+      "etiqueta": "922 972 866",
+      "destino": "tel:+51922972866",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Reservar cita",
+      "destino": "#reserva",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Acceso del equipo",
+      "destino": "login.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "lia-boton",
+      "etiqueta": "Abrir chat con LÍA",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "lia-cerrar",
+      "etiqueta": "Cerrar chat",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "summary",
+      "id": "",
+      "etiqueta": "Preguntas rápidas",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Explorar tratamientos",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Consultar precios",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Consultar duración",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Preparar mi cita",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "lia-entrada",
+      "etiqueta": "Escribe tu mensaje",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Enviar mensaje",
+      "visible": false,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "a",
+      "id": "lia-ir-reserva",
+      "etiqueta": "Consultar disponibilidad en reservas",
+      "destino": "#reserva",
+      "visible": false,
+      "deshabilitado": false
+    }
+  ],
+  "tienda.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ir al catálogo",
+      "destino": "#catalogo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "",
+      "destino": "index.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Mis pedidos",
+      "destino": "seguimiento.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "abrir-bolsa",
+      "etiqueta": "Mi bolsa 0",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "buscar-producto",
+      "etiqueta": "",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Todos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Uñas",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cabello",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Rostro",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "reintentar-tienda",
+      "etiqueta": "Volver a intentar",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle de Aceite capilar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Aceite capilar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Agregar a la bolsa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Comprar ahora",
+      "destino": "checkout.html?producto=5",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle de Aceite capilar extra",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Aceite capilar extra",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Agregar a la bolsa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Comprar ahora",
+      "destino": "checkout.html?producto=1",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle de Aceite para cutículas",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Aceite para cutículas",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Agregar a la bolsa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Comprar ahora",
+      "destino": "checkout.html?producto=15",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle de Acondicionador hidratante",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Acondicionador hidratante",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Agregar a la bolsa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Comprar ahora",
+      "destino": "checkout.html?producto=10",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle de Base protectora de uñas",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Base protectora de uñas",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Agregar a la bolsa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Comprar ahora",
+      "destino": "checkout.html?producto=16",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle de Crema hidratante facial",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Crema hidratante facial",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Agregar a la bolsa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Comprar ahora",
+      "destino": "checkout.html?producto=14",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle de Esmalte rosado",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Esmalte rosado",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Agregar a la bolsa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Comprar ahora",
+      "destino": "checkout.html?producto=2",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle de esmalte verde",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "esmalte verde",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Agregar a la bolsa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Comprar ahora",
+      "destino": "checkout.html?producto=8",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle de Gel limpiador facial",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Gel limpiador facial",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Agregar a la bolsa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Comprar ahora",
+      "destino": "checkout.html?producto=13",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle de Mascarilla capilar hidratante",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Mascarilla capilar hidratante",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle de Mascarilla facial",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Mascarilla facial",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Agregar a la bolsa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Comprar ahora",
+      "destino": "checkout.html?producto=4",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle de Protector térmico capilar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Protector térmico capilar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Agregar a la bolsa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Comprar ahora",
+      "destino": "checkout.html?producto=11",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle de Shampoo Profesional",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Shampoo Profesional",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Agregar a la bolsa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Comprar ahora",
+      "destino": "checkout.html?producto=6",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle de Shampoo suave",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Shampoo suave",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Agregar a la bolsa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Comprar ahora",
+      "destino": "checkout.html?producto=9",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Yulisa González — Estudio de Belleza",
+      "destino": "index.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar detalle",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar bolsa",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "vaciar-bolsa",
+      "etiqueta": "Vaciar bolsa",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "ir-checkout",
+      "etiqueta": "Revisar compra",
+      "destino": "checkout.html",
+      "visible": false,
+      "deshabilitado": false
+    }
+  ],
+  "checkout.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "",
+      "destino": "index.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Tienda",
+      "destino": "tienda.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Mi bolsa, 0 unidades",
+      "destino": "tienda.html?bolsa=1",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Mis pedidos",
+      "destino": "seguimiento.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "ir-datos",
+      "etiqueta": "Continuar con mis datos",
+      "visible": true,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "a",
+      "id": "activar-demo",
+      "etiqueta": "Probar compra en demostración",
+      "destino": "checkout.html?modo=demo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Editar selección",
+      "destino": "tienda.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "DNI",
+      "nombre": "dni",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Teléfono",
+      "nombre": "telefono",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Nombres",
+      "nombre": "nombres",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Apellidos",
+      "nombre": "apellidos",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Correo electrónico (opcional)",
+      "nombre": "email",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Acepto que el estudio use mis datos para preparar el pedido y coordinar su recojo.",
+      "nombre": "consentimiento",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "enviar-pedido",
+      "etiqueta": "Crear pedido e ir a pago",
+      "visible": false,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "button",
+      "id": "volver-bolsa",
+      "etiqueta": "Volver a la bolsa",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Adjuntar comprobante\n                \n                JPG, PNG o WEBP · máximo 5 MB",
+      "nombre": "comprobante",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Generar comprobante simulado",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Enviar a revisión",
+      "visible": false,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "a",
+      "id": "seguir-pedido",
+      "etiqueta": "Consultar mi pedido",
+      "destino": "seguimiento.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "summary",
+      "id": "",
+      "etiqueta": "Guardar mi clave privada",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "revisar-checkout",
+      "etiqueta": "Volver a verificar",
+      "visible": false,
+      "deshabilitado": false
+    }
+  ],
+  "seguimiento.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "",
+      "destino": "index.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Tienda",
+      "destino": "tienda.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Mi bolsa, 0 unidades",
+      "destino": "tienda.html?bolsa=1",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Número de pedido",
+      "nombre": "numero",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Clave privada",
+      "nombre": "clave",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Consultar estado",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "summary",
+      "id": "",
+      "etiqueta": "Guardar mi clave para volver después",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "copiar-clave",
+      "etiqueta": "Copiar clave",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Adjuntar comprobante\n                \n                JPG, PNG o WEBP · máximo 5 MB",
+      "nombre": "comprobante",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Generar comprobante simulado",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Enviar a revisión",
+      "visible": false,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "button",
+      "id": "imprimir-boleta-tienda",
+      "etiqueta": "Imprimir boleta interna",
+      "visible": false,
+      "deshabilitado": false
+    }
+  ],
+  "reservar.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Saltar al contenido",
+      "destino": "#contenido",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Yulisa González, inicio",
+      "destino": "index.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Inicio",
+      "destino": "index.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Servicios",
+      "destino": "index.html#servicios",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Transformaciones",
+      "destino": "index.html#transformaciones",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Productos",
+      "destino": "index.html#productos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Mi bolsa, 0 unidades",
+      "destino": "tienda.html?bolsa=1",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Reservar cita",
+      "destino": "reservar.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Conversar con LÍA",
+      "destino": "index.html#lia-abrir",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Tratamiento",
+      "destino": "index.html#servicios",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Fecha y hora",
+      "destino": "#fecha",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Tus datos",
+      "destino": "#dni",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Adelanto y solicitud",
+      "destino": "#voucher",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Elegir tratamientos",
+      "destino": "index.html#servicios",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "fecha",
+      "etiqueta": "Fecha",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "hora",
+      "etiqueta": "Hora",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Volver a disponibilidad",
+      "destino": "index.html#reserva",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "dni",
+      "etiqueta": "DNI",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "btn-buscar-dni",
+      "etiqueta": "Validar DNI",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "nombre",
+      "etiqueta": "Nombres",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "apellido",
+      "etiqueta": "Apellidos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "correo",
+      "etiqueta": "Correo electrónico",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "telefono",
+      "etiqueta": "Teléfono",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "direccion",
+      "etiqueta": "Dirección",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Cambiar tratamientos",
+      "destino": "index.html#servicios",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "adelanto",
+      "etiqueta": "Monto (S/)",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "voucher",
+      "etiqueta": "Comprobante de Yape",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "acepto-terminos",
+      "etiqueta": "Acepto el tratamiento de mis datos personales para el historial de citas y fines de atención al cliente.",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "btn-solicitar",
+      "etiqueta": "Enviar solicitud de cita",
+      "visible": true,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Yulisa González, inicio",
+      "destino": "index.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "922 972 866",
+      "destino": "tel:+51922972866",
+      "visible": true,
+      "deshabilitado": false
+    }
+  ],
+  "login.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Yulisa González, inicio",
+      "destino": "index.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "email",
+      "etiqueta": "Correo electrónico",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "password",
+      "etiqueta": "Contraseña",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "ver-clave",
+      "etiqueta": "Mostrar contraseña",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "btn-login",
+      "etiqueta": "Iniciar sesión",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Volver al estudio",
+      "destino": "index.html",
+      "visible": true,
+      "deshabilitado": false
+    }
+  ],
+  "admin.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ir al contenido",
+      "destino": "#zona-trabajo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Estudio de Belleza",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Panel principal",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Citas y agenda",
+      "destino": "admin-citas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Servicios",
+      "destino": "admin-servicios.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Productos",
+      "destino": "admin-productos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Trabajadoras",
+      "destino": "admin-trabajadores.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pedidos de tienda",
+      "destino": "admin-pedidos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pagos y boletas",
+      "destino": "boletas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "LÍA · Inteligencia",
+      "destino": "lia-lab.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Configuración",
+      "destino": "admin-config.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar sesión",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Menú",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ver agenda",
+      "destino": "admin-citas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "buscar-agenda",
+      "etiqueta": "Buscar próxima cita",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ver boletas",
+      "destino": "boletas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ver pedidos",
+      "destino": "admin-pedidos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Reservar cita",
+      "destino": "index.html#reserva",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Nuevo servicio",
+      "destino": "admin-servicios.html?nuevo=1",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Nuevo producto",
+      "destino": "admin-productos.html?nuevo=1",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Nueva trabajadora",
+      "destino": "admin-trabajadores.html?nuevo=1",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Validar adelantos",
+      "destino": "pagos.html",
+      "visible": true,
+      "deshabilitado": false
+    }
+  ],
+  "admin-citas.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ir al contenido",
+      "destino": "#zona-trabajo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Estudio de Belleza",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Panel principal",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Citas y agenda",
+      "destino": "admin-citas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Servicios",
+      "destino": "admin-servicios.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Productos",
+      "destino": "admin-productos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Trabajadoras",
+      "destino": "admin-trabajadores.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pedidos de tienda",
+      "destino": "admin-pedidos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pagos y boletas",
+      "destino": "boletas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "LÍA · Inteligencia",
+      "destino": "lia-lab.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Configuración",
+      "destino": "admin-config.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar sesión",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Yulisa González, inicio",
+      "destino": "index.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Menú",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Día",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Semana",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Mes",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Todas",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Reservar una cita",
+      "destino": "index.html#reserva",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "fecha-agenda",
+      "etiqueta": "Fecha",
+      "visible": true,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "select",
+      "id": "estado-agenda",
+      "etiqueta": "Estado TodosConfirmadaPendienteAtendidaCanceladaRechazada",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "select",
+      "id": "trabajadora-agenda",
+      "etiqueta": "Trabajadora TodasSin asignarTrabajadora Demo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "buscar-cita",
+      "etiqueta": "Buscar cliente",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "btn-actualizar",
+      "etiqueta": "Actualizar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle de la cita",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar",
+      "visible": false,
+      "deshabilitado": false
+    }
+  ],
+  "admin-servicios.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ir al contenido",
+      "destino": "#zona-trabajo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Estudio de Belleza",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Panel principal",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Citas y agenda",
+      "destino": "admin-citas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Servicios",
+      "destino": "admin-servicios.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Productos",
+      "destino": "admin-productos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Trabajadoras",
+      "destino": "admin-trabajadores.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pedidos de tienda",
+      "destino": "admin-pedidos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pagos y boletas",
+      "destino": "boletas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "LÍA · Inteligencia",
+      "destino": "lia-lab.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Configuración",
+      "destino": "admin-config.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar sesión",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Yulisa González, inicio",
+      "destino": "index.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Menú",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar formulario",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "nombre",
+      "etiqueta": "Nombre del servicio",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "textarea",
+      "id": "descripcion",
+      "etiqueta": "Descripción",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "precio",
+      "etiqueta": "Precio (S/)",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "duracion",
+      "etiqueta": "Duración (minutos)",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "imagen_url",
+      "etiqueta": "URL de imagen",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Guardar servicio",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Buscar servicio",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "select",
+      "id": "",
+      "etiqueta": "CategoríaTodosCabelloCejasFacialesManos y uñasOtros",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "select",
+      "id": "",
+      "etiqueta": "EstadoTodosActivoInactivo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Nuevo servicio",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar",
+      "visible": true,
+      "deshabilitado": false
+    }
+  ],
+  "admin-productos.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ir al contenido",
+      "destino": "#zona-trabajo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Estudio de Belleza",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Panel principal",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Citas y agenda",
+      "destino": "admin-citas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Servicios",
+      "destino": "admin-servicios.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Productos",
+      "destino": "admin-productos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Trabajadoras",
+      "destino": "admin-trabajadores.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pedidos de tienda",
+      "destino": "admin-pedidos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pagos y boletas",
+      "destino": "boletas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "LÍA · Inteligencia",
+      "destino": "lia-lab.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Configuración",
+      "destino": "admin-config.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar sesión",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Yulisa González, inicio",
+      "destino": "index.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Menú",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar formulario",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "id_producto",
+      "etiqueta": "",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "nombre",
+      "etiqueta": "Nombre",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "textarea",
+      "id": "descripcion",
+      "etiqueta": "Descripción",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "precio",
+      "etiqueta": "Precio",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "stock",
+      "etiqueta": "Stock inicial",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "fecha_vencimiento",
+      "etiqueta": "Fecha de vencimiento (Opcional)",
+      "visible": false,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "input",
+      "id": "precio_proveedor",
+      "etiqueta": "Precio del proveedor (Costo)",
+      "visible": false,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "input",
+      "id": "nombre_proveedor",
+      "etiqueta": "Nombre del proveedor",
+      "visible": false,
+      "deshabilitado": true
+    },
+    {
+      "tipo": "input",
+      "id": "imagen_url",
+      "etiqueta": "URL de imagen",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "select",
+      "id": "id_categoria",
+      "etiqueta": "Categoría de tienda",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Gestionar categorías",
+      "destino": "admin-pedidos.html?vista=categorias",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "foto-producto",
+      "etiqueta": "Cargar fotografía desde la computadora",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Guardar producto",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "btn-cancelar",
+      "etiqueta": "Cancelar",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Buscar producto o proveedor",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "select",
+      "id": "",
+      "etiqueta": "DisponibilidadTodosDisponibleStock bajoAgotadoOculto",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Nuevo producto",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Stock",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar Aceite capilar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Stock",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar Aceite capilar extra",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Stock",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar Aceite para cutículas",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Stock",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar Acondicionador hidratante",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Stock",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar Base protectora de uñas",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Stock",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar Crema hidratante facial",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Stock",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar Esmalte rosado",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Stock",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar esmalte verde",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Stock",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar Gel limpiador facial",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Stock",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar Mascarilla capilar hidratante",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Stock",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar Mascarilla facial",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Stock",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar Protector térmico capilar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Stock",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar Shampoo Profesional",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Stock",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Desactivar Shampoo suave",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Reactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Movimientos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Reactivar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "stockProductoId",
+      "etiqueta": "",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "stockCantidad",
+      "etiqueta": "Cantidad",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "stockMotivo",
+      "etiqueta": "Motivo",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cancelar",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Agregar Stock",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar",
+      "visible": false,
+      "deshabilitado": false
+    }
+  ],
+  "admin-trabajadores.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ir al contenido",
+      "destino": "#zona-trabajo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Estudio de Belleza",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Panel principal",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Citas y agenda",
+      "destino": "admin-citas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Servicios",
+      "destino": "admin-servicios.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Productos",
+      "destino": "admin-productos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Trabajadoras",
+      "destino": "admin-trabajadores.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pedidos de tienda",
+      "destino": "admin-pedidos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pagos y boletas",
+      "destino": "boletas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "LÍA · Inteligencia",
+      "destino": "lia-lab.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Configuración",
+      "destino": "admin-config.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar sesión",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Yulisa González, inicio",
+      "destino": "index.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Inicio",
+      "destino": "index.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Panel Admin",
+      "destino": "admin.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Servicios",
+      "destino": "admin-servicios.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Productos",
+      "destino": "admin-productos.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Citas",
+      "destino": "admin-citas.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Trabajadores",
+      "destino": "admin-trabajadores.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Menú",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "btn-nuevo-trabajador",
+      "etiqueta": "Nuevo trabajador",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "btn-actualizar",
+      "etiqueta": "Actualizar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Buscar por nombre, DNI o correo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Denegar acceso",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "btn-cerrar-modal",
+      "etiqueta": "Cerrar",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "id_trabajador",
+      "etiqueta": "",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "dni",
+      "etiqueta": "DNI *",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "nombres",
+      "etiqueta": "Nombres *",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "apellidos",
+      "etiqueta": "Apellidos *",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "telefono",
+      "etiqueta": "Teléfono",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "especialidad",
+      "etiqueta": "Especialidad",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "email",
+      "etiqueta": "Correo de acceso *",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "password",
+      "etiqueta": "Contraseña *",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "btn-cancelar",
+      "etiqueta": "Cancelar",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Guardar trabajador",
+      "visible": false,
+      "deshabilitado": false
+    }
+  ],
+  "admin-pedidos.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ir al contenido",
+      "destino": "#zona-trabajo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Estudio de Belleza",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Panel principal",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Citas y agenda",
+      "destino": "admin-citas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Servicios",
+      "destino": "admin-servicios.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Productos",
+      "destino": "admin-productos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Trabajadoras",
+      "destino": "admin-trabajadores.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pedidos de tienda",
+      "destino": "admin-pedidos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pagos y boletas",
+      "destino": "boletas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "LÍA · Inteligencia",
+      "destino": "lia-lab.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Configuración",
+      "destino": "admin-config.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar sesión",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Menú",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Pedidos",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Categorías",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Yape",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Productos e inventario",
+      "destino": "admin-productos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Reales",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Demostración",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "ver-nuevos-pedidos",
+      "etiqueta": "Actualizar bandeja",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "buscar-pedidos",
+      "etiqueta": "Clienta o número",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "select",
+      "id": "filtro-pedidos",
+      "etiqueta": "EstadoTodos\n                    Pendiente de pago\n                    Pendiente de validación\n                    PagadoEn preparaciónListo para recojo\n                    EntregadoCancelado",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "pedidos-desde",
+      "etiqueta": "Desde",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "pedidos-hasta",
+      "etiqueta": "Hasta",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "recargar-pedidos",
+      "etiqueta": "Actualizar",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Ver detalle",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Nombre",
+      "nombre": "nombre",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Visible en el catálogo",
+      "nombre": "activa",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Guardar categoría",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Nueva categoría",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Editar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Titular de la cuenta",
+      "nombre": "titular",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Número oficial",
+      "nombre": "numero",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Código QR oficial",
+      "nombre": "qr",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Guardar destino",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "deshabilitar-yape",
+      "etiqueta": "Deshabilitar pagos",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "cerrar-pedido",
+      "etiqueta": "Cerrar",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "",
+      "etiqueta": "Referencia",
+      "nombre": "referencia",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "textarea",
+      "id": "",
+      "etiqueta": "Motivo",
+      "nombre": "motivo",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Guardar decisión",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "ampliar-comprobante",
+      "etiqueta": "Ampliar comprobante",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "cerrar-ampliado",
+      "etiqueta": "Cerrar ampliación",
+      "visible": false,
+      "deshabilitado": false
+    }
+  ],
+  "boletas.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ir al contenido",
+      "destino": "#zona-trabajo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Estudio de Belleza",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Panel principal",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Citas y agenda",
+      "destino": "admin-citas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Servicios",
+      "destino": "admin-servicios.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Productos",
+      "destino": "admin-productos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Trabajadoras",
+      "destino": "admin-trabajadores.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pedidos de tienda",
+      "destino": "admin-pedidos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pagos y boletas",
+      "destino": "boletas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "LÍA · Inteligencia",
+      "destino": "lia-lab.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Configuración",
+      "destino": "admin-config.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar sesión",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Yulisa González, inicio",
+      "destino": "index.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Inicio",
+      "destino": "index.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "btn-panel-trabajador",
+      "etiqueta": "Panel Trabajador",
+      "destino": "trabajador.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "btn-panel-admin",
+      "etiqueta": "Panel Admin",
+      "destino": "admin.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "btn-cerrar-sesion",
+      "etiqueta": "Cerrar sesión",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Menú",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Boletas",
+      "destino": "boletas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Adelantos pendientes",
+      "destino": "pagos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "boletas-desde",
+      "etiqueta": "Desde",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "boletas-hasta",
+      "etiqueta": "Hasta",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "buscar-boleta",
+      "etiqueta": "",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "btn-buscar",
+      "etiqueta": "Buscar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "btn-mostrar-todas",
+      "etiqueta": "Mostrar todas",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "cerrar-modal",
+      "etiqueta": "Cerrar",
+      "visible": false,
+      "deshabilitado": false
+    }
+  ],
+  "pagos.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ir al contenido",
+      "destino": "#zona-trabajo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Estudio de Belleza",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Panel principal",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Citas y agenda",
+      "destino": "admin-citas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Servicios",
+      "destino": "admin-servicios.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Productos",
+      "destino": "admin-productos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Trabajadoras",
+      "destino": "admin-trabajadores.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pedidos de tienda",
+      "destino": "admin-pedidos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pagos y boletas",
+      "destino": "boletas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "LÍA · Inteligencia",
+      "destino": "lia-lab.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Configuración",
+      "destino": "admin-config.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar sesión",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Menú",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Boletas",
+      "destino": "boletas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Adelantos pendientes",
+      "destino": "pagos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "btn-actualizar",
+      "etiqueta": "Actualizar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar",
+      "visible": false,
+      "deshabilitado": false
+    }
+  ],
+  "admin-config.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ir al contenido",
+      "destino": "#zona-trabajo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Estudio de Belleza",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Panel principal",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Citas y agenda",
+      "destino": "admin-citas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Servicios",
+      "destino": "admin-servicios.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Productos",
+      "destino": "admin-productos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Trabajadoras",
+      "destino": "admin-trabajadores.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pedidos de tienda",
+      "destino": "admin-pedidos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pagos y boletas",
+      "destino": "boletas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "LÍA · Inteligencia",
+      "destino": "lia-lab.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Configuración",
+      "destino": "admin-config.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar sesión",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Yulisa González, inicio",
+      "destino": "index.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Volver a administración",
+      "destino": "admin.html",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Menú",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Información general",
+      "destino": "#datos-estudio",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Identidad visual",
+      "destino": "#identidad-estudio",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Contenido web",
+      "destino": "#contenido-web",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Accesos",
+      "destino": "admin-trabajadores.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "nombre_salon",
+      "etiqueta": "Nombre del salón",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "telefono",
+      "etiqueta": "Teléfono",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "email",
+      "etiqueta": "Correo de contacto",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "horario",
+      "etiqueta": "Horario de atención",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "logo_url",
+      "etiqueta": "URL de logo configurada",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "subtitulo_hero",
+      "etiqueta": "Subtítulo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "titulo_hero",
+      "etiqueta": "Título",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "textarea",
+      "id": "descripcion_hero",
+      "etiqueta": "Descripción",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Guardar cambios",
+      "visible": true,
+      "deshabilitado": false
+    }
+  ],
+  "lia-lab.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ir al contenido",
+      "destino": "#zona-trabajo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Estudio de Belleza",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Panel principal",
+      "destino": "admin.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Citas y agenda",
+      "destino": "admin-citas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Servicios",
+      "destino": "admin-servicios.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Productos",
+      "destino": "admin-productos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Trabajadoras",
+      "destino": "admin-trabajadores.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pedidos de tienda",
+      "destino": "admin-pedidos.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Pagos y boletas",
+      "destino": "boletas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "LÍA · Inteligencia",
+      "destino": "lia-lab.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Configuración",
+      "destino": "admin-config.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar sesión",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Menú",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "input",
+      "id": "lab-mensaje",
+      "etiqueta": "Mensaje de prueba",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Enviar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "lab-reiniciar",
+      "etiqueta": "Nueva conversación",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "summary",
+      "id": "",
+      "etiqueta": "Intención, entidades y memoria",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "summary",
+      "id": "",
+      "etiqueta": "Objetivo, plan, herramientas y tiempo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "summary",
+      "id": "",
+      "etiqueta": "Reglas, alternativas y utilidad",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "summary",
+      "id": "",
+      "etiqueta": "Greedy y A*",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "summary",
+      "id": "",
+      "etiqueta": "Mamdani y Sugeno de la selección",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "summary",
+      "id": "",
+      "etiqueta": "Turnos de esta prueba",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "select",
+      "id": "lab-modelo",
+      "etiqueta": "Modelo para inspeccionar",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "select",
+      "id": "lab-conjunto",
+      "etiqueta": "Conjunto de evaluación",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "summary",
+      "id": "",
+      "etiqueta": "Predicciones y métricas por clase",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "summary",
+      "id": "",
+      "etiqueta": "Base de reglas",
+      "visible": true,
+      "deshabilitado": false
+    }
+  ],
+  "trabajador.html": [
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ir al contenido",
+      "destino": "#zona-trabajo",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Estudio de Belleza",
+      "destino": "trabajador.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Mi panel",
+      "destino": "trabajador.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Mis citas",
+      "destino": "admin-citas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Mis boletas",
+      "destino": "boletas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Cerrar sesión",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "Menú",
+      "visible": false,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Ver mi agenda",
+      "destino": "admin-citas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "mes-anterior",
+      "etiqueta": "Mes anterior",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "mes-siguiente",
+      "etiqueta": "Mes siguiente",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "1 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "2 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "3 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "4 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "5 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "6 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "7 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "8 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "9 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "10 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "11 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "12 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "13 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "14 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "15 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "16 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "17 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "18 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "19 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "20 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "21 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "22 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "23 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "24 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "25 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "26 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "27 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "28 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "29 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "30 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "button",
+      "id": "",
+      "etiqueta": "31 dic. 2026",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Citas y atenciones",
+      "destino": "admin-citas.html",
+      "visible": true,
+      "deshabilitado": false
+    },
+    {
+      "tipo": "a",
+      "id": "",
+      "etiqueta": "Gestionar boletas",
+      "destino": "boletas.html",
+      "visible": true,
+      "deshabilitado": false
+    }
+  ]
+}

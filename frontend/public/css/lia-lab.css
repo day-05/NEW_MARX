@@ -1,0 +1,12 @@
+#lab-formulario { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+#lab-formulario input { flex: 1 1 18rem; min-width: 0; }
+#lab-respuesta { white-space: pre-wrap; }
+main:has(#lab-formulario) { display: grid; gap: .9rem; }
+.lab-desplazable table { width: 100%; border-collapse: collapse; }
+.lab-desplazable { overflow: auto; max-width: 100%; margin-block: .75rem; }
+.lab-desplazable td, .lab-desplazable th { padding: .45rem; text-align: left; border-bottom: 1px solid var(--eq-borde); }
+.lab-desplazable caption { text-align: left; font-weight: 600; }
+#lab-traza details, #lab-detalle-modelo details { margin-block: .65rem; }
+main:has(#lab-formulario) summary { cursor: pointer; }
+main:has(#lab-formulario) pre { max-height: 23rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--eq-marfil); padding: .75rem; }
+#lab-curvas svg { display: block; width: 100%; max-width: 25rem; }

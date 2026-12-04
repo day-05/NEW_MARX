@@ -1,0 +1,1 @@
+Referencias visuales para Codex. Usar logo y fotografías originales del proyecto. No usar mockups completos como fondos. Conservar el panel conversacional de LÍA existente y aprobado. Los datos de las imágenes son ilustrativos. Mantener rutas, roles, sesiones y API. No modificar la base de datos.

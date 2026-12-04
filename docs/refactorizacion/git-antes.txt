@@ -1,0 +1,73 @@
+﻿ M .gitignore
+ M PROGRESO.md
+ M backend/src/app.js
+ M backend/src/controllers/citas.controller.js
+ M backend/src/controllers/clientes.controller.js
+ M backend/src/controllers/pagos.controller.js
+ M backend/src/controllers/productos.controller.js
+ M backend/src/middlewares/uploadVoucher.js
+ M backend/src/repositories/citas.repository.js
+ M backend/src/repositories/pagos.repository.js
+ M backend/src/repositories/productos.repository.js
+ M backend/src/routes/clientes.routes.js
+ M backend/src/routes/pagos.routes.js
+ M backend/src/routes/productos.routes.js
+ M backend/src/utils/auth.js
+ M frontend/admin-productos.html
+ M frontend/admin.html
+ M frontend/css/estilos.css
+ M frontend/index.html
+ M frontend/js/admin-productos.js
+ M frontend/js/atencion.js
+ M frontend/js/equipo.js
+ M frontend/js/lia-lab.js
+ M frontend/js/lia.js
+ M frontend/js/panel-estudio.js
+ M frontend/js/reservar.js
+ M frontend/lia-lab.html
+ M frontend/reservar.html
+?? .env.example
+?? Microsoft/
+?? RELEVO.md
+?? YulisaSpaDB_Docker_Demo.sql
+?? backend/.env.example
+?? backend/sql/
+?? backend/src/app(1).js
+?? backend/src/config/archivos.js
+?? backend/src/middlewares/fotoProducto.js
+?? backend/src/repositories/tienda.repository.js
+?? backend/src/routes/lia.routes.js
+?? backend/src/routes/tienda-pedidos.routes.js
+?? backend/src/routes/tienda.routes.js
+?? backend/src/utils/tienda-archivos.js
+?? backend/tests/
+?? compose.yaml
+?? database/
+?? docs/
+?? frontend/admin-pedidos.html
+?? frontend/assets/tienda/
+?? frontend/checkout.html
+?? frontend/css/lia-lab.css
+?? frontend/css/tienda-admin.css
+?? frontend/css/tienda.css
+?? frontend/js/admin-config(1).js
+?? frontend/js/admin-config(2).js
+?? frontend/js/admin-pedidos.js
+?? frontend/js/app(1).js
+?? frontend/js/checkout.js
+?? frontend/js/reservar(1).js
+?? frontend/js/tienda(1).js
+?? frontend/js/tienda-comun(1).js
+?? frontend/js/tienda-comun.js
+?? frontend/js/tienda-pago(1).js
+?? frontend/js/tienda-pago.js
+?? frontend/js/tienda-seguimiento(1).js
+?? frontend/js/tienda-seguimiento.js
+?? frontend/js/tienda.js
+?? frontend/js/trabajador(1).js
+?? frontend/seguimiento.html
+?? frontend/tienda.html
+?? lia-service/
+?? qa/
+?? referencias/
+?? scripts/

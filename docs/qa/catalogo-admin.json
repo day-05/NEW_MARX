@@ -1,0 +1,130 @@
+[
+  {
+    "nombre": "Crear categoría desde administración",
+    "esperado": {
+      "activa": true
+    },
+    "obtenido": {
+      "activa": true
+    },
+    "aprobado": true
+  },
+  {
+    "nombre": "Crear servicio desde administración",
+    "esperado": {
+      "precio": 33,
+      "estado": true,
+      "duracion_minutos": 35
+    },
+    "obtenido": {
+      "precio": 33,
+      "estado": true,
+      "duracion_minutos": 35
+    },
+    "aprobado": true
+  },
+  {
+    "nombre": "Editar precio de servicio",
+    "esperado": 38,
+    "obtenido": 38,
+    "aprobado": true
+  },
+  {
+    "nombre": "Desactivar servicio",
+    "esperado": false,
+    "obtenido": false,
+    "aprobado": true
+  },
+  {
+    "nombre": "Crear producto con categoría",
+    "esperado": {
+      "precio": 22,
+      "stock": 7,
+      "estado": true,
+      "categoria": "QA d7ad9c31-264 categoria"
+    },
+    "obtenido": {
+      "precio": 22,
+      "stock": 7,
+      "estado": true,
+      "categoria": "QA d7ad9c31-264 categoria"
+    },
+    "aprobado": true
+  },
+  {
+    "nombre": "Editar precio de producto",
+    "esperado": 24,
+    "obtenido": 24,
+    "aprobado": true
+  },
+  {
+    "nombre": "Registrar entrada de stock",
+    "esperado": 9,
+    "obtenido": 9,
+    "aprobado": true
+  },
+  {
+    "nombre": "Desactivar producto",
+    "esperado": false,
+    "obtenido": false,
+    "aprobado": true
+  },
+  {
+    "nombre": "Producto desactivado ausente en tienda",
+    "esperado": true,
+    "obtenido": true,
+    "aprobado": true
+  },
+  {
+    "nombre": "Ocultar categoría editada",
+    "esperado": {
+      "activa": false
+    },
+    "obtenido": {
+      "activa": false
+    },
+    "aprobado": true
+  },
+  {
+    "nombre": "Crear cuenta de trabajadora ficticia",
+    "esperado": {
+      "especialidad": "Cuidado capilar",
+      "estado": true
+    },
+    "obtenido": {
+      "especialidad": "Cuidado capilar",
+      "estado": true
+    },
+    "aprobado": true
+  },
+  {
+    "nombre": "Modificar especialidad",
+    "esperado": "Manicure y pedicure",
+    "obtenido": "Manicure y pedicure",
+    "aprobado": true
+  },
+  {
+    "nombre": "Denegar el acceso a la cuenta",
+    "esperado": false,
+    "obtenido": false,
+    "aprobado": true
+  },
+  {
+    "nombre": "Restituir el acceso",
+    "esperado": true,
+    "obtenido": true,
+    "aprobado": true
+  },
+  {
+    "nombre": "Vista previa de configuración",
+    "esperado": "QA d7ad9c31-264",
+    "obtenido": "QA d7ad9c31-264",
+    "aprobado": true
+  },
+  {
+    "nombre": "Configuración guardada y visible en el API público",
+    "esperado": "QA d7ad9c31-264",
+    "obtenido": "QA d7ad9c31-264",
+    "aprobado": true
+  }
+]

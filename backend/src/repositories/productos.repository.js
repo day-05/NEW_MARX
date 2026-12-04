@@ -9,7 +9,8 @@ const camposRequeridos = [
 const camposOpcionales = [
     ["fecha_vencimiento", sql.Date, "date"],
     ["precio_proveedor", sql.Decimal(10, 2), "decimal(10,2)"],
-    ["nombre_proveedor", sql.VarChar(150), "varchar(150)"]
+    ["nombre_proveedor", sql.VarChar(150), "varchar(150)"],
+    ["id_categoria", sql.Int, "int"]
 ];
 let capacidadesPendientes;
 
@@ -36,14 +37,67 @@ function columnasProducto(capacidades, prefijo = "") {
     )].join(", ");
 }
 
-async function obtenerProductos() {
+async function obtenerProductos(incluirInactivos = false) {
     const pool = await poolPromise;
     const capacidades = await obtenerCapacidadesProductos();
-    const resultado = await pool.request().query(`
+    const resultado = await pool.request().input("incluir_inactivos", sql.Bit, incluirInactivos).query(`
         SELECT ${columnasProducto(capacidades)}
-        FROM productos WHERE estado = 1 ORDER BY nombre;
+        FROM productos WHERE estado = 1 OR @incluir_inactivos = 1 ORDER BY estado DESC,nombre;
     `);
     return resultado.recordset;
+}
+
+async function obtenerCatalogoTienda(id = null, filtro = "") {
+    const pool = await poolPromise;
+    const { recordset: esquema } = await pool.request().query(`
+        SELECT CASE WHEN COL_LENGTH(N'dbo.productos', N'id_categoria') IS NOT NULL
+            AND OBJECT_ID(N'dbo.producto_categorias', N'U') IS NOT NULL THEN 1 ELSE 0 END AS categorias;
+    `);
+    const categorias = esquema[0].categorias === 1;
+    const { recordset } = await pool.request()
+        .input("id", sql.Int, id)
+        .input("filtro", sql.NVarChar(100), filtro)
+        .query(`
+            SELECT p.id_producto, p.nombre, p.descripcion, p.precio, p.imagen_url,
+                CAST(CASE WHEN p.stock > 0 AND p.precio > 0 THEN 1 ELSE 0 END AS bit) AS disponible,
+                ${categorias ? "c.nombre AS categoria, c.slug AS categoria_slug" :
+                    "CAST(NULL AS nvarchar(100)) AS categoria, CAST(NULL AS varchar(100)) AS categoria_slug"}
+            FROM dbo.productos p
+            ${categorias ? "LEFT JOIN dbo.producto_categorias c ON c.id_categoria = p.id_categoria AND c.activa = 1" : ""}
+            WHERE p.estado = 1 AND (@id IS NULL OR p.id_producto = @id)
+                AND (@filtro = N'' OR CHARINDEX(@filtro, p.nombre COLLATE Latin1_General_100_CI_AI) > 0
+                    OR CHARINDEX(@filtro, p.descripcion COLLATE Latin1_General_100_CI_AI) > 0
+                    ${categorias ? "OR CHARINDEX(@filtro, c.nombre COLLATE Latin1_General_100_CI_AI) > 0" : ""})
+            ORDER BY p.nombre, p.id_producto;
+        `);
+    return { categorias, productos: recordset };
+}
+
+async function cotizarTienda(lineas, limiteDemo = null) {
+    const pool = await poolPromise;
+    const peticion = pool.request().input("limite", sql.Int, limiteDemo);
+    const parametros = lineas.map(({ id_producto }, i) => {
+        peticion.input("id" + i, sql.Int, id_producto);
+        return "@id" + i;
+    });
+    const { recordset } = await peticion.query(`
+        SELECT p.id_producto, p.nombre, p.precio, p.imagen_url, p.estado,
+          CASE WHEN @limite IS NULL THEN p.stock ELSE @limite - COALESCE((
+            SELECT SUM(CONVERT(bigint,d.cantidad)) FROM dbo.tienda_pedido_detalles d
+            JOIN dbo.tienda_pedidos t ON t.id_pedido=d.id_pedido
+            WHERE d.id_producto=p.id_producto AND t.numero LIKE 'D-%' AND t.estado<>'CANCELADO'
+          ),0) END stock
+        FROM dbo.productos p WHERE p.id_producto IN (${parametros.join(", ")});
+    `);
+    const productos = new Map(recordset.map((p) => [p.id_producto, p]));
+    return lineas.map(({ id_producto, cantidad }) => {
+        const p = productos.get(id_producto);
+        if (!p?.estado || p.precio <= 0) return { id_producto, cantidad, disponible: false };
+        return {
+            id_producto, cantidad, nombre: p.nombre, precio: p.precio, imagen_url: p.imagen_url,
+            disponible: p.stock >= cantidad
+        };
+    });
 }
 
 async function guardarProducto(datos, idProducto = null) {
@@ -58,7 +112,8 @@ async function guardarProducto(datos, idProducto = null) {
         throw error;
     }
 
-    const campos = [...camposRequeridos, ...camposOpcionales.filter(([nombre]) => capacidades[nombre])];
+    const campos = [...camposRequeridos, ...camposOpcionales.filter(([nombre]) =>
+        capacidades[nombre] && (nombre !== "id_categoria" || Object.hasOwn(datos, nombre)))];
     if (idProducto === null) campos.push(["stock", sql.Int]);
     const peticion = pool.request();
     for (const [nombre, tipo] of campos) peticion.input(nombre, tipo, datos[nombre] ?? null);
@@ -148,26 +203,27 @@ async function aumentarStock(idProducto, cantidad, motivo) {
         throw error;
     }
 }
-// En la función actualizarProducto:
-async function desactivarProducto(idProducto) {
+async function cambiarDisponibilidadProducto(idProducto, activo) {
 
     const pool = await poolPromise;
 
     const resultado = await pool.request()
         .input("id_producto", sql.Int, idProducto)
+        .input("activo", sql.Bit, activo)
         .query(`
             UPDATE productos
-            SET estado = 0
+            SET estado = @activo
             OUTPUT
                 INSERTED.id_producto,
                 INSERTED.nombre,
                 INSERTED.estado
-            WHERE id_producto = @id_producto
-              AND estado = 1;
+            WHERE id_producto = @id_producto AND estado <> @activo;
         `);
 
     return resultado.recordset[0] || null;
 }
+const desactivarProducto = (id) => cambiarDisponibilidadProducto(id, false);
+const reactivarProducto = (id) => cambiarDisponibilidadProducto(id, true);
 async function registrarConsumoProducto(idCita, idProducto, cantidad) {
 
     const pool = await poolPromise;
@@ -375,6 +431,7 @@ async function obtenerMovimientosInventario() {
             m.stock_nuevo,
             m.motivo,
             m.id_cita,
+            m.id_pedido,
             m.fecha_movimiento,
             m.usuario_responsable
         FROM movimientos_inventario m
@@ -405,6 +462,7 @@ async function obtenerMovimientosProducto(idProducto) {
                 m.stock_nuevo,
                 m.motivo,
                 m.id_cita,
+                m.id_pedido,
                 m.fecha_movimiento,
                 m.usuario_responsable
             FROM movimientos_inventario m
@@ -445,12 +503,15 @@ async function obtenerConsumosPorCita(idCita) {
     return resultado.recordset;
 }
 module.exports = {
+    obtenerCatalogoTienda,
+    cotizarTienda,
     obtenerCapacidadesProductos,
     obtenerProductos,
     crearProducto,
     aumentarStock,
     actualizarProducto,
     desactivarProducto,
+    reactivarProducto,
     registrarConsumoProducto,
     obtenerInventario,
     obtenerMovimientosInventario,

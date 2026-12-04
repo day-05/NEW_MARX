@@ -1,0 +1,111 @@
+{
+  "fuente": "Harness offline: modelo.joblib real y catálogo demo simulado (sin Docker).",
+  "fecha": "2026-12-03T10:00:00-05:00",
+  "turnos": [
+    {
+      "pregunta": "¿Qué servicios tiene?",
+      "respuesta": "Manicure y uñas\n• Manicure clasica · S/ 30.00 · 35 min\n\nPedicure y cuidado de pies\n• Pedicure spa · S/ 50.00 · 50 min\n\nCejas\n• Diseno de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 min\n\nTratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 min\n\nCabello\n• Hidratacion capilar · S/ 55.00 · 40 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Balayage · S/ 180.00 · 150 min\n• Tinte semipermanente · S/ 90.00 · 90 min",
+      "objetivo": "servicios",
+      "intencion": "servicios",
+      "confianza": 0.9277
+    },
+    {
+      "pregunta": "Hola, buenos días, ¿para las uñas?",
+      "respuesta": "Tenemos servicios de manicure y pedicure. ¿Buscas un tratamiento para las manos o para los pies?\n\nManicure y uñas\n• Manicure clasica · S/ 30.00 · 35 min\n\nPedicure y cuidado de pies\n• Pedicure spa · S/ 50.00 · 50 min",
+      "objetivo": "servicios",
+      "intencion": "saludo",
+      "confianza": 0.8113
+    },
+    {
+      "pregunta": "Para las uñas.",
+      "respuesta": "Estas son las opciones de manicure y pedicure.\n\nManicure y uñas\n• Manicure clasica · S/ 30.00 · 35 min\n\nPedicure y cuidado de pies\n• Pedicure spa · S/ 50.00 · 50 min",
+      "objetivo": "servicios",
+      "intencion": "productos",
+      "confianza": 0.2092
+    },
+    {
+      "pregunta": "Para el cabello.",
+      "respuesta": "Cabello\n• Hidratacion capilar · S/ 55.00 · 40 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Balayage · S/ 180.00 · 150 min\n• Tinte semipermanente · S/ 90.00 · 90 min",
+      "objetivo": "servicios",
+      "intencion": "recomendar_servicio",
+      "confianza": 0.5562
+    },
+    {
+      "pregunta": "Sí, quiero para pediquiur.",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure spa · S/ 50.00 · 50 min",
+      "objetivo": "servicios",
+      "intencion": "reserva",
+      "confianza": 0.4004
+    },
+    {
+      "pregunta": "Para los pies.",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure spa · S/ 50.00 · 50 min",
+      "objetivo": "servicios",
+      "intencion": "reserva",
+      "confianza": 0.1979
+    },
+    {
+      "pregunta": "¿Cómo separo una cita?",
+      "respuesta": "¿Para qué fecha quieres consultar Pedicure spa? Por ejemplo, mañana o 21/12.",
+      "objetivo": "reserva",
+      "intencion": "reserva",
+      "confianza": 0.887
+    },
+    {
+      "pregunta": "Para las uñas del pie.",
+      "respuesta": "Sigo con Pedicure spa. ¿Para qué día la quieres? Por ejemplo, mañana o 21/12.",
+      "objetivo": "reserva",
+      "intencion": "productos",
+      "confianza": 0.211
+    },
+    {
+      "pregunta": "¿El más caro?",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure spa · S/ 50.00 · 50 min",
+      "objetivo": "servicios",
+      "intencion": "duracion",
+      "confianza": 0.1758
+    },
+    {
+      "pregunta": "Todo para el cabello.",
+      "respuesta": "Cabello\n• Hidratacion capilar · S/ 55.00 · 40 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Balayage · S/ 180.00 · 150 min\n• Tinte semipermanente · S/ 90.00 · 90 min",
+      "objetivo": "servicios",
+      "intencion": "recomendar_servicio",
+      "confianza": 0.3904
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 20:00). ¿Qué otra hora prefieres?",
+      "objetivo": "disponibilidad",
+      "intencion": "disponibilidad",
+      "confianza": 0.9357
+    },
+    {
+      "pregunta": "Manicure.",
+      "respuesta": "¿Para qué fecha quieres consultar Manicure clasica? Por ejemplo, mañana o 21/12.",
+      "objetivo": "disponibilidad",
+      "intencion": "precio",
+      "confianza": 0.2855
+    },
+    {
+      "pregunta": "Para mañana.",
+      "respuesta": "¿A qué hora? Por ejemplo, 15:30 o 3 pm.",
+      "objetivo": "disponibilidad",
+      "intencion": "disponibilidad",
+      "confianza": 0.4198
+    },
+    {
+      "pregunta": "3 de la tarde.",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clasica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.",
+      "objetivo": "disponibilidad",
+      "intencion": "disponibilidad",
+      "confianza": 0.4049
+    },
+    {
+      "pregunta": "3 pm.",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clasica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.",
+      "objetivo": "disponibilidad",
+      "intencion": "fuera_dominio",
+      "confianza": 0.1042
+    }
+  ]
+}

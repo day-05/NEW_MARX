@@ -1,0 +1,153 @@
+import heapq
+import time
+from dataclasses import dataclass
+from itertools import combinations
+
+from nlp import categorias_de, normalizar
+
+PESOS = {"compatibilidad": .40, "presupuesto": .20, "preferencias": .15,
+         "disponibilidad": .15, "duracion": .10}
+REGLAS = {
+    "R1": {"prioridad": 100, "origen": "negocio", "condicion": "costo acumulado supera presupuesto",
+           "consecuencia": "descartar", "explicacion": "El monto indicado es un límite obligatorio."},
+    "R2": {"prioridad": 95, "origen": "negocio", "condicion": "existencias insuficientes",
+           "consecuencia": "descartar", "explicacion": "La tienda debe poder cotizar todas las unidades solicitadas."},
+    "R3": {"prioridad": 90, "origen": "propuesta académica", "condicion": "alisado y coloración juntos",
+           "consecuencia": "derivar", "explicacion": "El estudio debe evaluar esta combinación antes de agendarla."},
+    "R4": {"prioridad": 85, "origen": "requisito de la clienta", "condicion": "duración supera el tiempo disponible",
+           "consecuencia": "descartar", "explicacion": "La duración acumulada debe caber en el tiempo indicado."},
+    "R5": {"prioridad": 50, "origen": "propuesta académica", "condicion": "cabello seco e hidratación en el catálogo",
+           "consecuencia": "favorecer", "explicacion": "Se prioriza la finalidad cosmética de hidratación declarada."},
+    "R6": {"prioridad": 80, "origen": "negocio", "condicion": "agenda consultada con horario ocupado",
+           "consecuencia": "descartar", "explicacion": "Solo se sugiere ese horario si la operación de agenda lo permite."},
+}
+
+
+@dataclass(frozen=True)
+class Item:
+    id: int
+    nombre: str
+    costo: int
+    minutos: int
+    descripcion: str
+    stock: bool | None
+
+    @property
+    def categoria(self):
+        etiquetas = categorias_de(normalizar(self.nombre + " " + self.descripcion))
+        return etiquetas[0] if etiquetas else "otros"
+
+
+def membresias(x):
+    return [max(0, 1 - abs(x - centro) / .5) for centro in (0, .5, 1)]
+
+
+def inferir(holgura):
+    fuerzas = membresias(holgura)
+    centros = (.2, .5, .8)
+    universo = [i / 100 for i in range(101)]
+    agregado = [max(min(fuerza, max(0, 1 - abs(x - centro) / .2))
+                    for fuerza, centro in zip(fuerzas, centros)) for x in universo]
+    return {"entrada": holgura, "grados": dict(zip(("justa", "moderada", "amplia"), fuerzas)),
+            "mamdani": sum(x * y for x, y in zip(universo, agregado)) / sum(agregado),
+            "sugeno": sum(f * c for f, c in zip(fuerzas, centros)) / sum(fuerzas)}
+
+
+def incompatible(items):
+    nombres = [normalizar(item.nombre) for item in items]
+    return len(nombres) > 1 and any("alisado" in n for n in nombres) and any(
+        termino in n for n in nombres for termino in ("tinte", "balayage", "coloracion"))
+
+
+def evaluar(items, estado, cantidad=1, disponible=None):
+    costo = sum(item.costo for item in items) * cantidad
+    minutos = sum(item.minutos for item in items)
+    presupuesto = estado.get("presupuesto")
+    limite = estado.get("minutos")
+    reglas = []
+    if presupuesto is not None and costo > presupuesto:
+        reglas.append("R1")
+    if any(item.stock is False for item in items):
+        reglas.append("R2")
+    if incompatible(items):
+        reglas.append("R3")
+    if limite is not None and minutos > limite:
+        reglas.append("R4")
+    if disponible is False:
+        reglas.append("R6")
+    preferidas = set(estado.get("preferencias", []))
+    cobertura = len(preferidas.intersection(item.categoria for item in items)) / len(preferidas) if preferidas else 1
+    hidratacion = estado.get("estado_capilar") == "seco" and any(
+        "hidrat" in normalizar(item.nombre + " " + item.descripcion) for item in items)
+    alisar = estado.get("objetivo_estetico") == "alisar"
+    ajuste = 1 if not (estado.get("estado_capilar") or alisar) or hidratacion else .5
+    if alisar:
+        ajuste = 1 if any("alisado" in normalizar(item.nombre) for item in items) else .5
+    if hidratacion:
+        reglas.append("R5")
+    holgura_presupuesto = (max(0, 1 - costo / presupuesto) if presupuesto else 0) if presupuesto is not None else None
+    holgura_tiempo = (max(0, 1 - minutos / limite) if limite else 0) if limite is not None else None
+    difusa_presupuesto = inferir(holgura_presupuesto) if holgura_presupuesto is not None else None
+    difusa_tiempo = inferir(holgura_tiempo) if holgura_tiempo is not None else None
+    criterios = {
+        "compatibilidad": ajuste,
+        "presupuesto": difusa_presupuesto["mamdani"] if difusa_presupuesto else .5,
+        "preferencias": cobertura,
+        "disponibilidad": float(disponible) if disponible is not None else .5,
+        "duracion": difusa_tiempo["sugeno"] if difusa_tiempo else (1 / (1 + minutos / 60) if estado.get("rapidez") else .5),
+    }
+    factible = not any(r != "R5" for r in reglas)
+    return {"ids": [item.id for item in items], "nombres": [item.nombre for item in items], "costo_centimos": costo,
+            "minutos": minutos, "criterios": criterios, "reglas": reglas, "factible": factible,
+            "difusa": {"presupuesto": difusa_presupuesto, "tiempo": difusa_tiempo},
+            "utilidad": sum(PESOS[c] * v for c, v in criterios.items()) if factible else None}
+
+
+def buscar(items, objetivos, estado, algoritmo):
+    inicio = time.perf_counter()
+    # Cada transición cubre una categoría pendiente con un servicio.
+    por_categoria = {cat: [item for item in items if item.categoria == cat] for cat in objetivos}
+    if not all(por_categoria.values()):
+        return {"algoritmo": algoritmo, "solucion": None, "explorados": 0, "estados": [],
+                "ms": (time.perf_counter() - inicio) * 1000}
+    minimos = {cat: min(item.costo for item in opciones) for cat, opciones in por_categoria.items()}
+    cola = [(sum(minimos.values()), 0, (), ())]
+    visitados = []
+    solucion = None
+    while cola:
+        prioridad, costo, indices, elegidos = heapq.heappop(cola)
+        visitados.append({"ids": indices, "g": costo, "prioridad": prioridad})
+        nivel = len(elegidos)
+        if nivel == len(objetivos):
+            solucion = {"ids": indices, "costo_centimos": costo}
+            break
+        for item in por_categoria[objetivos[nivel]]:
+            siguientes = (*elegidos, item)
+            valor = evaluar(siguientes, estado)
+            if valor["factible"]:
+                g = costo + item.costo
+                h = sum(minimos[cat] for cat in objetivos[nivel + 1:])
+                heapq.heappush(cola, (g + h if algoritmo == "A*" else h, g, (*indices, item.id), siguientes))
+    return {"algoritmo": algoritmo, "solucion": solucion, "explorados": len(visitados), "estados": visitados[:30],
+            "ms": (time.perf_counter() - inicio) * 1000}
+
+
+def recomendar(items, estado, *, producto=False, elegidos=()):
+    cantidad = estado.get("cantidad", 1) if producto else 1
+    preferencias = estado.get("preferencias", [])
+    combinar = bool(cantidad == 1 and (estado.get("combinar") or len(elegidos) > 1
+                                      or not producto and len(preferencias) > 1))
+    if elegidos:
+        candidatos = [tuple(elegidos)]
+    elif combinar:
+        candidatos = (par for par in combinations(items, 2)
+                      if len(preferencias) < 2 or set(preferencias[:2]) == {i.categoria for i in par})
+    else:
+        candidatos = ((i,) for i in items)
+    alternativas = [evaluar(grupo, estado, cantidad, True if producto and all(i.stock for i in grupo) else None)
+                    for grupo in candidatos if elegidos or not preferencias or all(i.categoria in preferencias for i in grupo)]
+    seleccion = max((a for a in alternativas if a["factible"]),
+                    key=lambda a: (a["utilidad"], -a["costo_centimos"]), default=None)
+    busquedas = [buscar(items, preferencias[:2], estado, algoritmo) for algoritmo in ("Greedy", "A*")
+                 if not producto and combinar and len(preferencias) == 2 and not elegidos]
+    return seleccion, alternativas, busquedas

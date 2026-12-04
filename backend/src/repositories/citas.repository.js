@@ -8,6 +8,30 @@ async function crearCita(datos) {
         new sql.Transaction(pool);
     try {
         await transaction.begin();
+        const bloqueo = await transaction.request()
+            .input("recurso", sql.NVarChar(255), "YulisaSpa:agenda:" + datos.fecha)
+            .query(`DECLARE @resultado int;
+                EXEC @resultado = sys.sp_getapplock @Resource=@recurso, @LockMode='Exclusive',
+                    @LockOwner='Transaction', @LockTimeout=5000;
+                SELECT @resultado AS resultado;`);
+        if (bloqueo.recordset[0].resultado < 0) {
+            throw Object.assign(new Error("Reintenta la consulta de agenda."), { estado: 409 });
+        }
+        const registros = await obtenerDuracionServiciosDetalle(datos.servicios, transaction);
+        if (registros.length !== datos.servicios.length) {
+            throw Object.assign(new Error("Uno o más servicios no están disponibles."), { estado: 400 });
+        }
+        const detalle = datos.servicios.map((s) => {
+            const servicio = registros.find((r) => r.id_servicio === s.id_servicio);
+            return { ...s, precio_unitario: servicio.precio, minutos: servicio.duracion_minutos };
+        });
+        const [hora, minuto] = datos.hora_inicio.split(":").map(Number);
+        const fin = hora * 60 + minuto + detalle.reduce((total, s) => total + s.minutos * s.cantidad, 0);
+        if (fin >= 1440) throw Object.assign(new Error("El tratamiento terminaría al día siguiente."), { estado: 400 });
+        const hora_fin = [Math.floor(fin / 60), fin % 60].map((v) => String(v).padStart(2, "0")).join(":");
+        if ((await verificarDisponibilidad({ ...datos, hora_fin }, transaction)).length) {
+            throw Object.assign(new Error("La agenda ya tiene una cita en ese horario."), { estado: 409 });
+        }
         // ==========================
         // CREAR CITA
         // ==========================
@@ -34,6 +58,7 @@ async function crearCita(datos) {
                     sql.VarChar(8),
                     datos.hora_inicio
                 )
+                .input("hora_fin", sql.VarChar(8), hora_fin)
                 .input(
                     "estado",
                     sql.VarChar(30),
@@ -51,6 +76,7 @@ async function crearCita(datos) {
                         id_trabajador,
                         fecha,
                         hora_inicio,
+                        hora_fin,
                         estado,
                         observaciones,
                         fecha_creacion
@@ -61,6 +87,7 @@ async function crearCita(datos) {
                         INSERTED.id_trabajador,
                         INSERTED.fecha,
                         INSERTED.hora_inicio,
+                        INSERTED.hora_fin,
                         INSERTED.estado,
                         INSERTED.observaciones,
                         INSERTED.fecha_creacion
@@ -70,6 +97,7 @@ async function crearCita(datos) {
                         @id_trabajador,
                         @fecha,
                         @hora_inicio,
+                        @hora_fin,
                         @estado,
                         @observaciones,
                         SYSDATETIME()
@@ -82,7 +110,7 @@ async function crearCita(datos) {
         // ==========================
         for (
             const servicio
-            of datos.servicios
+            of detalle
         ) {
             await transaction
                 .request()
@@ -126,7 +154,7 @@ async function crearCita(datos) {
         await transaction.commit();
         return cita;
     } catch (error) {
-        await transaction.rollback();
+        await transaction.rollback().catch(() => {});
         throw error;
     }
 }
@@ -213,9 +241,8 @@ async function obtenerDetalleCita(idCita) {
             `);
     return resultado.recordset;
 }
-async function verificarDisponibilidad(datos) {
-    const pool =
-        await poolPromise;
+async function verificarDisponibilidad(datos, fuente) {
+    const pool = fuente || await poolPromise;
     const resultado =
         await pool
             .request()
@@ -241,7 +268,12 @@ async function verificarDisponibilidad(datos) {
                     hora_inicio,
                     hora_fin,
                     estado
-                FROM citas
+                FROM citas c
+                OUTER APPLY (
+                    SELECT SUM(CONVERT(bigint, d.cantidad) * s.duracion_minutos) AS minutos
+                    FROM cita_detalle d JOIN servicios s ON s.id_servicio = d.id_servicio
+                    WHERE c.hora_fin IS NULL AND d.id_cita = c.id_cita
+                ) detalle
                 WHERE
                     fecha = @fecha
                     AND estado NOT IN
@@ -251,7 +283,12 @@ async function verificarDisponibilidad(datos) {
                     )
                     AND
                     (
-                        @hora_inicio < hora_fin
+                        (
+                            @hora_inicio < c.hora_fin
+                            OR (c.hora_fin IS NULL AND
+                                DATEDIFF(MINUTE, '00:00', CONVERT(time, @hora_inicio)) <
+                                DATEDIFF(MINUTE, '00:00', c.hora_inicio) + ISNULL(detalle.minutos, 1))
+                        )
                         AND
                         @hora_fin > hora_inicio
                     );
@@ -303,10 +340,9 @@ async function obtenerDuracionServicios(
     return resultado.recordset;
 }
 async function obtenerDuracionServiciosDetalle(
-    servicios
+    servicios, fuente
 ) {
-    const pool =
-        await poolPromise;
+    const pool = fuente || await poolPromise;
     const ids =
         servicios.map(
             servicio =>

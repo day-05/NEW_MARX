@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solicitar cita — Yulisa González</title>
+    <link rel="icon" type="image/png" href="assets/branding/isotipo-dorado.png">
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/ambiente.css">
+    <link rel="stylesheet" href="css/estilos2.css">
+    <script src="js/catalogo-publico.js" defer></script>
+    <script src="js/tienda-comun.js" defer></script>
+    <script src="js/reservar.js" defer></script>
+</head>
+<body class="pagina-reserva">
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+    <aside class="reserva-navegacion">
+        <a class="marca" href="index.html" aria-label="Yulisa González, inicio">
+            <img src="assets/branding/firma-dorada.png" alt="Yulisa González" width="808" height="208">
+            <span>Estudio de Belleza</span>
+        </a>
+        <nav aria-label="Navegación de reserva">
+            <a href="index.html">Inicio</a>
+            <a href="index.html#servicios">Servicios</a>
+            <a href="index.html#transformaciones">Transformaciones</a>
+            <a href="index.html#productos">Productos</a>
+            <a href="tienda.html?bolsa=1" data-enlace-bolsa>Mi bolsa <span>0</span></a>
+            <a href="reservar.html" aria-current="page">Reservar cita</a>
+            <a href="index.html#lia-abrir">Conversar con LÍA</a>
+        </nav>
+    </aside>
+
+    <main id="contenido">
+        <header class="portada-reserva">
+            <div class="marco portada-reserva-interior">
+                <h1>Reserva tu <em>experiencia de belleza</em></h1>
+                <p>Revisa tu tratamiento y completa la solicitud para tu próxima visita.</p>
+                <ol class="pasos pasos-formulario" aria-label="Etapas de la reserva">
+                    <li><a href="index.html#servicios">Tratamiento</a></li>
+                    <li><a href="#fecha">Fecha y hora</a></li>
+                    <li><a href="#dni">Tus datos</a></li>
+                    <li><a href="#voucher">Adelanto y solicitud</a></li>
+                </ol>
+            </div>
+        </header>
+
+        <form id="formulario-reserva" class="marco formulario-reserva">
+            <div class="datos-reserva">
+                <fieldset class="bloque-reserva">
+                    <legend>Tratamientos elegidos</legend>
+                    <div id="tratamientos-reserva" class="tratamientos-reserva" role="status"></div>
+                    <a class="enlace-texto" href="index.html#servicios">Elegir tratamientos</a>
+                </fieldset>
+                <fieldset class="bloque-reserva">
+                    <legend>Fecha y hora</legend>
+                    <div class="dos-campos">
+                        <label class="campo" for="fecha">Fecha <input type="date" id="fecha" required></label>
+                        <label class="campo" for="hora">Hora <input type="time" id="hora" required></label>
+                    </div>
+                    <a class="enlace-texto" href="index.html#reserva">Volver a disponibilidad</a>
+                </fieldset>
+                <fieldset class="bloque-reserva">
+                    <legend>Tus datos</legend>
+                    <label class="campo" for="dni">DNI</label>
+                    <div class="dni-busqueda">
+                        <div class="campo"><input type="text" id="dni" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="8 dígitos" aria-describedby="mensaje-dni" required></div>
+                        <button class="boton" type="button" id="btn-buscar-dni">Validar DNI</button>
+                    </div>
+                    <p id="mensaje-dni" class="estado" role="status">Valida el formato de tu DNI y completa tus datos de contacto.</p>
+                    <div class="dos-campos">
+                        <label class="campo" for="nombre">Nombres <input type="text" id="nombre" autocomplete="given-name" required></label>
+                        <label class="campo" for="apellido">Apellidos <input type="text" id="apellido" autocomplete="family-name" required></label>
+                        <label class="campo" for="correo">Correo electrónico <input type="email" id="correo" autocomplete="email" required></label>
+                        <label class="campo" for="telefono">Teléfono <input type="tel" id="telefono" autocomplete="tel"></label>
+                        <label class="campo campo-completo" for="direccion">Dirección <input type="text" id="direccion" autocomplete="street-address"></label>
+                    </div>
+                </fieldset>
+
+            </div>
+
+            <aside class="resumen-reserva" aria-labelledby="titulo-resumen">
+                <h2 id="titulo-resumen">Resumen de reserva</h2>
+                <div id="lista-servicios" role="status">Revisando tu selección…</div>
+                <p class="total-reserva"><span>Total en servicios</span><strong>S/ <span id="total-reserva">0.00</span></strong></p>
+                <p id="duracion-reserva" class="duracion-reserva" hidden></p>
+                <a class="enlace-texto" href="index.html#servicios">Cambiar tratamientos</a>
+
+                <fieldset class="bloque-reserva">
+                    <legend>Adelanto por Yape</legend>
+                    <div class="adelanto-reserva">
+                        <label class="campo" for="adelanto">Monto (S/) <input type="number" id="adelanto" min="1" step="0.01" value="20" required></label>
+                        <p>Adelanto <strong>S/ <span id="adelanto-mostrado">20.00</span></strong></p>
+                    </div>
+                    <label class="campo" for="voucher">Comprobante de Yape
+                        <input type="file" id="voucher" accept="image/jpeg,image/png,image/webp" aria-describedby="ayuda-voucher" required>
+                    </label>
+                    <p class="ayuda" id="ayuda-voucher">Sube el comprobante de tu adelanto. JPG, PNG o WEBP, máximo 5 MB.</p>
+                </fieldset>
+
+                <label class="consentimiento">
+                    <input type="checkbox" id="acepto-terminos" required>
+                    <span>Acepto el tratamiento de mis datos personales para el historial de citas y fines de atención al cliente.</span>
+                </label>
+                <button type="submit" id="btn-solicitar" class="boton" disabled>Enviar solicitud de cita</button>
+                <p id="estado-solicitud" class="estado" role="status"></p>
+                <p class="ayuda">El estudio confirma la cita después de validar el adelanto.</p>
+            </aside>
+        </form>
+    </main>
+
+    <footer class="pie">
+        <div class="marco pie-formulario">
+            <a class="marca" href="index.html" aria-label="Yulisa González, inicio">
+                <img src="assets/branding/firma-crema.png" alt="Yulisa González" width="808" height="208" loading="lazy">
+                <span>Estudio de Belleza · Huánuco</span>
+            </a>
+            <a href="tel:+51922972866">922 972 866</a>
+        </div>
+    </footer>
+</body>
+</html>

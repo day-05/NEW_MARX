@@ -1,0 +1,1215 @@
+{
+  "consultas": 100,
+  "conversaciones": 20,
+  "turnos": 201,
+  "aprobadas": 201,
+  "resultados": [
+    {
+      "pregunta": "Para cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Hola, para cabello",
+      "respuesta": "¡Buenas noches! Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Buenos días, para cabello",
+      "respuesta": "¡Buenas noches! Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame opciones de cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Qué servicios de cabello tienen",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Busco servicios de cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quisiera ver tratamientos de cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Tienen servicios para cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Qué hay para cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Buenas tardes, opciones para cabello",
+      "respuesta": "¡Buenas noches! Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Hola Lía, servicios para cabello",
+      "respuesta": "¡Buenas noches! Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Enséñame el catálogo de cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Me interesan los servicios para cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Cuáles son los tratamientos de cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Estoy buscando opciones para cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Necesito ver servicios de cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Lista los servicios de cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero conocer los tratamientos para cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Buenas, qué ofrecen para cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Para manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Hola, para manicure",
+      "respuesta": "¡Buenas noches! Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Buenos días, para manicure",
+      "respuesta": "¡Buenas noches! Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame opciones de manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Qué servicios de manicure tienen",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Busco servicios de manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quisiera ver tratamientos de manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Tienen servicios para manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Qué hay para manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Buenas tardes, opciones para manicure",
+      "respuesta": "¡Buenas noches! Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Hola Lía, servicios para manicure",
+      "respuesta": "¡Buenas noches! Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Enséñame el catálogo de manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Me interesan los servicios para manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Cuáles son los tratamientos de manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Estoy buscando opciones para manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Necesito ver servicios de manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Lista los servicios de manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero conocer los tratamientos para manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Buenas, qué ofrecen para manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Para pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Hola, para pedicure",
+      "respuesta": "¡Buenas noches! Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Buenos días, para pedicure",
+      "respuesta": "¡Buenas noches! Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame opciones de pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Qué servicios de pedicure tienen",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Busco servicios de pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quisiera ver tratamientos de pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Tienen servicios para pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Qué hay para pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Buenas tardes, opciones para pedicure",
+      "respuesta": "¡Buenas noches! Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Hola Lía, servicios para pedicure",
+      "respuesta": "¡Buenas noches! Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Enséñame el catálogo de pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Me interesan los servicios para pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Cuáles son los tratamientos de pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Estoy buscando opciones para pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Necesito ver servicios de pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Lista los servicios de pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero conocer los tratamientos para pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Buenas, qué ofrecen para pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Para cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Hola, para cejas",
+      "respuesta": "¡Buenas noches! Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Buenos días, para cejas",
+      "respuesta": "¡Buenas noches! Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame opciones de cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Qué servicios de cejas tienen",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Busco servicios de cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quisiera ver tratamientos de cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Tienen servicios para cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Qué hay para cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Buenas tardes, opciones para cejas",
+      "respuesta": "¡Buenas noches! Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Hola Lía, servicios para cejas",
+      "respuesta": "¡Buenas noches! Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Enséñame el catálogo de cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Me interesan los servicios para cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Cuáles son los tratamientos de cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Estoy buscando opciones para cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Necesito ver servicios de cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Lista los servicios de cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero conocer los tratamientos para cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Buenas, qué ofrecen para cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Para rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Hola, para rostro",
+      "respuesta": "¡Buenas noches! Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Buenos días, para rostro",
+      "respuesta": "¡Buenas noches! Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame opciones de rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Qué servicios de rostro tienen",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Busco servicios de rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quisiera ver tratamientos de rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Tienen servicios para rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Qué hay para rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Buenas tardes, opciones para rostro",
+      "respuesta": "¡Buenas noches! Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Hola Lía, servicios para rostro",
+      "respuesta": "¡Buenas noches! Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Enséñame el catálogo de rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Me interesan los servicios para rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Cuáles son los tratamientos de rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Estoy buscando opciones para rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Necesito ver servicios de rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Lista los servicios de rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero conocer los tratamientos para rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Buenas, qué ofrecen para rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Cabello\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Manicure y uñas\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure semipermanente · S/ 65.00 · 65 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Cejas\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Cabello\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Manicure y uñas\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure semipermanente · S/ 65.00 · 65 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Cejas\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Cabello\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Manicure y uñas\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure semipermanente · S/ 65.00 · 65 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Cejas\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para cabello",
+      "respuesta": "Cabello\n• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Tinte semipermanente · S/ 90.00 · 90 min\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Cabello\n• Tratamiento capilar nutritivo · S/ 500.00 · 120 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para manicure",
+      "respuesta": "Manicure y uñas\n• Manicure clásica · S/ 30.00 · 35 min\n• Manicure francesa · S/ 40.00 · 45 min\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Manicure y uñas\n• Manicure semipermanente · S/ 60.00 · 60 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para pedicure",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure semipermanente · S/ 65.00 · 65 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para cejas",
+      "respuesta": "Cejas\n• cejas · S/ 50.00 · 40 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Cejas\n• Laminado de cejas · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Muéstrame servicios para rostro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "El más caro",
+      "respuesta": "Tratamientos faciales\n• Limpieza facial suave · S/ 65.00 · 45 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "¿Tiene libre a las 11 pm?",
+      "respuesta": "Esa hora queda fuera del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Quiero reservar manicure clásica para mañana a las tres de la tarde",
+      "respuesta": "La agenda indica disponibilidad el 2026-12-04 a las 15:00 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "error": null
+    },
+    {
+      "pregunta": "Todo para los pies",
+      "respuesta": "Pedicure y cuidado de pies\n• Pedicure clásica · S/ 35.00 · 40 min\n• Pedicure semipermanente · S/ 65.00 · 65 min\n• Pedicure spa · S/ 50.00 · 50 minVer catálogo",
+      "aprobado": true,
+      "error": null
+    }
+  ],
+  "alcance": "Casos sintéticos de categorías y memoria. Revisión con precios y duraciones de SQL. Regresión conocida después del primer ajuste."
+}

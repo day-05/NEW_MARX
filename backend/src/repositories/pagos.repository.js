@@ -50,15 +50,13 @@ async function registrarPago(datos) {
                     INSERTED.voucher_url,
                     INSERTED.estado,
                     INSERTED.fecha_pago
-                VALUES
-                (
-                    @id_cita,
-                    @metodo_pago,
-                    @monto,
-                    @voucher_url,
-                    @estado,
-                    SYSDATETIME()
-                );
+                SELECT c.id_cita, @metodo_pago, @monto, @voucher_url, @estado, SYSDATETIME()
+                FROM citas c WITH (UPDLOCK, HOLDLOCK)
+                WHERE c.id_cita = @id_cita AND c.estado = 'PENDIENTE'
+                    AND NOT EXISTS (
+                        SELECT 1 FROM pagos p WITH (UPDLOCK, HOLDLOCK)
+                        WHERE p.id_cita = c.id_cita AND p.estado IN ('PENDIENTE', 'APROBADO')
+                    );
             `);
     return resultado.recordset[0];
 }

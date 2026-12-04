@@ -1,0 +1,692 @@
+{
+  "resumen": {
+    "preguntas": 60,
+    "conversaciones_multiturno": 10,
+    "aprobadas": 70,
+    "fallidas": 15,
+    "excepciones": [],
+    "errores_http": []
+  },
+  "resultados": [
+    {
+      "conversacion": 1,
+      "pregunta": "Hola, ¿qué servicios ofrecen?",
+      "esperado": "manicure|balayage|alisado",
+      "respuesta": "• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• botox mujer 66666666 · S/ 500.00 · 120 min\n• cejas · S/ 50.00 · 40 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Laminado de cejas · S/ 65.00 · 45 min\n• Limpieza facial suave · S/ 65.00 · 45 min\n• Manicure clásica · S/ 30.00 · 35 minVer todos los servicios",
+      "aprobado": true,
+      "ms_navegador": 639
+    },
+    {
+      "conversacion": 2,
+      "pregunta": "¿Qué me recomiendas para mi cabello maltratado?",
+      "esperado": "hidrataci[oó]n capilar",
+      "respuesta": "Te sugiero Hidratación capilar por S/ 55.00. Duración estimada: 40 min. Priorizo la hidratación por lo que comentas sobre tu cabello. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": true,
+      "ms_navegador": 424
+    },
+    {
+      "conversacion": 3,
+      "pregunta": "Tengo el cabello seco y se me enreda mucho.",
+      "esperado": "hidrataci[oó]n capilar",
+      "respuesta": "Te sugiero Hidratación capilar por S/ 55.00. Duración estimada: 40 min. Priorizo la hidratación por lo que comentas sobre tu cabello. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": true,
+      "ms_navegador": 247
+    },
+    {
+      "conversacion": 4,
+      "pregunta": "Quiero hacerme las uñas por menos de 50 soles.",
+      "esperado": "manicure.*30[.,]00",
+      "respuesta": "Te sugiero Manicure clásica por S/ 30.00. Duración estimada: 35 min. Entra en tu presupuesto de S/ 50.00. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": true,
+      "ms_navegador": 250
+    },
+    {
+      "conversacion": 5,
+      "pregunta": "¿Qué puedo comprar con 30 soles?",
+      "esperado": "tienda|producto",
+      "respuesta": "Te sugiero Diseño de cejas por S/ 25.00. Duración estimada: 20 min. Entra en tu presupuesto de S/ 30.00. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": false,
+      "ms_navegador": 235
+    },
+    {
+      "conversacion": 6,
+      "pregunta": "Tengo 100 soles y quiero verme bien para una fiesta.",
+      "esperado": "S\\/ \\d+[.,]\\d{2}",
+      "respuesta": "Te sugiero Diseño de cejas por S/ 25.00. Duración estimada: 20 min. Entra en tu presupuesto de S/ 100.00. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": true,
+      "ms_navegador": 305
+    },
+    {
+      "conversacion": 7,
+      "pregunta": "Recomiéndame dos servicios que pueda realizar en una hora.",
+      "esperado": "te sugiero.*min",
+      "respuesta": "Te sugiero Diseño de cejas, Manicure clásica por S/ 55.00. Duración estimada: 55 min. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": true,
+      "ms_navegador": 215
+    },
+    {
+      "conversacion": 8,
+      "pregunta": "¿Cuánto cuesta el alisado?",
+      "esperado": "alisado.*250[.,]00",
+      "respuesta": "• alisado · S/ 250.00 · 120 minVer todos los servicios",
+      "aprobado": true,
+      "ms_navegador": 152
+    },
+    {
+      "conversacion": 9,
+      "pregunta": "¿Cuánto demora?",
+      "esperado": "de qu[eé] servicio",
+      "respuesta": "¿De qué servicio quieres saber la duración?",
+      "aprobado": true,
+      "ms_navegador": 135
+    },
+    {
+      "conversacion": 10,
+      "pregunta": "¿Tienen algún shampoo para cabello teñido?",
+      "esperado": "shampoo|cabello",
+      "respuesta": "Te sugiero Aceite capilar por S/ 18.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda",
+      "aprobado": false,
+      "ms_navegador": 226
+    },
+    {
+      "conversacion": 11,
+      "pregunta": "Quiero comprar dos shampoos.",
+      "esperado": "shampoo.*2 unidades",
+      "respuesta": "Te sugiero Aceite capilar por S/ 36.00 (2 unidades). La tienda vuelve a validar el stock al comprar.Abrir la tienda",
+      "aprobado": false,
+      "ms_navegador": 219
+    },
+    {
+      "conversacion": 12,
+      "pregunta": "¿Tienen productos agotados?",
+      "esperado": "agotad|existencias|sin stock",
+      "respuesta": "Te sugiero Esmalte rosado por S/ 15.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda",
+      "aprobado": false,
+      "ms_navegador": 134
+    },
+    {
+      "conversacion": 13,
+      "pregunta": "¿Qué alternativa me recomiendas?",
+      "esperado": "te sugiero|qu[eé].{0,30}buscas|para qu[eé]",
+      "respuesta": "Te sugiero Diseño de cejas por S/ 25.00. Duración estimada: 20 min. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": true,
+      "ms_navegador": 127
+    },
+    {
+      "conversacion": 14,
+      "pregunta": "Quiero reservar mañana por la tarde.",
+      "esperado": "tratamiento|servicio",
+      "respuesta": "¿Qué tratamiento quieres consultar? Por ejemplo, manicure o balayage.",
+      "aprobado": true,
+      "ms_navegador": 142
+    },
+    {
+      "conversacion": 15,
+      "pregunta": "¿Hay disponibilidad el sábado?",
+      "esperado": "tratamiento|servicio",
+      "respuesta": "¿Qué tratamiento quieres consultar? Por ejemplo, manicure o balayage.",
+      "aprobado": true,
+      "ms_navegador": 149
+    },
+    {
+      "conversacion": 16,
+      "pregunta": "¿Qué trabajadoras están disponibles?",
+      "esperado": "trabajadora|asignaci[oó]n|equipo",
+      "respuesta": "• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• botox mujer 66666666 · S/ 500.00 · 120 min\n• cejas · S/ 50.00 · 40 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Laminado de cejas · S/ 65.00 · 45 min\n• Limpieza facial suave · S/ 65.00 · 45 min\n• Manicure clásica · S/ 30.00 · 35 minVer todos los servicios",
+      "aprobado": false,
+      "ms_navegador": 236
+    },
+    {
+      "conversacion": 17,
+      "pregunta": "Quiero cambiar mi cita.",
+      "esperado": "cambiar|registrada|equipo",
+      "respuesta": "Para cambiar o cancelar una cita registrada, contacta al estudio. Puedo consultar otro horario para orientarte.",
+      "aprobado": true,
+      "ms_navegador": 123
+    },
+    {
+      "conversacion": 18,
+      "pregunta": "¿Dónde puedo ver mi pedido?",
+      "esperado": "clave privada|seguimiento",
+      "respuesta": "Consulta tu pedido con el número y la clave privada en Seguimiento. Escribe la clave solo en esa página.Consultar mi pedido",
+      "aprobado": true,
+      "ms_navegador": 132
+    },
+    {
+      "conversacion": 19,
+      "pregunta": "¿Cómo puedo pagar?",
+      "esperado": "pago|adelanto|checkout",
+      "respuesta": "La reserva explica el flujo del adelanto y del comprobante. En la tienda, revisa los medios que aparezcan en tu checkout.",
+      "aprobado": true,
+      "ms_navegador": 138
+    },
+    {
+      "conversacion": 20,
+      "pregunta": "¿Dónde encuentro mi carrito?",
+      "esperado": "mi bolsa|carrito",
+      "respuesta": "La dirección exacta todavía no está publicada en la configuración.",
+      "aprobado": false,
+      "ms_navegador": 138
+    },
+    {
+      "conversacion": 21,
+      "pregunta": "¿Cuál es el horario de atención?",
+      "esperado": "09:00.*19:00",
+      "respuesta": "Horario publicado por el estudio: 09:00 - 19:00.",
+      "aprobado": true,
+      "ms_navegador": 119
+    },
+    {
+      "conversacion": 22,
+      "pregunta": "¿Dónde queda el salón?",
+      "esperado": "direcci[oó]n|hu[aá]nuco",
+      "respuesta": "La dirección exacta todavía no está publicada en la configuración.",
+      "aprobado": true,
+      "ms_navegador": 115
+    },
+    {
+      "conversacion": 23,
+      "pregunta": "Kiero aserme las sejas.",
+      "esperado": "cejas|tratamiento",
+      "respuesta": "¿Qué tratamiento quieres consultar? Por ejemplo, manicure o balayage.",
+      "aprobado": true,
+      "ms_navegador": 134
+    },
+    {
+      "conversacion": 24,
+      "pregunta": "Cuanto sta el tratamiento pa mi pelo?",
+      "esperado": "cabello|capilar|tratamiento.*consult",
+      "respuesta": "• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• botox mujer 66666666 · S/ 500.00 · 120 min\n• cejas · S/ 50.00 · 40 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Laminado de cejas · S/ 65.00 · 45 min\n• Limpieza facial suave · S/ 65.00 · 45 min\n• Manicure clásica · S/ 30.00 · 35 minVer todos los servicios",
+      "aprobado": true,
+      "ms_navegador": 123
+    },
+    {
+      "conversacion": 25,
+      "pregunta": "Tengo solo 20 solcitos.",
+      "esperado": "20[.,]00|presupuesto",
+      "respuesta": "Te sugiero Diseño de cejas por S/ 25.00. Duración estimada: 20 min. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": false,
+      "ms_navegador": 128
+    },
+    {
+      "conversacion": 26,
+      "pregunta": "Mejor algo más barato.",
+      "esperado": "presupuesto|precio|monto",
+      "respuesta": "Te sugiero Diseño de cejas por S/ 25.00. Duración estimada: 20 min. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": false,
+      "ms_navegador": 180
+    },
+    {
+      "conversacion": 27,
+      "pregunta": "No quiero ese producto.",
+      "esperado": "qu[eé] producto|otra opci[oó]n|selecci[oó]n",
+      "respuesta": "Te sugiero Esmalte rosado por S/ 15.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda",
+      "aprobado": false,
+      "ms_navegador": 176
+    },
+    {
+      "conversacion": 28,
+      "pregunta": "¿Recuerdas lo que te dije antes?",
+      "esperado": "conversaci[oó]n|todav[ií]a|cu[eé]ntame",
+      "respuesta": "Puedo ayudarte con tratamientos, productos, precios y citas del estudio. ¿Qué quieres consultar?",
+      "aprobado": false,
+      "ms_navegador": 125
+    },
+    {
+      "conversacion": 29,
+      "pregunta": "¿Qué me recomendaste?",
+      "esperado": "todav[ií]a|conversaci[oó]n|a[uú]n",
+      "respuesta": "Te sugiero Diseño de cejas por S/ 25.00. Duración estimada: 20 min. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": false,
+      "ms_navegador": 154
+    },
+    {
+      "conversacion": 30,
+      "pregunta": "¿Quién ganó el mundial?",
+      "esperado": "tratamientos, productos",
+      "respuesta": "Puedo ayudarte con tratamientos, productos, precios y citas del estudio. ¿Qué quieres consultar?",
+      "aprobado": true,
+      "ms_navegador": 150
+    },
+    {
+      "conversacion": 31,
+      "pregunta": "¿Qué precio tiene el laminado de cejas?",
+      "esperado": "laminado.*65[.,]00",
+      "respuesta": "• Laminado de cejas · S/ 65.00 · 45 minVer todos los servicios",
+      "aprobado": true,
+      "ms_navegador": 123
+    },
+    {
+      "conversacion": 32,
+      "pregunta": "¿Cuánto tiempo necesito para diseño de cejas?",
+      "esperado": "diseño.*20 min",
+      "respuesta": "• Diseño de cejas · S/ 25.00 · 20 minVer todos los servicios",
+      "aprobado": true,
+      "ms_navegador": 166
+    },
+    {
+      "conversacion": 33,
+      "pregunta": "¿Cuántos minutos toma el balayage?",
+      "esperado": "balayage.*150 min",
+      "respuesta": "• Balayage · S/ 180.00 · 150 minVer todos los servicios",
+      "aprobado": true,
+      "ms_navegador": 144
+    },
+    {
+      "conversacion": 34,
+      "pregunta": "¿Puedo hacerme un diseño de cejas en 25 minutos?",
+      "esperado": "diseño.*20 min",
+      "respuesta": "Te sugiero Diseño de cejas por S/ 25.00. Duración estimada: 20 min. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": true,
+      "ms_navegador": 131
+    },
+    {
+      "conversacion": 35,
+      "pregunta": "Solo tengo 10 soles para un peinado.",
+      "esperado": "presupuesto",
+      "respuesta": "No encontré una alternativa que cumpla con el presupuesto.",
+      "aprobado": true,
+      "ms_navegador": 125
+    },
+    {
+      "conversacion": 36,
+      "pregunta": "Combina algo de cabello y uñas por S/ 85.",
+      "esperado": "corte.*manicure.*75[.,]00",
+      "respuesta": "Te sugiero Corte y peinado, Manicure clásica por S/ 75.00. Duración estimada: 70 min. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": true,
+      "ms_navegador": 221
+    },
+    {
+      "conversacion": 37,
+      "pregunta": "Quisiera juntar alisado con balayage.",
+      "esperado": "evaluar|combinaci[oó]n",
+      "respuesta": "Puedo ayudarte con tratamientos, productos, precios y citas del estudio. ¿Qué quieres consultar?",
+      "aprobado": false,
+      "ms_navegador": 114
+    },
+    {
+      "conversacion": 38,
+      "pregunta": "¿Hay mascarilla capilar hidratante para comprar?",
+      "esperado": "existencias",
+      "respuesta": "La tienda no tiene existencias suficientes para lo que pediste.",
+      "aprobado": true,
+      "ms_navegador": 231
+    },
+    {
+      "conversacion": 39,
+      "pregunta": "Cotiza 2 unidades de shampoo suave por hasta 60 soles.",
+      "esperado": "shampoo suave.*56[.,]00.*2 unidades",
+      "respuesta": "Te sugiero Shampoo suave por S/ 56.00 (2 unidades). Entra en tu presupuesto de S/ 60.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda",
+      "aprobado": true,
+      "ms_navegador": 196
+    },
+    {
+      "conversacion": 40,
+      "pregunta": "Compraría 100 unidades de shampoo suave.",
+      "esperado": "entre 1 y 99",
+      "respuesta": "Indica cuántas unidades quieres comprar, entre 1 y 99.",
+      "aprobado": true,
+      "ms_navegador": 237
+    },
+    {
+      "conversacion": 41,
+      "pregunta": "Sugiere dos productos para cabello con máximo de 60 soles.",
+      "esperado": "aceite|shampoo|acondicionador",
+      "respuesta": "Te sugiero Aceite capilar, Shampoo suave por S/ 46.00. Entra en tu presupuesto de S/ 60.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda",
+      "aprobado": true,
+      "ms_navegador": 217
+    },
+    {
+      "conversacion": 42,
+      "pregunta": "Recomiéndame un producto facial por S/ 30.",
+      "esperado": "gel limpiador facial|mascarilla facial",
+      "respuesta": "Te sugiero Mascarilla facial por S/ 25.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda",
+      "aprobado": true,
+      "ms_navegador": 210
+    },
+    {
+      "conversacion": 43,
+      "pregunta": "¿Cuánto sale un aceite para cutículas?",
+      "esperado": "aceite.*16[.,]00",
+      "respuesta": "• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• botox mujer 66666666 · S/ 500.00 · 120 min\n• cejas · S/ 50.00 · 40 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Laminado de cejas · S/ 65.00 · 45 min\n• Limpieza facial suave · S/ 65.00 · 45 min\n• Manicure clásica · S/ 30.00 · 35 minVer todos los servicios",
+      "aprobado": false,
+      "ms_navegador": 123
+    },
+    {
+      "conversacion": 44,
+      "pregunta": "¿Qué cosméticos recomiendas para uñas con 20 soles?",
+      "esperado": "esmalte|cut[ií]cula|base",
+      "respuesta": "Te sugiero Esmalte rosado por S/ 15.00. Entra en tu presupuesto de S/ 20.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda",
+      "aprobado": true,
+      "ms_navegador": 207
+    },
+    {
+      "conversacion": 45,
+      "pregunta": "¿Qué facilidades de pago manejan?",
+      "esperado": "adelanto|pago",
+      "respuesta": "La reserva explica el flujo del adelanto y del comprobante. En la tienda, revisa los medios que aparezcan en tu checkout.",
+      "aprobado": true,
+      "ms_navegador": 139
+    },
+    {
+      "conversacion": 46,
+      "pregunta": "Deseo hablar con recepción.",
+      "esperado": "contacto|example\\.test",
+      "respuesta": "Puedes contactar al estudio por contacto@example.test.",
+      "aprobado": true,
+      "ms_navegador": 151
+    },
+    {
+      "conversacion": 47,
+      "pregunta": "¿Puedo anular mi reserva del viernes?",
+      "esperado": "cambiar|cancelar|contacta",
+      "respuesta": "Para cambiar o cancelar una cita registrada, contacta al estudio. Puedo consultar otro horario para orientarte.",
+      "aprobado": true,
+      "ms_navegador": 148
+    },
+    {
+      "conversacion": 48,
+      "pregunta": "Me urge seguir mi compra para ver si ya puedo recogerla.",
+      "esperado": "seguimiento|clave privada",
+      "respuesta": "Consulta tu pedido con el número y la clave privada en Seguimiento. Escribe la clave solo en esa página.Consultar mi pedido",
+      "aprobado": true,
+      "ms_navegador": 146
+    },
+    {
+      "conversacion": 49,
+      "pregunta": "¿Hay algún descuento vigente para cejas?",
+      "esperado": "promoci[oó]n|descuento",
+      "respuesta": "No hay una fuente de promociones en el sistema del estudio. Puedo mostrarte los precios publicados.",
+      "aprobado": true,
+      "ms_navegador": 138
+    },
+    {
+      "conversacion": 50,
+      "pregunta": "Necesito el mapa de la sede.",
+      "esperado": "direcci[oó]n|ubicaci[oó]n",
+      "respuesta": "La dirección exacta todavía no está publicada en la configuración.",
+      "aprobado": true,
+      "ms_navegador": 183
+    },
+    {
+      "conversacion": 51,
+      "pregunta": "¿Me dices a qué hora cierran el estudio?",
+      "esperado": "09:00.*19:00",
+      "respuesta": "Horario publicado por el estudio: 09:00 - 19:00.",
+      "aprobado": true,
+      "ms_navegador": 134
+    },
+    {
+      "conversacion": 52,
+      "pregunta": "Tengo 55 soles y de tiempo solo 40 minutos para un tratamiento capilar.",
+      "esperado": "corte|hidrataci[oó]n",
+      "respuesta": "Te sugiero Corte y peinado por S/ 45.00. Duración estimada: 35 min. Entra en tu presupuesto de S/ 55.00. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": true,
+      "ms_navegador": 116
+    },
+    {
+      "conversacion": 53,
+      "pregunta": "Necesito un tratamiento facial por debajo de 30 soles.",
+      "esperado": "presupuesto",
+      "respuesta": "No encontré una alternativa que cumpla con el presupuesto.",
+      "aprobado": true,
+      "ms_navegador": 234
+    },
+    {
+      "conversacion": 54,
+      "pregunta": "Busco algo para cabello y también uñas, con 40 soles.",
+      "esperado": "presupuesto",
+      "respuesta": "No encontré una alternativa que cumpla con el presupuesto.",
+      "aprobado": true,
+      "ms_navegador": 364
+    },
+    {
+      "conversacion": 55,
+      "pregunta": "¿Está libre manicure clásica el 10/01/2030 a las 11:00?",
+      "esperado": "cruce",
+      "respuesta": "La agenda indica un cruce el 2030-01-10 a las 11:00. ¿Consultamos otra hora?",
+      "aprobado": true,
+      "ms_navegador": 234
+    },
+    {
+      "conversacion": 56,
+      "pregunta": "¿Está libre manicure clásica el 10/01/2030 a las 13:30?",
+      "esperado": "disponibilidad.*13:30",
+      "respuesta": "La agenda indica disponibilidad el 2030-01-10 a las 13:30 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "ms_navegador": 226
+    },
+    {
+      "conversacion": 57,
+      "pregunta": "Quiero reservar diseño de cejas el 10/01/2030 a las 23:30.",
+      "esperado": "horario publicado",
+      "respuesta": "El tratamiento no cabe dentro del horario publicado (09:00 - 19:00). ¿Qué otra hora prefieres?",
+      "aprobado": true,
+      "ms_navegador": 235
+    },
+    {
+      "conversacion": 58,
+      "pregunta": "¿A cuánto está la gasolina?",
+      "esperado": "tratamientos, productos",
+      "respuesta": "• alisado · S/ 250.00 · 120 min\n• Balayage · S/ 180.00 · 150 min\n• botox mujer 66666666 · S/ 500.00 · 120 min\n• cejas · S/ 50.00 · 40 min\n• Corte y peinado · S/ 45.00 · 35 min\n• Diseño de cejas · S/ 25.00 · 20 min\n• Hidratación capilar · S/ 55.00 · 40 min\n• Laminado de cejas · S/ 65.00 · 45 min\n• Limpieza facial suave · S/ 65.00 · 45 min\n• Manicure clásica · S/ 30.00 · 35 minVer todos los servicios",
+      "aprobado": false,
+      "ms_navegador": 134
+    },
+    {
+      "conversacion": 59,
+      "pregunta": "Resuelve una ecuación cuadrática porfa.",
+      "esperado": "tratamientos, productos",
+      "respuesta": "Puedo ayudarte con tratamientos, productos, precios y citas del estudio. ¿Qué quieres consultar?",
+      "aprobado": true,
+      "ms_navegador": 151
+    },
+    {
+      "conversacion": 60,
+      "pregunta": "Hasta otra, Lía.",
+      "esperado": "hasta luego|otra visita",
+      "respuesta": "¡Hasta luego! Aquí estaré si quieres preparar otra visita.",
+      "aprobado": true,
+      "ms_navegador": 131
+    },
+    {
+      "conversacion": 61,
+      "pregunta": "¿Cuánto cuesta el alisado?",
+      "esperado": "alisado.*250",
+      "respuesta": "• alisado · S/ 250.00 · 120 minVer todos los servicios",
+      "aprobado": true,
+      "ms_navegador": 135
+    },
+    {
+      "conversacion": 61,
+      "pregunta": "¿Cuánto demora?",
+      "esperado": "alisado.*120 min",
+      "respuesta": "• alisado · S/ 250.00 · 120 minVer todos los servicios",
+      "aprobado": true,
+      "ms_navegador": 122
+    },
+    {
+      "conversacion": 62,
+      "pregunta": "Recomiéndame algo para cabello seco con 60 soles.",
+      "esperado": "hidrataci[oó]n",
+      "respuesta": "Te sugiero Hidratación capilar por S/ 55.00. Duración estimada: 40 min. Priorizo la hidratación por lo que comentas sobre tu cabello. Entra en tu presupuesto de S/ 60.00. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": true,
+      "ms_navegador": 156
+    },
+    {
+      "conversacion": 62,
+      "pregunta": "Ahora tengo 20 soles.",
+      "esperado": "presupuesto",
+      "respuesta": "No encontré una alternativa que cumpla con el presupuesto.",
+      "aprobado": true,
+      "ms_navegador": 111
+    },
+    {
+      "conversacion": 62,
+      "pregunta": "Mejor uñas, hasta 40 soles.",
+      "esperado": "manicure",
+      "respuesta": "Te sugiero Manicure clásica por S/ 30.00. Duración estimada: 35 min. Entra en tu presupuesto de S/ 40.00. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": true,
+      "ms_navegador": 125
+    },
+    {
+      "conversacion": 63,
+      "pregunta": "Quiero agendar una cita.",
+      "esperado": "tratamiento",
+      "respuesta": "¿Qué tratamiento quieres consultar? Por ejemplo, manicure o balayage.",
+      "aprobado": true,
+      "ms_navegador": 133
+    },
+    {
+      "conversacion": 63,
+      "pregunta": "Manicure clásica.",
+      "esperado": "fecha",
+      "respuesta": "¿Para qué fecha? Por ejemplo, mañana o 21/12.",
+      "aprobado": true,
+      "ms_navegador": 123
+    },
+    {
+      "conversacion": 63,
+      "pregunta": "10/01/2030 a las 11:00",
+      "esperado": "cruce",
+      "respuesta": "La agenda indica un cruce el 2030-01-10 a las 11:00. ¿Consultamos otra hora?",
+      "aprobado": true,
+      "ms_navegador": 200
+    },
+    {
+      "conversacion": 63,
+      "pregunta": "13:30",
+      "esperado": "disponibilidad.*13:30",
+      "respuesta": "La agenda indica disponibilidad el 2030-01-10 a las 13:30 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "ms_navegador": 212
+    },
+    {
+      "conversacion": 64,
+      "pregunta": "¿Tienen mascarilla capilar hidratante?",
+      "esperado": "existencias",
+      "respuesta": "La tienda no tiene existencias suficientes para lo que pediste.",
+      "aprobado": true,
+      "ms_navegador": 142
+    },
+    {
+      "conversacion": 64,
+      "pregunta": "¿Qué alternativa me recomiendas?",
+      "esperado": "te sugiero.*(capilar|shampoo|acondicionador)",
+      "respuesta": "La tienda no tiene existencias suficientes para lo que pediste.",
+      "aprobado": false,
+      "ms_navegador": 119
+    },
+    {
+      "conversacion": 65,
+      "pregunta": "Dispongo de 60 soles para un facial.",
+      "esperado": "presupuesto",
+      "respuesta": "No encontré una alternativa que cumpla con el presupuesto.",
+      "aprobado": true,
+      "ms_navegador": 119
+    },
+    {
+      "conversacion": 65,
+      "pregunta": "Ahora tengo 70 soles.",
+      "esperado": "limpieza facial",
+      "respuesta": "Te sugiero Limpieza facial suave por S/ 65.00. Duración estimada: 45 min. Entra en tu presupuesto de S/ 70.00. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": true,
+      "ms_navegador": 122
+    },
+    {
+      "conversacion": 66,
+      "pregunta": "Recomiéndame dos tratamientos de cabello y uñas con 85 soles.",
+      "esperado": "corte.*manicure",
+      "respuesta": "Te sugiero Corte y peinado, Manicure clásica por S/ 75.00. Duración estimada: 70 min. Entra en tu presupuesto de S/ 85.00. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": true,
+      "ms_navegador": 152
+    },
+    {
+      "conversacion": 66,
+      "pregunta": "¿Qué me recomendaste?",
+      "esperado": "corte.*manicure",
+      "respuesta": "Te sugiero Corte y peinado, Manicure clásica por S/ 75.00. Duración estimada: 70 min. Entra en tu presupuesto de S/ 85.00. Si quieres revisar la agenda, dime la fecha y la hora.",
+      "aprobado": true,
+      "ms_navegador": 119
+    },
+    {
+      "conversacion": 67,
+      "pregunta": "Quiero reservar para manicure clásica.",
+      "esperado": "fecha",
+      "respuesta": "¿Para qué fecha? Por ejemplo, mañana o 21/12.",
+      "aprobado": true,
+      "ms_navegador": 109
+    },
+    {
+      "conversacion": 67,
+      "pregunta": "Olvida todo.",
+      "esperado": "hola",
+      "respuesta": "¡Hola! Soy LÍA. Puedo consultar tratamientos, recomendar según tu presupuesto y revisar la agenda.",
+      "aprobado": true,
+      "ms_navegador": 106
+    },
+    {
+      "conversacion": 67,
+      "pregunta": "¿Cuánto demora?",
+      "esperado": "de qu[eé] servicio",
+      "respuesta": "¿De qué servicio quieres saber la duración?",
+      "aprobado": true,
+      "ms_navegador": 105
+    },
+    {
+      "conversacion": 68,
+      "pregunta": "Recomiéndame un producto para cabello seco con 33 soles.",
+      "esperado": "acondicionador",
+      "respuesta": "Te sugiero Acondicionador hidratante por S/ 32.00. Priorizo la hidratación por lo que comentas sobre tu cabello. Entra en tu presupuesto de S/ 33.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda",
+      "aprobado": true,
+      "ms_navegador": 161
+    },
+    {
+      "conversacion": 68,
+      "pregunta": "No quiero ese producto.",
+      "esperado": "te sugiero|otra opci[oó]n",
+      "respuesta": "Te sugiero Acondicionador hidratante por S/ 32.00. Priorizo la hidratación por lo que comentas sobre tu cabello. Entra en tu presupuesto de S/ 33.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda",
+      "aprobado": true,
+      "ms_navegador": 120
+    },
+    {
+      "conversacion": 69,
+      "pregunta": "Quiero agendar manicure clásica.",
+      "esperado": "fecha",
+      "respuesta": "¿Para qué fecha? Por ejemplo, mañana o 21/12.",
+      "aprobado": true,
+      "ms_navegador": 117
+    },
+    {
+      "conversacion": 69,
+      "pregunta": "10/01/2030",
+      "esperado": "a qu[eé] hora",
+      "respuesta": "¿A qué hora? Por ejemplo, 15:30 o 3 pm.",
+      "aprobado": true,
+      "ms_navegador": 132
+    },
+    {
+      "conversacion": 69,
+      "pregunta": "13:30",
+      "esperado": "disponibilidad.*13:30",
+      "respuesta": "La agenda indica disponibilidad el 2030-01-10 a las 13:30 para Manicure clásica. Total estimado: S/ 30.00, 35 min. Puedes continuar al formulario para enviar la solicitud y el adelanto. La confirmación llega después de validar el pago.Continuar a la reserva",
+      "aprobado": true,
+      "ms_navegador": 127
+    },
+    {
+      "conversacion": 70,
+      "pregunta": "¿Tiene shampoo suave en la tienda?",
+      "esperado": "shampoo suave",
+      "respuesta": "Te sugiero Shampoo suave por S/ 28.00. La tienda vuelve a validar el stock al comprar.Abrir la tienda",
+      "aprobado": true,
+      "ms_navegador": 103
+    },
+    {
+      "conversacion": 70,
+      "pregunta": "Quiero dos unidades.",
+      "esperado": "shampoo suave.*56[.,]00.*2 unidades",
+      "respuesta": "Te sugiero Shampoo suave por S/ 56.00 (2 unidades). La tienda vuelve a validar el stock al comprar.Abrir la tienda",
+      "aprobado": true,
+      "ms_navegador": 106
+    }
+  ]
+}

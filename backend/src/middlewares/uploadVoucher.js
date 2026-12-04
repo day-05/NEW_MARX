@@ -1,88 +1,26 @@
 const multer = require("multer");
-const path = require("path");
-const fs = require("fs");
-// ======================================
-// CARPETA DONDE SE GUARDARÁN LOS VOUCHERS
-// ======================================
-const carpetaVouchers =
-    path.join(
-        __dirname,
-        "../../uploads/vouchers"
-    );
-// ======================================
-// CREAR CARPETA SI NO EXISTE
-// ======================================
-if (!fs.existsSync(carpetaVouchers)) {
-    fs.mkdirSync(
-        carpetaVouchers,
-        {
-            recursive: true
+const { formato } = require("./fotoProducto");
+
+const cargar = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 3, fieldSize: 1024 }
+}).single("voucher");
+
+module.exports = function recibirVoucher(req, res, next) {
+    cargar(req, res, (error) => {
+        if (error) {
+            const limite = error.code === "LIMIT_FILE_SIZE";
+            return res.status(limite ? 413 : 400).json({
+                ok: false, mensaje: limite ? "El comprobante debe pesar como máximo 5 MB." : "El formulario del adelanto no es válido."
+            });
         }
-    );
-}
-// ======================================
-// CONFIGURACIÓN DEL ALMACENAMIENTO
-// ======================================
-const storage =
-    multer.diskStorage({
-        destination:
-            (req, file, cb) => {
-                cb(
-                    null,
-                    carpetaVouchers
-                );
-            },
-        filename:
-            (req, file, cb) => {
-                const extension =
-                    path.extname(
-                        file.originalname
-                    ).toLowerCase();
-                const nombreArchivo =
-                    `voucher-${Date.now()}${extension}`;
-                cb(
-                    null,
-                    nombreArchivo
-                );
+        if (req.file) {
+            const tipo = formato(req.file.buffer);
+            if (!tipo || tipo[1] !== req.file.mimetype) {
+                return res.status(415).json({ ok: false, mensaje: "Adjunta una imagen JPG, PNG o WEBP válida." });
             }
-    });
-// ======================================
-// VALIDAR TIPO DE ARCHIVO
-// ======================================
-const fileFilter =
-    (req, file, cb) => {
-        const tiposPermitidos = [
-            "image/jpeg",
-            "image/png",
-            "image/webp"
-        ];
-        if (
-            tiposPermitidos.includes(
-                file.mimetype
-            )
-        ) {
-            cb(
-                null,
-                true
-            );
-        } else {
-            cb(
-                new Error(
-                    "Solo se permiten imágenes JPG, PNG o WEBP."
-                )
-            );
+            req.file.extension = tipo[0];
         }
-    };
-// ======================================
-// CONFIGURACIÓN FINAL
-// ======================================
-const upload =
-    multer({
-        storage,
-        fileFilter,
-        limits: {
-            fileSize:
-                5 * 1024 * 1024
-        }
+        next();
     });
-module.exports = upload;
+};

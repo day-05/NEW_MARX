@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mis pedidos | Yulisa González — Estudio de Belleza</title>
+    <link rel="icon" href="assets/branding/isotipo-dorado.png" type="image/png">
+    <link rel="stylesheet" href="css/ambiente.css">
+    <link rel="stylesheet" href="css/tienda.css">
+    <script src="js/catalogo-publico.js" defer></script>
+    <script src="js/tienda-comun.js" defer></script>
+    <script src="js/tienda-pago.js" defer></script>
+    <script src="js/tienda-seguimiento.js" defer></script>
+</head>
+<body>
+    <header class="cabecera-tienda">
+        <div class="contenedor cabecera-interior">
+            <a href="index.html" class="marca-tienda"><img src="assets/branding/firma-crema.png" alt="Yulisa González — Estudio de Belleza" width="156" height="56"></a>
+            <nav aria-label="Navegación de compra"><a href="tienda.html">Tienda</a>
+                <a href="tienda.html?bolsa=1" data-enlace-bolsa>Mi bolsa <span>0</span></a></nav>
+        </div>
+    </header>
+    <main class="contenedor checkout-tienda">
+        <header><p class="rotulo-tienda">Recojo en el estudio</p><h1>Mis <em>pedidos</em></h1></header>
+        <div class="checkout-columnas">
+            <div class="checkout-entrega">
+                <form id="consultar-pedido" class="bloque-tienda">
+                    <h2>Consultar pedido</h2>
+                    <div class="campos-compra">
+                        <label>Número de pedido<input name="numero" maxlength="18" autocomplete="off" required></label>
+                        <label>Clave privada<input name="clave" type="password" minlength="64" maxlength="64" autocomplete="off" required></label>
+                    </div>
+                    <button type="submit" class="boton-tienda">Consultar estado</button>
+                    <p id="estado-consulta" role="status"></p>
+                    <details id="guardar-clave" hidden>
+                        <summary>Guardar mi clave para volver después</summary>
+                        <p>Conserva el número de pedido y esta clave. Cualquier persona con ambos datos puede consultar el pedido.</p>
+                        <code id="clave-pedido"></code>
+                        <button type="button" id="copiar-clave" class="boton-tienda secundario">Copiar clave</button>
+                    </details>
+                </form>
+                <form id="comprobante-pedido" class="bloque-tienda" hidden></form>
+            </div>
+            <section class="bloque-tienda checkout-resumen" id="resumen-pedido" aria-labelledby="seguimiento-titulo">
+                <h2 id="seguimiento-titulo">Resumen del pedido</h2>
+                <div id="detalle-seguimiento"><p>Ingresa los datos del pedido para consultar su estado.</p></div>
+                <button type="button" class="boton-tienda secundario" id="imprimir-boleta-tienda" hidden>Imprimir boleta interna</button>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
