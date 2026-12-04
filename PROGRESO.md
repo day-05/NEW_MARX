@@ -254,3 +254,9 @@ Se reiniciaron Express y FastAPI. Se compiló el código Python de LÍA con comp
 - Se verificó la rama en `84feb67`. El acceso a Mis citas requiere un código entregado tras verificación presencial. SQL guarda el hash del código, aplica cinco intentos y lo consume bajo bloqueo. El token de 15 minutos permite consultar y modificar solo citas futuras propias. LÍA recibe únicamente una señal de acceso verificado y envía al portal.
 - La migración `003` se aplicó solo en el SQL aislado, después de comprobar el nombre y los marcadores demo. El respaldo `COPY_ONLY` con checksum pasó `RESTORE VERIFYONLY` y se conservó en `.qa-local/respaldos`.
 - `tests/integration/portal-cliente.cjs` verificó alta idempotente, correo y teléfono, código vencido, canje concurrente, aislamiento, permisos, reprogramación, cancelación en Chrome y derivación desde LÍA. Las identidades usadas en la prueba son ficticias.
+
+## Bitácora y recuperación · cierre secciones 3 y 5
+
+- La sección 2 quedó publicada en `6ea41df`. La migración `004` creó una bitácora SQL con permisos de inserción y lectura para Express y denegación de edición y borrado. El respaldo de la base demo pasó `RESTORE VERIFYONLY` antes de aplicar el cambio. Las mutaciones de cita y el registro se guardan en la misma transacción. LÍA registra solo la autorización de acceso, con identificador de actor y origen.
+- Actores de administración consultan la bitácora desde Agenda. Chrome verificó el historial de reprogramación y adelanto. La prueba comprobó acceso denegado a trabajadoras, estados anterior y posterior, y los eventos de origen LÍA y portal.
+- Se comprobó persistencia tras reiniciar SQL y Express. Con LÍA detenida, su salud devolvió 503 y Catalog conservó 200. Se midió recuperación de LÍA en 2,27 s, SQL hasta catálogo en 20,10 s y Express hasta API en 4,36 s. La bitácora y 54 servicios conservaron sus datos. [Evidencia](docs/evidencias-ia/recuperacion-cierre.json)

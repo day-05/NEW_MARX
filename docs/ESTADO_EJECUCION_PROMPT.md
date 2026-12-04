@@ -17,4 +17,6 @@ Numeración de [PROMPT_PRIORITARIO_FINALIZACION.md](PROMPT_PRIORITARIO_FINALIZAC
 | --- | --- | --- |
 | 1 | Verificada | `84feb67` recuperado por avance rápido. Los tres bloques anteriores permanecen disponibles. |
 | 2 | Verificada en demo | Migración `003`, `portal-cliente.routes.js`, `mis-citas.html`, puente de LÍA. Respaldo comprobado y `tests/integration/portal-cliente.cjs` aprobado. |
-| 3 | Pendiente | Añadir bitácora SQL a las transacciones de citas y verificar que persiste tras un reinicio. |
+| 3 | Verificada | Migración `004`, repositorio y visualización en Agenda. `portal-cliente.cjs --auditoria`, `reserva-browser.cjs --auditoria` y recuperación validan permisos, cambios y persistencia. |
+| 5 | Verificada para recuperación | LÍA devolvió 503 en la parada y Catalog mantuvo 200. Reinicios medidos de LÍA, SQL y Express. La ventana de observación no certifica 99 %. |
+| 4 | Siguiente | Validar JWT de vida corta entre Express y LÍA, rechazo antes de NLU, TLS local y estado del cifrado en reposo. |

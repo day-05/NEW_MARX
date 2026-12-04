@@ -91,6 +91,28 @@
                 <p><small>Estado</small>${estado(cita.estado)}</p><p><small>Trabajadora</small>${escapar(nombreTrabajadora(cita))}</p>
                 <p><small>Observaciones</small>${escapar(cita.observaciones || "Sin observaciones")}</p></div>
                 <h3>Tratamientos</h3>${datos.length ? `<ul>${datos.map((d) => `<li>${escapar(d.nombre)} · ${Number(d.cantidad)}</li>`).join("")}</ul>` : "<p>No hay tratamientos registrados.</p>"}`;
+            if (admin) {
+                const bitacora = document.createElement("details");
+                const titulo = document.createElement("summary");
+                titulo.textContent = "Historial de auditoría";
+                const eventos = document.createElement("ol");
+                bitacora.append(titulo, eventos);
+                contenido.append(bitacora);
+                bitacora.addEventListener("toggle", async () => {
+                    if (!bitacora.open) return;
+                    eventos.textContent = "Consultando historial…";
+                    try {
+                        const { datos: historial } = await api(`citas/${cita.id_cita}/auditoria`);
+                        eventos.replaceChildren(...historial.map(e => {
+                            const fila = document.createElement("li");
+                            const instante = new Date(e.fecha_utc).toLocaleString("es-PE", { timeZone: "America/Lima" });
+                            fila.textContent = `${instante} · ${e.operacion} · ${e.tipo_actor} #${e.id_actor} · ${e.estado_anterior ?? "—"} → ${e.estado_posterior ?? "—"}`;
+                            return fila;
+                        }));
+                        if (!historial.length) eventos.textContent = "Esta cita todavía no tiene eventos registrados en la bitácora.";
+                    } catch (error) { eventos.textContent = error.message; }
+                });
+            }
             if (admin && ["PENDIENTE","CONFIRMADA"].includes(cita.estado)) {
                 if (Number.isInteger(cita.id_cliente)) {
                     const emitir = document.createElement("button");

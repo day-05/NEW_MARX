@@ -439,7 +439,7 @@ async function modificarAgenda(req, res) {
     }
     try {
         const datos = await citasRepository.modificarAgenda(id, accion === "reprogramar" ? { accion, fecha, hora_inicio } : { accion },
-            { cliente: req.clientePortal ?? null });
+            { cliente: req.clientePortal ?? null, usuario: req.usuario?.id_usuario });
         console.info(JSON.stringify({ evento: `cita.${accion}`, cita: id, origen: req.clientePortal ? "portal" : "administracion" }));
         return res.json({ ok: true, datos });
     } catch (error) {
@@ -497,7 +497,8 @@ async function agregarServicioACita(req, res) {
             await citasRepository.agregarServicioACita(
                 idCita,
                 Number(id_servicio),
-                cantidadNumerica
+                cantidadNumerica,
+                req.usuario.id_usuario
             );
         return res.status(201).json({
             ok: true,
@@ -593,7 +594,8 @@ async function actualizarEstadoCita(req, res) {
             await citasRepository.actualizarEstadoCita(
                 idCita,
                 estado,
-                req.usuario.id_rol === 2 ? req.usuario.id_trabajador : null
+                req.usuario.id_rol === 2 ? req.usuario.id_trabajador : null,
+                req.usuario.id_usuario
             );
         console.info(JSON.stringify({ evento: "cita.estado", cita: idCita, estado, usuario: req.usuario.id_usuario }));
         return res.json({
@@ -640,7 +642,7 @@ async function asignarTrabajador(req, res) {
     if (!Number.isInteger(id) || id < 1 || (trabajador !== null && (!Number.isInteger(trabajador) || trabajador < 1))) {
         return res.status(400).json({ ok: false, mensaje: "Indica una cita y una trabajadora válidas." });
     }
-    const datos = await citasRepository.asignarTrabajador(id, trabajador);
+    const datos = await citasRepository.asignarTrabajador(id, trabajador, req.usuario.id_usuario);
     if (!datos) return res.status(409).json({ ok: false, mensaje: "La cita o la cuenta ya no admite la asignación." });
     return res.json({ ok: true, datos });
 }

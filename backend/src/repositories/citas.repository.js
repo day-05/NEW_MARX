@@ -2,6 +2,21 @@ const {
     sql,
     poolPromise
 } = require("../config/database");
+const auditoria = require("./auditoria-citas.repository");
+
+async function auditarCambio(evento, operacion) {
+    const tx = new sql.Transaction(await poolPromise);
+    await tx.begin();
+    try {
+        const cambio = await operacion(tx);
+        if (cambio) await auditoria.registrar(tx, { ...evento, antes: cambio.estado_anterior, despues: cambio.estado_posterior });
+        await tx.commit();
+        return cambio;
+    } catch (error) {
+        await tx.rollback().catch(() => {});
+        throw error;
+    }
+}
 
 async function bloquearFecha(transaction, fecha) {
     const { recordset } = await transaction.request()
@@ -167,6 +182,8 @@ async function crearCita(datos) {
                     );
                 `);
         }
+        await auditoria.registrar(transaction, { operacion: "creacion", cita: cita.id_cita, actor: datos.id_cliente,
+            tipo: "cliente", origen: "reserva", despues: cita.estado });
         await transaction.commit();
         return cita;
     } catch (error) {
@@ -209,14 +226,14 @@ async function obtenerCitas(idTrabajador = null) {
         `);
     return resultado.recordset;
 }
-async function asignarTrabajador(idCita, idTrabajador) {
-    const pool = await poolPromise;
-    const { recordset } = await pool.request()
+async function asignarTrabajador(idCita, idTrabajador, usuario) {
+    const cambio = await auditarCambio({ operacion: "asignacion", cita: idCita, actor: usuario, tipo: "equipo", origen: "administracion" }, async tx => {
+        const { recordset } = await tx.request()
         .input("id_cita", sql.Int, idCita)
         .input("id_trabajador", sql.Int, idTrabajador)
         .query(`
             UPDATE c SET id_trabajador = @id_trabajador
-            OUTPUT INSERTED.id_cita, INSERTED.id_trabajador
+            OUTPUT INSERTED.id_cita, INSERTED.id_trabajador, DELETED.estado AS estado_anterior, INSERTED.estado AS estado_posterior
             FROM citas c
             WHERE c.id_cita = @id_cita AND c.estado IN ('PENDIENTE', 'CONFIRMADA')
                 AND (@id_trabajador IS NULL OR EXISTS (
@@ -224,7 +241,9 @@ async function asignarTrabajador(idCita, idTrabajador) {
                     WHERE t.id_trabajador = @id_trabajador AND t.estado = 1 AND u.estado = 1 AND u.id_rol = 2
                 ));
         `);
-    return recordset[0] || null;
+        return recordset[0];
+    });
+    return cambio ? { id_cita: cambio.id_cita, id_trabajador: cambio.id_trabajador } : null;
 }
 async function obtenerDetalleCita(idCita) {
     const pool =
@@ -325,7 +344,7 @@ async function citasDelCliente(id) {
     return recordset;
 }
 
-async function modificarAgenda(id, { accion, fecha, hora_inicio }, { cliente = null } = {}) {
+async function modificarAgenda(id, { accion, fecha, hora_inicio }, { cliente = null, usuario } = {}) {
     const pool = await poolPromise;
     const tx = new sql.Transaction(pool);
     try {
@@ -362,6 +381,9 @@ async function modificarAgenda(id, { accion, fecha, hora_inicio }, { cliente = n
                 OUTPUT INSERTED.id_cita, INSERTED.estado WHERE id_cita=@id;`
                 : `UPDATE dbo.citas SET fecha=@fecha, hora_inicio=CONVERT(time,@inicio), hora_fin=CONVERT(time,@fin)
                 OUTPUT INSERTED.id_cita, INSERTED.estado, INSERTED.fecha, INSERTED.hora_inicio, INSERTED.hora_fin WHERE id_cita=@id;`);
+        await auditoria.registrar(tx, { operacion: accion === "cancelar" ? "cancelacion" : "reprogramacion",
+            cita: id, actor: cliente ?? usuario, tipo: cliente ? "cliente" : "equipo", origen: cliente ? "portal" : "administracion",
+            antes: cita.estado, despues: resultado.recordset[0].estado });
         await tx.commit();
         return resultado.recordset[0];
     } catch (error) {
@@ -516,7 +538,7 @@ async function obtenerCitasParaAtenderTemp() {
     `);
     return resultado.recordset;
 }
-async function agregarServicioACita(idCita, idServicio, cantidad) {
+async function agregarServicioACita(idCita, idServicio, cantidad, usuario) {
     const pool = await poolPromise;
     const transaction = new sql.Transaction(pool);
     try {
@@ -692,6 +714,8 @@ async function agregarServicioACita(idCita, idServicio, cantidad) {
                     );
                 `);
         }
+        await auditoria.registrar(transaction, { operacion: "agregar_servicio", cita: idCita, actor: usuario,
+            tipo: "equipo", origen: "administracion", antes: cita.estado, despues: cita.estado });
         await transaction.commit();
         return {
             id_cita: idCita,
@@ -705,8 +729,7 @@ async function agregarServicioACita(idCita, idServicio, cantidad) {
         throw error;
     }
 }
-async function actualizarEstadoCita(idCita, estado, trabajador = null) {
-    const pool = await poolPromise;
+async function actualizarEstadoCita(idCita, estado, trabajador, usuario) {
     const estadosPermitidos = [
         "PENDIENTE",
         "CONFIRMADA",
@@ -717,18 +740,22 @@ async function actualizarEstadoCita(idCita, estado, trabajador = null) {
     if (!estadosPermitidos.includes(estado)) {
         throw new Error("ESTADO_NO_VALIDO");
     }
-    const resultado = await pool
-        .request()
+    const cambio = await auditarCambio({ operacion: estado === "CANCELADA" ? "cancelacion" : "cambio_estado",
+        cita: idCita, actor: usuario, tipo: "equipo", origen: "administracion" }, async tx => {
+        const { recordset } = await tx.request()
         .input("id_cita", sql.Int, idCita)
         .input("trabajador", sql.Int, trabajador)
         .input("estado", sql.VarChar(30), estado)
         .query(`
             UPDATE citas
             SET estado = @estado
+            OUTPUT DELETED.estado AS estado_anterior, INSERTED.estado AS estado_posterior
             WHERE id_cita = @id_cita AND estado IN ('PENDIENTE','CONFIRMADA')
                 AND (@trabajador IS NULL OR (id_trabajador=@trabajador AND estado='CONFIRMADA'));
         `);
-    if (resultado.rowsAffected[0] === 0) {
+        return recordset[0];
+    });
+    if (!cambio) {
         throw Object.assign(new Error("La cita cambió o ya no está disponible."), { estado: 409 });
     }
     return {

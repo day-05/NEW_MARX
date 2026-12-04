@@ -96,6 +96,10 @@ async function main() {
             await click("[data-qa-cita] button");
             await hasta("document.querySelector('#contenido-detalle-cita select')?.options.length > 1");
             const trabajadora = await js("document.querySelector('#contenido-detalle-cita select').options[1].value");
+            if (process.argv.includes("--auditoria")) {
+                await click("#contenido-detalle-cita details summary");
+                await hasta("document.querySelector('#contenido-detalle-cita details').textContent.includes('reprogramacion') && document.querySelector('#contenido-detalle-cita details').textContent.includes('aprobar_adelanto')");
+            }
             await llenar("#contenido-detalle-cita select", trabajadora);
             await click("#contenido-detalle-cita form button");
             await hasta("!document.querySelector('#detalle-cita').open");

@@ -1,0 +1,11 @@
+{
+    "entorno":  "Compose local, sin carga",
+    "lia_detenida_http":  503,
+    "catalogo_durante_caida_lia_http":  200,
+    "segundos_lia":  2.27,
+    "segundos_sql_hasta_catalogo":  20.1,
+    "segundos_express_hasta_api":  4.36,
+    "servicios_conservados":  54,
+    "bitacora_identica":  true,
+    "volumen_eliminado":  false
+}

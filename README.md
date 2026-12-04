@@ -16,6 +16,7 @@ docker compose -p yulisaspa-integracion --env-file .env.demo exec -T sql bash -e
 docker compose -p yulisaspa-integracion --env-file .env.demo exec -T sql bash -ec 'export SQLCMDPASSWORD=$MSSQL_SA_PASSWORD; /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -f 65001 -d YulisaSpaDB -i /demo/refinar-servicios.sql; /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -f 65001 -d YulisaSpaDB -i /demo/refinar-productos.sql'
 & .\scripts\preparar-permisos-demo.ps1
 & .\scripts\migrar-cierre-demo.ps1 -Migracion 003_acceso_clientes_demo
+& .\scripts\migrar-cierre-demo.ps1 -Migracion 004_auditoria_citas_demo
 docker compose -p yulisaspa-integracion --env-file .env.demo --profile completo up -d --build --wait --wait-timeout 180
 npm.cmd --prefix backend ci
 node --env-file=backend/.env.demo scripts/preparar-accesos-demo.cjs

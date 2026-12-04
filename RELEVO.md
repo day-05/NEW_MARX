@@ -29,6 +29,8 @@ Express y FastAPI también pueden iniciarse en terminales separadas para depurar
 
 El acceso a `/mis-citas.html` usa correo o teléfono y un código de un solo uso que administración entrega tras comprobar presencialmente la identidad. En la demo se ensayó con identidades ficticias y sin envíos externos. `tests/integration/portal-cliente.cjs` reproduce el recorrido con token de 15 minutos y citas propias.
 
+La auditoría se abre en el detalle de una cita en Agenda. Las transacciones nuevas registran tipo de actor, operación, fecha, estado y resultado en SQL. Aplica primero `004_auditoria_citas_demo.sql` mediante el script del README. La recuperación medida queda en [evidencias](docs/evidencias-ia/recuperacion-cierre.json).
+
 El [encargo prioritario](docs/PROMPT_PRIORITARIO_FINALIZACION.md) verificó contexto, laboratorio y los controles nuevos de agenda. La memoria conserva el total y el saldo de la selección. La prueba focalizada verificó 17 turnos. [Continuación](docs/PROMPT_CONTINUACION.md)
 
 Para mostrar el recorrido del laboratorio, consulta «Junta tratamientos de cabello y uñas con S/ 85 y 90 minutos». Permite inspeccionar los valores operativos de las cuatro técnicas numéricas. Las funciones trapezoidal y gaussiana están en la simulación didáctica independiente.

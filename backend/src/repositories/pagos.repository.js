@@ -2,6 +2,7 @@ const {
     sql,
     poolPromise
 } = require("../config/database");
+const auditoria = require("./auditoria-citas.repository");
 async function registrarPago(datos) {
     const pool = await poolPromise;
     const resultado =
@@ -154,6 +155,8 @@ async function aprobarPago(idPago, usuarioValidador) {
                     SET estado = @nuevo_estado
                     WHERE id_cita = @id_cita;
                 `);
+            await auditoria.registrar(transaction, { operacion: "aprobar_adelanto", cita: pago.id_cita,
+                actor: usuarioValidador, tipo: "equipo", origen: "administracion", antes: "PENDIENTE", despues: "CONFIRMADA" });
         }
 
         await transaction.commit();

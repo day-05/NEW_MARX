@@ -1,5 +1,7 @@
 const assert = require("node:assert/strict");
 const { randomInt, randomUUID, createHash } = require("node:crypto");
+const { mkdir, writeFile } = require("node:fs/promises");
+const path = require("node:path");
 const { poolPromise, sql } = require("../../backend/src/config/database");
 const { conChrome, base } = require("../e2e/chrome.cjs");
 
@@ -94,6 +96,28 @@ async function main() {
             await click("#salir-cliente");
             await hasta("document.querySelector('#portal-citas').children.length === 0");
         });
+        if (process.argv.includes("--auditoria")) {
+            const { datos } = await pedir(`citas/${a.cita}/auditoria`, null, { sesion: admin });
+            assert.deepEqual(datos.datos.map(e => e.operacion), ["cancelacion", "reprogramacion", "creacion"]);
+            assert.deepEqual(datos.datos.map(e => e.estado_posterior), ["CANCELADA", "PENDIENTE", "PENDIENTE"]);
+            assert(datos.datos.every(e => e.id_actor === a.id && e.tipo_actor === "cliente"));
+            assert.equal((await pedir(`citas/${a.cita}/auditoria`, null, { sesion: trabajadora })).status, 403);
+            const permiso = await pool.request().input("actor", sql.Int, a.id).query(`
+                SELECT operacion,origen FROM dbo.auditoria_citas WHERE id_actor=@actor AND tipo_actor='cliente'
+                    AND operacion IN ('consulta_citas','acceso_citas');
+                EXECUTE AS USER='yulisa_legacy';
+                SELECT HAS_PERMS_BY_NAME('dbo.auditoria_citas','OBJECT','INSERT') escribir,
+                    HAS_PERMS_BY_NAME('dbo.auditoria_citas','OBJECT','UPDATE') actualizar,
+                    HAS_PERMS_BY_NAME('dbo.auditoria_citas','OBJECT','DELETE') borrar;
+                REVERT;`);
+            assert(permiso.recordsets[0].some(e => e.origen === "lia" && e.operacion === "acceso_citas"));
+            assert(permiso.recordsets[0].some(e => e.origen === "portal" && e.operacion === "consulta_citas"));
+            assert.deepEqual(permiso.recordsets[1][0], { escribir: 1, actualizar: 0, borrar: 0 });
+            const salida = path.resolve(process.env.YULISA_QA_DIR || ".qa-local");
+            await mkdir(salida, { recursive: true });
+            await writeFile(path.join(salida, "auditoria-cita.json"), JSON.stringify({ idCita: a.cita, eventos: datos.datos }, null, 2));
+            console.log("Auditoría: tres cambios persistidos, acceso de LÍA y portal, lectura solo por administración e inserción sin permiso de edición o borrado.");
+        }
         console.log("Portal: alta idempotente, contacto por correo/teléfono, código vencido o reutilizado, permisos, citas propias, reprogramación, cancelación y LÍA verificados.");
     } finally {
         for (const id of identificadores) {
