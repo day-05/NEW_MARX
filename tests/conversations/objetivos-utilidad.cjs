@@ -94,8 +94,14 @@ async function main() {
 
     const lab = await conversacion()(combinacion, "recomendar_servicio");
     assert(lab.traza.intencion && lab.traza.confianza >= 0 && lab.traza.confianza <= 1);
+    const clasificacion = lab.traza.clasificacion;
+    const predicha = clasificacion.clases.find(c => c.intencion === lab.traza.intencion);
+    assert(Math.abs(clasificacion.intercepto + clasificacion.suma_aportes - predicha.puntuacion) < 1e-9);
+    assert(Math.abs(clasificacion.clases.reduce((s, c) => s + c.probabilidad, 0) - 1) < 1e-9);
     assert.deepEqual(lab.traza.busquedas.map(b => b.algoritmo), ["Greedy", "A*"]);
     assert(lab.traza.busquedas.every(b => b.explorados > 0 && b.estados.length > 0));
+    assert(lab.traza.busquedas.every(b => b.pasos.some(p => p.generados.length && p.abierta.length && p.cerrada.length)));
+    assert(lab.traza.busquedas.flatMap(b => b.pasos).every(p => p.nodo.f === p.nodo.g + p.nodo.h));
     assert(lab.traza.alternativas.some(a => a.reglas.includes("R1")));
     assert(Number.isFinite(lab.traza.seleccion.difusa.presupuesto.mamdani));
     assert(Number.isFinite(lab.traza.seleccion.difusa.tiempo.sugeno));
@@ -117,6 +123,19 @@ async function main() {
         assert(traza.utilidad.alternativas.some(a => a.reglas.includes("R1") && !a.factible));
         assert.deepEqual(traza.busqueda.map(b => b.algoritmo), ["Greedy", "A*"]);
         assert.deepEqual(traza.difusa, lab.traza.seleccion.difusa);
+        await hasta("document.querySelector('#lab-simulador [data-valores-difusos]') && document.querySelector('#lab-matriz td').style.backgroundColor");
+        const comparacion = await js(`Array.from(document.querySelectorAll('#lab-recorrido [data-valores-difusos]'), n => JSON.parse(n.dataset.valoresDifusos))`);
+        for (const [i, real] of Object.values(traza.difusa).filter(Boolean).entries()) {
+            assert(Math.abs(comparacion[i].mamdani - real.mamdani) < 1e-10);
+            assert(Math.abs(comparacion[i].sugeno - real.sugeno) < 1e-10);
+        }
+        const inicial = await js("document.querySelector('#lab-simulador [data-valores-difusos]').dataset.valoresDifusos");
+        await llenar('#lab-simulador select', 'gaussiana');
+        await llenar('#lab-simulador input[type=range]', '.78');
+        assert.notEqual(await js("document.querySelector('#lab-simulador [data-valores-difusos]').dataset.valoresDifusos"), inicial);
+        await llenar('[aria-label="Algoritmo de búsqueda"]', '1');
+        await llenar('[aria-label="Iteración de búsqueda"]', '2');
+        await hasta("document.querySelector('#lab-recorrido').textContent.includes('Iteración 2/')");
         await js("document.querySelectorAll('#lab-traza details').forEach(e => { e.open = true; }); document.querySelector('#lab-traza').scrollIntoView()");
         await captura("lia-laboratorio-objetivos.png");
     });

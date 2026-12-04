@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="css/equipo.css">
     <link rel="stylesheet" href="css/lia-lab.css">
     <script src="js/equipo.js" defer></script>
+    <script src="js/lia-lab-matematica.js" defer></script>
     <script src="js/lia-lab.js" defer></script>
 </head>
 <body data-equipo="admin" data-titulo="LÍA · Laboratorio de Inteligencia" data-bajada="Prueba el agente y sigue cómo toma cada decisión.">
@@ -23,6 +24,7 @@
         </form>
         <p id="lab-respuesta" role="status">Usa ejemplos ficticios durante la práctica.</p>
         <div id="lab-traza" hidden>
+            <div id="lab-recorrido" class="lab-recorrido"></div>
             <details><summary>Intención, entidades y memoria</summary><pre id="lab-nlp" tabindex="0"></pre></details>
             <details><summary>Objetivo, plan, herramientas y tiempo</summary><pre id="lab-plan" tabindex="0"></pre></details>
             <details><summary>Reglas, alternativas y utilidad</summary><pre id="lab-utilidad" tabindex="0"></pre></details>
@@ -36,6 +38,7 @@
             <h2>Evaluación de clasificadores</h2>
             <p id="lab-evaluacion-estado" role="status">Consultando evaluación…</p>
             <div id="lab-metricas" class="lab-desplazable"></div>
+            <div id="lab-barras"></div>
             <div id="lab-detalle-modelo" class="campo" hidden>
                 <label for="lab-modelo">Modelo para inspeccionar</label>
                 <select id="lab-modelo"></select>
@@ -49,6 +52,7 @@
             <h2>Funciones de pertenencia</h2>
             <p>Holgura de tiempo o presupuesto normalizada entre 0 y 1.</p>
             <div id="lab-curvas"></div>
+            <div id="lab-simulador"></div>
             <details><summary>Base de reglas</summary><pre id="lab-reglas" tabindex="0"></pre></details>
         </section>
     </div>

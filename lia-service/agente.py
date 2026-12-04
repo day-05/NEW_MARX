@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 
 from decision import PESOS, evaluar, recomendar
 from herramientas import Negocio
+from laboratorio import inspeccionar_modelo
 from nlp import entidades, normalizar, tipos_producto
 from dialogo import ambigua_manos_pies, categoria, categoria_item, presentar
 
@@ -270,8 +271,9 @@ def motivos_sin_opcion(alternativas):
         "No encontré una opción en el catálogo para esa selección. Puedes probar otra categoría o tratamiento.")
 
 
-async def responder(mensaje, estado, modelo, cliente, ahora=None):
+async def responder(mensaje, estado, modelo, cliente, ahora=None, *, laboratorio=False):
     inicio = perf_counter()
+    anterior_turno = {k: v for k, v in estado.items() if not k.startswith("_")} if laboratorio else None
     ahora = ahora or datetime.now(ZoneInfo("America/Lima"))
     primer_turno = not estado.get("objetivo")
     texto = normalizar(mensaje)
@@ -330,6 +332,9 @@ async def responder(mensaje, estado, modelo, cliente, ahora=None):
         estado.update(datos)
     traza = {"mensaje": mensaje, "normalizado": texto, "intencion": prediccion, "confianza": confianza,
              "objetivo": objetivo, "entidades": dict(datos), "plan": [], "herramientas": herramientas}
+    if laboratorio:
+        traza.update(clasificacion=inspeccionar_modelo(modelo, texto, prob), estado_inicial=anterior_turno,
+                     intencion_final=objetivo)
     try:
         salida = await resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo)
     except RuntimeError:
@@ -551,7 +556,7 @@ async def resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo=None
             traza["plan"].extend(["Aplicar restricciones y reglas", "Maximizar utilidad", "Explicar la selección"])
             if "presupuesto" in traza["entidades"] and not hallados:
                 elegidos = []
-            seleccion, alternativas, busquedas = recomendar(catalogo, estado, elegidos=elegidos)
+            seleccion, alternativas, busquedas = recomendar(catalogo, estado, elegidos=elegidos, detalle="clasificacion" in traza)
             registrar_seleccion(traza, seleccion, alternativas, busquedas)
             if not seleccion:
                 estado.pop("recomendados", None)

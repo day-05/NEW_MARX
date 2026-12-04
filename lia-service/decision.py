@@ -130,7 +130,7 @@ def evaluar(items, estado, cantidad=1, disponible=None, cantidades=None):
             "utilidad": sum(PESOS[c] * v for c, v in criterios.items()) if factible else None}
 
 
-def buscar(items, objetivos, estado, algoritmo):
+def buscar(items, objetivos, estado, algoritmo, detalle=False):
     inicio = time.perf_counter()
     # Cada transición cubre una categoría pendiente con un servicio.
     por_categoria = {cat: [item for item in items if item.categoria == cat and item.modalidad_precio == "FIJO" and item.costo is not None]
@@ -141,26 +141,47 @@ def buscar(items, objetivos, estado, algoritmo):
     minimos = {cat: min(item.costo for item in opciones) for cat, opciones in por_categoria.items()}
     cola = [(sum(minimos.values()), 0, (), ())]
     visitados = []
+    pasos = []
     solucion = None
+    def nodo(indices, g, prioridad):
+        h = sum(minimos[cat] for cat in objetivos[len(indices):])
+        return {"ids": indices, "g": g, "h": h, "f": g + h, "prioridad": prioridad}
+
     while cola:
         prioridad, costo, indices, elegidos = heapq.heappop(cola)
         visitados.append({"ids": indices, "g": costo, "prioridad": prioridad})
+        paso = {"nodo": nodo(indices, costo, prioridad), "generados": []} if detalle and len(pasos) < 30 else None
         nivel = len(elegidos)
         if nivel == len(objetivos):
             solucion = {"ids": indices, "costo_centimos": costo}
-            break
-        for item in por_categoria[objetivos[nivel]]:
+            if detalle:
+                solucion.update(utilidad=evaluar(elegidos, estado)["utilidad"], nombres=[item.nombre for item in elegidos])
+        for item in por_categoria[objetivos[nivel]] if not solucion else ():
             siguientes = (*elegidos, item)
             valor = evaluar(siguientes, estado)
+            g = costo + item.costo
+            h = sum(minimos[cat] for cat in objetivos[nivel + 1:])
+            prioridad_hijo = g + h if algoritmo == "A*" else h
+            camino = (*indices, item.id)
+            if paso is not None:
+                paso["generados"].append({**nodo(camino, g, prioridad_hijo), "nombre": item.nombre,
+                                          "reglas": valor["reglas"], "aceptado": valor["factible"]})
             if valor["factible"]:
-                g = costo + item.costo
-                h = sum(minimos[cat] for cat in objetivos[nivel + 1:])
-                heapq.heappush(cola, (g + h if algoritmo == "A*" else h, g, (*indices, item.id), siguientes))
-    return {"algoritmo": algoritmo, "solucion": solucion, "explorados": len(visitados), "estados": visitados[:30],
-            "ms": (time.perf_counter() - inicio) * 1000}
+                heapq.heappush(cola, (prioridad_hijo, g, camino, siguientes))
+        if paso is not None:
+            paso.update(abierta=[nodo(ids, g, p) for p, g, ids, _ in heapq.nsmallest(12, cola)], total_abierta=len(cola),
+                        cerrada=[nodo(n["ids"], n["g"], n["prioridad"]) for n in visitados])
+            pasos.append(paso)
+        if solucion:
+            break
+    resultado = {"algoritmo": algoritmo, "solucion": solucion, "explorados": len(visitados), "estados": visitados[:30],
+                 "ms": (time.perf_counter() - inicio) * 1000}
+    if detalle:
+        resultado.update(objetivos=objetivos, minimos=minimos, pasos=pasos)
+    return resultado
 
 
-def recomendar(items, estado, *, producto=False, elegidos=(), grupos=(), cantidades=None):
+def recomendar(items, estado, *, producto=False, elegidos=(), grupos=(), cantidades=None, detalle=False):
     cantidad = estado.get("cantidad", 1) if producto else 1
     preferencias = estado.get("preferencias", [])
     combinar = bool(cantidad == 1 and (estado.get("combinar") or len(elegidos) > 1
@@ -181,6 +202,6 @@ def recomendar(items, estado, *, producto=False, elegidos=(), grupos=(), cantida
                     and (elegidos or not preferencias or all(i.categoria in preferencias for i in grupo))]
     seleccion = max((a for a in alternativas if a["factible"]),
                     key=lambda a: (a["utilidad"], -a["costo_centimos"]), default=None)
-    busquedas = [buscar(items, preferencias[:2], estado, algoritmo) for algoritmo in ("Greedy", "A*")
+    busquedas = [buscar(items, preferencias[:2], estado, algoritmo, detalle) for algoritmo in ("Greedy", "A*")
                  if not producto and combinar and len(preferencias) == 2 and not elegidos]
     return seleccion, alternativas, busquedas

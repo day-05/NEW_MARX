@@ -79,7 +79,7 @@ async def turno(entrada, laboratorio=False):
     async with bloqueo:
         sesiones[clave] = (monotonic(), estado, bloqueo)
         sesiones.move_to_end(clave)
-        return await responder(entrada.mensaje, estado, app.state.modelo, app.state.cliente)
+        return await responder(entrada.mensaje, estado, app.state.modelo, app.state.cliente, laboratorio=laboratorio)
 
 
 @app.get("/health")

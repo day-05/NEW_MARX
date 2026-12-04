@@ -29,4 +29,6 @@ Express y FastAPI también pueden iniciarse en terminales separadas para depurar
 
 El [encargo prioritario](docs/PROMPT_PRIORITARIO_FINALIZACION.md) continúa con el laboratorio matemático. La memoria de LÍA conserva el total y el saldo de la selección en la sesión. La prueba focalizada verificó 17 turnos. [Continuación](docs/PROMPT_CONTINUACION.md)
 
+Para mostrar el recorrido del laboratorio, consulta «Junta tratamientos de cabello y uñas con S/ 85 y 90 minutos». Permite inspeccionar los valores operativos de las cuatro técnicas numéricas. Las funciones trapezoidal y gaussiana están en la simulación didáctica independiente.
+
 La regresión final sobre `f258b0f` aprobó los 140 turnos de LÍA y los 24 escenarios de navegador. Reservas, pedidos y pagos siguen en Express. Las garantías que debe conservar su extracción y el primer corte de solo lectura están en la [arquitectura](docs/arquitectura/README.md). LÍA requiere evaluación con mensajes reales anonimizados. Su memoria caduca a los 30 minutos y se reinicia con FastAPI. El informe original y `todos.zip` siguen pendientes para contrastar el temario.
