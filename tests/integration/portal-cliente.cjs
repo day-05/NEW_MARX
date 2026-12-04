@@ -23,10 +23,11 @@ async function main() {
         SELECT TOP (1) id_servicio FROM dbo.servicios WHERE nombre=N'Manicure clásica' AND estado=1;`);
     assert.deepEqual(recordsets[0][0], { base: "YulisaSpaDB", descripcion_hero: "Entorno de desarrollo" });
     const idServicio = recordsets[1][0].id_servicio;
-    const password = process.env.YULISA_DEMO_LOGIN_PASSWORD;
+    const password = (process.env.YULISA_DEMO_ADMIN_PASSWORD || process.env.YULISA_DEMO_LOGIN_PASSWORD);
     assert(password);
-    const admin = (await pedir("usuarios/login", { email: "admin@example.test", password })).datos.token;
-    const trabajadora = (await pedir("usuarios/login", { email: "trabajadora@example.test", password })).datos.token;
+    const admin = (await pedir("usuarios/login", { email: (process.env.YULISA_DEMO_ADMIN_EMAIL || "admin@example.test"), password })).datos.token;
+    const trabajadora = (await pedir("usuarios/login", { email: (process.env.YULISA_DEMO_WORKER_EMAIL || "trabajadora@example.test"),
+        password: process.env.YULISA_DEMO_WORKER_PASSWORD || password })).datos.token;
     assert(admin && trabajadora);
     const identificadores = [];
     const datosCliente = () => ({ dni: String(randomInt(96000000, 97000000)), nombres: "Prueba", apellidos: "Portal",

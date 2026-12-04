@@ -18,7 +18,9 @@ async function pedir(ruta, cuerpo, token) {
 }
 
 async function entrar(email) {
-    const password = process.env.YULISA_DEMO_LOGIN_PASSWORD;
+    const password = email === (process.env.YULISA_DEMO_WORKER_EMAIL || "trabajadora@example.test")
+        ? (process.env.YULISA_DEMO_WORKER_PASSWORD || process.env.YULISA_DEMO_LOGIN_PASSWORD)
+        : (process.env.YULISA_DEMO_ADMIN_PASSWORD || process.env.YULISA_DEMO_LOGIN_PASSWORD);
     assert.ok(password, "Define YULISA_DEMO_LOGIN_PASSWORD para probar las cuentas ficticias.");
     const { estado, datos } = await pedir("/api/usuarios/login", { email, password });
     assert.equal(estado, 200);
@@ -30,8 +32,8 @@ async function main() {
     assert.equal((await pedir("/api/lia/health")).estado, 200);
     const config = await pedir("/api/configuracion");
     assert.equal(config.datos.descripcion_hero, "Entorno de desarrollo", "Ejecuta las pruebas en la base de demostración.");
-    const admin = await entrar("admin@example.test");
-    const trabajadora = await entrar("trabajadora@example.test");
+    const admin = await entrar((process.env.YULISA_DEMO_ADMIN_EMAIL || "admin@example.test"));
+    const trabajadora = await entrar((process.env.YULISA_DEMO_WORKER_EMAIL || "trabajadora@example.test"));
     assert.equal((await pedir("/api/lia/lab/evaluacion")).estado, 401);
     assert.equal((await pedir("/api/lia/lab/evaluacion", null, trabajadora)).estado, 403);
     const { estado, datos } = await pedir("/api/lia/lab/evaluacion", null, admin);

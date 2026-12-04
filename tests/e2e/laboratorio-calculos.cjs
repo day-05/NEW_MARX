@@ -10,13 +10,13 @@ async function probar() {
     assert(["127.0.0.1", "localhost"].includes(new URL(base).hostname));
     const config = await fetch(`${base}/api/configuracion`).then(r => r.json());
     assert.equal(config.descripcion_hero, "Entorno de desarrollo");
-    const password = process.env.YULISA_DEMO_LOGIN_PASSWORD;
+    const password = (process.env.YULISA_DEMO_ADMIN_PASSWORD || process.env.YULISA_DEMO_LOGIN_PASSWORD);
     assert(password);
     const resultado = {};
     await conChrome(async ({ ir, click, llenar, hasta, js, captura, ancho }) => {
         await ancho(1280, 900);
         await ir("/login.html");
-        await llenar("#email", "admin@example.test");
+        await llenar("#email", (process.env.YULISA_DEMO_ADMIN_EMAIL || "admin@example.test"));
         await llenar("#password", password);
         await click("#btn-login");
         await hasta("location.pathname === '/admin.html'");

@@ -8,7 +8,7 @@ const combinacion = "¿Puedes juntar tratamientos de cabello y uñas con S/ 85 y
 
 async function main() {
     assert(new URL(base).hostname === "127.0.0.1" || new URL(base).hostname === "localhost");
-    assert(process.env.YULISA_DEMO_LOGIN_PASSWORD);
+    assert((process.env.YULISA_DEMO_ADMIN_PASSWORD || process.env.YULISA_DEMO_LOGIN_PASSWORD));
     async function pedir(ruta, cuerpo, token) {
         const headers = { "Content-Type": "application/json" };
         if (token) headers.Authorization = `Bearer ${token}`;
@@ -18,8 +18,8 @@ async function main() {
         return r.json();
     }
     assert.equal((await pedir("/api/configuracion")).descripcion_hero, "Entorno de desarrollo");
-    const password = process.env.YULISA_DEMO_LOGIN_PASSWORD;
-    const { token } = await pedir("/api/usuarios/login", { email: "admin@example.test", password });
+    const password = (process.env.YULISA_DEMO_ADMIN_PASSWORD || process.env.YULISA_DEMO_LOGIN_PASSWORD);
+    const { token } = await pedir("/api/usuarios/login", { email: (process.env.YULISA_DEMO_ADMIN_EMAIL || "admin@example.test"), password });
     const publicos = (await pedir("/api/tienda/productos")).datos;
     const evidencia = [];
     function conversacion() {
@@ -118,7 +118,7 @@ async function main() {
 
     await conChrome(async ({ ir, click, llenar, hasta, js, captura }) => {
         await ir("/login.html");
-        await llenar("#email", "admin@example.test");
+        await llenar("#email", (process.env.YULISA_DEMO_ADMIN_EMAIL || "admin@example.test"));
         await llenar("#password", password);
         await click("#btn-login");
         await hasta("location.pathname === '/admin.html'");

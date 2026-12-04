@@ -22,7 +22,7 @@ const esperado = require("./.qa-local/auditoria-cita.json");
 (async () => {
     const base = "http://127.0.0.1:3090/api";
     const r = await fetch(base + "/usuarios/login", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: "admin@example.test", password: process.env.YULISA_DEMO_LOGIN_PASSWORD }) });
+        body: JSON.stringify({ email: (process.env.YULISA_DEMO_ADMIN_EMAIL || "admin@example.test"), password: (process.env.YULISA_DEMO_ADMIN_PASSWORD || process.env.YULISA_DEMO_LOGIN_PASSWORD) }) });
     assert.equal(r.status, 200);
     const { token } = await r.json();
     const bitacora = await fetch(`${base}/citas/${esperado.idCita}/auditoria`, { headers: { Authorization: "Bearer " + token } });

@@ -58,17 +58,18 @@ async function main() {
             assert.equal(reserva.pago, "PENDIENTE");
             assert.equal(reserva.precio_unitario, 30);
 
-            const password = process.env.YULISA_DEMO_LOGIN_PASSWORD;
+            const password = (process.env.YULISA_DEMO_ADMIN_PASSWORD || process.env.YULISA_DEMO_LOGIN_PASSWORD);
             assert.ok(password, "Define YULISA_DEMO_LOGIN_PASSWORD.");
             async function entrar(email, ruta) {
                 await ir("/login.html");
                 await llenar("#email", email);
-                await llenar("#password", password);
+                await llenar("#password", email === (process.env.YULISA_DEMO_WORKER_EMAIL || "trabajadora@example.test")
+                    ? (process.env.YULISA_DEMO_WORKER_PASSWORD || password) : password);
                 await click("#btn-login");
                 await hasta(`location.pathname === ${JSON.stringify(ruta)} && !!document.querySelector('.eq-lateral')`);
             }
             await ancho(1366, 768);
-            await entrar("admin@example.test", "/admin.html");
+            await entrar((process.env.YULISA_DEMO_ADMIN_EMAIL || "admin@example.test"), "/admin.html");
             await ir("/pagos.html");
             await hasta("document.querySelector('#lista-pagos').textContent.includes('PRUEBA NAVEGADOR')");
             await js(`Array.from(document.querySelectorAll('#lista-pagos article'))
@@ -106,7 +107,7 @@ async function main() {
             assert.equal((await consultar()).recordset[0].id_trabajador, Number(trabajadora));
             await click(".eq-salir");
             await hasta("location.pathname === '/login.html'");
-            await entrar("trabajadora@example.test", "/trabajador.html");
+            await entrar((process.env.YULISA_DEMO_WORKER_EMAIL || "trabajadora@example.test"), "/trabajador.html");
             await click('main a[href="admin-citas.html"]');
             await hasta("location.pathname === '/admin-citas.html' && document.readyState === 'complete' && !document.body.classList.contains('eq-validando')");
             await llenar("#fecha-agenda", "2030-01-15");

@@ -16,7 +16,7 @@ La configuración HTTPS requiere haber ejecutado `scripts/tls-demo.ps1`. HTTP ab
 1. Abre el portal y pide «¿Qué servicios de manicure tienen?». Comprueba nombres e importes con el catálogo de la interfaz.
 2. Pide «Junta tratamientos de cabello y uñas con S/ 85 y 90 minutos». Revisa la propuesta y el total acumulado.
 3. En una nueva conversación pide «Quiero reservar manicure clásica el 10/01/2030 a las 11:00». La cita demo provoca un cruce. Continúa con «13:30» y abre el formulario desde el enlace de disponibilidad.
-4. Entra como administración con `admin@example.test`. La contraseña de esta instalación se encuentra en el archivo privado `.env.qa`.
+4. Entra como administración con el correo y la contraseña de esta instalación, guardados en el archivo privado `.env.qa`.
 5. Abre `/lia-lab.html` y repite la combinación del paso 2. Inspecciona TF-IDF, precondiciones, pesos, ranking, reglas y pasos de búsqueda. Separa las trazas operativas de las simulaciones de funciones de pertenencia.
 6. Para mostrar titularidad y cambios de una cita usa el portal de `/mis-citas.html`. Administración entrega el código tras comprobar la identidad presencialmente. Consulta, reprograma y cancela solo la cita ficticia autorizada. Abre la auditoría desde el panel administrativo.
 7. Para mostrar reservas y pagos completos reproduce la prueba de Chrome siguiente. Usa exclusivamente comprobantes ficticios.

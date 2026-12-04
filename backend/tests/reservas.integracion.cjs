@@ -77,9 +77,10 @@ async function main() {
         ]);
         probar("Solo se registra un adelanto concurrente", comprobantes.map((r) => r.http).sort(), [201, 409]);
         const idPago = comprobantes.find(r => r.http === 201).cuerpo.datos.id_pago;
-        const password = process.env.YULISA_DEMO_LOGIN_PASSWORD;
-        const admin = (await pedir("/api/usuarios/login", { email: "admin@example.test", password })).cuerpo.token;
-        const trabajadora = (await pedir("/api/usuarios/login", { email: "trabajadora@example.test", password })).cuerpo.token;
+        const password = (process.env.YULISA_DEMO_ADMIN_PASSWORD || process.env.YULISA_DEMO_LOGIN_PASSWORD);
+        const admin = (await pedir("/api/usuarios/login", { email: (process.env.YULISA_DEMO_ADMIN_EMAIL || "admin@example.test"), password })).cuerpo.token;
+        const trabajadora = (await pedir("/api/usuarios/login", { email: (process.env.YULISA_DEMO_WORKER_EMAIL || "trabajadora@example.test"),
+            password: process.env.YULISA_DEMO_WORKER_PASSWORD || password })).cuerpo.token;
         assert.ok(admin && trabajadora && idPago);
         const ruta = `/api/citas/${creada.id_cita}/agenda`;
         const mover = { accion: "reprogramar", fecha: "2030-01-10", hora_inicio: "11:10" };
@@ -90,8 +91,10 @@ async function main() {
         probar("Reprogramación detecta el cruce", (await patch(mover, admin)).http, 409);
         probar("Reprogramación al turno disponible", (await patch({ ...mover, hora_inicio: "15:30" }, admin)).http, 200);
         const nuevoTurno = { ...reserva, fecha: mover.fecha, hora_inicio: "15:30" };
-        const { recordset: [personal] } = await pool.request().query(`SELECT TOP (1) t.id_trabajador
-            FROM dbo.trabajadores t JOIN dbo.usuarios u ON u.id_usuario=t.id_usuario WHERE u.email='trabajadora@example.test';`);
+        const { recordset: [personal] } = await pool.request()
+            .input("email", sql.VarChar(150), process.env.YULISA_DEMO_WORKER_EMAIL || "trabajadora@example.test")
+            .query(`SELECT TOP (1) t.id_trabajador FROM dbo.trabajadores t
+                JOIN dbo.usuarios u ON u.id_usuario=t.id_usuario WHERE u.email=@email;`);
         probar("Consulta por servicio y colaboradora activa", (await pedir("/api/citas/verificar-reserva", { ...nuevoTurno,
             id_trabajador: personal.id_trabajador })).cuerpo.disponible, false);
         probar("Colaborador inexistente no tiene disponibilidad", (await pedir("/api/citas/verificar-reserva", { ...nuevoTurno,

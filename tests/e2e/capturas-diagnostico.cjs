@@ -8,7 +8,7 @@ async function main() {
     const bitacora = JSON.parse(await readFile(path.join(salida, 'auditoria-cita.json'), 'utf8'));
     const login = await fetch(base + '/api/usuarios/login', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: 'admin@example.test', password: process.env.YULISA_DEMO_LOGIN_PASSWORD })
+        body: JSON.stringify({ email: (process.env.YULISA_DEMO_ADMIN_EMAIL || 'admin@example.test'), password: (process.env.YULISA_DEMO_ADMIN_PASSWORD || process.env.YULISA_DEMO_LOGIN_PASSWORD) })
     });
     assert.equal(login.status, 200);
     const { token } = await login.json();

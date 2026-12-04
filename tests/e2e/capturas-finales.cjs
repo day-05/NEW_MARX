@@ -35,8 +35,8 @@ conChrome(async ({ ir, ancho, hasta, llenar, click, js, captura, excepciones }) 
     await guardar('carrito', '#dialogo-bolsa', 'Carrito abierto con un producto ficticio');
 
     await ir('/login.html');
-    await llenar('#email', 'admin@example.test');
-    await llenar('#password', process.env.YULISA_DEMO_LOGIN_PASSWORD);
+    await llenar('#email', (process.env.YULISA_DEMO_ADMIN_EMAIL || 'admin@example.test'));
+    await llenar('#password', (process.env.YULISA_DEMO_ADMIN_PASSWORD || process.env.YULISA_DEMO_LOGIN_PASSWORD));
     await click('#btn-login');
     await hasta("location.pathname === '/admin.html'");
     await guardar('panel-administrativo', null, 'Panel de administración demo');

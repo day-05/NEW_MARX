@@ -99,11 +99,11 @@ conChrome(async ({ ancho, ir, hasta, click, llenar, js, captura, red, excepcione
     await hasta("document.querySelector('#aviso-bolsa').textContent.includes('No hay stock')");
     assert.equal(await js("document.querySelector('#contador-bolsa').textContent"), "8");
     if (administrarDemo) {
-        const contraseña = process.env.YULISA_DEMO_LOGIN_PASSWORD;
+        const contraseña = (process.env.YULISA_DEMO_ADMIN_PASSWORD || process.env.YULISA_DEMO_LOGIN_PASSWORD);
         assert.ok(contraseña, "Define la contraseña local de demostración.");
         await ancho(1440, 900);
         await ir("/login.html");
-        await llenar("#email", "admin@example.test");
+        await llenar("#email", (process.env.YULISA_DEMO_ADMIN_EMAIL || "admin@example.test"));
         await llenar("#password", contraseña);
         await click("#btn-login");
         await hasta("location.pathname === '/admin.html'");

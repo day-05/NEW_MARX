@@ -13,9 +13,9 @@ async function main() {
         return { estado: r.status, cuerpo: await r.json() };
     }
     assert.equal((await pedir("/configuracion")).cuerpo.descripcion_hero, "Entorno de desarrollo");
-    const password = process.env.YULISA_DEMO_LOGIN_PASSWORD;
+    const password = (process.env.YULISA_DEMO_ADMIN_PASSWORD || process.env.YULISA_DEMO_LOGIN_PASSWORD);
     assert(password);
-    const { cuerpo: { token } } = await pedir("/usuarios/login", { email: "admin@example.test", password });
+    const { cuerpo: { token } } = await pedir("/usuarios/login", { email: (process.env.YULISA_DEMO_ADMIN_EMAIL || "admin@example.test"), password });
     const datos = JSON.parse(Buffer.from(token.split(".")[1], "base64url"));
     assert.equal(datos.exp - datos.iat, 1800);
     assert.equal((await pedir("/lia/lab/evaluacion")).estado, 401);

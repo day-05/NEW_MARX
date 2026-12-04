@@ -6,7 +6,7 @@ const { poolPromise, sql } = require("../../backend/src/config/database");
 const { conChrome, salida } = require("./chrome.cjs");
 
 async function main() {
-    const password = process.env.YULISA_DEMO_LOGIN_PASSWORD;
+    const password = (process.env.YULISA_DEMO_ADMIN_PASSWORD || process.env.YULISA_DEMO_LOGIN_PASSWORD);
     assert.ok(password);
     assert.equal(process.env.DB_PORT, "14330");
     const pool = await poolPromise;
@@ -35,7 +35,7 @@ async function main() {
         await conChrome(async ({ ir, ancho, click, llenar, hasta, js, aceptarDialogos }) => {
             await ancho(1366, 768);
             await ir("/login.html");
-            await llenar("#email", "admin@example.test");
+            await llenar("#email", (process.env.YULISA_DEMO_ADMIN_EMAIL || "admin@example.test"));
             await llenar("#password", password);
             await click("#btn-login");
             await hasta("location.pathname === '/admin.html' && !!document.querySelector('.eq-lateral')");

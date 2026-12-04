@@ -5,7 +5,7 @@ const { conChrome, salida } = require("./chrome.cjs");
 
 conChrome(async ({ ancho, ir, hasta, click, llenar, js, captura, red, excepciones, cdp }) => {
     const casos = [], inventario = {};
-    const password = process.env.YULISA_DEMO_LOGIN_PASSWORD;
+    const password = (process.env.YULISA_DEMO_ADMIN_PASSWORD || process.env.YULISA_DEMO_LOGIN_PASSWORD);
     assert.ok(password, "Define YULISA_DEMO_LOGIN_PASSWORD.");
     assert.equal(await js("true"), true);
     await ir("/index.html");
@@ -33,7 +33,8 @@ conChrome(async ({ ancho, ir, hasta, click, llenar, js, captura, red, excepcione
         await ir("/login.html");
         await anotar("login.html");
         await llenar("#email", email);
-        await llenar("#password", password);
+        await llenar("#password", email === (process.env.YULISA_DEMO_WORKER_EMAIL || "trabajadora@example.test")
+            ? (process.env.YULISA_DEMO_WORKER_PASSWORD || password) : password);
         await click("#btn-login");
         await hasta(`location.pathname === '/${destino}' && !!document.querySelector('.eq-lateral')`,
             "redirección al panel de " + destino);
@@ -122,7 +123,7 @@ conChrome(async ({ ancho, ir, hasta, click, llenar, js, captura, red, excepcione
         await hasta("document.querySelector('#contador-bolsa').textContent === '1'");
     });
     await caso("Acceso de administración", "Formulario de acceso válido y recurso privado disponible", async () => {
-        await entrar("admin@example.test", "admin.html");
+        await entrar((process.env.YULISA_DEMO_ADMIN_EMAIL || "admin@example.test"), "admin.html");
         assert.equal(await status("/api/lia/lab/evaluacion", true), 200);
         await anotar("admin.html");
     });
@@ -218,7 +219,7 @@ conChrome(async ({ ancho, ir, hasta, click, llenar, js, captura, red, excepcione
         assert.ok(await js("!document.querySelector('#lineas-bolsa').textContent.includes('Gel limpiador')"));
     });
     await caso("Rol trabajadora y agenda", "Entra al panel, consulta citas propias y se bloquea el laboratorio", async () => {
-        await entrar("trabajadora@example.test", "trabajador.html");
+        await entrar((process.env.YULISA_DEMO_WORKER_EMAIL || "trabajadora@example.test"), "trabajador.html");
         await anotar("trabajador.html");
         assert.equal(await status("/api/lia/lab/evaluacion", true), 403);
         await click('main a[href="admin-citas.html"]');
@@ -234,7 +235,7 @@ conChrome(async ({ ancho, ir, hasta, click, llenar, js, captura, red, excepcione
         await ir("/trabajador.html");
         await click(".eq-salir");
         await hasta("location.pathname === '/login.html'");
-        await entrar("admin@example.test", "admin.html");
+        await entrar((process.env.YULISA_DEMO_ADMIN_EMAIL || "admin@example.test"), "admin.html");
         await ir("/tienda.html?bolsa=1");
         await hasta("document.querySelector('#lineas-bolsa').textContent.includes('Gel limpiador facial')");
         assert.ok(await js("!document.querySelector('#lineas-bolsa').textContent.includes('Shampoo suave')"));

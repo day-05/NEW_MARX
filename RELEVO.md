@@ -8,7 +8,7 @@ Cinco microservicios de aplicación, Auth, Catalog, Agenda, Clientes y LÍA, se 
 
 La demo se abre en http://127.0.0.1:3090/index.html y https://127.0.0.1:3443/index.html. El laboratorio requiere administración en /lia-lab.html. SQL publica 127.0.0.1:14330. El proyecto Compose es yulisaspa-integracion. El README describe una instalación nueva y la guía de demostración conserva el inicio de esta instalación.
 
-Los archivos .env.demo, backend/.env.demo, .env.qa, certificados y respaldos son privados de cada instalación. Las cuentas ficticias son admin@example.test y trabajadora@example.test. La contraseña generada se conserva en .env.qa. Mantén los volúmenes y esos archivos al reiniciar.
+Los archivos .env.demo, backend/.env.demo, .env.qa, certificados y respaldos son privados de cada instalación. Los correos y contraseñas vigentes de las dos cuentas de demostración se consultan en .env.qa; pueden diferir de los valores iniciales de la base. Mantén los volúmenes y esos archivos al reiniciar.
 
 ## Evidencia y aceptación
 
