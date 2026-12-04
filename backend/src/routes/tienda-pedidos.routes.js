@@ -14,7 +14,7 @@ const numeroValido = /^[TD]-[A-F0-9]{16}$/;
 const esDemo = (numero) => numero.startsWith("D-");
 // Docker enmascara la IP de origen; el compose demo habilita la simulación de forma explícita.
 const local = (req) => process.env.DEMO_HABILITADO === "true" ||
-    ["127.0.0.1", "::ffff:127.0.0.1", "::1"].includes(req.get("X-Real-IP") || req.socket.remoteAddress);
+    ["127.0.0.1", "::ffff:127.0.0.1", "::1"].includes(req.socket.remoteAddress);
 const secretoValido = /^[a-f0-9]{64}$/i;
 const referenciaValida = /^[A-Z0-9][A-Z0-9-]{3,79}$/;
 

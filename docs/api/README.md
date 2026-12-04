@@ -5,8 +5,8 @@ La única puerta pública es `http://localhost:3000` (o `WEB_PORT`). Nginx sirve
 ## Convenciones
 
 - Autenticación: `Authorization: Bearer <JWT>`. Roles: `1` administración, `2` trabajadora.
-- El gateway resuelve la sesión contra `auth-service` y propaga `X-Usuario-Id`, `X-Usuario-Rol`, `X-Trabajador-Id` e `X-Interno-Token`. Los servicios confían en esas cabeceras solo si el token interno coincide.
-- Cada respuesta del gateway incluye `X-Correlation-Id`. Los errores de comunicación son `502`; los timeouts, `504`.
+- El gateway descarta las cabeceras internas recibidas del cliente y resuelve la sesión contra `auth-service`. Solo después agrega `X-Usuario-Id`, `X-Usuario-Rol` y `X-Trabajador-Id`. El catálogo exige el token interno configurado y aplica los roles a ese perfil.
+- El gateway asigna `X-Correlation-Id` a cada solicitud. Registra la ruta sin parámetros de consulta y oculta el DNI y el correo en las rutas correspondientes. Los errores de comunicación son `502` y los timeouts son `504`.
 - Formato de error: `{ "ok": false, "mensaje": "...", "correlacion": "..." }`.
 
 ## Gateway
@@ -97,7 +97,7 @@ Conserva los dominios aún no extraídos. El prefijo `/uploads` sirve comprobant
 | GET | `/api/lia/health` | Público | Salud del motor. |
 | GET | `/api/lia/lab/evaluacion` | Admin | Métricas del laboratorio. |
 | POST | `/api/lia/lab/chat` | Admin | Chat con traza para el laboratorio. |
-| GET | `/uploads/*` | Público | Fotos y comprobantes. |
+| GET | `/uploads/*` | Público o admin | Fotos públicas. Los comprobantes requieren administración. |
 
 ## LÍA (`:8001`, interno)
 

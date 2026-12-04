@@ -1,14 +1,21 @@
 # Componentes y contratos
 
-Express es un backend modular con controladores, rutas y repositorios para identidad, catálogo, inventario, reservas, pedidos, pagos, personal y configuración. Estas operaciones comparten transacciones SQL y autenticación. FastAPI es un servicio independiente para inferencia, memoria, planificación y decisiones de LÍA. El frontend estático se sirve con Nginx en su propio contenedor, que actúa como puerta de entrada y proxy same-origin hacia Express.
+## Arquitectura recibida en d33b513
+
+El gateway distribuye identidad y catálogo a dos servicios Express. Los flujos con escrituras cruzadas permanecen en el backend anterior. FastAPI lleva la conversación y obtiene catálogo y agenda mediante el gateway. Estado según rutas, dependencias y Compose del commit recibido.
 
 ```mermaid
 flowchart LR
     Navegador --> Frontend[Frontend Nginx]
-    Frontend -->|/api y /uploads| Express[API Express]
-    Express --> SQL[SQL Server 2025]
-    Express -->|chat y diagnóstico| FastAPI[LÍA FastAPI]
-    FastAPI -->|catálogo y agenda| Express
+    Frontend -->|/api y /uploads| Gateway[Gateway Express]
+    Gateway --> Auth[Auth y personal]
+    Gateway --> Catalog[Catálogo e inventario]
+    Gateway --> Legacy[Backend de reservas, compras y pagos]
+    Auth --> SQL[SQL Server de demostración]
+    Catalog --> SQL
+    Legacy --> SQL
+    Legacy -->|chat y diagnóstico| Lia[LÍA FastAPI]
+    Lia -->|catálogo y agenda| Gateway
 ```
 
 ## Servicios en Docker Compose
@@ -16,11 +23,26 @@ flowchart LR
 | Servicio | Responsabilidad | Puerto publicado |
 | --- | --- | --- |
 | `frontend` | Estáticos (HTML, CSS, JS) y proxy `/api` y `/uploads` | `127.0.0.1:${WEB_PORT:-3000}` |
-| `backend` | API de negocio Express | Interno `3000` |
+| `gateway` | Enrutamiento, resolución de sesiones y proxy | Interno `3000` |
+| `auth-service` | Usuarios, roles y trabajadoras | Interno `3001` |
+| `catalog-service` | Servicios, productos, catálogo e inventario | Interno `3002` |
+| `backend` | Clientes, reservas, órdenes, pagos, boletas y configuración | Interno `3000` |
 | `lia` | Agente FastAPI | Interno `8001` |
 | `sql` | SQL Server 2025 | `127.0.0.1:14330` |
 
-Solo el frontend queda accesible desde el navegador; backend y LÍA viven en la red interna de Compose. Express conserva la capacidad de servir los estáticos para el desarrollo local sin contenedores.
+Los puertos de frontend y SQL se publican en loopback. El backend puede servir los estáticos para desarrollo, pero el flujo completo usa el gateway.
+
+| Dominio | Implementación recibida | Dependencia pendiente |
+| --- | --- | --- |
+| Autenticación, usuarios, roles y trabajadoras | Servicio Auth | El backend anterior consulta identidad y asignación en SQL |
+| Servicios, productos, categorías y stock | Servicio Catalog por gateway | El consumo en citas y la reserva de stock en pedidos comparten transacciones con el backend |
+| Clientes, reservas, agenda y disponibilidad | Backend | Reglas de cruces, especialidad y servicio viven en SQL y repositorios del backend |
+| Pedidos y seguimiento | Backend | Guarda pedido, detalle y stock en una sola transacción |
+| Adelantos, pagos, comprobantes y boletas | Backend | La aprobación cambia estados de citas y pedidos. Los archivos están en el volumen del entorno |
+| Configuración del estudio | Backend | Contrato usado por el portal y la administración |
+| Conversación e inferencia | LÍA | APIs de negocio por HTTP. Memoria local al proceso |
+
+SQL está compartido. La migración `001_usuarios_por_servicio.sql` propone tres cuentas, pero Compose recibido utiliza un único archivo de conexión; desde el código recibido no se puede atribuir independencia de permisos a los contenedores. Separar las escrituras de reservas, pedidos o pagos requiere conservar las garantías de sus transacciones actuales.
 
 El servicio inteligente consulta exclusivamente las operaciones públicas controladas de negocio. La disponibilidad y los importes se obtienen de SQL mediante Express. El agente genera un enlace al formulario. La creación de cita y validación del adelanto permanecen en el módulo de reservas.
 

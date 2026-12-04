@@ -1,6 +1,12 @@
 # Relevo de YulisaSpa y LÍA
 
-Actualizado el 3 de diciembre de 2026. Rama `desarrollo`.
+Actualizado el 3 de diciembre de 2026. Rama de trabajo `feature/finalizacion-yulisaspa`, basada en `d33b513`. El historial local y los cambios sin commit se respaldaron antes de crear esta copia. La rama `desarrollo` conserva el trabajo original.
+
+## Recepción del repositorio
+
+- El commit común es `2673899`. El remoto ya incorpora los cambios de checkout, seguimiento y tienda. La comparación se hizo con `frontend/public/` y conserva las mejoras remotas de aislamiento de bolsa por sesión, gateway y LÍA.
+- Compose contiene siete componentes. Auth, Catalog y el backend anterior reciben rutas del gateway. LÍA consulta las API de negocio sin acceso directo a SQL. Reservas, pedidos y pagos conservan sus transacciones en el backend anterior. [Arquitectura](docs/arquitectura/README.md)
+- El gateway genera sus identificadores de correlación y descarta cabeceras internas recibidas del cliente. El catálogo exige el token interno.
 
 ## Estado
 
@@ -38,7 +44,7 @@ node --env-file=.env.demo src/app.js
 .\.venv\Scripts\python.exe -m uvicorn main:app --app-dir lia-service --host 127.0.0.1 --port 8001 --env-file .env.demo --no-access-log
 ```
 
-El acceso de demostración usa `admin@example.test` y `trabajadora@example.test`, con la contraseña ficticia del enunciado. El laboratorio requiere administración. Se inicializó el SQL del proyecto en un volumen nuevo y no se aplicaron migraciones a una base existente. La carpeta `backend/.demo-data/` aísla los archivos de esta instalación.
+El acceso de demostración usa `admin@example.test` y `trabajadora@example.test`, con la contraseña demo de la instalación. El laboratorio requiere administración. El proyecto Compose separado es `yulisaspa-integracion`, con frontend 3090 y SQL 14330. [Instrucciones vigentes](README.md)
 
 ## Archivos y dependencias
 
@@ -57,11 +63,11 @@ Para las pruebas de navegador, instala Chrome y usa Node.js 24. Si Chrome está 
 .\.venv\Scripts\python.exe -m unittest discover -s lia-service -v
 $env:YULISA_DEMO_LOGIN_PASSWORD = Read-Host 'Contraseña de las cuentas de demostración'
 node backend/tests/lia.integracion.cjs
-node qa/conversaciones.cjs
-node qa/sistema.cjs
-node qa/bolsa.cjs --compra-demo
-node --env-file=backend/.env.demo qa/reserva-browser.cjs
-node --env-file=backend/.env.demo qa/catalogo-admin.cjs
+node tests/conversations/conversaciones.cjs
+node tests/e2e/sistema.cjs
+node tests/e2e/bolsa.cjs --compra-demo
+node --env-file=backend/.env.demo tests/e2e/reserva-browser.cjs
+node --env-file=backend/.env.demo tests/e2e/catalogo-admin.cjs
 node --test backend/tests/auth.unit.cjs
 Push-Location backend
 node --env-file=.env.demo tests/reservas.integracion.cjs
