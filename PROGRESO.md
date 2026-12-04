@@ -336,3 +336,11 @@ Los modelos, datasets y algoritmos se conservaron. Las mediciones previas se cit
 - `database/seeds/agenda-diaria-demo.sql` garantiza al menos una cita vigente por día en los próximos 30 días; solo crea solicitudes `PENDIENTE` con una clienta sintética y un servicio de precio fijo, sin pagos ni confirmaciones. `tests/integration/agenda-diaria-demo.cjs` verifica los 30 días y la ausencia de duplicados.
 - `database/seeds/pedidos-adicionales-demo.sql` agrega 3 pedidos `D-` pendientes hasta completar 15, sin pagos, boletas ni movimientos de inventario. `tests/integration/pedidos-15-demo.cjs` valida conteos, importes y coherencia.
 - `docs/BLOG_LEVANTAR_SISTEMA.md` reúne los pasos de instalación, los seeds y las cuentas ficticias de demostración. Las claves publicadas son solo para la demo local en `127.0.0.1`; `.env.demo` y `.env.qa` siguen fuera de Git.
+
+## Demostración sin conexión para CD - 4 de diciembre de 2026
+
+- `scripts/generar-demo-offline.cjs` inicia sesión con la cuenta demo, captura 18 respuestas de la API en `datos-demo.js` y copia el frontend a `YulisaSpa-Demo-CD/`. `scripts/demo-offline/offline-api.js` intercepta `fetch` y responde con esos datos congelados; incluye polyfills de `crypto.randomUUID` y `crypto.subtle` para `file://`. No crea reservas, pagos ni pedidos reales.
+- Se corrigió la resolución de rutas del shim: `new URL("/api/x", location.href)` devolvía `/C:/api/x` en `file://` y la petición se escapaba a la red. Ahora usa una base http ficticia. También se ajustó la prueba para no exigir la carga de imágenes con `loading="lazy"` fuera de pantalla.
+- `tests/e2e/demo-offline.cjs` abre `index.html` con Chrome sobre `file://` y verifica portada con servicios e imágenes, respuesta de LÍA, tienda con producto agregado, reserva con servicio real y panel de administración tras iniciar sesión. Resultado: aprobado, sin excepciones JS ni recursos locales con error.
+- `YulisaSpa-Demo-CD.zip` (7 MB) se genera localmente; la carpeta y el zip quedaron en `.gitignore`. `compose.zip` sigue sin rastrear y no se publicó. No se modificaron la base de datos ni los contenedores.
+- Límites: los datos están congelados; las acciones son simuladas y no persisten. Las claves publicadas son solo para la demo local. No se probó en un equipo sin Chrome/Edge ni desde una unidad óptica real.

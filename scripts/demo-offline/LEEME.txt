@@ -1,0 +1,32 @@
+YULISA SPA - DEMOSTRACION SIN CONEXION
+=======================================
+
+COMO ABRIR
+----------
+1. Inserta el CD.
+2. Abre la carpeta y haz doble clic en "index.html".
+3. Usa Chrome o Edge. No necesitas internet, Docker, Node ni SQL Server.
+
+QUE INCLUYE
+-----------
+- Portada con servicios, galeria, cortesias y el chat de LIA.
+- Catalogo de servicios con ilustraciones.
+- Tienda con productos, bolsa y pago simulado.
+- Reserva con disponibilidad y adelanto simulados.
+- Panel de administracion con datos de demostracion.
+- LIA AI Lab con la evaluacion guardada.
+
+CUENTAS DE DEMOSTRACION
+-----------------------
+Administracion: admin@salonbelleza.com / Admin123
+Trabajadora:    ana@salonbelleza.com / Ana123
+
+LIMITES
+-------
+- Los datos estan congelados: no hay base de datos ni servidor.
+- Las reservas, pagos y pedidos son simulados; no se cobra ni se guarda nada.
+- Las ilustraciones son generadas y no representan resultados reales.
+- Si el navegador muestra un aviso de archivo local, permite el contenido.
+- No expongas esta carpeta a Internet.
+
+Generado para la entrega academica de YulisaSpa y LIA.

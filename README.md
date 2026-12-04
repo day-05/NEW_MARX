@@ -101,3 +101,14 @@ La copia local se actualizó desde `d33b513` hasta `45d85aa` en `feature/finaliz
 
 Agenda y Clientes quedaron validados en la base funcional `db75434`. La entrega consolida la matriz detallada y las 44 capturas definitivas. La demo está preparada para sustentación con 14 requisitos cumplidos en su alcance, tres parciales y uno sin evaluar para su objetivo final. Los límites de especialidades, comunicación interna, cifrado en reposo y disponibilidad se declaran en el informe. [Cierre técnico](docs/qa/cierre-definitivo.md) · [Guía de demostración](docs/GUIA_DEMOSTRACION.md) · [Capturas finales](docs/evidencias-ia/capturas-finales/README.md) · [Matriz de requisitos](docs/MATRIZ_TRAZABILIDAD_REQUERIMIENTOS.md)
 > **Sincronización, 4 de diciembre de 2026.** La rama oficial ya estaba limpia en `9f37595`, igual que GitHub tras `fetch`; `45d85aa` es anterior. Respaldo local: `respaldo/local-20261204-9f37595`. Las mejoras conversacionales, el catálogo y el modelo V3 ya estaban publicados; no hubo conflicto ni reentrenamiento. La espera del test de bolsa se publicó en `addbf15`. Esta instalación conserva nueve contenedores saludables, HTTP 3090, HTTPS 3443 y SQL 14330. [Verificación de la sesión](docs/ESTADO_EJECUCION_PROMPT.md).
+
+## Demostración sin conexión para CD
+
+`YulisaSpa-Demo-CD/` es una copia del frontend con datos congelados que se abre con doble clic en `index.html`, sin Docker, Node, Python ni SQL Server. Incluye portada, catálogo, tienda con pago simulado, reserva simulada, panel de administración y el chat de LÍA.
+
+- Generar: con los nueve contenedores levantados, ejecuta `node scripts/generar-demo-offline.cjs`. Captura las respuestas de la API en `datos-demo.js` y copia el sitio.
+- Probar: `node tests/e2e/demo-offline.cjs` abre la demo con Chrome sobre `file://` y verifica portada, LÍA, tienda, reserva y panel.
+- Entregar: comprime la carpeta como `YulisaSpa-Demo-CD.zip`. Ambos quedan fuera de Git.
+- Límites: los datos están congelados; reservas, pagos y pedidos son simulados y no se guarda nada. No exponer la carpeta a Internet.
+
+Cuentas de la demo sin conexión: `admin@salonbelleza.com` / `Admin123` y `ana@salonbelleza.com` / `Ana123`. Son ficticias y solo sirven para la demostración local.
