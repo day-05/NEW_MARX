@@ -2,6 +2,8 @@
 
 La demostración utiliza la base SQL Server aislada. Para una instalación nueva, sigue el orden del [README](../README.md). En un entorno de demostración ya inicializado, prepara los dos usuarios y actualiza Compose. Conserva ambos archivos de entorno locales y el volumen existente.
 
+Para poblar la agenda del equipo, ejecuta el [seed ficticio compartido](../README.md#datos-ficticios-compartidos-opcional-también-para-instalaciones-existentes) tras cargar el catálogo. Añade 24 clientes `example.test` y 24 citas `PENDIENTE` sin pagos; no publica ni modifica cuentas del equipo. En la agenda administrativa se ven las próximas fechas a partir del día de la carga. El seed es repetible y no reescribe citas existentes.
+
 ```powershell
 $env:WEB_PORT = '3090'
 & .\scripts\preparar-permisos-demo.ps1 -Dominio clientes

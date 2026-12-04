@@ -24,6 +24,18 @@ npm.cmd --prefix backend ci
 node --env-file=backend/.env.demo scripts/preparar-accesos-demo.cjs
 ```
 
+### Datos ficticios compartidos (opcional, también para instalaciones existentes)
+
+La rama incluye `database/seeds/clientes-agenda-compartidos-demo.sql`: crea **24 clientes sintéticos y 24 solicitudes de cita pendientes** en los 12 días posteriores a la carga, a las 10:00 y 15:00. No genera pagos ni confirmaciones; usa precios y duraciones de servicios ya incluidos. Para cargarlos en la **base demo aislada** después de los seeds de catálogo:
+
+```powershell
+docker compose -p yulisaspa-integracion --env-file .env.demo cp database/seeds/clientes-agenda-compartidos-demo.sql sql:/tmp/clientes-agenda-compartidos-demo.sql
+docker compose -p yulisaspa-integracion --env-file .env.demo exec -T sql bash -ec 'export SQLCMDPASSWORD=$MSSQL_SA_PASSWORD; /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -f 65001 -d YulisaSpaDB -i /tmp/clientes-agenda-compartidos-demo.sql'
+node --env-file=backend/.env.demo --env-file=.env.qa tests/integration/datos-compartidos-demo.cjs
+```
+
+Se puede repetir: no duplica clientes ni citas. Solo contiene datos ficticios `example.test`; los accesos privados de cada instalación siguen fuera de Git.
+
 Ejecuta `/demo/base.sql` una vez en un volumen nuevo. El script aborta si encuentra una base existente. Los scripts del catálogo y modalidades se pueden repetir en la base de demostración. Para volver a iniciar el proyecto, conserva los archivos `.env.demo`, define `WEB_PORT=3090` como en el ejemplo e inicia el perfil completo. Abre `http://127.0.0.1:3090/index.html`. Nginx entrega el frontend y reenvía `/api` y `/uploads` al gateway. Solo se publican en loopback el frontend y el SQL aislado, en el puerto 14330. [Arquitectura y propiedad actual de dominios](docs/arquitectura/README.md)
 
 En una instalación nueva, `preparar-accesos-demo.cjs` prepara dos cuentas ficticias y guarda su acceso en `.env.qa`, un archivo privado local. Si ese archivo contiene correos y contraseñas diferenciados para administración y trabajadora, el script los aplica sin publicarlos. Consulta allí los datos vigentes de esta computadora; no publiques ese archivo. Ejecuta la inicialización de usuarios SQL antes de arrancar el perfil completo, pues cada servicio utiliza una cuenta de alcance limitado.
