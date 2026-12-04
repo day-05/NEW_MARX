@@ -33,3 +33,10 @@ No se reprodujeron errores críticos pendientes en los recorridos ejecutados. La
 Las nuevas pruebas y capturas se generan con tests/e2e/capturas-finales.cjs, capturas-diagnostico.cjs y tests/integration/version-ejecutada.ps1. El helper Chrome protege los campos de credenciales durante la captura. Los resultados públicos están en docs/evidencias-ia/cierre-definitivo. Los respaldos, certificados, contraseñas y autorizaciones permanecen privados.
 
 El desarrollo posterior está limitado a los puntos expresos de PROMPT_CONTINUACION.md. La próxima acción para el equipo es ensayar la guía con los roles locales y presentar el alcance de la matriz.
+## Sincronización de esta computadora — 4 de diciembre de 2026
+
+- Base local y remota al inicio: `9f37595` en `feature/finalizacion-yulisaspa`; `git fetch` no encontró commits posteriores. Respaldo local `respaldo/local-20261204-9f37595`. Sin cambios sin publicar, conflictos ni modificaciones de `main`/`desarrollo`.
+- Mejoras anteriores de saludos, contexto, horas, catálogo, prioridades, npm y pruebas ya integradas en la rama. Modelo V3 y métricas 90,2 %/0,878 en 51 ejemplos sintéticos preservados sin entrenar. Ajuste de sincronización del test de bolsa publicado en `addbf15`.
+- Demo `yulisaspa-integracion`: 9/9 saludables; HTTP 3090, HTTPS 3443, SQL 14330; Auth/Catalog/Agenda/Clientes/LÍA internos. 11 huellas de ejecutables coinciden con el código y permisos SQL diferenciados aprobados.
+- Pruebas de esta sesión: 16 Node, 21 Python, ocho rutas, 19 turnos, portal con reprogramación/cancelación y auditoría, reserva hasta boleta, laboratorio matemático en 1280/390 px, TLS y compra ficticia. La primera ejecución de la bolsa fue intermitente; pasó después del ajuste. No se repitieron los 168 controles históricos.
+- Matriz: 14 cumplidos en demo, tres parciales, uno sin evaluar. Pendientes: especialidades por colaboradora, credenciales/canales internos, cifrado en reposo, disponibilidad representativa y evaluación de LÍA con lenguaje real anonimizado. No se aplicaron migraciones en esta sesión.

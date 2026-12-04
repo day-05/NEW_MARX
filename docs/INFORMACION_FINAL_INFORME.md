@@ -76,3 +76,8 @@ En la extracción se verifica el enrutamiento con la cabecera `X-Yulisa-Servicio
 La extracción de Agenda y Clientes quedó verificada por gateway, permisos SQL, portal autorizado, concurrencia, pagos y auditoría. La entrega amplía las evidencias de c5a556d y conserva 44 capturas reales, once huellas de archivos ejecutados y la matriz detallada de los 18 requisitos. Los modelos V3 se conservaron. El cierre técnico de la demo está completado con los cumplimientos parciales y límites descritos en la matriz. La recepción comercial requiere una validación posterior.
 
 Consulta el informe de cierre en docs/qa/cierre-definitivo.md y la guía en docs/GUIA_DEMOSTRACION.md. Las muestras anteriores conservan su fecha y alcance. La latencia de 106 ms en p95 y los tiempos de recuperación corresponden al bloque de actualización, con pruebas locales sin carga concurrente.
+## Comprobación de sincronización — 4 de diciembre de 2026
+
+La rama oficial y local estaban en `9f37595` al iniciar; `45d85aa` era anterior y no se sustituyó Agenda, Clientes ni el laboratorio. Respaldo local `respaldo/local-20261204-9f37595`. Se conservó modelo V3 de 384 ejemplos, idéntico al contenedor (SHA-256 `45c29bdaec79ae26e58e0b73c27800450eee9b2afe355d9c6f0620546d1f33d1`). Exactitud 90,2 % y F1 macro 0,878 pertenecen a 51 ejemplos sintéticos, no a evaluación comercial.
+
+Esta sesión comprobó nueve contenedores, 11 huellas, permisos SQL, 16 pruebas Node, 21 Python, ocho rutas, 19 turnos, portal y auditoría, reserva hasta boleta, compra ficticia, TLS y laboratorio matemático en escritorio/móvil. No se repitió la disponibilidad a largo plazo ni se aplicaron migraciones. `addbf15` estabiliza la prueba de la bolsa. Evidencia QA nueva privada en `.qa-local/`; las anteriores conservan su fecha.

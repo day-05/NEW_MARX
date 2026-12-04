@@ -23,3 +23,8 @@ RF-04 permanece parcial por la relación de especialidad por servicio y la reser
 LÍA conserva V3, sus métricas y algoritmos. La regresión logística alcanza 90,2 % de exactitud y 0,878 de F1 macro en 51 ejemplos sintéticos reservados. La memoria dura 30 minutos y se reinicia con FastAPI. Las escrituras se confirman en formulario o portal autenticado. La verificación de titularidad es presencial con código entregado por el operador.
 
 La demostración está preparada para sustentación con estas limitaciones expresas. El despliegue comercial y la aceptación de requisitos parciales requieren decisiones posteriores.
+## Relevo de sincronización — 4 de diciembre de 2026
+
+Inicio `9f37595`, igual a `origin/feature/finalizacion-yulisaspa`; respaldo local `respaldo/local-20261204-9f37595`. El test de bolsa se estabilizó y publicó en `addbf15`. No hay mejoras de LÍA por trasplantar: la rama ya contiene conversación, catálogo, métricas y modelo V3; no ejecutar `entrenar.py` para validar. Proyecto Compose **`yulisaspa-integracion`**: nueve servicios saludables, HTTP 3090, HTTPS 3443, SQL 14330, cuentas internas 3001–3004 y LÍA 8001.
+
+Esta sesión verificó rutas, modelo, permisos, portal, auditoría, reserva, tienda y laboratorio. Matriz: 14/18 cumplidos en demo, tres parciales y uno no evaluado. Resultados privados en `.qa-local/`. Consultar [estado actual](docs/ESTADO_EJECUCION_PROMPT.md), [guía](docs/GUIA_DEMOSTRACION.md) y [pendientes](docs/PROMPT_CONTINUACION.md); las instrucciones de cuatro contenedores más abajo son históricas.

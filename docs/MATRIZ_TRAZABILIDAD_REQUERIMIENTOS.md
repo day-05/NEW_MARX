@@ -273,3 +273,4 @@ Las comprobaciones de actualización están en [el informe](qa/actualizacion-202
 | Evidencia | docs/qa/actualizacion-2026-12-04.md y scripts citados. Nuevas capturas y cierre en docs/qa/cierre-definitivo.md |
 | Estado | No evaluado para objetivo final |
 | Limitaciones | La prueba de recuperación no proporciona un porcentaje representativo |
+**Sincronización del 4 de diciembre:** la rama oficial `9f37595` ya contenía Agenda, Clientes y las mejoras conversacionales. Se revalidaron nueve contenedores, 16 pruebas Node, 21 Python, ocho rutas, 19 turnos, portal, reserva, laboratorio, tienda y permisos SQL; la prueba de bolsa se estabilizó en `addbf15`. Se conserva el estado de los 18 requisitos: **14 cumplidos en demo, tres parciales y uno no evaluado**. Estos resultados no levantan las limitaciones individuales; no se reentrenó el modelo ni se repitió la suite histórica completa.
