@@ -1,20 +1,28 @@
 # Componentes y contratos
 
-## Arquitectura recibida en d33b513
+## Arquitectura de cierre
 
-El gateway distribuye identidad y catálogo a dos servicios Express. Los flujos con escrituras cruzadas permanecen en el backend anterior. FastAPI lleva la conversación y obtiene catálogo y agenda mediante el gateway. Estado según rutas, dependencias y Compose del commit recibido.
+El gateway conserva el enrutamiento recibido en `d33b513`. Auth y Catalog son servicios Express independientes. FastAPI ejecuta LÍA. Agenda y Clientes son módulos del backend Express con contratos propios. Las transacciones que coordinan citas, pagos y auditoría comparten la conexión SQL.
 
 ```mermaid
 flowchart LR
-    Navegador --> Frontend[Frontend Nginx]
+    Navegador -->|HTTPS local opcional 3443| Frontend[Frontend Nginx]
     Frontend -->|/api y /uploads| Gateway[Gateway Express]
     Gateway --> Auth[Auth y personal]
     Gateway --> Catalog[Catálogo e inventario]
-    Gateway --> Legacy[Backend de reservas, compras y pagos]
+    Gateway --> Legacy[Backend Express]
+    subgraph Modulos[Dominios dentro del backend Express]
+      Clientes[Clientes y portal verificado]
+      Agenda[Agenda y Citas]
+      Pagos[Pedidos, pagos y boletas]
+    end
+    Legacy --- Clientes
+    Legacy --- Agenda
+    Legacy --- Pagos
     Auth --> SQL[SQL Server de demostración]
     Catalog --> SQL
     Legacy --> SQL
-    Legacy -->|chat y diagnóstico| Lia[LÍA FastAPI]
+    Legacy -->|JWT HS256 de 30 s por operación| Lia[LÍA FastAPI]
     Lia -->|catálogo y agenda| Gateway
 ```
 
@@ -22,7 +30,7 @@ flowchart LR
 
 | Servicio | Responsabilidad | Puerto publicado |
 | --- | --- | --- |
-| `frontend` | Estáticos (HTML, CSS, JS) y proxy `/api` y `/uploads` | `127.0.0.1:${WEB_PORT:-3000}` |
+| `frontend` | Estáticos (HTML, CSS, JS) y proxy `/api` y `/uploads` | `127.0.0.1:3090` en demo, HTTPS opcional en `127.0.0.1:3443` |
 | `gateway` | Enrutamiento, resolución de sesiones y proxy | Interno `3000` |
 | `auth-service` | Usuarios, roles y trabajadoras | Interno `3001` |
 | `catalog-service` | Servicios, productos, catálogo e inventario | Interno `3002` |
@@ -32,11 +40,12 @@ flowchart LR
 
 Los puertos de frontend y SQL se publican en loopback. El backend puede servir los estáticos para desarrollo, pero el flujo completo usa el gateway.
 
-| Dominio | Implementación recibida | Dependencia pendiente |
+| Dominio | Implementación actual | Dependencia pendiente |
 | --- | --- | --- |
 | Autenticación, usuarios, roles y trabajadoras | Servicio Auth | El backend anterior consulta identidad y asignación en SQL |
 | Servicios, productos, categorías y stock | Servicio Catalog por gateway | El consumo en citas y la reserva de stock en pedidos comparten transacciones con el backend |
-| Clientes, reservas, agenda y disponibilidad | Backend | Reglas de cruces, especialidad y servicio viven en SQL y repositorios del backend |
+| Clientes y portal | Backend, `/api/clientes` y `/api/portal-cliente` | Emisión presencial y canje en SQL. El acceso a agenda se limita en el repositorio a la titular. |
+| Agenda y Citas | Backend, `/api/citas` | Revalidación, bloqueo y bitácora se ejecutan juntos. |
 | Pedidos y seguimiento | Backend | Guarda pedido, detalle y stock en una sola transacción |
 | Adelantos, pagos, comprobantes y boletas | Backend | La aprobación cambia estados de citas y pedidos. Los archivos están en el volumen del entorno |
 | Configuración del estudio | Backend | Contrato usado por el portal y la administración |
@@ -55,10 +64,13 @@ El servicio inteligente consulta exclusivamente las operaciones públicas contro
 | Express | POST /api/lia/lab/chat | Administración |
 | Express | GET /api/lia/lab/evaluacion | Administración |
 | FastAPI | GET /health | Red interna en Compose |
-| FastAPI | POST /chat | Red interna en Compose |
-| FastAPI | /lab/chat y /lab/evaluacion | Token interno adicional |
+| FastAPI | POST /chat | Red interna y JWT acotado a `POST:/chat` |
+| FastAPI | /lab/chat y /lab/evaluacion | JWT acotado a la operación, emitido después de verificar administración |
+| Express | POST /api/portal-cliente/sesion | Código único y contacto registrado |
+| Express | GET /api/portal-cliente/citas y PATCH /api/portal-cliente/citas/:id | JWT de la titular |
+| Express | GET /api/citas/:id/auditoria | Administración |
 
-El chat devuelve `respuesta` y un `enlace` opcional con `ruta` y `etiqueta`. El diagnóstico agrega `traza`. Express valida el tamaño y la sesión, limita el tiempo a 22 segundos y devuelve 503 ante fallos del motor. Las herramientas de FastAPI tienen un límite de cinco segundos. La memoria se serializa por sesión y separa laboratorio y chat público. Caduca después de 30 minutos y se pierde al reiniciar FastAPI. El diseño actual requiere una instancia del motor para conservar esa memoria.
+El chat devuelve `respuesta` y un `enlace` opcional con `ruta` y `etiqueta`. El diagnóstico agrega `traza`. Express valida el cuerpo y la sesión, espera hasta cinco segundos por defecto y devuelve 503 ante fallos del motor. FastAPI limita a cinco segundos las consultas de negocio. La memoria se serializa por sesión y separa laboratorio y chat público. Caduca después de 30 minutos y se pierde al reiniciar FastAPI. LÍA solo recibe una señal booleana de acceso verificado. El identificador y el token del cliente se procesan en Express.
 
 ## Pipeline
 
@@ -75,5 +87,7 @@ Los repositorios son el límite de acceso a SQL. Las citas relacionan cliente, d
 La revisión del 4 de diciembre conserva reservas, pedidos y pagos en Express. El bloqueo de agenda se aplica dentro de la transacción de `crearCita`. El pedido protege idempotencia y existencias con bloqueos SQL, y la aprobación, la boleta y la cancelación de tienda comparten el repositorio y sus transacciones. El adelanto de cita puede cambiar el estado de la reserva. [Citas](../../backend/src/repositories/citas.repository.js) · [Pedidos](../../backend/src/repositories/tienda.repository.js) · [Pagos](../../backend/src/repositories/pagos.repository.js)
 
 La primera extracción viable es una consulta de disponibilidad de solo lectura con el contrato actual. La creación de cita debe conservar su comprobación bajo bloqueo. Para extraer pedidos y pagos quedan por definir quién confirma cada transición, cómo se recupera un fallo después de aprobar un pago y cómo se garantiza una sola boleta y reposición al reintentar. Las pruebas de aceptación incluyen concurrencia de citas, existencias insuficientes, pagos duplicados, cancelaciones y pérdida parcial de comunicación.
+
+Clientes tiene un repositorio dedicado al canje y una audiencia de token separada. Un despliegue independiente debe conservar el límite entre validar la identidad y ejecutar una operación de agenda. El canje y el uso de citas propias siguen detrás de Express en este cierre. [Recuperación comprobada](../evidencias-ia/recuperacion-cierre.json) · [Seguridad y TLS](../SEGURIDAD_CIERRE_LOCAL.md)
 
 La clasificación de categorías usa patrones lingüísticos explícitos. Quedan por ampliar el reconocimiento aproximado, las intenciones múltiples formales y el conjunto independiente de conversaciones espontáneas. Los registros estructurados y el tratamiento uniforme de errores de todos los dominios requieren trabajo adicional. Las trazas actuales permiten inspeccionar herramientas y decisiones desde el laboratorio.

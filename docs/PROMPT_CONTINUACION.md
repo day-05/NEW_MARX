@@ -4,4 +4,6 @@ Usa `feature/finalizacion-yulisaspa` en `.integracion`. Sincroniza con avance r�
 
 Usa exclusivamente el Compose aislado de demostración. Respeta las rutas y los datos originales. Actualiza el estado, PROGRESO y RELEVO después de cada bloque, prueba el cambio de forma focalizada y verifica en GitHub el commit de la rama de trabajo.
 
-El encargo anterior terminó en `84feb67`. El cierre verificó identificación (`6ea41df`), auditoría y recuperación (`5d17f9f`) y seguridad local. El bloque siguiente son las secciones 6–11. Comprueba el detalle académico del laboratorio, documenta las fronteras de Agenda y Clientes y actualiza la matriz y las evidencias.
+El encargo anterior terminó en `84feb67`. El cierre verificó identificación (`6ea41df`), auditoría y recuperación (`5d17f9f`), seguridad local (`7d76388`) y las fórmulas finales del laboratorio. Los 19 turnos y la medición del widget se guardaron en `docs/evidencias-ia`. Consulta `git log -1` para identificar el bloque final y coteja el remoto.
+
+Si continúa el desarrollo, el primer corte de arquitectura es extraer una consulta de disponibilidad de solo lectura con una cuenta SQL limitada, conservando la revalidación bajo bloqueo en Express. Para el objetivo del 99 % mide salud y respuestas durante el horario de atención en una ventana representativa. TDE requiere un custodio de certificados, respaldo cifrado y una restauración ensayada en una instancia aislada. [Matriz y límites](MATRIZ_TRAZABILIDAD_REQUERIMIENTOS.md)

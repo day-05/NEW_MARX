@@ -108,9 +108,16 @@
         presentar(pln, { Original: t.mensaje, Normalizado: t.normalizado, Tokens: c?.tokens, Entidades: t.entidades,
             Predicción: t.intencion, "Intención final por contexto": t.intencion_final, Contexto: t.memoria });
         if (c) {
-            grilla(pln, ["Característica", "TF-IDF", "Coeficiente", "Producto"], c.caracteristicas.map(a =>
-                [a.termino, f(a.tfidf), f(a.coeficiente), f(a.aporte)]), `Mayores aportes de ${c.activas} características activas`);
+            const principales = c.caracteristicas;
+            pln.append(dom("p", "TF-IDF = frecuencia del término × IDF aprendido / norma L2. Cada rama de palabras o caracteres tiene su propia norma."));
+            grilla(pln, ["Característica", "TF × IDF / L2", "TF-IDF", "Coeficiente", "Aporte"], principales.map(a =>
+                [a.termino, `${a.tf} × ${f(a.idf)} / ${f(a.norma)}`, f(a.tfidf), f(a.coeficiente), f(a.aporte)]),
+                `Mayores aportes de ${c.activas} características activas`);
             pln.append(dom("p", `Puntuación de la clase predicha = intercepto + Σ TF-IDF·coeficiente = ${f(c.intercepto)} + ${f(c.suma_aportes)} = ${f(c.intercepto + c.suma_aportes)}.`));
+            const mayor = Math.max(...c.clases.map(a => a.puntuacion));
+            const numerador = Math.exp(c.clases.find(a => a.intencion === t.intencion).puntuacion - mayor);
+            const denominador = c.clases.reduce((s, a) => s + Math.exp(a.puntuacion - mayor), 0);
+            pln.append(dom("p", `Softmax de la clase predicha · exp(z − máximo) / Σ exp(zᵢ − máximo) = ${f(numerador)} / ${f(denominador)} = ${f(numerador / denominador)}.`));
             grilla(pln, ["Intención", "Puntuación", "Probabilidad"], c.clases.map(a => [a.intencion, f(a.puntuacion), f(a.probabilidad)]), "Salida del clasificador operativo");
         }
         const objetivo = etapa("Objetivo y plan");
@@ -218,6 +225,11 @@
                 }), "Resultados del conjunto " + conjunto.value);
             tabla(elemento("matriz"), ["Real / predicha", ...evaluacion.etiquetas],
                 modelo.matriz.map((fila, i) => [evaluacion.etiquetas[i], ...fila]), "Matriz de confusión de " + selector.value, true);
+            tabla(elemento("por-clase"), ["Intención", "Precisión", "Exhaustividad", "F1", "Ejemplos"],
+                evaluacion.etiquetas.map(clase => {
+                    const m = modelo.por_clase[clase];
+                    return [clase, decimales(m.precision), decimales(m.recall), decimales(m["f1-score"]), m.support];
+                }), "Métricas calculadas por intención");
             elemento("barras").replaceChildren(...Object.entries(evaluacion.modelos).map(([nombre, m]) => {
                 const e = conjunto.value === "independiente" ? m.independiente : m;
                 const fila = dom("p");

@@ -81,6 +81,12 @@ async function main() {
     const fecha = await comprar("Mañana a las tres de la tarde", "reserva");
     assert.equal(fecha.traza.memoria.hora, "15:00");
     assert.match(fecha.traza.memoria.fecha, /^\d{4}-\d\d-\d\d$/);
+    const fuera = await comprar("Necesito reparar el motor de un camión", "fuera_dominio");
+    assert.equal(fuera.traza.memoria.objetivo, undefined);
+    assert.equal(fuera.enlace, null);
+    const retomar = await comprar("¿Dónde consulto mis citas?", "portal_cliente");
+    assert.match(retomar.respuesta, /código/);
+    assert.equal(retomar.enlace.ruta, "mis-citas.html");
     const agotado = await conversacion()("¿Hay existencias de la mascarilla capilar hidratante?", "stock");
     assert.match(agotado.respuesta, /Mascarilla capilar hidratante: sin existencias suficientes/i);
 
@@ -96,6 +102,10 @@ async function main() {
     assert(lab.traza.intencion && lab.traza.confianza >= 0 && lab.traza.confianza <= 1);
     const clasificacion = lab.traza.clasificacion;
     const predicha = clasificacion.clases.find(c => c.intencion === lab.traza.intencion);
+    assert(clasificacion.caracteristicas.every(c => Math.abs(c.tf * c.idf / c.norma - c.tfidf) < 1e-10));
+    const maximo = Math.max(...clasificacion.clases.map(c => c.puntuacion));
+    const sumaExp = clasificacion.clases.reduce((s, c) => s + Math.exp(c.puntuacion - maximo), 0);
+    assert(Math.abs(Math.exp(predicha.puntuacion - maximo) / sumaExp - predicha.probabilidad) < 1e-10);
     assert(Math.abs(clasificacion.intercepto + clasificacion.suma_aportes - predicha.puntuacion) < 1e-9);
     assert(Math.abs(clasificacion.clases.reduce((s, c) => s + c.probabilidad, 0) - 1) < 1e-9);
     assert.deepEqual(lab.traza.busquedas.map(b => b.algoritmo), ["Greedy", "A*"]);
@@ -124,6 +134,7 @@ async function main() {
         assert.deepEqual(traza.busqueda.map(b => b.algoritmo), ["Greedy", "A*"]);
         assert.deepEqual(traza.difusa, lab.traza.seleccion.difusa);
         await hasta("document.querySelector('#lab-simulador [data-valores-difusos]') && document.querySelector('#lab-matriz td').style.backgroundColor");
+        await hasta("document.querySelector('#lab-por-clase tbody tr') && document.querySelector('#lab-recorrido').textContent.includes('Softmax')");
         const comparacion = await js(`Array.from(document.querySelectorAll('#lab-recorrido [data-valores-difusos]'), n => JSON.parse(n.dataset.valoresDifusos))`);
         for (const [i, real] of Object.values(traza.difusa).filter(Boolean).entries()) {
             assert(Math.abs(comparacion[i].mamdani - real.mamdani) < 1e-10);

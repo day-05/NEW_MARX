@@ -33,6 +33,8 @@ La auditoría se abre en el detalle de una cita en Agenda. Las transacciones nue
 
 El HTTPS de demostración está en el puerto 3443. `scripts/tls-demo.ps1` genera certificados locales y se verifica con `tests/integration/seguridad-cierre.cjs`. Si expira una sesión de equipo después de 30 minutos, inicia sesión de nuevo. [Alcance de seguridad](docs/SEGURIDAD_CIERRE_LOCAL.md)
 
+El cierre final probó 19 turnos, la verificación de fórmulas en Chrome y el portal con los JWT actualizados. Usa la [información final](docs/INFORMACION_FINAL_INFORME.md) para las URLs y la sustentación y el [estado de cierre](docs/ESTADO_EJECUCION_PROMPT.md) para los pendientes.
+
 El [encargo prioritario](docs/PROMPT_PRIORITARIO_FINALIZACION.md) verificó contexto, laboratorio y los controles nuevos de agenda. La memoria conserva el total y el saldo de la selección. La prueba focalizada verificó 17 turnos. [Continuación](docs/PROMPT_CONTINUACION.md)
 
 Para mostrar el recorrido del laboratorio, consulta «Junta tratamientos de cabello y uñas con S/ 85 y 90 minutos». Permite inspeccionar los valores operativos de las cuatro técnicas numéricas. Las funciones trapezoidal y gaussiana están en la simulación didáctica independiente.

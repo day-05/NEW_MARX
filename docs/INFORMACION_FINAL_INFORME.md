@@ -7,13 +7,27 @@ La demostración utiliza Compose con Nginx 1.27, Node.js 24, Express 5.2.1, Auth
 | Operación | Ruta |
 | --- | --- |
 | Inicio local y laboratorio | `/index.html` y `/lia-lab.html`, base `http://127.0.0.1:3090` |
+| Portal HTTPS verificado | `https://127.0.0.1:3443/index.html`, tras confiar explícitamente en la CA local |
+| Citas de la clienta y agenda de administración | `/mis-citas.html` y `/admin-citas.html` |
 | Chat y diagnóstico | `POST /api/lia/chat`, `POST /api/lia/lab/chat`, `GET /api/lia/lab/evaluacion`. Las dos últimas requieren administración. |
 | Catálogo y stock | `GET /api/servicios`, `GET /api/tienda/productos`, `POST /api/tienda/cotizacion` |
 | Clientes y citas | `POST /api/clientes`, `POST /api/citas`, `POST /api/citas/verificar-reserva`, `PATCH /api/citas/:id/agenda` para administración |
+| Titularidad y bitácora | `POST /api/portal-cliente/codigos`, `POST /api/portal-cliente/sesion`, `GET /api/portal-cliente/citas`, `PATCH /api/portal-cliente/citas/:id` y `GET /api/citas/:id/auditoria` |
+
+## Agente y entorno
+
+| PEAS | Alcance de LÍA |
+| --- | --- |
+| Rendimiento | Resolver la intención, conservar contexto y maximizar utilidad dentro del presupuesto, tiempo y disponibilidad verificados |
+| Entorno | Conversación en español, catálogo, inventario y agenda local del estudio |
+| Actuadores | Texto, aclaraciones y enlaces a formularios, catálogo, reserva y citas propias. Las transacciones quedan en Express. |
+| Sensores | Texto, sesión, respuestas de APIs de negocio y señal de acceso verificado obtenida de Express |
+
+El entorno es parcialmente observable, secuencial y dinámico. El texto puede ser ambiguo y el stock o la agenda pueden cambiar entre turnos. El agente híbrido procesa el texto en `nlp.py`, clasifica con TF-IDF y regresión logística, aplica contexto y objetivos en `agente.py`, y usa reglas y optimización en `decision.py`. `herramientas.py` consulta el negocio por HTTP. FastAPI conserva el contexto por UUID durante 30 minutos.
 
 ## Modelo y decisiones
 
-V3 utiliza 384 ejemplos de entrenamiento y 17 clases. Se reservaron 34 ejemplos históricos y 51 sintéticos independientes. TF-IDF combina palabras de uno a dos términos y caracteres de tres a cinco. Regresión logística conserva la operación. La puntuación observada es `z = b + Σ TF-IDFᵢ × coefᵢ`. El laboratorio separa `z` de `predict_proba` y de la intención finalmente aplicada por contexto. No se reentrenó en esta fase. [Métricas y matrices del conjunto](evidencias-ia/metricas.json)
+V3 utiliza 384 ejemplos de entrenamiento y 17 clases. Se reservaron 34 ejemplos históricos y 51 sintéticos independientes. TF-IDF combina palabras de uno a dos términos y caracteres de tres a cinco. Calcula `TF × IDF / norma L2` por rama. Regresión logística conserva la operación. La puntuación es `z = b + Σ TF-IDFᵢ × coefᵢ` y softmax la convierte en probabilidad. El laboratorio muestra las sustituciones y la intención aplicada por contexto. Se conservó el modelo de producción académica V3. [Métricas y matrices](evidencias-ia/metricas.json)
 
 | Modelo | Exactitud independiente | F1 macro independiente |
 | --- | ---: | ---: |
@@ -30,13 +44,20 @@ V3 utiliza 384 ejemplos de entrenamiento y 17 clases. Se reservaron 34 ejemplos 
 
 En el laboratorio utiliza «Junta tratamientos de cabello y uñas con S/ 85 y 90 minutos». Recorre PLN, objetivo, utilidad y reglas, Greedy/A*, Mamdani y Sugeno. Las matrices y gráficos cambian por modelo y conjunto. Las trazas de búsqueda conservan hasta 30 iteraciones y muestran hasta 12 nodos abiertos por paso. [Traza verificada](evidencias-ia/traza-laboratorio-local.json)
 
+- Para clasificación y memoria, pregunta por productos y después indica un presupuesto. Contrasta la predicción y el objetivo final y consulta el total tras elegir.
+- Para utilidad y stock, pide dos shampoos y una mascarilla con S/ 180. Examina R2, las cantidades, el total por línea y las alternativas descartadas. La disponibilidad se verifica por API.
+- Para pertenencia y comparación, selecciona `trapezoidal` o `gaussiana` y cambia la holgura. La inferencia operativa se muestra por separado con triángulos.
+- Para titularidad, abre `/mis-citas.html` con un código obtenido en una verificación presencial o ejecuta la prueba con una identidad ficticia. La bitácora se consulta desde el detalle en Agenda.
+
 ```powershell
 $env:YULISA_QA_URL = 'http://127.0.0.1:3090'
 $env:YULISA_QA_DIR = '.qa-local'
 $env:YULISA_QA_DOCKER = '1'
 node --env-file=.env.qa tests/conversations/objetivos-utilidad.cjs
 node tests/e2e/latencia-lia.cjs
-node --env-file=backend/.env.demo --env-file=.env.qa backend/tests/reservas.integracion.cjs
+node --env-file=backend/.env.demo --env-file=.env.qa tests/integration/portal-cliente.cjs --auditoria
+node --env-file=.env.qa tests/integration/seguridad-cierre.cjs
+& .\tests\integration\recuperacion-cierre.ps1
 ```
 
-La muestra local del widget registró 20 de 20 respuestas en menos de tres segundos, mediana 77,5 ms y p95 de 172 ms. El resultado corresponde a Chrome en loopback sin carga concurrente. El historial del modelo usa ejemplos sintéticos. La disponibilidad del 99 %, TLS y cifrado en reposo carecen de medición o implementación verificada en esta demostración. [Latencia](evidencias-ia/latencia-widget-local.json) · [Matriz de 18 requisitos](MATRIZ_TRAZABILIDAD_REQUERIMIENTOS.md)
+Las mediciones corresponden a Chrome y SQL de demostración locales. Pasaron 19 turnos focalizados y 20 de 20 consultas del widget quedaron por debajo de tres segundos, con mediana de 69,5 ms y p95 de 120 ms. En reinicios individuales LÍA recuperó salud en 2,27 s, SQL hasta catálogo en 20,10 s y Express hasta la API en 4,36 s. El borde HTTPS utilizó TLS 1.3 con la CA verificada. El objetivo de 99 % y el cifrado en reposo siguen pendientes. Este proyecto es una demostración académica local. [Laboratorio](evidencias-ia/laboratorio-cierre.json) · [Latencia final](evidencias-ia/latencia-widget-cierre.json) · [Recuperación](evidencias-ia/recuperacion-cierre.json) · [Seguridad](SEGURIDAD_CIERRE_LOCAL.md) · [Matriz de 18 requisitos](MATRIZ_TRAZABILIDAD_REQUERIMIENTOS.md)

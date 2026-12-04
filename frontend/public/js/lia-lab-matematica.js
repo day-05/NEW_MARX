@@ -21,6 +21,11 @@ const LabMatematica = (() => {
         trapezoidal: "máx(0, mín(1, (0,45 − |x−c|)/0,30))",
         gaussiana: "exp(−½((x−c)/0,18)²)",
     };
+    const sustituir = {
+        triangular: (x, c) => `máx(0, 1 − |${f(x)} − ${f(c)}| / 0,5)`,
+        trapezoidal: (x, c) => `máx(0, mín(1, (0,45 − |${f(x)} − ${f(c)}|) / 0,30))`,
+        gaussiana: (x, c) => `exp(−½((${f(x)} − ${f(c)}) / 0,18)²)`,
+    };
 
     function curvas(series, titulo, marca) {
         const chart = svg("svg", { viewBox: "0 0 330 124", role: "img", "aria-label": titulo });
@@ -50,8 +55,8 @@ const LabMatematica = (() => {
         const denS = fuerzas.reduce((s, y) => s + y, 0);
         const cuadro = dom("div");
         cuadro.className = "lab-desplazable";
-        tabla(cuadro, ["Regla", "Sustitución x; c", "μ(x) y fuerza", "Consecuente z", "μ × z"], centros.map((c, i) =>
-            [etiquetas[i], `${f(entrada)} ; ${f(c)}`, f(fuerzas[i]), f(consecuentes[i]), f(fuerzas[i] * consecuentes[i])]), "Fuzzificación y activación");
+        tabla(cuadro, ["Regla", "Sustitución numérica", "μ(x) y fuerza", "Consecuente z", "μ × z"], centros.map((c, i) =>
+            [etiquetas[i], sustituir[familia](entrada, c), f(fuerzas[i]), f(consecuentes[i]), f(fuerzas[i] * consecuentes[i])]), "Fuzzificación y activación");
         cuadro.dataset.valoresDifusos = JSON.stringify({ mamdani: numM / denM, sugeno: numS / denS });
         destino.replaceChildren(dom("p", `Universo [0, 1]. μ(x) = ${formulas[familia]}. Centros 0, 0,5 y 1.`),
             curvas(centros.map(c => universo.map(x => pertenencia(x, c))), "Funciones de entrada. Marrón justa, verde moderada, morado amplia.", entrada), cuadro,

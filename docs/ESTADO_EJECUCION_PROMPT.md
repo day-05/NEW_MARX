@@ -20,4 +20,7 @@ Numeración de [PROMPT_PRIORITARIO_FINALIZACION.md](PROMPT_PRIORITARIO_FINALIZAC
 | 3 | Verificada | Migración `004`, repositorio y visualización en Agenda. `portal-cliente.cjs --auditoria`, `reserva-browser.cjs --auditoria` y recuperación validan permisos, cambios y persistencia. |
 | 5 | Verificada para recuperación | LÍA devolvió 503 en la parada y Catalog mantuvo 200. Reinicios medidos de LÍA, SQL y Express. La ventana de observación no certifica 99 %. |
 | 4 | Verificada con alcance | JWT, entrada NLU y TLS 1.3 comprobados por `seguridad-cierre.cjs` y las pruebas unitarias. TDE figura en `0`; protección del volumen sin verificar. Auditoría publicada en `5d17f9f`. |
-| 6–11 | Siguientes | Completar la revisión puntual del laboratorio, actualizar arquitectura y matriz y generar evidencias finales. |
+| 6 | Verificada con pendientes | `docs/arquitectura/README.md` muestra Catalog, Auth y LÍA separados. Agenda y Clientes conservan las transacciones y límites de Express. El corte de solo lectura se documentó. |
+| 7–9 | Verificadas | Cálculos TF-IDF y softmax, métricas por clase y sustitución difusa. Pasaron 19 turnos, portal y auditoría con JWT, y 20 mediciones del widget. Los hashes de las imágenes ejecutadas coincidieron. |
+| 10–11 | Verificadas con alcance | Matriz de 18 requisitos e informe técnico final. 14 cumplidos, 3 parciales y 1 no evaluado. |
+| 12–14 | Preparadas para relevo | Seguridad publicada en `7d76388`. El bloque inmediato se identifica como `docs: cerrar trazabilidad y verificar cálculos de LÍA`. Consultar `git log -1` y el hash remoto. |

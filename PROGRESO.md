@@ -265,3 +265,10 @@ Se reiniciaron Express y FastAPI. Se compiló el código Python de LÍA con comp
 
 - Auditoría y recuperación se publicaron en `5d17f9f`. Los JWT de equipo vencen en 30 minutos y los JWT Express → LÍA en 30 segundos. Las pruebas verificaron expiración, firma, audiencia y alcance, rechazo de texto de control y aislamiento de sesiones.
 - HTTPS local negoció TLS 1.3 para el portal y la API con verificación de CA explícita. SQL reportó TDE desactivado y no se pudo verificar el cifrado del volumen. La comunicación interna y la recuperación de claves de datos siguen pendientes para otro entorno. [Seguridad](docs/SEGURIDAD_CIERRE_LOCAL.md)
+
+## Verificación final · cierre secciones 6–14
+
+- Seguridad local se publicó en `7d76388`. El diagrama distingue los servicios independientes Auth, Catalog y LÍA de Agenda y Clientes dentro de Express. La bitácora, citas y adelantos conservan las transacciones compartidas. Queda documentado el corte inicial de disponibilidad de solo lectura.
+- El laboratorio completa la sustitución de frecuencia, IDF, norma L2 y softmax. Incluye métricas por clase y sustituciones numéricas según la familia de pertenencia. Chrome y la API verificaron 19 turnos focalizados. Ningún mensaje coincide textualmente con los 384 ejemplos de entrenamiento tras la normalización textual utilizada en la comparación.
+- Se comprobaron los hashes de Nginx, Express y LÍA dentro de los contenedores. Los siete quedaron saludables. La última medición del widget obtuvo 20/20 en ≤3 s, mediana de 69,5 ms y p95 de 120 ms en loopback sin carga. El portal y su auditoría pasaron la regresión con el nuevo JWT.
+- La matriz queda en 14 cumplidos dentro del alcance demostrado, 3 parciales, 0 no cumplidos y 1 no evaluado para el objetivo de 99 %. [Matriz](docs/MATRIZ_TRAZABILIDAD_REQUERIMIENTOS.md) · [Informe técnico](docs/INFORMACION_FINAL_INFORME.md)
