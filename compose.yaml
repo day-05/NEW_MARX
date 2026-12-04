@@ -107,6 +107,33 @@ services:
       timeout: 5s
       retries: 12
 
+  agenda-service:
+    profiles: ["completo"]
+    build:
+      context: .
+      dockerfile: services/agenda-service/Dockerfile
+    restart: unless-stopped
+    env_file: backend/.env.demo
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3003
+      DB_SERVER: sql
+      DB_PORT: 1433
+      DB_USER: yulisa_agenda
+      DB_PASSWORD: ${DEMO_DB_AGENDA_PASSWORD:-}
+      INTERNAL_TOKEN: ${LIA_INTERNAL_TOKEN:?Configura el token interno}
+      GATEWAY_SESSION_ONLY: "true"
+    expose: ["3003"]
+    mem_limit: 128m
+    depends_on:
+      sql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3003/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
   backend:
     profiles: ["completo"]
     build:
@@ -121,6 +148,7 @@ services:
       DB_PORT: 1433
       DB_USER: yulisa_legacy
       CLIENTES_EXTERNAL: "true"
+      AGENDA_EXTERNAL: "true"
       DB_PASSWORD: ${DEMO_DB_LEGACY_PASSWORD:-}
       LIA_URL: http://lia:8001
       INTERNAL_TOKEN: ${LIA_INTERNAL_TOKEN:?Configura el token interno}
@@ -151,6 +179,7 @@ services:
       AUTH_URL: http://auth-service:3001
       CATALOG_URL: http://catalog-service:3002
       CLIENTES_URL: http://clientes-service:3004
+      AGENDA_URL: http://agenda-service:3003
       LEGACY_URL: http://backend:3000
       INTERNAL_TOKEN: ${LIA_INTERNAL_TOKEN:?Configura el token interno}
     expose:
@@ -162,6 +191,8 @@ services:
       catalog-service:
         condition: service_healthy
       clientes-service:
+        condition: service_healthy
+      agenda-service:
         condition: service_healthy
       backend:
         condition: service_healthy

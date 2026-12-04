@@ -2,7 +2,7 @@
 
 ## Arquitectura de cierre
 
-El gateway conserva el enrutamiento recibido en `d33b513`. Auth y Catalog son servicios Express independientes. FastAPI ejecuta LÍA. Agenda y Clientes son módulos del backend Express con contratos propios. Las transacciones que coordinan citas, pagos y auditoría comparten la conexión SQL.
+El gateway distribuye las rutas a Auth, Catalog, Agenda, Clientes y el backend de pagos y pedidos. Los cuatro servicios de negocio se ejecutan como procesos Express independientes. LÍA se ejecuta en FastAPI. Agenda y el backend reutilizan SQL Server para coordinar citas, pagos y auditoría.
 
 ```mermaid
 flowchart LR
@@ -10,18 +10,14 @@ flowchart LR
     Frontend -->|/api y /uploads| Gateway[Gateway Express]
     Gateway --> Auth[Auth y personal]
     Gateway --> Catalog[Catálogo e inventario]
+    Gateway --> Clientes[Clientes y portal verificado]
+    Gateway --> Agenda[Agenda y Citas]
     Gateway --> Legacy[Backend Express]
-    subgraph Modulos[Dominios dentro del backend Express]
-      Clientes[Clientes y portal verificado]
-      Agenda[Agenda y Citas]
-      Pagos[Pedidos, pagos y boletas]
-    end
-    Legacy --- Clientes
-    Legacy --- Agenda
-    Legacy --- Pagos
     Auth --> SQL[SQL Server de demostración]
     Catalog --> SQL
-    Legacy --> SQL
+    Clientes -->|yulisa_clientes| SQL
+    Agenda -->|yulisa_agenda| SQL
+    Legacy -->|pagos, pedidos y auditoría| SQL
     Legacy -->|JWT HS256 de 30 s por operación| Lia[LÍA FastAPI]
     Lia -->|catálogo y agenda| Gateway
 ```
@@ -34,7 +30,9 @@ flowchart LR
 | `gateway` | Enrutamiento, resolución de sesiones y proxy | Interno `3000` |
 | `auth-service` | Usuarios, roles y trabajadoras | Interno `3001` |
 | `catalog-service` | Servicios, productos, catálogo e inventario | Interno `3002` |
-| `backend` | Clientes, reservas, órdenes, pagos, boletas y configuración | Interno `3000` |
+| `agenda-service` | Disponibilidad, citas, asignación, reprogramación, cancelación y lectura de la bitácora | Interno `3003` |
+| `clientes-service` | Registro, consulta administrativa y verificación de titularidad | Interno `3004` |
+| `backend` | Pedidos, pagos, boletas, consumo de productos, configuración y puente de LÍA | Interno `3000` |
 | `lia` | Agente FastAPI | Interno `8001` |
 | `sql` | SQL Server 2025 | `127.0.0.1:14330` |
 
@@ -44,14 +42,14 @@ Los puertos de frontend y SQL se publican en loopback. El backend puede servir l
 | --- | --- | --- |
 | Autenticación, usuarios, roles y trabajadoras | Servicio Auth | El backend anterior consulta identidad y asignación en SQL |
 | Servicios, productos, categorías y stock | Servicio Catalog por gateway | El consumo en citas y la reserva de stock en pedidos comparten transacciones con el backend |
-| Clientes y portal | Backend, `/api/clientes` y `/api/portal-cliente` | Emisión presencial y canje en SQL. El acceso a agenda se limita en el repositorio a la titular. |
-| Agenda y Citas | Backend, `/api/citas` | Revalidación, bloqueo y bitácora se ejecutan juntos. |
+| Clientes y titularidad | `clientes-service`, `/api/clientes`, `/api/portal-cliente/codigos` y `/api/portal-cliente/sesion` | Emite un JWT de 15 minutos tras canjear el código presencial. El canje usa el bloqueo de acceso en SQL. |
+| Agenda y Citas | `agenda-service`, `/api/citas` y `/api/portal-cliente/citas` | Escrituras y auditoría comparten transacción. La ruta de la titular valida JWT y alcance antes de acceder a la cita. |
 | Pedidos y seguimiento | Backend | Guarda pedido, detalle y stock en una sola transacción |
 | Adelantos, pagos, comprobantes y boletas | Backend | La aprobación cambia estados de citas y pedidos. Los archivos están en el volumen del entorno |
 | Configuración del estudio | Backend | Contrato usado por el portal y la administración |
 | Conversación e inferencia | LÍA | APIs de negocio por HTTP. Memoria local al proceso |
 
-SQL está compartido. Compose asigna cuentas independientes a Auth, Catalog y al backend. La migración `001_usuarios_por_servicio.sql` y `scripts/preparar-permisos-demo.ps1` habilitan estas cuentas únicamente en la base de demostración. Auth administra identidad y personal. Catalog administra el catálogo y consulta una vista agregada para estimar existencias. El backend conserva las escrituras transaccionales de reservas, pedidos y pagos y puede actualizar solo la columna `stock` de productos. La verificación SQL comprueba los permisos concedidos y denegados. Separar las escrituras de reservas, pedidos o pagos requiere conservar las garantías de sus transacciones actuales. [Verificación SQL](../qa/recepcion.md)
+SQL está compartido con cuentas diferenciadas. `005_permisos_clientes_demo.sql` concede alta de clientes y acceso a los códigos. `006_permisos_agenda_demo.sql` concede escrituras de citas y detalles, consulta de las columnas necesarias y bitácora de solo inserción. El backend conserva el permiso de actualizar únicamente `citas.estado` para aprobar adelantos en su transacción. El checkout usa `clientes` al resolver pedidos. Los dos servicios nuevos validan la credencial interna del gateway y consumen identidad de equipo ya verificada por Auth. [Verificación SQL](../../database/scripts/verificar-dominios-demo.sql)
 
 El servicio inteligente consulta exclusivamente las operaciones públicas controladas de negocio. La disponibilidad y los importes se obtienen de SQL mediante Express. El agente genera un enlace al formulario. La creación de cita y validación del adelanto permanecen en el módulo de reservas.
 
@@ -66,9 +64,11 @@ El servicio inteligente consulta exclusivamente las operaciones públicas contro
 | FastAPI | GET /health | Red interna en Compose |
 | FastAPI | POST /chat | Red interna y JWT acotado a `POST:/chat` |
 | FastAPI | /lab/chat y /lab/evaluacion | JWT acotado a la operación, emitido después de verificar administración |
-| Express | POST /api/portal-cliente/sesion | Código único y contacto registrado |
-| Express | GET /api/portal-cliente/citas y PATCH /api/portal-cliente/citas/:id | JWT de la titular |
-| Express | GET /api/citas/:id/auditoria | Administración |
+| Clientes | POST /api/clientes y GET /api/clientes/dni/:dni | Alta y verificación de datos, consulta por DNI solo de administración |
+| Clientes | POST /api/portal-cliente/codigos y POST /api/portal-cliente/sesion | Emisión administrativa y canje con contacto registrado |
+| Agenda | POST /api/citas/verificar-reserva y POST /api/citas | Consulta pública y registro con autorización de reserva |
+| Agenda | GET /api/portal-cliente/citas y PATCH /api/portal-cliente/citas/:id | JWT de la titular |
+| Agenda | GET /api/citas/:id/auditoria | Administración |
 
 El chat devuelve `respuesta` y un `enlace` opcional con `ruta` y `etiqueta`. El diagnóstico agrega `traza`. Express valida el cuerpo y la sesión, espera hasta cinco segundos por defecto y devuelve 503 ante fallos del motor. FastAPI limita a cinco segundos las consultas de negocio. La memoria se serializa por sesión y separa laboratorio y chat público. Caduca después de 30 minutos y se pierde al reiniciar FastAPI. LÍA solo recibe una señal booleana de acceso verificado. El identificador y el token del cliente se procesan en Express.
 
@@ -84,10 +84,8 @@ Los repositorios son el límite de acceso a SQL. Las citas relacionan cliente, d
 
 ## Límites de esta etapa
 
-La revisión del 4 de diciembre conserva reservas, pedidos y pagos en Express. El bloqueo de agenda se aplica dentro de la transacción de `crearCita`. El pedido protege idempotencia y existencias con bloqueos SQL, y la aprobación, la boleta y la cancelación de tienda comparten el repositorio y sus transacciones. El adelanto de cita puede cambiar el estado de la reserva. [Citas](../../backend/src/repositories/citas.repository.js) · [Pedidos](../../backend/src/repositories/tienda.repository.js) · [Pagos](../../backend/src/repositories/pagos.repository.js)
+Las imágenes Agenda y Clientes reutilizan los controladores REST y repositorios existentes. Hay procesos y cuentas separados en una misma instancia SQL. El bloqueo de agenda se aplica dentro de `crearCita` y de la reprogramación. El backend sigue coordinando el adelanto y la transición de estado en SQL, así como el stock, idempotencia y boletas de tienda. Separar las bases físicas requeriría rediseñar estas garantías. [Citas](../../backend/src/repositories/citas.repository.js) · [Pedidos](../../backend/src/repositories/tienda.repository.js) · [Pagos](../../backend/src/repositories/pagos.repository.js)
 
-La primera extracción viable es una consulta de disponibilidad de solo lectura con el contrato actual. La creación de cita debe conservar su comprobación bajo bloqueo. Para extraer pedidos y pagos quedan por definir quién confirma cada transición, cómo se recupera un fallo después de aprobar un pago y cómo se garantiza una sola boleta y reposición al reintentar. Las pruebas de aceptación incluyen concurrencia de citas, existencias insuficientes, pagos duplicados, cancelaciones y pérdida parcial de comunicación.
-
-Clientes tiene un repositorio dedicado al canje y una audiencia de token separada. Un despliegue independiente debe conservar el límite entre validar la identidad y ejecutar una operación de agenda. El canje y el uso de citas propias siguen detrás de Express en este cierre. [Recuperación comprobada](../evidencias-ia/recuperacion-cierre.json) · [Seguridad y TLS](../SEGURIDAD_CIERRE_LOCAL.md)
+LÍA orienta y ofrece enlaces. El visitante confirma el registro y la reserva en el formulario y opera sobre sus citas en el portal autenticado. El bloqueo global y el modelo de especialidades, los canales internos y las mediciones de disponibilidad de largo plazo conservan sus límites. [Demostración](../DEMO_MICROSERVICIOS.md) · [Seguridad y TLS](../SEGURIDAD_CIERRE_LOCAL.md)
 
 La clasificación de categorías usa patrones lingüísticos explícitos. Quedan por ampliar el reconocimiento aproximado, las intenciones múltiples formales y el conjunto independiente de conversaciones espontáneas. Los registros estructurados y el tratamiento uniforme de errores de todos los dominios requieren trabajo adicional. Las trazas actuales permiten inspeccionar herramientas y decisiones desde el laboratorio.

@@ -1,8 +1,6 @@
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
-const clientesRoutes = require("./routes/clientes.routes");
-const citasRoutes = require("./routes/citas.routes");
 const pagosRoutes = require("./routes/pagos.routes");
 const productosRoutes = require("./routes/productos.routes");
 const configuracionRoutes = require("./routes/configuracion.routes");
@@ -32,11 +30,13 @@ app.get("/", (req, res) => {
 
 // RUTAS DE LA API (los dominios extraídos viven en sus propios servicios)
 if (process.env.CLIENTES_EXTERNAL !== "true") {
-    app.use("/api/clientes", clientesRoutes);
+    app.use("/api/clientes", require("./routes/clientes.routes"));
     app.use("/api/portal-cliente", require("./routes/portal-cliente.routes"));
 }
-app.use("/api/portal-cliente/citas", require("./routes/portal-agenda.routes"));
-app.use("/api/citas", citasRoutes);
+if (process.env.AGENDA_EXTERNAL !== "true") {
+    app.use("/api/portal-cliente/citas", require("./routes/portal-agenda.routes"));
+    app.use("/api/citas", require("./routes/citas.routes"));
+}
 app.use("/api/pagos", pagosRoutes);
 app.use("/api/productos", productosRoutes); // consumo de stock ligado a citas, pendiente de extraer
 app.use("/api/configuracion", configuracionRoutes);

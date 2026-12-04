@@ -1,0 +1,42 @@
+[
+  {
+    "ruta": "/api/configuracion",
+    "estado": 200,
+    "servicio": null
+  },
+  {
+    "ruta": "/api/clientes",
+    "estado": 400,
+    "servicio": "clientes-service"
+  },
+  {
+    "ruta": "/api/portal-cliente/sesion",
+    "estado": 401,
+    "servicio": "clientes-service"
+  },
+  {
+    "ruta": "/api/portal-cliente/citas",
+    "estado": 401,
+    "servicio": "agenda-service"
+  },
+  {
+    "ruta": "/api/servicios",
+    "estado": 200,
+    "servicio": null
+  },
+  {
+    "ruta": "/api/citas/verificar-reserva",
+    "estado": 200,
+    "servicio": "agenda-service"
+  },
+  {
+    "ruta": "/api/citas/verificar-reserva",
+    "estado": 200,
+    "servicio": "agenda-service"
+  },
+  {
+    "ruta": "/api/lia/chat",
+    "estado": 200,
+    "servicio": null
+  }
+]

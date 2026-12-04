@@ -1,6 +1,6 @@
 param(
     [string]$Proyecto = 'yulisaspa-integracion',
-    [ValidateSet('base','clientes')] [string]$Dominio = 'base'
+    [ValidateSet('base','clientes','agenda')] [string]$Dominio = 'base'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -37,7 +37,11 @@ try {
         [IO.File]::AppendAllText($archivo, [Environment]::NewLine + ($lineas -join [Environment]::NewLine) + [Environment]::NewLine, [Text.UTF8Encoding]::new($false))
     }
 
-    $migracion = if ($Dominio -eq 'base') { '001_usuarios_por_servicio' } else { '005_permisos_clientes_demo' }
+    $migracion = @{
+        base = '001_usuarios_por_servicio'
+        clientes = '005_permisos_clientes_demo'
+        agenda = '006_permisos_agenda_demo'
+    }[$Dominio]
     docker @compose cp "database/migrations/$migracion.sql" sql:/tmp/yulisa-permisos.sql
     if ($LASTEXITCODE -ne 0) { throw 'No se pudo copiar la migración al contenedor aislado.' }
     if ($Dominio -eq 'base') {

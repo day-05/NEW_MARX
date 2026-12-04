@@ -1,0 +1,30 @@
+# Demostración de los dominios extraídos
+
+La demostración utiliza la base SQL Server aislada. Para una instalación nueva, sigue el orden del [README](../README.md). En un entorno de demostración ya inicializado, prepara los dos usuarios y actualiza Compose. Conserva ambos archivos de entorno locales y el volumen existente.
+
+```powershell
+$env:WEB_PORT = '3090'
+& .\scripts\preparar-permisos-demo.ps1 -Dominio clientes
+& .\scripts\preparar-permisos-demo.ps1 -Dominio agenda
+docker compose -p yulisaspa-integracion --env-file .env.demo --profile completo up -d --build --wait --wait-timeout 180
+docker compose -p yulisaspa-integracion --env-file .env.demo ps
+```
+
+Si la demo ya usa HTTPS con CA local, incluye `-f compose.yaml -f compose.tls.yaml` al ejecutar Compose para conservar el puerto 3443.
+
+1. Abre `http://127.0.0.1:3090/index.html` y pide a LÍA reservar manicure clásica el 10 de enero de 2030 a las 11:00. Después consulta las 13:30. El primer turno de la base demo se cruza y el segundo lleva al formulario. LÍA consulta Agenda mediante el gateway.
+2. Abre `http://127.0.0.1:3090/admin-citas.html` con el usuario de administración demo. Abre el historial de auditoría en el detalle de una cita. El equipo entrega el código de `/mis-citas.html` tras la verificación presencial. El contacto y el código se validan en Clientes. La consulta, reprogramación y cancelación autenticadas se ejecutan en Agenda.
+3. Abre `http://127.0.0.1:3090/lia-lab.html` como administración. Pide combinar cabello y uñas con S/ 85 y 90 minutos. El modelo y los algoritmos son los mismos que antes de la extracción.
+
+Para reproducir los recorridos con sus propios datos ficticios:
+
+```powershell
+$env:YULISA_QA_URL = 'http://127.0.0.1:3090'
+$env:YULISA_QA_DIR = '.qa-local'
+$env:YULISA_QA_DOCKER = '1'
+node tests/integration/dominios-extraidos.cjs
+node --env-file=backend/.env.demo --env-file=.env.qa tests/integration/portal-cliente.cjs --auditoria
+node --env-file=backend/.env.demo --env-file=.env.qa tests/e2e/reserva-browser.cjs --auditoria
+```
+
+Las pruebas de escritura usan citas identificadas como QA. Las pruebas retiran esos registros y conservan su bitácora. [Enrutamiento comprobado](evidencias-ia/servicios-clientes-agenda.json) · [Arquitectura y puertos](arquitectura/README.md)

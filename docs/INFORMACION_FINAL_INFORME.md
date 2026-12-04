@@ -2,7 +2,7 @@
 
 ## Ejecución y arquitectura
 
-La demostración utiliza Compose con Nginx 1.27, Node.js 24, Express 5.2.1, Auth, Catalog, gateway, SQL Server 2025 y LÍA en Python 3.11 y FastAPI 0.115.12. scikit-learn 1.6.1, Uvicorn 0.34.2 y HTTPX 0.28.1. Auth, Catalog y Express se conectan al mismo SQL aislado mediante cuentas de alcance distinto. LÍA consulta HTTP. [Arranque](../README.md) · [Componentes](arquitectura/README.md)
+La demostración usa Compose con Nginx 1.27, Node.js 24, Express 5.2.1, SQL Server 2025 y LÍA en Python 3.11 y FastAPI 0.115.12. scikit-learn 1.6.1, Uvicorn 0.34.2 y HTTPX 0.28.1. Auth (3001), Catalog (3002), Agenda (3003), Clientes (3004) y el backend de pagos y pedidos (3000) usan cuentas diferenciadas en el mismo SQL aislado. Gateway (3000) y LÍA (8001) solo se exponen en la red interna. [Arranque](../README.md) · [Componentes](arquitectura/README.md) · [Demostración](DEMO_MICROSERVICIOS.md)
 
 | Operación | Ruta |
 | --- | --- |
@@ -11,8 +11,8 @@ La demostración utiliza Compose con Nginx 1.27, Node.js 24, Express 5.2.1, Auth
 | Citas de la clienta y agenda de administración | `/mis-citas.html` y `/admin-citas.html` |
 | Chat y diagnóstico | `POST /api/lia/chat`, `POST /api/lia/lab/chat`, `GET /api/lia/lab/evaluacion`. Las dos últimas requieren administración. |
 | Catálogo y stock | `GET /api/servicios`, `GET /api/tienda/productos`, `POST /api/tienda/cotizacion` |
-| Clientes y citas | `POST /api/clientes`, `POST /api/citas`, `POST /api/citas/verificar-reserva`, `PATCH /api/citas/:id/agenda` para administración |
-| Titularidad y bitácora | `POST /api/portal-cliente/codigos`, `POST /api/portal-cliente/sesion`, `GET /api/portal-cliente/citas`, `PATCH /api/portal-cliente/citas/:id` y `GET /api/citas/:id/auditoria` |
+| Clientes y titularidad | `POST /api/clientes`, `POST /api/portal-cliente/codigos` y `POST /api/portal-cliente/sesion` en Clientes |
+| Citas y bitácora | `POST /api/citas`, `POST /api/citas/verificar-reserva`, `PATCH /api/citas/:id/agenda`, `GET /api/portal-cliente/citas`, `PATCH /api/portal-cliente/citas/:id` y `GET /api/citas/:id/auditoria` en Agenda |
 
 ## Agente y entorno
 
@@ -66,3 +66,5 @@ node --env-file=.env.qa tests/integration/seguridad-cierre.cjs
 Las mediciones corresponden a Chrome y SQL de demostración locales. Pasaron 19 turnos focalizados y 20 de 20 consultas del widget quedaron por debajo de tres segundos, con mediana de 69,5 ms y p95 de 120 ms. En reinicios individuales LÍA recuperó salud en 2,27 s, SQL hasta catálogo en 20,10 s y Express hasta la API en 4,36 s. El borde HTTPS utilizó TLS 1.3 con la CA verificada. El objetivo de 99 % y el cifrado en reposo siguen pendientes. Este proyecto es una demostración académica local. [Laboratorio](evidencias-ia/laboratorio-cierre.json) · [Latencia final](evidencias-ia/latencia-widget-cierre.json) · [Recuperación](evidencias-ia/recuperacion-cierre.json) · [Seguridad](SEGURIDAD_CIERRE_LOCAL.md) · [Matriz de 18 requisitos](MATRIZ_TRAZABILIDAD_REQUERIMIENTOS.md)
 
 La comprobación visual de seguimiento probó 1280 y 390 píxeles y contrastó IDF, utilidad, A* y los resultados difusos con la traza real. Se preservan las mediciones anteriores de agenda, conversación y latencia con su alcance original. [Cálculos verificados](evidencias-ia/laboratorio-calculos.json) · [Muestra anterior con p95 de 172 ms](evidencias-ia/latencia-widget-local.json)
+
+En la extracción se verifica el enrutamiento con la cabecera `X-Yulisa-Servicio`, el bloqueo de la reserva concurrente y la bitácora. LÍA consulta disponibilidad y guía al formulario o al portal verificado. El visitante realiza las escrituras desde esas interfaces. [Evidencia de rutas](evidencias-ia/servicios-clientes-agenda.json) · [Prueba de permisos](../database/scripts/verificar-dominios-demo.sql)

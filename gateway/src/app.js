@@ -8,6 +8,7 @@ const DESTINOS = {
     AUTH_URL: process.env.AUTH_URL || "http://auth-service:3001",
     CATALOG_URL: process.env.CATALOG_URL || "http://catalog-service:3002",
     CLIENTES_URL: process.env.CLIENTES_URL || "http://clientes-service:3004",
+    AGENDA_URL: process.env.AGENDA_URL || "http://agenda-service:3003",
     LEGACY_URL: process.env.LEGACY_URL || "http://backend:3000"
 };
 
