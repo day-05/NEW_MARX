@@ -1,4 +1,7 @@
-param([string]$Proyecto = 'yulisaspa-integracion')
+param(
+    [string]$Proyecto = 'yulisaspa-integracion',
+    [ValidateSet('base','clientes')] [string]$Dominio = 'base'
+)
 
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path -Parent $PSScriptRoot
@@ -18,7 +21,8 @@ try {
     $contenido = [IO.File]::ReadAllText($archivo)
     $claves = @{}
     $lineas = [System.Collections.Generic.List[string]]::new()
-    foreach ($servicio in @('AUTH', 'CATALOG', 'LEGACY')) {
+    $servicios = if ($Dominio -eq 'base') { @('AUTH', 'CATALOG', 'LEGACY') } else { @($Dominio.ToUpperInvariant()) }
+    foreach ($servicio in $servicios) {
         $clave = "DEMO_DB_${servicio}_PASSWORD"
         $campo = [regex]::Match($contenido, "(?m)^${clave}=([^\r\n]+)")
         if ($campo.Success) {
@@ -33,11 +37,16 @@ try {
         [IO.File]::AppendAllText($archivo, [Environment]::NewLine + ($lineas -join [Environment]::NewLine) + [Environment]::NewLine, [Text.UTF8Encoding]::new($false))
     }
 
-    docker @compose cp database/migrations/001_usuarios_por_servicio.sql sql:/tmp/yulisa-permisos.sql
+    $migracion = if ($Dominio -eq 'base') { '001_usuarios_por_servicio' } else { '005_permisos_clientes_demo' }
+    docker @compose cp "database/migrations/$migracion.sql" sql:/tmp/yulisa-permisos.sql
     if ($LASTEXITCODE -ne 0) { throw 'No se pudo copiar la migración al contenedor aislado.' }
-    docker @compose exec -T -e "DEMO_AUTH=$($claves.AUTH)" -e "DEMO_CATALOG=$($claves.CATALOG)" -e "DEMO_LEGACY=$($claves.LEGACY)" sql bash -ec 'export SQLCMDPASSWORD=$MSSQL_SA_PASSWORD; /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -d YulisaSpaDB -f 65001 -i /tmp/yulisa-permisos.sql -v SvcAuthPassword=$DEMO_AUTH SvcCatalogPassword=$DEMO_CATALOG SvcLegacyPassword=$DEMO_LEGACY'
+    if ($Dominio -eq 'base') {
+        docker @compose exec -T -e "DEMO_AUTH=$($claves.AUTH)" -e "DEMO_CATALOG=$($claves.CATALOG)" -e "DEMO_LEGACY=$($claves.LEGACY)" sql bash -ec 'export SQLCMDPASSWORD=$MSSQL_SA_PASSWORD; /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -d YulisaSpaDB -f 65001 -i /tmp/yulisa-permisos.sql -v SvcAuthPassword=$DEMO_AUTH SvcCatalogPassword=$DEMO_CATALOG SvcLegacyPassword=$DEMO_LEGACY'
+    } else {
+        docker @compose exec -T -e "DEMO_DOMINIO=$($claves[$Dominio.ToUpperInvariant()])" sql bash -ec 'export SQLCMDPASSWORD=$MSSQL_SA_PASSWORD; /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -d YulisaSpaDB -f 65001 -i /tmp/yulisa-permisos.sql -v DomainPassword=$DEMO_DOMINIO'
+    }
     if ($LASTEXITCODE -ne 0) { throw 'No se pudieron configurar los usuarios de SQL demo.' }
-    Write-Output 'Usuarios independientes de Auth, Catalog y backend preparados en Docker.'
+    Write-Output "Permisos de $Dominio preparados en Docker."
 }
 finally {
     Pop-Location

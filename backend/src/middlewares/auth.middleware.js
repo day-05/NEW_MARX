@@ -16,6 +16,9 @@ async function verificarAutenticacion(req, res, next) {
         };
         return next();
     }
+    if (process.env.GATEWAY_SESSION_ONLY === "true") {
+        return res.status(401).json({ ok: false, mensaje: "Inicia sesión para continuar." });
+    }
 
     const encabezado = req.get("Authorization") || "";
     const coincidencia = /^Bearer (\S+)$/i.exec(encabezado);

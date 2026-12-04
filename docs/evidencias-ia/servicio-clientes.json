@@ -1,0 +1,17 @@
+[
+  {
+    "ruta": "/api/configuracion",
+    "estado": 200,
+    "servicio": null
+  },
+  {
+    "ruta": "/api/clientes",
+    "estado": 400,
+    "servicio": "clientes-service"
+  },
+  {
+    "ruta": "/api/portal-cliente/sesion",
+    "estado": 401,
+    "servicio": "clientes-service"
+  }
+]

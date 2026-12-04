@@ -37,6 +37,8 @@ El cierre final probó 19 turnos, la verificación de fórmulas en Chrome y el p
 
 El seguimiento añade precondiciones verificables, la sustitución del IDF, normalización de utilidad, navegación por nodo y las cuatro gráficas de Mamdani. Ejecuta `node --env-file=.env.qa tests/e2e/laboratorio-calculos.cjs` contra Compose. Las métricas anteriores permanecen como muestras separadas.
 
+`clientes-service` ya atiende `/api/clientes` y el canje del portal. Antes de iniciar el perfil completo prepara su usuario de SQL demo. La segunda extracción debe mover citas y las operaciones de agenda del portal, conservando pagos y su transacción en Express.
+
 El [encargo prioritario](docs/PROMPT_PRIORITARIO_FINALIZACION.md) verificó contexto, laboratorio y los controles nuevos de agenda. La memoria conserva el total y el saldo de la selección. La prueba focalizada verificó 17 turnos. [Continuación](docs/PROMPT_CONTINUACION.md)
 
 Para mostrar el recorrido del laboratorio, consulta «Junta tratamientos de cabello y uñas con S/ 85 y 90 minutos». Permite inspeccionar los valores operativos de las cuatro técnicas numéricas. Las funciones trapezoidal y gaussiana están en la simulación didáctica independiente.

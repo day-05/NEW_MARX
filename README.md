@@ -17,6 +17,7 @@ docker compose -p yulisaspa-integracion --env-file .env.demo exec -T sql bash -e
 & .\scripts\preparar-permisos-demo.ps1
 & .\scripts\migrar-cierre-demo.ps1 -Migracion 003_acceso_clientes_demo
 & .\scripts\migrar-cierre-demo.ps1 -Migracion 004_auditoria_citas_demo
+& .\scripts\preparar-permisos-demo.ps1 -Dominio clientes
 docker compose -p yulisaspa-integracion --env-file .env.demo --profile completo up -d --build --wait --wait-timeout 180
 npm.cmd --prefix backend ci
 node --env-file=backend/.env.demo scripts/preparar-accesos-demo.cjs

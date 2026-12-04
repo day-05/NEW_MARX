@@ -32,3 +32,10 @@ Numeración de [PROMPT_PRIORITARIO_FINALIZACION.md](PROMPT_PRIORITARIO_FINALIZAC
 | 1 | Verificada | Base remota `736b5f1`. `laboratorio.py`, `decision.py` y `lia-lab.*` completan IDF, objetivos, normalización, selección de nodos y etapas de Mamdani. Seis pruebas del motor, Chrome a 1280/390 y cotejo de archivos ejecutados. |
 | 2–3 | Verificadas con alcance | Se conservaron RF-08, RF-09, RNF-06 y sus pruebas anteriores. Se revisaron acceso sin sesión y permisos SQL sin repetir las suites de agenda y latencia. |
 | 4–5 | Documentadas | Informe, matriz y evidencia reproducible. El último bloque se identifica con `git log -1` y se coteja en GitHub. Los próximos pasos de producción están en el prompt de continuación. |
+
+## Extracción incremental de dominios
+
+| Sección | Estado | Verificación y próxima acción |
+| --- | --- | --- |
+| 1–2 · Clientes | Verificada | Base `c3eded6`, proceso independiente en 3004, rutas probadas por gateway, identidad real de demostración por portal y permisos propios. |
+| 1–2 · Agenda | Siguiente | Conectar Agenda REST y citas propias por gateway. Reusar el bloqueo SQL de fecha, la reprogramación y la auditoría compartida. |

@@ -278,3 +278,9 @@ Se reiniciaron Express y FastAPI. Se compiló el código Python de LÍA con comp
 - GitHub y la copia local coincidían en `736b5f1`. Se conservaron los bloques de titularidad, alta de clientes, auditoría y seguridad publicados después de `84feb67`.
 - Las visualizaciones incorporan el IDF suavizado, precondiciones observadas, entradas de normalización de utilidad y selección del nodo expandido. Mamdani ahora separa las cuatro etapas gráficas y permite inspeccionar un sumando del centroide. La simulación calcula cruces positivos de cada familia.
 - Se verificaron seis pruebas del motor y el laboratorio en Chrome a 1280 y 390 píxeles. Se cotejaron 16 características de TF-IDF, el cálculo de utilidad, el nodo y las listas de A*, y Mamdani/Sugeno contra el motor. Docker sirvió los archivos de la revisión. [Evidencia](docs/evidencias-ia/laboratorio-calculos.json)
+
+## Extracción incremental · bloque Clientes
+
+- Se sincronizó `c3eded6`. `clientes-service` sirve el alta y consulta administrativa, y emite y canjea el código presencial. El gateway conserva las rutas públicas. Los cambios de agenda siguen detrás de Express hasta el segundo bloque.
+- El proceso usa una cuenta SQL propia en demostración, sin permisos sobre citas o pagos. Se corrigió la caché DNS de Nginx tras comprobar que retenía la IP anterior del gateway durante su recreación.
+- Pasaron la verificación de rutas, la prueba de titularidad en Chrome y la comprobación de permisos. [Evidencia](docs/evidencias-ia/servicio-clientes.json)

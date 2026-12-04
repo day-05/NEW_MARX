@@ -1,10 +1,7 @@
 const express = require("express");
 const { emitir, canjear, normalizarContacto } = require("../repositories/cliente-accesos.repository");
-const { citasDelCliente } = require("../repositories/citas.repository");
-const { modificarAgenda } = require("../controllers/citas.controller");
 const { verificarAutenticacion, verificarRol } = require("../middlewares/auth.middleware");
-const { firmarPortalCliente, clienteDePortal } = require("../utils/auth");
-const auditoria = require("../repositories/auditoria-citas.repository");
+const { firmarPortalCliente } = require("../utils/auth");
 
 const router = express.Router();
 router.use((req, res, next) => { res.set("Cache-Control", "no-store"); next(); });
@@ -25,19 +22,6 @@ router.post("/sesion", async (req, res) => {
     if (!id) return res.status(401).json({ ok: false, mensaje: "No se pudo verificar el contacto y el código." });
     return res.json({ ok: true, token: firmarPortalCliente(id), vence_en_minutos: 15 });
 });
-
-function verificarTitular(req, res, next) {
-    req.clientePortal = clienteDePortal(req);
-    if (!req.clientePortal) return res.status(401).json({ ok: false, mensaje: "Verifica el contacto para continuar." });
-    next();
-}
-
-router.get("/citas", verificarTitular, async (req, res) => {
-    const datos = await citasDelCliente(req.clientePortal);
-    await auditoria.registrar(null, { operacion: "consulta_citas", actor: req.clientePortal, tipo: "cliente", origen: "portal", resultado: "autorizado" });
-    return res.json({ ok: true, datos });
-});
-router.patch("/citas/:id", verificarTitular, modificarAgenda);
 
 router.use((error, req, res, next) => {
     console.error("Portal de clientes:", error.code || error.name);
