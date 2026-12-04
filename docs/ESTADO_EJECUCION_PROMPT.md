@@ -1,49 +1,35 @@
-# Estado del encargo prioritario
+# Estado del prompt maestro de cierre
 
-Numeración de [PROMPT_PRIORITARIO_FINALIZACION.md](PROMPT_PRIORITARIO_FINALIZACION.md). Los informes anteriores conservan su propia numeración.
+Cierre técnico académico del 4 de diciembre de 2026. Base funcional db75434, posterior a 45d85aa. Bloque de evidencias publicado en c5a556d. La publicación final de documentación se identifica con git log -1 y se contrasta con la rama remota feature/finalizacion-yulisaspa.
 
-| Secciones | Estado | Archivos y verificación | Próxima acción |
-| --- | --- | --- | --- |
-| 1 y 2 | Verificadas | La rama estaba limpia y `fetch` confirmó `1197ee2`. Se usa el Compose aislado. | Mantener la copia de integración. |
-| 3 | Verificada | `lia-service/agente.py`, `nlp.py` y `tests/conversations/objetivos-utilidad.cjs`. 20 pruebas Python, 17 turnos con SQL demo y traza en Chrome. | Mantener la cobertura al cambiar el laboratorio. |
-| 4.1–4.9 | Verificadas con alcance | `laboratorio.py`, `decision.py` y `lia-lab.*`. Seis pruebas del motor y 17 turnos. Chrome validó TF-IDF, búsqueda por pasos, centroide, Sugeno, controles y matriz. | Mantener separadas la traza real y la simulación. |
-| 5 | Verificada con pendientes | `citas.controller.js`, `citas.repository.js`, `pagos.repository.js`, `admin-citas.js` y `app.js`. Chrome verificó precio y agenda. La API aprobó 24 comprobaciones. | Resolver identificación por contacto con verificación de titularidad, auditoría durable y métricas de operación cuando corresponda. |
-| 6 y 7 | Verificadas para demo | 17 turnos, 6 pruebas de motor del laboratorio, reprogramación visual y 20 muestras del widget. Evidencias en `docs/evidencias-ia/`. | Reproducir la consulta de sustentación con el modelo V3. |
-| 8 y 9 | Verificadas por bloque | Conversación en `f9218db`, laboratorio en `ce154fc`. El bloque de agenda y evidencias se identifica en `git log -1` por el mensaje `feat: cerrar agenda demo y validar requisitos prioritarios`. | Usar `git log -1` y verificar el hash remoto antes de retomar. |
+| Sección del prompt maestro | Estado y evidencia |
+| --- | --- |
+| 1 · Repositorio | Rama sincronizada, copia limpia antes de trabajar y cambios publicados por bloques |
+| 2–4 · Contexto y archivos prioritarios | Alcance local académico confirmado. Se trabajó sobre la extracción existente |
+| 5 · Microservicios | Cinco procesos de aplicación independientes y gateway verificados. Pagos y pedidos permanecen en backend residual |
+| 6 · Agenda | Disponibilidad, 24 controles de reserva y pagos, concurrencia, cambios, asignación y auditoría comprobados en el bloque de actualización. Límite de especialidades declarado |
+| 7 · Clientes | Regresión final de alta idempotente, contacto, códigos, citas propias y permisos aprobada |
+| 8 · LÍA | Herramientas por gateway y autorización comprobadas. Orienta hacia formulario y portal para confirmar escrituras |
+| 9 · Modelos | V3 y datasets preservados. Huella del modelo ejecutado coincide |
+| 10 · Laboratorio | IDF, objetivos, utilidad, reglas, búsqueda, Mamdani, Sugeno y simulaciones comprobados. Capturas definitivas |
+| 11 · Matriz | 18 fichas completas con componente, archivo, endpoint, prueba, esperado, obtenido, evidencia, estado y límite |
+| 12 · Seguridad | JWT, roles, permisos SQL y TLS del borde verificados. Credencial interna compartida y cifrado en reposo permanecen parciales |
+| 13 · Recuperación | Bloque de actualización verificó reinicios de LÍA, SQL y backend, conservando catálogo y bitácora. Objetivo de 99 % sin evaluar |
+| 14–15 · Pruebas y Chrome | Compra hasta entrega, portal y auditoría, reserva hasta boleta y laboratorio comprobados. Se conservan las pruebas anteriores con su fecha |
+| 16 · Portabilidad | Instalación nueva ensayada en este equipo en el bloque de actualización. Montajes SQL corregidos. Inicio y TLS documentados |
+| 17 · Capturas | 44 imágenes reales revisadas e indexadas con SHA-256 en docs/evidencias-ia/capturas-finales |
+| 18 · Guía | Comandos, roles, mensajes, resultados, números, algoritmos y solución de errores en docs/GUIA_DEMOSTRACION.md |
+| 19–20 · Información y documentación | Informe técnico y arquitectura consolidados. El historial de pruebas conserva sus fechas y alcances |
+| 21 · Publicación | c5a556d publicado. La documentación final se publica en la misma rama y se contrasta con GitHub |
+| 22 · Continuidad | RELEVO.md y PROMPT_CONTINUACION.md describen el estado entregado y las limitaciones posteriores |
+| 23 · Recursos | Cambios centrados en QA y documentación. Los modelos y funcionalidades se conservaron |
+| 24 · Aceptación | Demo local preparada para sustentación con 14 requisitos cumplidos en su alcance, tres parciales y uno sin evaluar para su objetivo final |
+| 25 · Entrega | Informe en docs/qa/cierre-definitivo.md y respuesta final con el commit publicado |
 
-## Encargo de cierre definitivo
+## Resultado y límites
 
-| Sección | Estado | Archivos, prueba y siguiente paso |
-| --- | --- | --- |
-| 1 | Verificada | `84feb67` recuperado por avance rápido. Los tres bloques anteriores permanecen disponibles. |
-| 2 | Verificada en demo | Migración `003`, `portal-cliente.routes.js`, `mis-citas.html`, puente de LÍA. Respaldo comprobado y `tests/integration/portal-cliente.cjs` aprobado. |
-| 3 | Verificada | Migración `004`, repositorio y visualización en Agenda. `portal-cliente.cjs --auditoria`, `reserva-browser.cjs --auditoria` y recuperación validan permisos, cambios y persistencia. |
-| 5 | Verificada para recuperación | LÍA devolvió 503 en la parada y Catalog mantuvo 200. Reinicios medidos de LÍA, SQL y Express. La ventana de observación no certifica 99 %. |
-| 4 | Verificada con alcance | JWT, entrada NLU y TLS 1.3 comprobados por `seguridad-cierre.cjs` y las pruebas unitarias. TDE figura en `0`; protección del volumen sin verificar. Auditoría publicada en `5d17f9f`. |
-| 6 | Verificada con pendientes | `docs/arquitectura/README.md` muestra Catalog, Auth y LÍA separados. Agenda y Clientes conservan las transacciones y límites de Express. El corte de solo lectura se documentó. |
-| 7–9 | Verificadas | Cálculos TF-IDF y softmax, métricas por clase y sustitución difusa. Pasaron 19 turnos, portal y auditoría con JWT, y 20 mediciones del widget. Los hashes de las imágenes ejecutadas coincidieron. |
-| 10–11 | Verificadas con alcance | Matriz de 18 requisitos e informe técnico final. 14 cumplidos, 3 parciales y 1 no evaluado. |
-| 12–14 | Preparadas para relevo | Seguridad publicada en `7d76388`. El bloque inmediato se identifica como `docs: cerrar trazabilidad y verificar cálculos de LÍA`. Consultar `git log -1` y el hash remoto. |
+No se reprodujeron errores críticos pendientes en los recorridos ejecutados. La aceptación universitaria de los cumplimientos parciales depende del curso. El entorno permanece en loopback y utiliza datos ficticios. El informe documenta la ausencia de TDE, los canales internos y la disponibilidad objetivo sin acreditar.
 
-## Seguimiento académico
+Las nuevas pruebas y capturas se generan con tests/e2e/capturas-finales.cjs, capturas-diagnostico.cjs y tests/integration/version-ejecutada.ps1. El helper Chrome protege los campos de credenciales durante la captura. Los resultados públicos están en docs/evidencias-ia/cierre-definitivo. Los respaldos, certificados, contraseñas y autorizaciones permanecen privados.
 
-| Sección | Estado | Verificación y siguiente acción |
-| --- | --- | --- |
-| 1 | Verificada | Base remota `736b5f1`. `laboratorio.py`, `decision.py` y `lia-lab.*` completan IDF, objetivos, normalización, selección de nodos y etapas de Mamdani. Seis pruebas del motor, Chrome a 1280/390 y cotejo de archivos ejecutados. |
-| 2–3 | Verificadas con alcance | Se conservaron RF-08, RF-09, RNF-06 y sus pruebas anteriores. Se revisaron acceso sin sesión y permisos SQL sin repetir las suites de agenda y latencia. |
-| 4–5 | Documentadas | Informe, matriz y evidencia reproducible. El último bloque se identifica con `git log -1` y se coteja en GitHub. Los próximos pasos de producción están en el prompt de continuación. |
-
-## Extracción incremental de dominios
-
-| Sección | Estado | Verificación y próxima acción |
-| --- | --- | --- |
-| 1–2 · Clientes | Verificada | Base `c3eded6`, proceso independiente en 3004, rutas probadas por gateway, identidad real de demostración por portal y permisos propios. |
-| 1–2 · Agenda | Siguiente | Conectar Agenda REST y citas propias por gateway. Reusar el bloqueo SQL de fecha, la reprogramación y la auditoría compartida. |
-
-## Actualización local del 4 de diciembre de 2026
-
-Se recuperaron 18 commits desde d33b513 hasta 45d85aa en feature/finalizacion-yulisaspa. La instalación nueva y autorizada usa yulisaspa-integracion, HTTP 3090, HTTPS 3443 y SQL 14330. Los nueve contenedores quedaron saludables. Se comprobaron Agenda y Clientes por gateway, permisos SQL, 24 controles de reservas y pagos, portal y auditoría, reserva hasta boleta en Chrome, laboratorio a dos anchos y 20 consultas de latencia con p95 de 106 ms. Pasaron 21 pruebas Python y 16 Node. Los modelos se conservaron.
-
-La recuperación de LÍA, SQL y Express conservó los 54 servicios y la bitácora. Las mediciones son locales y sin carga. El estado académico conserva las limitaciones documentadas de cifrado en reposo, comunicación interna y disponibilidad. El cierre integral del prompt continúa pendiente de consolidar las capturas definitivas y ampliar el detalle de cada fila de trazabilidad.
-
-El informe verificable está en docs/qa/actualizacion-2026-12-04.md y la guía de exposición en docs/GUIA_DEMOSTRACION.md. Para continuar, consolida las capturas reales de .qa-local/actualizacion-2026-12-04 tras revisarlas para evitar datos privados y completa la matriz de trazabilidad con archivo, endpoint, caso, resultado y evidencia por requisito. Consulta git log -1 para identificar el commit de esta actualización.
+El desarrollo posterior está limitado a los puntos expresos de PROMPT_CONTINUACION.md. La próxima acción para el equipo es ensayar la guía con los roles locales y presentar el alcance de la matriz.

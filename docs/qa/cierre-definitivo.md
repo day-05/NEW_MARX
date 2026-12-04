@@ -11,7 +11,7 @@ La demostración local está preparada para sustentación con las limitaciones d
 | Caso | Resultado y evidencia |
 | --- | --- |
 | Capturas del portal y laboratorio | 31 capturas mediante Chrome y DevTools, con índice de ruta y descripción |
-| Diagnóstico de contenedores, versión y auditoría | Tres capturas de informes técnicos generados con resultados reales. La auditoría se contrastó con la API administrativa |
+| Diagnóstico de contenedores, versión y auditoría | Seis capturas de informes técnicos generados con resultados reales. La auditoría se contrastó con la API administrativa |
 | Compra ficticia | Bolsa, stock, cotización, comprobante simulado, aprobación, preparación, entrega y seguimiento aprobados. El pedido D- se conserva como demostración |
 | Portal de clientes y auditoría | Alta idempotente, contacto, códigos vencidos o reutilizados, citas propias, reprogramación, cancelación, permisos y LÍA aprobados |
 | Reserva en Chrome y SQL | Reserva, adelanto ficticio, aprobación, asignación, atención y boleta aprobados. Los datos temporales del recorrido se retiraron |
@@ -19,7 +19,7 @@ La demostración local está preparada para sustentación con las limitaciones d
 | Versión ejecutada | Once archivos coincidentes, JavaScript HTTP idéntico y nueve servicios saludables |
 | Cifrado en reposo | Consulta actual de sys.databases devuelve is_encrypted=0 para YulisaSpaDB |
 
-Las [41 capturas finales](../evidencias-ia/capturas-finales/README.md) incluyen las vistas adicionales generadas durante compra y reserva. La captura protege campos de contraseña, código y clave de seguimiento. Los registros visibles son ficticios. Los archivos JSON públicos contienen resultados agregados. Credenciales, certificados, respaldos y autorizaciones permanecen en los archivos locales ignorados por Git.
+Las [44 capturas finales](../evidencias-ia/capturas-finales/README.md) incluyen las vistas adicionales generadas durante compra y reserva. La captura protege campos de contraseña, código y clave de seguimiento. Los registros visibles son ficticios. Los archivos JSON públicos contienen resultados agregados. Credenciales, certificados, respaldos y autorizaciones permanecen en los archivos locales ignorados por Git.
 
 ## Evidencia conservada de los bloques anteriores
 

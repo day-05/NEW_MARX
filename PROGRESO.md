@@ -1,5 +1,7 @@
 # Progreso de YulisaSpa — LÍA
 
+Historial de avances por etapa. Los hallazgos y pendientes antiguos describen la versión revisada en cada registro. El estado actual de entrega está consolidado en [RELEVO.md](RELEVO.md) y en el [informe de cierre](docs/qa/cierre-definitivo.md).
+
 ## Estado inicial · 3 de diciembre de 2026
 
 - Rama `desarrollo`, con `HEAD` en el commit base protegido `65aefc3`. Git no reportó cambios locales antes de esta fase documental.
@@ -9,22 +11,22 @@
 ## Arquitectura y flujos que se conservan
 
 - El frontend usa HTML, CSS y JavaScript y llama a Express en `localhost:3000`. El backend organiza rutas, controladores y repositorios y usa un pool `mssql` para SQL Server. `YulisaSpaDB` es la base prevista. La ruta raíz indica que responde Express. Fuentes [`app.js`](backend/src/app.js) y [`database.js`](backend/src/config/database.js).
-- Las rutas cubren catálogos de servicios y productos, configuración, clientes, citas, pagos, autenticación y roles, trabajadores, inventario y boletas. Atención también forma parte del flujo existente. Fuentes [`routes/`](backend/src/routes/) y [`atencion.js`](frontend/js/atencion.js).
-- La portada consulta `POST /api/citas/verificar-reserva` con fecha, hora e identificadores de servicio. Si el horario está disponible, enlaza a `reservar.html` con `fecha`, `hora` y `servicios`. El formulario busca o registra al cliente, crea la cita y envía el adelanto por Yape en una solicitud aparte. La aprobación del pago cambia la cita a `CONFIRMADA`. Fuentes [`app.js`](frontend/js/app.js), [`reservar.js`](frontend/js/reservar.js) y [`pagos.repository.js`](backend/src/repositories/pagos.repository.js).
+- Las rutas cubren catálogos de servicios y productos, configuración, clientes, citas, pagos, autenticación y roles, trabajadores, inventario y boletas. Atención también forma parte del flujo existente. Fuentes [`routes/`](backend/src/routes/) y [`atencion.js`](frontend/public/js/atencion.js).
+- La portada consulta `POST /api/citas/verificar-reserva` con fecha, hora e identificadores de servicio. Si el horario está disponible, enlaza a `reservar.html` con `fecha`, `hora` y `servicios`. El formulario busca o registra al cliente, crea la cita y envía el adelanto por Yape en una solicitud aparte. La aprobación del pago cambia la cita a `CONFIRMADA`. Fuentes [`app.js`](frontend/public/js/app.js), [`reservar.js`](frontend/public/js/reservar.js) y [`pagos.repository.js`](backend/src/repositories/pagos.repository.js).
 
 ## LÍA existente
 
 - El chat aplica reglas en el navegador. Normaliza el español, corrige coincidencias aproximadas, reconoce sinónimos, extrae servicio, día y hora y conserva el estado durante la conversación. Puntúa coincidencias con el catálogo y puede ordenar por precio o duración.
 - Su única consulta de red es `GET /api/servicios`, con caché de 60 segundos. La aparente confirmación queda en un mensaje del chat. Consultar disponibilidad y entregar la selección al formulario son pendientes de integración.
-- El chat anuncia un cierre fijo a las 8 p. m. La portada muestra las 7 p. m. por defecto y puede cambiar ese texto con la configuración del salón. Fuentes [`lia.js`](frontend/js/lia.js), [`index.html`](frontend/index.html) y [`app.js`](frontend/js/app.js).
+- El chat anuncia un cierre fijo a las 8 p. m. La portada muestra las 7 p. m. por defecto y puede cambiar ese texto con la configuración del salón. Fuentes [`lia.js`](frontend/public/js/lia.js), [`index.html`](frontend/public/index.html) y [`app.js`](frontend/public/js/app.js).
 
 ## Riesgos registrados
 
 | Riesgo | Hallazgo en el código |
 |---|---|
 | Privacidad y autorización | La búsqueda pública por DNI devuelve datos personales. El montaje estático de `/uploads` incluye el directorio destinado a comprobantes. Las rutas de aprobación y rechazo carecen de middleware de autenticación y el controlador usa un identificador fijo para el validador. Trabajadores y boletas ya aplican JWT y roles. Fuentes [`clientes.routes.js`](backend/src/routes/clientes.routes.js), [`clientes.repository.js`](backend/src/repositories/clientes.repository.js), [`app.js`](backend/src/app.js), [`pagos.routes.js`](backend/src/routes/pagos.routes.js) y [`pagos.controller.js`](backend/src/controllers/pagos.controller.js). |
-| Integridad de citas y pagos | La consulta de solapamiento opera a nivel de salón. El alta en Node no repite esa consulta antes de insertar y recibe el precio unitario del cliente. Si el envío del adelanto falla, puede quedar una cita pendiente ocupando el horario. Fuentes [`citas.controller.js`](backend/src/controllers/citas.controller.js), [`citas.repository.js`](backend/src/repositories/citas.repository.js) y [`reservar.js`](frontend/js/reservar.js). |
-| Configuración de ejecución | La API permite CORS sin acotar orígenes. El código incluye una clave JWT de respaldo. Los scripts públicos usan `localhost:3000` y el manifiesto carece de un script `start` y de pruebas automatizadas operativas. Fuentes [`app.js`](backend/src/app.js), [`auth.js`](backend/src/utils/auth.js), [`lia.js`](frontend/js/lia.js) y [`package.json`](backend/package.json). |
+| Integridad de citas y pagos | La consulta de solapamiento opera a nivel de salón. El alta en Node no repite esa consulta antes de insertar y recibe el precio unitario del cliente. Si el envío del adelanto falla, puede quedar una cita pendiente ocupando el horario. Fuentes [`citas.controller.js`](backend/src/controllers/citas.controller.js), [`citas.repository.js`](backend/src/repositories/citas.repository.js) y [`reservar.js`](frontend/public/js/reservar.js). |
+| Configuración de ejecución | La API permite CORS sin acotar orígenes. El código incluye una clave JWT de respaldo. Los scripts públicos usan `localhost:3000` y el manifiesto carece de un script `start` y de pruebas automatizadas operativas. Fuentes [`app.js`](backend/src/app.js), [`auth.js`](backend/src/utils/auth.js), [`lia.js`](frontend/public/js/lia.js) y [`package.json`](backend/package.json). |
 
 ## Pendientes
 
@@ -39,10 +41,10 @@
 
 ## Rediseño público · 3 de diciembre de 2026
 
-- [`index.html`](frontend/index.html) y [`estilos.css`](frontend/css/estilos.css) incorporan la firma, el isotipo, la paleta oficial, las fotos del estudio, tres comparadores de tratamientos, la presentación de LÍA y la navegación adaptable. La tipografía usa Bodoni MT, Segoe Script y Segoe UI con alternativas locales. El teléfono se tomó del manual de marca.
-- [`app.js`](frontend/js/app.js) presenta el catálogo dinámico con filtros derivados de los nombres de los servicios. Conserva precios, duración, selección, productos y consulta de disponibilidad. Las imágenes de producto proceden del directorio de productos de la API cuando están disponibles. El enlace a la reserva conserva `fecha`, `hora` y `servicios`.
-- [`lia.js`](frontend/js/lia.js) conserva las reglas y la consulta de catálogo. Añade preguntas rápidas, apertura desde la portada, cierre con Escape y mensajes que remiten al formulario para comprobar disponibilidad y enviar una solicitud.
-- [`reservar.html`](frontend/reservar.html), [`estilos2.css`](frontend/css/estilos2.css) y [`reservar.js`](frontend/js/reservar.js) presentan fecha, hora, selección, datos del cliente y adelanto. Conservan el registro de cliente, la creación de cita, el envío multipart del pago y el consentimiento. El formulario informa cuando un adelanto queda sin registrar y bloquea el reenvío de la cita durante esa sesión.
+- [`index.html`](frontend/public/index.html) y [`estilos.css`](frontend/public/css/estilos.css) incorporan la firma, el isotipo, la paleta oficial, las fotos del estudio, tres comparadores de tratamientos, la presentación de LÍA y la navegación adaptable. La tipografía usa Bodoni MT, Segoe Script y Segoe UI con alternativas locales. El teléfono se tomó del manual de marca.
+- [`app.js`](frontend/public/js/app.js) presenta el catálogo dinámico con filtros derivados de los nombres de los servicios. Conserva precios, duración, selección, productos y consulta de disponibilidad. Las imágenes de producto proceden del directorio de productos de la API cuando están disponibles. El enlace a la reserva conserva `fecha`, `hora` y `servicios`.
+- [`lia.js`](frontend/public/js/lia.js) conserva las reglas y la consulta de catálogo. Añade preguntas rápidas, apertura desde la portada, cierre con Escape y mensajes que remiten al formulario para comprobar disponibilidad y enviar una solicitud.
+- [`reservar.html`](frontend/public/reservar.html), [`estilos2.css`](frontend/public/css/estilos2.css) y [`reservar.js`](frontend/public/js/reservar.js) presentan fecha, hora, selección, datos del cliente y adelanto. Conservan el registro de cliente, la creación de cita, el envío multipart del pago y el consentimiento. El formulario informa cuando un adelanto queda sin registrar y bloquea el reenvío de la cita durante esa sesión.
 - **Pruebas estáticas y simuladas.** Referencias locales, IDs, sintaxis de JavaScript y `git diff --check` comprobados. En Node, con DOM y API simulados, se comprobó carga y filtrado de servicios, productos, selección, disponibilidad en tres estados, invalidación de respuestas obsoletas, interacción y mensajes del chat, enlace y total prellenado, y la secuencia cliente, cita y adelanto. No se enviaron solicitudes a Express ni se crearon datos reales.
 - **Validación pendiente.** Se comprobó la respuesta HTTP de la vista local. El renderizador automatizado no arrancó y la revisión en la ventana de Windows se detuvo porque la herramienta no pudo identificar su URL. Quedan por verificar composición, adaptación móvil, uso de los comparadores con teclado y consola en un navegador real.
 
@@ -292,3 +294,13 @@ Se recuperaron 18 commits desde d33b513 hasta 45d85aa en feature/finalizacion-yu
 La recuperación de LÍA, SQL y Express conservó los 54 servicios y la bitácora. Las mediciones son locales y sin carga. El estado académico conserva las limitaciones documentadas de cifrado en reposo, comunicación interna y disponibilidad. El cierre integral del prompt continúa pendiente de consolidar las capturas definitivas y ampliar el detalle de cada fila de trazabilidad.
 
 El informe verificable está en docs/qa/actualizacion-2026-12-04.md y la guía de exposición en docs/GUIA_DEMOSTRACION.md. Para continuar, consolida las capturas reales de .qa-local/actualizacion-2026-12-04 tras revisarlas para evitar datos privados y completa la matriz de trazabilidad con archivo, endpoint, caso, resultado y evidencia por requisito. Consulta git log -1 para identificar el commit de esta actualización.
+
+## Cierre técnico académico · 4 de diciembre de 2026
+
+La base funcional db75434 quedó comprobada y el bloque c5a556d publicó matriz y evidencias. Se incorporaron 44 capturas reales en docs/evidencias-ia/capturas-finales y resultados agregados en docs/evidencias-ia/cierre-definitivo. Las nuevas pruebas son tests/e2e/capturas-finales.cjs, tests/e2e/capturas-diagnostico.cjs y tests/integration/version-ejecutada.ps1. El helper Chrome protege campos de credenciales durante las capturas.
+
+En este bloque pasaron captura del portal y laboratorio, compra ficticia hasta entrega y seguimiento, portal de titularidad y auditoría, reserva hasta atención y boleta, y cálculos del laboratorio a 1280 y 390 px. Se comprobaron once huellas de código y modelo, los bytes de JavaScript entregados por HTTP y los nueve contenedores saludables. La consulta actual confirmó TDE desactivado.
+
+Se consolidaron README, RELEVO, guía de demostración, información técnica, arquitectura, demostración de microservicios, estado del prompt y continuación. La matriz detalla los 18 requisitos y mantiene 14 cumplidos en su alcance, tres parciales y uno no evaluado para su objetivo final. La demo está preparada para sustentación con limitaciones expresas. El cierre comercial queda sujeto a validación posterior.
+
+Los modelos, datasets y algoritmos se conservaron. Las mediciones previas se citan con su fecha. El informe completo está en docs/qa/cierre-definitivo.md. El commit final de documentación se identifica con git log -1 y se coteja con la rama feature/finalizacion-yulisaspa en GitHub.

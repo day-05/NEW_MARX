@@ -52,3 +52,7 @@ Consulta [la arquitectura](docs/arquitectura/README.md), [la verificación de la
 ## Actualización del 4 de diciembre de 2026
 
 La copia local se actualizó desde `d33b513` hasta `45d85aa` en `feature/finalizacion-yulisaspa`. La demo de esta computadora utiliza `yulisaspa-integracion`, HTTP en 3090, HTTPS en 3443 y SQL en 14330. Los modelos persistidos se conservan al actualizar la arquitectura. [Verificación de la actualización](docs/qa/actualizacion-2026-12-04.md)
+
+## Entrega académica local
+
+Agenda y Clientes quedaron validados en la base funcional `db75434`. La entrega consolida la matriz detallada y las 44 capturas definitivas. La demo está preparada para sustentación con 14 requisitos cumplidos en su alcance, tres parciales y uno sin evaluar para su objetivo final. Los límites de especialidades, comunicación interna, cifrado en reposo y disponibilidad se declaran en el informe. [Cierre técnico](docs/qa/cierre-definitivo.md) · [Guía de demostración](docs/GUIA_DEMOSTRACION.md) · [Capturas finales](docs/evidencias-ia/capturas-finales/README.md) · [Matriz de requisitos](docs/MATRIZ_TRAZABILIDAD_REQUERIMIENTOS.md)

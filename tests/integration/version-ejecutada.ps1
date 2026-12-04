@@ -22,11 +22,16 @@ $results = foreach ($file in $files) {
 }
 $directory = '.qa-local/cierre-definitivo'
 New-Item -ItemType Directory -Force $directory | Out-Null
+docker @compose cp database/scripts/verificar-dominios-demo.sql sql:/tmp/verificar-dominios.sql
+if ($LASTEXITCODE -ne 0) { throw 'No se pudo preparar la consulta de permisos' }
+$permissions = docker @compose exec -T sql bash -ec 'export SQLCMDPASSWORD=$MSSQL_SA_PASSWORD; /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -d YulisaSpaDB -i /tmp/verificar-dominios.sql'
+if ($LASTEXITCODE -ne 0) { throw 'Permisos SQL incompatibles' }
+[IO.File]::WriteAllLines((Join-Path (Get-Location) "$directory/permisos-sql.txt"), @($permissions | ForEach-Object { $_.TrimEnd() }), [Text.UTF8Encoding]::new($false))
 Invoke-WebRequest -UseBasicParsing 'http://127.0.0.1:3090/js/lia.js' -OutFile "$directory/lia-servida.js"
 if ((Get-FileHash "$directory/lia-servida.js").Hash -ne (Get-FileHash frontend/public/js/lia.js).Hash) { throw 'JavaScript HTTP distinto' }
 $health = docker @compose ps --format json | ForEach-Object { $_ | ConvertFrom-Json } | Select-Object Service,Health,State
 if (@($health).Count -ne 9 -or @($health | Where-Object { $_.Health -ne 'healthy' }).Count) { throw 'Se requieren nueve contenedores saludables' }
-$report = [ordered]@{ fecha_utc = [DateTime]::UtcNow.ToString('o'); revision = (git rev-parse HEAD); archivos = @($results); javascript_http_identico = $true; contenedores = @($health) }
+$report = [ordered]@{ fecha_utc = [DateTime]::UtcNow.ToString('o'); revision = (git rev-parse HEAD); archivos = @($results); javascript_http_identico = $true; permisos_sql_por_dominio = $true; contenedores = @($health) }
 $json = $report | ConvertTo-Json -Depth 6
 [IO.File]::WriteAllText((Join-Path (Get-Location) "$directory/version-ejecutada.json"), $json, [Text.UTF8Encoding]::new($false))
 Write-Output '11 huellas, JavaScript HTTP y nueve contenedores comprobados.'

@@ -1,6 +1,6 @@
 {
-    "fecha_utc":  "2026-12-04T10:08:41.4153352Z",
-    "revision":  "db7543415e71ec6f9470bb174f005970ab7ef97f",
+    "fecha_utc":  "2026-12-04T10:16:00.4809052Z",
+    "revision":  "c5a556d0aa522d8a5639806718d7c87fc16535ee",
     "archivos":  [
                      {
                          "servicio":  "frontend",
@@ -70,6 +70,7 @@
                      }
                  ],
     "javascript_http_identico":  true,
+    "permisos_sql_por_dominio":  true,
     "contenedores":  [
                          {
                              "Service":  "agenda-service",

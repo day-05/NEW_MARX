@@ -36,7 +36,13 @@ async function main() {
         await mostrar('Gateway y versión ejecutada', `Revisión ${version.revision}\nJavaScript HTTP idéntico ${version.javascript_http_identico}\n\n` +
             version.archivos.map(c => `${c.servicio.padEnd(20)} coincide=${c.coincide}  ${c.archivo}`).join('\n'), 'diagnostico-version');
         await mostrar('Auditoría consultada con autorización', { id_cita: bitacora.idCita, eventos: datos }, 'diagnostico-auditoria');
+        const permisos = await readFile(path.join(salida, 'permisos-sql.txt'), 'utf8');
+        await mostrar('Permisos SQL por dominio', permisos, 'diagnostico-permisos');
+        const rutas = JSON.parse(await readFile('docs/evidencias-ia/actualizacion-2026-12-04/servicios-clientes-agenda.json', 'utf8'));
+        await mostrar('Enrutamiento verificado por gateway', rutas, 'diagnostico-enrutamiento');
+        const latencia = JSON.parse(await readFile('docs/evidencias-ia/actualizacion-2026-12-04/latencia-lia.json', 'utf8'));
+        await mostrar('Rendimiento del bloque de actualización, sin carga concurrente', latencia, 'diagnostico-rendimiento');
     });
-    console.log('Tres capturas de diagnóstico real, con auditoría contrastada contra la API.');
+    console.log('Seis capturas técnicas con sus fuentes reales, incluida la muestra histórica de latencia.');
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });

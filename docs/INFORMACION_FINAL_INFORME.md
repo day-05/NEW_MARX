@@ -29,6 +29,8 @@ El entorno es parcialmente observable, secuencial y dinámico. El texto puede se
 
 V3 utiliza 384 ejemplos de entrenamiento y 17 clases. Se reservaron 34 ejemplos históricos y 51 sintéticos independientes. TF-IDF combina palabras de uno a dos términos y caracteres de tres a cinco. El IDF suavizado es `ln((1+N)/(1+DF))+1`. Con el IDF persistido y `N=384`, el laboratorio muestra el `DF` equivalente y la sustitución `TF × IDF / norma L2` por rama. La puntuación de la regresión logística es `z = b + Σ TF-IDFᵢ × coefᵢ` y softmax la convierte en probabilidad. La intención final incorpora el contexto. Se conservó el modelo V3. [Métricas y matrices](evidencias-ia/metricas.json)
 
+Se mantiene regresión logística como clasificador operativo inicial por continuidad del diseño, probabilidades por clase y trazabilidad de coeficientes en el laboratorio. Naive Bayes obtuvo mayor exactitud independiente en la evaluación conservada. El cierre de arquitectura preservó esa comparación y el modelo operativo. La evaluación histórica de regresión logística obtuvo 85,3 % de exactitud y 0,847 de F1 macro. Los ejemplos sintéticos reservados tienen un alcance distinto de las conversaciones utilizadas para ajustar el diálogo.
+
 | Modelo | Exactitud independiente | F1 macro independiente |
 | --- | ---: | ---: |
 | Regresión logística | 90,2 % | 0,878 |
@@ -69,10 +71,8 @@ La comprobación visual de seguimiento probó 1280 y 390 píxeles y contrastó I
 
 En la extracción se verifica el enrutamiento con la cabecera `X-Yulisa-Servicio`, el bloqueo de la reserva concurrente y la bitácora. LÍA consulta disponibilidad y guía al formulario o al portal verificado. El visitante realiza las escrituras desde esas interfaces. [Evidencia de rutas](evidencias-ia/servicios-clientes-agenda.json) · [Prueba de permisos](../database/scripts/verificar-dominios-demo.sql)
 
-## Actualización local del 4 de diciembre de 2026
+## Cierre académico del 4 de diciembre de 2026
 
-Se recuperaron 18 commits desde d33b513 hasta 45d85aa en feature/finalizacion-yulisaspa. La instalación nueva y autorizada usa yulisaspa-integracion, HTTP 3090, HTTPS 3443 y SQL 14330. Los nueve contenedores quedaron saludables. Se comprobaron Agenda y Clientes por gateway, permisos SQL, 24 controles de reservas y pagos, portal y auditoría, reserva hasta boleta en Chrome, laboratorio a dos anchos y 20 consultas de latencia con p95 de 106 ms. Pasaron 21 pruebas Python y 16 Node. Los modelos se conservaron.
+La extracción de Agenda y Clientes quedó verificada por gateway, permisos SQL, portal autorizado, concurrencia, pagos y auditoría. La entrega amplía las evidencias de c5a556d y conserva 44 capturas reales, once huellas de archivos ejecutados y la matriz detallada de los 18 requisitos. Los modelos V3 se conservaron. El cierre técnico de la demo está completado con los cumplimientos parciales y límites descritos en la matriz. La recepción comercial requiere una validación posterior.
 
-La recuperación de LÍA, SQL y Express conservó los 54 servicios y la bitácora. Las mediciones son locales y sin carga. El estado académico conserva las limitaciones documentadas de cifrado en reposo, comunicación interna y disponibilidad. El cierre integral del prompt continúa pendiente de consolidar las capturas definitivas y ampliar el detalle de cada fila de trazabilidad.
-
-El informe verificable está en docs/qa/actualizacion-2026-12-04.md y la guía de exposición en docs/GUIA_DEMOSTRACION.md. Para continuar, consolida las capturas reales de .qa-local/actualizacion-2026-12-04 tras revisarlas para evitar datos privados y completa la matriz de trazabilidad con archivo, endpoint, caso, resultado y evidencia por requisito. Consulta git log -1 para identificar el commit de esta actualización.
+Consulta el informe de cierre en docs/qa/cierre-definitivo.md y la guía en docs/GUIA_DEMOSTRACION.md. Las muestras anteriores conservan su fecha y alcance. La latencia de 106 ms en p95 y los tiempos de recuperación corresponden al bloque de actualización, con pruebas locales sin carga concurrente.

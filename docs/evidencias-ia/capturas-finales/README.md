@@ -1,10 +1,10 @@
 # Capturas definitivas
 
-Capturas reales de Chrome del 4 de diciembre de 2026 sobre la base funcional db75434. Las vistas de diagnóstico representan informes de las verificaciones ejecutadas. Los ejemplos y operaciones pertenecen al entorno ficticio.
+44 capturas reales de Chrome del 4 de diciembre de 2026 sobre la base funcional db75434. Las vistas de diagnóstico representan informes de las verificaciones ejecutadas. La muestra de latencia y el enrutamiento conservan su fecha y alcance del bloque de actualización.
 
-El índice técnico enlaza los nombres y huellas de las imágenes. Las capturas del laboratorio separan inferencia operativa y simulación didáctica. La vista agenda corresponde a la fecha seleccionada sin citas en ese día. Las capturas de compra muestran comprobantes ficticios y entrega de demostración.
+Las pertenencias trapezoidal y gaussiana pertenecen al simulador didáctico. La vista Agenda corresponde a la fecha seleccionada sin citas ese día. Compra, pagos, reserva y boleta usan registros ficticios. Los campos de credenciales se protegen durante la captura.
 
-[Informe de cierre](../../qa/cierre-definitivo.md) · [Índice de capturas del navegador](../cierre-definitivo/indice-capturas.json)
+[Informe de cierre](../../qa/cierre-definitivo.md) · [Índice de la captura del navegador](../cierre-definitivo/indice-capturas.json) · [Huellas y contenedores](../cierre-definitivo/version-ejecutada.json) · [Permisos SQL](../cierre-definitivo/permisos-sql.txt)
 
 | Captura | SHA-256 |
 | --- | --- |
@@ -18,8 +18,11 @@ El índice técnico enlaza los nombres y huellas de las imágenes. Las capturas 
 | [clasificacion-softmax](clasificacion-softmax.png) | c5f771586006cf1d400c08b57f51be094e20a6fce2d9ba14291593bbea986165 |
 | [comparacion-clasificadores](comparacion-clasificadores.png) | c45ed0011749523d5cee9c3995498ae0a71808d960fad38fc733f3954a2d454f |
 | [diagnostico-auditoria](diagnostico-auditoria.png) | 09cb414698fcb7ceba64202b4ef72bc137b0c26bf8d793243943ad7fa36f0fdc |
-| [diagnostico-contenedores](diagnostico-contenedores.png) | e2026253c23a729d8af5986e40b043f5434db6b93e24cd0efbcfdcbcc16e0c94 |
-| [diagnostico-version](diagnostico-version.png) | 3a3591fb34638ceb98c9c56e07278aa5126b02ff0808df78edc64ac03e4e7e2e |
+| [diagnostico-contenedores](diagnostico-contenedores.png) | 8f4618ffea8b29745adb468bc1600dbf930f7cf069d3edd00e466655214224d2 |
+| [diagnostico-enrutamiento](diagnostico-enrutamiento.png) | 6213cb83ee1485d4ebdb3b6963e1e8d6351d1fe8526d2b0410284bf8a6efc3aa |
+| [diagnostico-permisos](diagnostico-permisos.png) | b857b7d2dfd117c30d98e0cfc3af1b047e2ead24ecc1e322236b1600508e5ca2 |
+| [diagnostico-rendimiento](diagnostico-rendimiento.png) | 2e24adbe1864f6a2ce5b50de7b796ac456fc55a6886a41b55a7edcc9c82e447f |
+| [diagnostico-version](diagnostico-version.png) | 35a60728f982237e561a473a819f0c101980bfac8bb9c896401ae3a76a15a09f |
 | [formulario-reserva](formulario-reserva.png) | 45198990a29c616841400684e203030a818987616730dcab8df358592c268bb4 |
 | [inventario](inventario.png) | 6dd47f715e689cb73f023ceee98a07d2b4a0ff6ee27a9e6ac3c337e145522d31 |
 | [laboratorio-etapa-1](laboratorio-etapa-1.png) | fb404a29415e951d9559554818ec3d95a814f78102297d45146a8586beb68dcc |
