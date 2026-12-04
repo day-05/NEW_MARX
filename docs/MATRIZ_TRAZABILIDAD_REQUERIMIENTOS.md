@@ -28,3 +28,11 @@ Alcance de verificación al 4 de diciembre de 2026. Las pruebas utilizan Docker 
 El seguimiento conservó los resultados de 17 turnos, 24 controles de agenda y la muestra de 20 de 20 consultas con p95 de 172 ms. La demostración conserva RF-08, RF-09 y RNF-06 desde los bloques de titularidad y auditoría publicados después de `84feb67`. La regresión fue focalizada en los cálculos y los controles de acceso. [Muestra histórica de latencia](evidencias-ia/latencia-widget-local.json) · [Estado de ejecución](ESTADO_EJECUCION_PROMPT.md)
 
 Auth, Catalog, Agenda y Clientes son procesos separados. Comparten SQL con permisos diferenciados y exponen sus contratos públicos por el gateway. El backend conserva pedidos, pagos y boletas. [Responsabilidades y dependencias](arquitectura/README.md)
+
+## Actualización local del 4 de diciembre de 2026
+
+Se recuperaron 18 commits desde d33b513 hasta 45d85aa en feature/finalizacion-yulisaspa. La instalación nueva y autorizada usa yulisaspa-integracion, HTTP 3090, HTTPS 3443 y SQL 14330. Los nueve contenedores quedaron saludables. Se comprobaron Agenda y Clientes por gateway, permisos SQL, 24 controles de reservas y pagos, portal y auditoría, reserva hasta boleta en Chrome, laboratorio a dos anchos y 20 consultas de latencia con p95 de 106 ms. Pasaron 21 pruebas Python y 16 Node. Los modelos se conservaron.
+
+La recuperación de LÍA, SQL y Express conservó los 54 servicios y la bitácora. Las mediciones son locales y sin carga. El estado académico conserva las limitaciones documentadas de cifrado en reposo, comunicación interna y disponibilidad. El cierre integral del prompt continúa pendiente de consolidar las capturas definitivas y ampliar el detalle de cada fila de trazabilidad.
+
+El informe verificable está en docs/qa/actualizacion-2026-12-04.md y la guía de exposición en docs/GUIA_DEMOSTRACION.md. Para continuar, consolida las capturas reales de .qa-local/actualizacion-2026-12-04 tras revisarlas para evitar datos privados y completa la matriz de trazabilidad con archivo, endpoint, caso, resultado y evidencia por requisito. Consulta git log -1 para identificar el commit de esta actualización.

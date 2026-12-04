@@ -284,3 +284,11 @@ Se reiniciaron Express y FastAPI. Se compiló el código Python de LÍA con comp
 - Se sincronizó `c3eded6`. `clientes-service` sirve el alta y consulta administrativa, y emite y canjea el código presencial. El gateway conserva las rutas públicas. Los cambios de agenda siguen detrás de Express hasta el segundo bloque.
 - El proceso usa una cuenta SQL propia en demostración, sin permisos sobre citas o pagos. Se corrigió la caché DNS de Nginx tras comprobar que retenía la IP anterior del gateway durante su recreación.
 - Pasaron la verificación de rutas, la prueba de titularidad en Chrome y la comprobación de permisos. [Evidencia](docs/evidencias-ia/servicio-clientes.json)
+
+## Actualización local del 4 de diciembre de 2026
+
+Se recuperaron 18 commits desde d33b513 hasta 45d85aa en feature/finalizacion-yulisaspa. La instalación nueva y autorizada usa yulisaspa-integracion, HTTP 3090, HTTPS 3443 y SQL 14330. Los nueve contenedores quedaron saludables. Se comprobaron Agenda y Clientes por gateway, permisos SQL, 24 controles de reservas y pagos, portal y auditoría, reserva hasta boleta en Chrome, laboratorio a dos anchos y 20 consultas de latencia con p95 de 106 ms. Pasaron 21 pruebas Python y 16 Node. Los modelos se conservaron.
+
+La recuperación de LÍA, SQL y Express conservó los 54 servicios y la bitácora. Las mediciones son locales y sin carga. El estado académico conserva las limitaciones documentadas de cifrado en reposo, comunicación interna y disponibilidad. El cierre integral del prompt continúa pendiente de consolidar las capturas definitivas y ampliar el detalle de cada fila de trazabilidad.
+
+El informe verificable está en docs/qa/actualizacion-2026-12-04.md y la guía de exposición en docs/GUIA_DEMOSTRACION.md. Para continuar, consolida las capturas reales de .qa-local/actualizacion-2026-12-04 tras revisarlas para evitar datos privados y completa la matriz de trazabilidad con archivo, endpoint, caso, resultado y evidencia por requisito. Consulta git log -1 para identificar el commit de esta actualización.

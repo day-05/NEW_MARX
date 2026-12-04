@@ -17,6 +17,10 @@ services:
       - ./database/seeds/catalogo-academico.sql:/demo/catalogo-academico.sql:ro
       - ./database/seeds/refinar-servicios-demo.sql:/demo/refinar-servicios.sql:ro
       - ./database/seeds/refinar-productos-demo.sql:/demo/refinar-productos.sql:ro
+      - ./database/migrations/002_precios_servicios_demo.sql:/demo/modalidades.sql:ro
+      - ./database/seeds/catalogo-academico.sql:/demo/catalogo-academico.sql:ro
+      - ./database/seeds/refinar-servicios-demo.sql:/demo/refinar-servicios.sql:ro
+      - ./database/seeds/refinar-productos-demo.sql:/demo/refinar-productos.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q 'SET NOCOUNT ON; SELECT 1' >/dev/null"]
       interval: 5s

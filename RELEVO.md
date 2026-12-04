@@ -46,3 +46,11 @@ Para mostrar el recorrido del laboratorio, consulta «Junta tratamientos de cabe
 La agenda de administración permite reprogramar y cancelar. Los requerimientos parciales y no medidos se detallan en la [matriz](docs/MATRIZ_TRAZABILIDAD_REQUERIMIENTOS.md). El [informe técnico](docs/INFORMACION_FINAL_INFORME.md) reúne versiones, resultados y comandos.
 
 La regresión final sobre `f258b0f` aprobó los 140 turnos de LÍA y los 24 escenarios de navegador. Reservas, pedidos y pagos siguen en Express. Las garantías que debe conservar su extracción y el primer corte de solo lectura están en la [arquitectura](docs/arquitectura/README.md). LÍA requiere evaluación con mensajes reales anonimizados. Su memoria caduca a los 30 minutos y se reinicia con FastAPI. El informe original y `todos.zip` siguen pendientes para contrastar el temario.
+
+## Actualización local del 4 de diciembre de 2026
+
+Se recuperaron 18 commits desde d33b513 hasta 45d85aa en feature/finalizacion-yulisaspa. La instalación nueva y autorizada usa yulisaspa-integracion, HTTP 3090, HTTPS 3443 y SQL 14330. Los nueve contenedores quedaron saludables. Se comprobaron Agenda y Clientes por gateway, permisos SQL, 24 controles de reservas y pagos, portal y auditoría, reserva hasta boleta en Chrome, laboratorio a dos anchos y 20 consultas de latencia con p95 de 106 ms. Pasaron 21 pruebas Python y 16 Node. Los modelos se conservaron.
+
+La recuperación de LÍA, SQL y Express conservó los 54 servicios y la bitácora. Las mediciones son locales y sin carga. El estado académico conserva las limitaciones documentadas de cifrado en reposo, comunicación interna y disponibilidad. El cierre integral del prompt continúa pendiente de consolidar las capturas definitivas y ampliar el detalle de cada fila de trazabilidad.
+
+El informe verificable está en docs/qa/actualizacion-2026-12-04.md y la guía de exposición en docs/GUIA_DEMOSTRACION.md. Para continuar, consolida las capturas reales de .qa-local/actualizacion-2026-12-04 tras revisarlas para evitar datos privados y completa la matriz de trazabilidad con archivo, endpoint, caso, resultado y evidencia por requisito. Consulta git log -1 para identificar el commit de esta actualización.

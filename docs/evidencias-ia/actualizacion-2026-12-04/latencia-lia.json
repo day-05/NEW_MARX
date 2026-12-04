@@ -1,0 +1,33 @@
+{
+  "entorno": "Chrome en loopback, Docker Compose y SQL demo, cuatro sesiones, sin carga concurrente",
+  "muestras": 20,
+  "errores": 0,
+  "dentro_3000_ms": 20,
+  "porcentaje": 100,
+  "mediana_ms": 31,
+  "p95_ms": 106,
+  "maximo_ms": 146,
+  "http_200": 20,
+  "duraciones_ordenadas_ms": [
+    15,
+    16,
+    19,
+    20,
+    26,
+    27,
+    29,
+    29,
+    30,
+    30,
+    32,
+    34,
+    34,
+    38,
+    41,
+    43,
+    66,
+    68,
+    106,
+    146
+  ]
+}

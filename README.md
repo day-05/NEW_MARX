@@ -40,7 +40,6 @@ Los comandos para ejecutar los procesos sin contenedores y las suites previas es
 py -3.11 -m venv .venv
 ./.venv/Scripts/python.exe -m pip install -r lia-service/requirements.txt
 ./.venv/Scripts/python.exe -m unittest discover -s lia-service -v
-./.venv/Scripts/python.exe lia-service/entrenar.py
 node --test backend/tests/auth.unit.cjs
 node tests/conversations/conversacion-real.cjs
 node tests/conversations/dialogo-categorias.cjs
@@ -49,3 +48,7 @@ node tests/conversations/dialogo-categorias.cjs
 Chrome instalado permite ejecutar la suite de navegador con DevTools. `CHROME_BIN` configura su ejecutable. Ejecuta las suites E2E solo contra la instancia ficticia. Las pruebas administrativas requieren una cuenta demo y su contraseña en `YULISA_DEMO_LOGIN_PASSWORD`.
 
 Consulta [la arquitectura](docs/arquitectura/README.md), [la verificación de la recepción](docs/qa/recepcion.md), [las evidencias de refactorización](docs/refactorizacion/README.md) y [las pruebas anteriores](docs/qa/README.md).
+
+## Actualización del 4 de diciembre de 2026
+
+La copia local se actualizó desde `d33b513` hasta `45d85aa` en `feature/finalizacion-yulisaspa`. La demo de esta computadora utiliza `yulisaspa-integracion`, HTTP en 3090, HTTPS en 3443 y SQL en 14330. Los modelos persistidos se conservan al actualizar la arquitectura. [Verificación de la actualización](docs/qa/actualizacion-2026-12-04.md)

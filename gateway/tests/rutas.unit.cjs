@@ -11,7 +11,11 @@ test("cada dominio tiene un único destino", () => {
     assert.equal(destino("/api/productos/gestion"), "catalog");
     assert.equal(destino("/api/tienda/productos/7"), "catalog");
     assert.equal(destino("/api/tienda/cotizacion"), "catalog");
-    assert.equal(destino("/api/citas"), "backend");
+    assert.equal(destino("/api/citas"), "agenda");
+    assert.equal(destino("/api/portal-cliente/citas"), "agenda");
+    assert.equal(destino("/api/clientes"), "clientes");
+    assert.equal(destino("/api/portal-cliente/sesion"), "clientes");
+    assert.equal(destino("/api/portal-cliente/codigos"), "clientes");
     assert.equal(destino("/api/tienda/pedidos"), "backend");
     assert.equal(destino("/uploads/productos/a.webp"), "backend");
 });
