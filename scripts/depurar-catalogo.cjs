@@ -8,7 +8,7 @@ async function main() {
     }
     const pool = await poolPromise;
     try {
-        await pool.request().batch(await readFile(path.join(__dirname, '../database/depurar-catalogo-demo.sql'), 'utf8'));
+        await pool.request().batch(await readFile(path.join(__dirname, '../database/scripts/depurar-catalogo-demo.sql'), 'utf8'));
         const datos = await pool.request().query('SELECT id_servicio, nombre, precio, duracion_minutos FROM dbo.servicios WHERE estado=1');
         console.log(datos.recordset);
     } finally {

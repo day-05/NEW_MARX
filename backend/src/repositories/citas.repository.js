@@ -335,7 +335,7 @@ async function obtenerDuracionServicios(
             WHERE
                 id_servicio IN
                 (${parametros.join(",")})
-                AND estado = 1;
+                AND estado = 1 AND precio IS NOT NULL;
         `);
     return resultado.recordset;
 }
@@ -380,7 +380,7 @@ async function obtenerDuracionServiciosDetalle(
             WHERE
                 id_servicio IN
                 (${parametros.join(",")})
-                AND estado = 1;
+                AND estado = 1 AND precio IS NOT NULL;
         `);
     return resultado.recordset;
 }
@@ -501,6 +501,7 @@ async function agregarServicioACita(idCita, idServicio, cantidad) {
         if (!servicio.estado) {
             throw new Error("SERVICIO_INACTIVO");
         }
+        if (servicio.precio === null) throw new Error("SERVICIO_REQUIERE_COTIZACION");
         // ==========================================
         // VERIFICAR CANTIDAD
         // ==========================================

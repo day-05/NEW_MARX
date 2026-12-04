@@ -4,7 +4,7 @@ const { tmpdir } = require("node:os");
 const path = require("node:path");
 
 const base = process.env.YULISA_QA_URL || "http://localhost:3000";
-const salida = path.resolve("docs/qa");
+const salida = path.resolve(process.env.YULISA_QA_DIR || "docs/qa");
 const dormir = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function esperar(fn, contexto = "condición de Chrome", limite = 9000) {

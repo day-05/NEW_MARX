@@ -1,9 +1,9 @@
 const assert = require("node:assert/strict");
 const { randomUUID } = require("node:crypto");
-const { writeFile } = require("node:fs/promises");
+const { mkdir, writeFile } = require("node:fs/promises");
 const path = require("node:path");
 
-const base = "http://127.0.0.1:3000";
+const base = process.env.YULISA_QA_URL || "http://127.0.0.1:3000";
 const evidencia = [];
 
 async function pedir(ruta, cuerpo, token) {
@@ -136,7 +136,9 @@ async function main() {
     assert.equal(publico.estado, 200);
     assert.deepEqual(Object.keys(publico.datos).sort(), ["enlace", "respuesta"]);
     assert.match(publico.datos.respuesta, /Hola/);
-    const ruta = path.resolve(__dirname, "../../docs/evidencias-ia/conversaciones-demo.json");
+    const carpeta = path.resolve(process.env.YULISA_QA_DIR || path.join(__dirname, "../../.qa-local"));
+    await mkdir(carpeta, { recursive: true });
+    const ruta = path.join(carpeta, "conversaciones-demo-integracion.json");
     await writeFile(ruta, JSON.stringify(evidencia, null, 2) + "\n");
     console.log(`${evidencia.length} mensajes de integración verificados con Express, FastAPI y SQL Server.`);
 }

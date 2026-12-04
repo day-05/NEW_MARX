@@ -38,3 +38,13 @@ function valorCatalogo(valor) {
     const importe = Number(valor);
     return Number.isFinite(importe) && importe >= 0 ? importe : null;
 }
+
+function precioServicio(servicio) {
+    const formato = (valor) => "S/ " + Number(valor).toFixed(2);
+    if (servicio.modalidad_precio === "DESDE" && valorCatalogo(servicio.precio_desde) !== null) {
+        return valorCatalogo(servicio.precio_hasta) !== null
+            ? `${formato(servicio.precio_desde)} – ${formato(servicio.precio_hasta)} (referencial)`
+            : "Desde " + formato(servicio.precio_desde);
+    }
+    return valorCatalogo(servicio.precio) === null ? "Previa cotización" : formato(servicio.precio);
+}

@@ -91,7 +91,7 @@ async function cargarSeleccion() {
         const catalogo = Array.isArray(resultado) ? resultado : resultado.datos;
         const seleccion = catalogo.filter((servicio) => ids.has(Number(servicio.id_servicio)));
         if (seleccion.length !== ids.size || seleccion.some((s) => s.precio == null || !Number.isFinite(Number(s.precio)))) {
-            lista.textContent = "Algún tratamiento ya no está disponible. Regresa al catálogo para actualizar tu selección.";
+            lista.textContent = "Algún tratamiento no está disponible para reserva directa o requiere cotización. Revisa el catálogo.";
             tarjetas.textContent = "Revisa tu selección en el catálogo.";
             return;
         }

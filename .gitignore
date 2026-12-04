@@ -30,6 +30,7 @@ Thumbs.db
 backend/uploads/
 !backend/uploads/.gitkeep
 backend/.tienda/
+/.qa-local/
 backend/.demo-data/
 /YulisaSpa-relevo.zip
 /YulisaSpa-entrega.zip

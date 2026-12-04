@@ -30,6 +30,7 @@ def evaluar(modelo, x, y, etiquetas):
     resultados = classification_report(y, predicciones, labels=etiquetas, output_dict=True, zero_division=0)
     return {
         "accuracy": accuracy_score(y, predicciones), "f1_macro": resultados["macro avg"]["f1-score"],
+        "precision_macro": resultados["macro avg"]["precision"], "recall_macro": resultados["macro avg"]["recall"],
         "por_clase": resultados, "matriz": confusion_matrix(y, predicciones, labels=etiquetas).tolist(),
         "inferencia_ms_por_mensaje": ms,
         "predicciones": [{"mensaje": mensaje, "esperada": real, "predicha": predicha}

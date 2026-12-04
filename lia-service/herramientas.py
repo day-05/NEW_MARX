@@ -36,13 +36,19 @@ class Negocio:
             try:
                 if producto and not isinstance(fila["disponible"], bool):
                     raise ValueError("Estado de stock desconocido")
-                costo = round(float(fila["precio"]) * 100)
+                modo = "FIJO" if producto else fila.get("modalidad_precio", "FIJO")
+                if modo not in ("FIJO", "DESDE", "COTIZACION"):
+                    raise ValueError("Modalidad de precio desconocida")
+                costo = round(float(fila["precio"]) * 100) if modo == "FIJO" else None
+                desde = round(float(fila["precio_desde"]) * 100) if modo == "DESDE" else None
+                hasta = round(float(fila["precio_hasta"]) * 100) if modo == "DESDE" and fila.get("precio_hasta") is not None else None
                 minutos = 0 if producto else int(fila["duracion_minutos"])
                 identificador = int(fila["id_producto" if producto else "id_servicio"])
-                if costo < 0 or identificador <= 0 or (not producto and minutos <= 0):
+                if (costo is not None and costo < 0) or (desde is not None and (desde <= 0 or (hasta is not None and hasta < desde))) or identificador <= 0 or (not producto and minutos <= 0):
                     raise ValueError("Valores incompatibles")
                 resultado.append(Item(identificador, fila["nombre"], costo, minutos,
-                                     fila.get("descripcion") or "", fila["disponible"] if producto else None))
+                                     fila.get("descripcion") or "", fila["disponible"] if producto else None,
+                                     modo, desde, hasta, fila.get("categoria")))
             except (KeyError, TypeError, ValueError, OverflowError) as error:
                 raise RuntimeError("catalogo") from error
         return resultado

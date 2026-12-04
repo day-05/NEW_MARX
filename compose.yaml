@@ -13,6 +13,8 @@ services:
       - sql-data:/var/opt/mssql
       - ./database/seeds/YulisaSpaDB_Docker_Demo.sql:/demo/base.sql:ro
       - ./database/seeds/catalogo-demo.sql:/demo/catalogo.sql:ro
+      - ./database/migrations/002_precios_servicios_demo.sql:/demo/modalidades.sql:ro
+      - ./database/seeds/catalogo-academico.sql:/demo/catalogo-academico.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q 'SET NOCOUNT ON; SELECT 1' >/dev/null"]
       interval: 5s
@@ -31,6 +33,8 @@ services:
       PORT: 3001
       DB_SERVER: sql
       DB_PORT: 1433
+      DB_USER: yulisa_auth
+      DB_PASSWORD: ${DEMO_DB_AUTH_PASSWORD:-}
       INTERNAL_TOKEN: ${LIA_INTERNAL_TOKEN:?Configura el token interno}
     expose:
       - "3001"
@@ -56,6 +60,8 @@ services:
       PORT: 3002
       DB_SERVER: sql
       DB_PORT: 1433
+      DB_USER: yulisa_catalog
+      DB_PASSWORD: ${DEMO_DB_CATALOG_PASSWORD:-}
       INTERNAL_TOKEN: ${LIA_INTERNAL_TOKEN:?Configura el token interno}
       YULISA_DATA_DIR: /app/backend/.demo-data
     expose:
@@ -84,6 +90,8 @@ services:
       PORT: 3000
       DB_SERVER: sql
       DB_PORT: 1433
+      DB_USER: yulisa_legacy
+      DB_PASSWORD: ${DEMO_DB_LEGACY_PASSWORD:-}
       LIA_URL: http://lia:8001
       INTERNAL_TOKEN: ${LIA_INTERNAL_TOKEN:?Configura el token interno}
       DEMO_HABILITADO: "true"

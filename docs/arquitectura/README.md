@@ -42,7 +42,7 @@ Los puertos de frontend y SQL se publican en loopback. El backend puede servir l
 | Configuración del estudio | Backend | Contrato usado por el portal y la administración |
 | Conversación e inferencia | LÍA | APIs de negocio por HTTP. Memoria local al proceso |
 
-SQL está compartido. La migración `001_usuarios_por_servicio.sql` propone tres cuentas, pero Compose recibido utiliza un único archivo de conexión; desde el código recibido no se puede atribuir independencia de permisos a los contenedores. Separar las escrituras de reservas, pedidos o pagos requiere conservar las garantías de sus transacciones actuales.
+SQL está compartido. Compose asigna cuentas independientes a Auth, Catalog y al backend. La migración `001_usuarios_por_servicio.sql` y `scripts/preparar-permisos-demo.ps1` habilitan estas cuentas únicamente en la base de demostración. Auth administra identidad y personal. Catalog administra el catálogo y consulta una vista agregada para estimar existencias. El backend conserva las escrituras transaccionales de reservas, pedidos y pagos y puede actualizar solo la columna `stock` de productos. La verificación SQL comprueba los permisos concedidos y denegados. Separar las escrituras de reservas, pedidos o pagos requiere conservar las garantías de sus transacciones actuales. [Verificación SQL](../qa/recepcion.md)
 
 El servicio inteligente consulta exclusivamente las operaciones públicas controladas de negocio. La disponibilidad y los importes se obtienen de SQL mediante Express. El agente genera un enlace al formulario. La creación de cita y validación del adelanto permanecen en el módulo de reservas.
 

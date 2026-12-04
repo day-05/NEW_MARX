@@ -506,6 +506,9 @@ async function agregarServicioACita(req, res) {
                     "El servicio seleccionado está inactivo."
             });
         }
+        if (error.message === "SERVICIO_REQUIERE_COTIZACION") {
+            return res.status(409).json({ ok: false, mensaje: "El tratamiento requiere cotización antes de agregarse a la cita." });
+        }
         if (error.message === "CANTIDAD_INVALIDA") {
             return res.status(400).json({
                 ok: false,

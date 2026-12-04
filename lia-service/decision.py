@@ -20,6 +20,8 @@ REGLAS = {
            "consecuencia": "favorecer", "explicacion": "Se prioriza la finalidad cosmética de hidratación declarada."},
     "R6": {"prioridad": 80, "origen": "negocio", "condicion": "agenda consultada con horario ocupado",
            "consecuencia": "descartar", "explicacion": "Solo se sugiere ese horario si la operación de agenda lo permite."},
+    "R7": {"prioridad": 99, "origen": "negocio", "condicion": "uno o más tratamientos tienen precio por determinar",
+           "consecuencia": "derivar", "explicacion": "Un mínimo o rango referencial no garantiza un importe de reserva."},
 }
 
 
@@ -27,15 +29,33 @@ REGLAS = {
 class Item:
     id: int
     nombre: str
-    costo: int
+    costo: int | None
     minutos: int
     descripcion: str
     stock: bool | None
+    modalidad_precio: str = "FIJO"
+    precio_desde: int | None = None
+    precio_hasta: int | None = None
+    categoria_catalogo: str | None = None
 
     @property
     def categoria(self):
-        etiquetas = categorias_de(normalizar(self.nombre + " " + self.descripcion))
+        etiquetas = (categorias_de(normalizar(self.categoria_catalogo)) if self.categoria_catalogo else []) or (
+            categorias_de(normalizar(self.nombre + " " + self.descripcion)))
         return etiquetas[0] if etiquetas else "otros"
+
+    @property
+    def referencia(self):
+        return self.precio_desde if self.modalidad_precio == "DESDE" else self.costo
+
+    def precio_visible(self):
+        if self.modalidad_precio == "COTIZACION" or self.referencia is None:
+            return "Previa cotización"
+        if self.modalidad_precio == "DESDE":
+            minimo = f"S/ {self.precio_desde / 100:.2f}"
+            return (f"{minimo} a S/ {self.precio_hasta / 100:.2f} (rango referencial)"
+                    if self.precio_hasta is not None else "Desde " + minimo + " (referencial)")
+        return f"S/ {self.costo / 100:.2f}"
 
 
 def membresias(x):
@@ -60,12 +80,14 @@ def incompatible(items):
 
 
 def evaluar(items, estado, cantidad=1, disponible=None):
-    costo = sum(item.costo for item in items) * cantidad
+    referencias = [item.referencia for item in items]
+    costo_minimo = sum(valor for valor in referencias if valor is not None) * cantidad
+    costo = costo_minimo if all(valor is not None for valor in referencias) else None
     minutos = sum(item.minutos for item in items)
     presupuesto = estado.get("presupuesto")
     limite = estado.get("minutos")
     reglas = []
-    if presupuesto is not None and costo > presupuesto:
+    if presupuesto is not None and costo_minimo > presupuesto:
         reglas.append("R1")
     if any(item.stock is False for item in items):
         reglas.append("R2")
@@ -75,6 +97,8 @@ def evaluar(items, estado, cantidad=1, disponible=None):
         reglas.append("R4")
     if disponible is False:
         reglas.append("R6")
+    if costo is None or any(item.modalidad_precio != "FIJO" for item in items):
+        reglas.append("R7")
     preferidas = set(estado.get("preferencias", []))
     cobertura = len(preferidas.intersection(item.categoria for item in items)) / len(preferidas) if preferidas else 1
     hidratacion = estado.get("estado_capilar") == "seco" and any(
@@ -85,7 +109,7 @@ def evaluar(items, estado, cantidad=1, disponible=None):
         ajuste = 1 if any("alisado" in normalizar(item.nombre) for item in items) else .5
     if hidratacion:
         reglas.append("R5")
-    holgura_presupuesto = (max(0, 1 - costo / presupuesto) if presupuesto else 0) if presupuesto is not None else None
+    holgura_presupuesto = (max(0, 1 - costo / presupuesto) if presupuesto else 0) if presupuesto is not None and costo is not None else None
     holgura_tiempo = (max(0, 1 - minutos / limite) if limite else 0) if limite is not None else None
     difusa_presupuesto = inferir(holgura_presupuesto) if holgura_presupuesto is not None else None
     difusa_tiempo = inferir(holgura_tiempo) if holgura_tiempo is not None else None
@@ -97,8 +121,10 @@ def evaluar(items, estado, cantidad=1, disponible=None):
         "duracion": difusa_tiempo["sugeno"] if difusa_tiempo else (1 / (1 + minutos / 60) if estado.get("rapidez") else .5),
     }
     factible = not any(r != "R5" for r in reglas)
+    estado_precio = ("requiere_cotizacion" if costo is None else "estimada") if "R7" in reglas else "fijo"
     return {"ids": [item.id for item in items], "nombres": [item.nombre for item in items], "costo_centimos": costo,
             "minutos": minutos, "criterios": criterios, "reglas": reglas, "factible": factible,
+            "estado_precio": estado_precio, "precios": [item.precio_visible() for item in items],
             "difusa": {"presupuesto": difusa_presupuesto, "tiempo": difusa_tiempo},
             "utilidad": sum(PESOS[c] * v for c, v in criterios.items()) if factible else None}
 
@@ -106,7 +132,8 @@ def evaluar(items, estado, cantidad=1, disponible=None):
 def buscar(items, objetivos, estado, algoritmo):
     inicio = time.perf_counter()
     # Cada transición cubre una categoría pendiente con un servicio.
-    por_categoria = {cat: [item for item in items if item.categoria == cat] for cat in objetivos}
+    por_categoria = {cat: [item for item in items if item.categoria == cat and item.modalidad_precio == "FIJO" and item.costo is not None]
+                     for cat in objetivos}
     if not all(por_categoria.values()):
         return {"algoritmo": algoritmo, "solucion": None, "explorados": 0, "estados": [],
                 "ms": (time.perf_counter() - inicio) * 1000}

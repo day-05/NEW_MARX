@@ -62,7 +62,7 @@ def objetivo_para(prediccion, confianza, texto, datos, estado):
         return "saludo"
     if re.search(r"\b(?:pronostico|clima|llovera|tiempo hara|temperatura exterior|gasolina)\b", texto):
         return "fuera_dominio"
-    if re.search(r"\b(?:carrito|mi bolsa|bolsa de compras)\b", texto):
+    if re.search(r"\b(?:carrito|(?:mi|la) bolsa|bolsa de compras)\b", texto):
         return "bolsa"
     if re.search(r"\b(?:recuerdas|que me recomendaste|que me sugeriste)\b", texto):
         return "recordar"
@@ -74,15 +74,26 @@ def objetivo_para(prediccion, confianza, texto, datos, estado):
         return "aclarar_alternativa"
     if re.search(r"\b(?:cancel|reprogram|cambiar|anular|mover|aplazar)\w*\b", texto) and re.search(r"\b(?:cita|reserva|turno)\b", texto):
         return "gestionar_cita"
-    if re.search(r"\b(?:reservar|agendar|agendame|aparta|separa)\b", texto):
+    if re.search(r"\b(?:cita|reserva|turno)\b", texto) and re.search(r"\b(?:confirmad[oa]|estado|validacion)\b", texto):
+        return "estado_cita"
+    if re.search(r"\b(?:reservar|agendar|agenda|agendame|aparta|separa)\b", texto):
         return "reserva"
     if re.search(r"\b(?:separo|separar|sacar)\b.*\bcita\b", texto):
         return "reserva"
+    if re.search(r"\b(?:quiero|quisiera|necesito|empezar|intentemos|ayudame|para)\b.*\b(?:cita|reserva|turno)\b", texto):
+        return "reserva"
+    if re.search(r"\b(?:hueco|turno)\b", texto) or ("hora" in datos and re.search(r"\bhorario\b", texto)):
+        return "disponibilidad"
     if "hora" in datos and re.search(r"\b(?:libre|disponible)\b", texto):
         return "disponibilidad"
     if re.search(r"\bmas (?:car[oa]|barat[oa]|rapid[oa])\b", texto) and estado.get("mostrados"):
         return "productos" if estado.get("dominio") == "productos" else "servicios"
     consulta_categoria = categoria(texto)
+    if re.search(r"\b(?:productos?|cosmeticos?)\b", texto) or (consulta_categoria and re.search(r"\btienda\b", texto)):
+        return "productos"
+    if re.search(r"\b(?:precio[s]?|cuesta|cuanto sale|tarifa[s]?|cotizame)\b", texto) and (
+            not TIPO_PRODUCTO.search(texto) or re.search(r"\bsoft gel\b", texto)):
+        return "precio"
     if consulta_categoria and not ({"presupuesto", "minutos", "estado_capilar", "combinar"} & datos.keys()) and not re.search(
             r"\b(?:recomienda\w*|sugiere\w*|descuento|promocion|cuanto|tiempo|minutos|tarda|toma|cuesta|precio|demora|dura|comprar|producto\w*|mascarilla|acondicionador|shampoo|aceite|crema|esmalte)\b", texto):
         if anterior in AGENDA and estado.get("faltante") in {"servicio", "hora", "fecha"}:
@@ -120,7 +131,7 @@ def registrar_seleccion(traza, seleccion, alternativas, busquedas=()):
 
 
 def formato_catalogo(items):
-    return "\n".join(f"• {i.nombre} · {importe(i.costo)} · {i.minutos} min" for i in items[:10])
+    return "\n".join(f"• {i.nombre} · {i.precio_visible()} · {i.minutos} min" for i in items[:10])
 
 
 def respuesta(texto, enlace=None):
@@ -204,12 +215,19 @@ async def reservar(negocio, estado, elegidos, ahora, traza, opciones=()):
 
 def motivos_sin_opcion(alternativas):
     reglas = {regla for alternativa in alternativas for regla in alternativa["reglas"]}
-    if "R3" in reglas:
-        return "Para combinar alisado con coloración, el equipo debe evaluar los tratamientos antes de agendarlos."
-    if reglas == {"R2"}:
-        return "La tienda no tiene existencias suficientes para lo que pediste."
     motivos = [frase for regla, frase in (("R1", "el presupuesto"), ("R4", "el tiempo indicado"),
                ("R2", "las existencias")) if regla in reglas]
+    if "R3" in reglas:
+        return "Para combinar alisado con coloración, el equipo debe evaluar los tratamientos antes de agendarlos."
+    if "R7" in reglas:
+        estimadas = [a for a in alternativas if a["reglas"] == ["R7"] or set(a["reglas"]) == {"R5", "R7"}]
+        lineas = [f"• {', '.join(a['nombres'])} · {' + '.join(a['precios'])}" for a in estimadas[:3]]
+        detalle = "\n" + "\n".join(lineas) if lineas else ""
+        limite = " que cumpla con " + " y ".join(motivos) if motivos else " para lo solicitado"
+        return ("No encontré una opción con importe definitivo" + limite +
+                ". Los tratamientos de importe variable requieren evaluación antes de confirmar precio o reserva." + detalle)
+    if reglas == {"R2"}:
+        return "La tienda no tiene existencias suficientes para lo que pediste."
     return ("No encontré una alternativa que cumpla con " + " y ".join(motivos) + ".") if motivos else (
         "No encontré una opción en el catálogo para esa selección. Puedes probar otra categoría o tratamiento.")
 
@@ -298,8 +316,12 @@ async def resolver(objetivo, texto, estado, negocio, ahora, traza):
                 estado.pop("categoria", None)
             candidatos = [i for i in catalogo if not estado.get("categoria") or categoria_item(i) == estado["categoria"]]
             if re.search(r"\bmas (?:car[oa]|barat[oa]|rapid[oa])\b", texto) and candidatos:
-                clave = (lambda i: i.minutos) if "rapid" in texto else (lambda i: i.costo)
-                candidatos = [sorted(candidatos, key=clave, reverse="car" in texto)[0]]
+                rapidez = "rapid" in texto
+                comparables = candidatos if rapidez else [i for i in candidatos if i.modalidad_precio == "FIJO"]
+                if not comparables:
+                    return respuesta("No hay importes definitivos para comparar en esa categoría. Estas opciones requieren evaluación.\n" + presentar(candidatos))
+                clave = (lambda i: i.minutos) if rapidez else (lambda i: i.costo)
+                candidatos = [sorted(comparables, key=clave, reverse="car" in texto)[0]]
                 estado["ids"] = [candidatos[0].id]
             estado["mostrados"] = [i.id for i in candidatos]
             return respuesta(presentar(candidatos, producto), {"ruta": "tienda.html" if producto else "index.html#servicios", "etiqueta": "Ver catálogo"})
@@ -393,6 +415,7 @@ async def resolver(objetivo, texto, estado, negocio, ahora, traza):
         "despedida": "¡Hasta luego! Aquí estaré si quieres preparar otra visita.",
         "pedido": "Consulta tu pedido con el número y la clave privada en Seguimiento. Escribe la clave solo en esa página.",
         "gestionar_cita": "Para cambiar o cancelar una cita registrada, contacta al estudio. Puedo consultar otro horario para orientarte.",
+        "estado_cita": "La disponibilidad no confirma una cita. El equipo valida el adelanto de una solicitud registrada antes de confirmarla. Si ya la enviaste, contacta al estudio para consultar su estado.",
         "pagos": "La reserva explica el flujo del adelanto y del comprobante. En la tienda, revisa los medios que aparezcan en tu checkout.",
         "promociones": "No hay una fuente de promociones en el sistema del estudio. Puedo mostrarte los precios publicados.",
     }

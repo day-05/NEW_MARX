@@ -278,8 +278,15 @@ function crearTarjetaServicio(servicio) {
     if (servicio.descripcion) detalle.append(textoElemento("p", servicio.descripcion, "servicio-descripcion"));
     const meta = document.createElement("div");
     meta.className = "servicio-meta";
-    meta.append(textoElemento("strong", precioPublico(servicio.precio)));
+    meta.append(textoElemento("strong", precioServicio(servicio)));
     if (valorCatalogo(servicio.duracion_minutos) !== null) meta.append(textoElemento("span", servicio.duracion_minutos + " min"));
+    if (valorCatalogo(servicio.precio) === null) {
+        const consulta = textoElemento("a", "Consultar evaluación", "servicio-accion");
+        consulta.href = "#contacto";
+        detalle.append(meta, consulta);
+        tarjeta.append(portadaServicio(servicio), detalle);
+        return tarjeta;
+    }
     const boton = document.createElement("button");
     boton.type = "button";
     boton.className = "servicio-accion";

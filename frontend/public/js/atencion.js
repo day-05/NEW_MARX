@@ -315,7 +315,7 @@ async function cargarServicios() {
             Seleccione un servicio
         </option>
     `;
-    resultado.datos.forEach(servicio => {
+    resultado.datos.filter((servicio) => servicio.precio != null).forEach(servicio => {
         const option = document.createElement("option");
         option.value = servicio.id_servicio;
         option.textContent =

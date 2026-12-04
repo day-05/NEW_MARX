@@ -82,11 +82,7 @@ async function cotizarTienda(lineas, limiteDemo = null) {
     });
     const { recordset } = await peticion.query(`
         SELECT p.id_producto, p.nombre, p.precio, p.imagen_url, p.estado,
-          CASE WHEN @limite IS NULL THEN p.stock ELSE @limite - COALESCE((
-            SELECT SUM(CONVERT(bigint,d.cantidad)) FROM dbo.tienda_pedido_detalles d
-            JOIN dbo.tienda_pedidos t ON t.id_pedido=d.id_pedido
-            WHERE d.id_producto=p.id_producto AND t.numero LIKE 'D-%' AND t.estado<>'CANCELADO'
-          ),0) END stock
+          ${limiteDemo === null ? "p.stock" : "@limite - COALESCE((SELECT d.unidades FROM dbo.v_stock_demo_comprometido d WHERE d.id_producto=p.id_producto),0)"} stock
         FROM dbo.productos p WHERE p.id_producto IN (${parametros.join(", ")});
     `);
     const productos = new Map(recordset.map((p) => [p.id_producto, p]));

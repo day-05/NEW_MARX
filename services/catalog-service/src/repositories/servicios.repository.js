@@ -1,190 +1,58 @@
-const {
-    sql,
-    poolPromise
-} = require("../config/database");
+const { sql, poolPromise } = require("../config/database");
+
+const comunes = {
+    nombre: sql.VarChar(150), descripcion: sql.VarChar(500), precio: sql.Decimal(10, 2),
+    duracion_minutos: sql.Int, imagen_url: sql.VarChar(500)
+};
+const precios = {
+    modalidad_precio: sql.VarChar(12), precio_desde: sql.Decimal(10, 2), precio_hasta: sql.Decimal(10, 2),
+    categoria: sql.NVarChar(80)
+};
+
+async function admiteModalidades(pool) {
+    const { recordset } = await pool.request().query("SELECT COL_LENGTH('dbo.servicios','modalidad_precio') longitud;");
+    return recordset[0].longitud !== null;
+}
+
 async function obtenerServicios(incluirInactivos = false) {
     const pool = await poolPromise;
-    const resultado = await pool.request().input("incluir_inactivos", sql.Bit, incluirInactivos).query(`
-        SELECT
-            id_servicio,
-            nombre,
-            descripcion,
-            precio,
-            duracion_minutos,
-            imagen_url,
-            estado
-        FROM servicios
-        WHERE estado = 1 OR @incluir_inactivos = 1
-        ORDER BY nombre;
-    `);
-    return resultado.recordset;
+    const nuevas = await admiteModalidades(pool);
+    const extras = nuevas ? Object.keys(precios).join(", ") : "'FIJO' AS modalidad_precio, NULL AS precio_desde, NULL AS precio_hasta, NULL AS categoria";
+    const { recordset } = await pool.request().input("incluir", sql.Bit, incluirInactivos).query(`
+        SELECT id_servicio, nombre, descripcion, precio, duracion_minutos, imagen_url, estado, ${extras}
+        FROM dbo.servicios WHERE estado = 1 OR @incluir = 1 ORDER BY nombre, id_servicio;`);
+    return recordset;
 }
-async function crearServicio(datos) {
 
+async function guardarServicio(datos, id = null) {
     const pool = await poolPromise;
-
-    const resultado = await pool
-        .request()
-
-        .input(
-            "nombre",
-            sql.VarChar(150),
-            datos.nombre
-        )
-
-        .input(
-            "descripcion",
-            sql.VarChar(500),
-            datos.descripcion || null
-        )
-
-        .input(
-            "precio",
-            sql.Decimal(10, 2),
-            datos.precio
-        )
-
-        .input(
-            "duracion_minutos",
-            sql.Int,
-            datos.duracion_minutos
-        )
-
-        .input(
-            "imagen_url",
-            sql.VarChar(500),
-            datos.imagen_url || null
-        )
-
-        .query(`
-            INSERT INTO servicios
-            (
-                nombre,
-                descripcion,
-                precio,
-                duracion_minutos,
-                imagen_url,
-                estado,
-                fecha_registro
-            )
-
-            OUTPUT
-                INSERTED.id_servicio,
-                INSERTED.nombre,
-                INSERTED.descripcion,
-                INSERTED.precio,
-                INSERTED.duracion_minutos,
-                INSERTED.imagen_url,
-                INSERTED.estado,
-                INSERTED.fecha_registro
-
-            VALUES
-            (
-                @nombre,
-                @descripcion,
-                @precio,
-                @duracion_minutos,
-                @imagen_url,
-                1,
-                SYSDATETIME()
-            );
-        `);
-
-    return resultado.recordset[0];
+    const nuevas = await admiteModalidades(pool);
+    if (!nuevas && (datos.modalidad_precio !== "FIJO" || datos.categoria)) {
+        throw Object.assign(new Error("Las modalidades y categorías requieren la migración del catálogo."), { status: 409 });
+    }
+    const tipos = nuevas ? { ...comunes, ...precios } : comunes;
+    const columnas = Object.keys(tipos);
+    const salida = ["id_servicio", ...columnas, "estado", "fecha_registro"].map((c) => "INSERTED." + c).join(", ");
+    const peticion = pool.request();
+    for (const [campo, tipo] of Object.entries(tipos)) peticion.input(campo, tipo, datos[campo]);
+    if (id === null) {
+        const { recordset } = await peticion.query(`
+            INSERT dbo.servicios (${columnas.join(", ")}, estado, fecha_registro)
+            OUTPUT ${salida} VALUES (${columnas.map((c) => "@" + c).join(", ")}, 1, SYSDATETIME());`);
+        return recordset[0];
+    }
+    const { recordset } = await peticion.input("id", sql.Int, id).query(`
+        UPDATE dbo.servicios SET ${columnas.map((c) => c + " = @" + c).join(", ")}
+        OUTPUT ${salida} WHERE id_servicio=@id;`);
+    return recordset[0];
 }
-async function actualizarServicio(id_servicio, datos) {
 
+async function desactivarServicio(id) {
     const pool = await poolPromise;
-
-    const resultado = await pool
-        .request()
-
-        .input(
-            "id_servicio",
-            sql.Int,
-            id_servicio
-        )
-
-        .input(
-            "nombre",
-            sql.VarChar(150),
-            datos.nombre
-        )
-
-        .input(
-            "descripcion",
-            sql.VarChar(500),
-            datos.descripcion || null
-        )
-
-        .input(
-            "precio",
-            sql.Decimal(10, 2),
-            datos.precio
-        )
-
-        .input(
-            "duracion_minutos",
-            sql.Int,
-            datos.duracion_minutos
-        )
-
-        .input(
-            "imagen_url",
-            sql.VarChar(500),
-            datos.imagen_url || null
-        )
-
-        .query(`
-            UPDATE servicios
-            SET
-                nombre = @nombre,
-                descripcion = @descripcion,
-                precio = @precio,
-                duracion_minutos = @duracion_minutos,
-                imagen_url = @imagen_url
-            OUTPUT
-                INSERTED.id_servicio,
-                INSERTED.nombre,
-                INSERTED.descripcion,
-                INSERTED.precio,
-                INSERTED.duracion_minutos,
-                INSERTED.imagen_url,
-                INSERTED.estado,
-                INSERTED.fecha_registro
-            WHERE id_servicio = @id_servicio;
-        `);
-
-    return resultado.recordset[0];
+    const { recordset } = await pool.request().input("id", sql.Int, id).query(`
+        UPDATE dbo.servicios SET estado=0 OUTPUT INSERTED.id_servicio, INSERTED.nombre, INSERTED.estado
+        WHERE id_servicio=@id;`);
+    return recordset[0];
 }
-async function desactivarServicio(id_servicio) {
 
-    const pool = await poolPromise;
-
-    const resultado = await pool
-        .request()
-
-        .input(
-            "id_servicio",
-            sql.Int,
-            id_servicio
-        )
-
-        .query(`
-            UPDATE servicios
-            SET estado = 0
-            OUTPUT
-                INSERTED.id_servicio,
-                INSERTED.nombre,
-                INSERTED.estado
-            WHERE id_servicio = @id_servicio;
-        `);
-
-    return resultado.recordset[0];
-}
-module.exports = {
-    obtenerServicios,
-    crearServicio,
-    actualizarServicio,
-    desactivarServicio
-};
+module.exports = { obtenerServicios, guardarServicio, desactivarServicio };

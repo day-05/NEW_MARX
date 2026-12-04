@@ -1,48 +1,64 @@
--- 001_usuarios_por_servicio.sql
--- Prepara usuarios SQL de mínimo privilegio para los servicios extraídos.
--- NO SE HA APLICADO: requiere autorización explícita antes de ejecutarse.
---
--- Uso previsto (SQL Server 2025, base YulisaSpaDB ya inicializada):
---   sqlcmd -S 127.0.0.1,14330 -U sa -C -b -i 001_usuarios_por_servicio.sql \
---     -v SvcAuthPassword="..." SvcCatalogPassword="..." SvcLegacyPassword="..."
--- Después, en cada servicio, configura DB_USER/DB_PASSWORD con esas credenciales.
--- El script no borra datos, no elimina usuarios existentes y se puede repetir.
-
+-- Ejecutar solo mediante scripts/preparar-permisos-demo.ps1.
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 
 IF DB_NAME() <> N'YulisaSpaDB'
-    THROW 50000, 'Ejecuta este script sobre YulisaSpaDB.', 1;
+    OR NOT EXISTS (SELECT 1 FROM dbo.configuracion WHERE descripcion_hero = N'Entorno de desarrollo')
+    OR NOT EXISTS (SELECT 1 FROM dbo.clientes WHERE email='clienta@example.test' AND dni='00000002')
+    THROW 51000, N'La migración solo es válida en la instancia aislada de demostración.', 1;
 
--- 1. Logins de servidor
-IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = N'yulisa_auth')
-    CREATE LOGIN [yulisa_auth] WITH PASSWORD = N'$(SvcAuthPassword)', CHECK_POLICY = ON;
-IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = N'yulisa_catalog')
-    CREATE LOGIN [yulisa_catalog] WITH PASSWORD = N'$(SvcCatalogPassword)', CHECK_POLICY = ON;
-IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = N'yulisa_legacy')
-    CREATE LOGIN [yulisa_legacy] WITH PASSWORD = N'$(SvcLegacyPassword)', CHECK_POLICY = ON;
+BEGIN TRANSACTION;
 
--- 2. Usuarios de base
-IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE name = N'yulisa_auth')
-    CREATE USER [yulisa_auth] FOR LOGIN [yulisa_auth];
-IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE name = N'yulisa_catalog')
-    CREATE USER [yulisa_catalog] FOR LOGIN [yulisa_catalog];
-IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE name = N'yulisa_legacy')
-    CREATE USER [yulisa_legacy] FOR LOGIN [yulisa_legacy];
+IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name=N'yulisa_auth')
+    CREATE LOGIN [yulisa_auth] WITH PASSWORD=N'$(SvcAuthPassword)', DEFAULT_DATABASE=[YulisaSpaDB], CHECK_POLICY=ON;
+IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name=N'yulisa_catalog')
+    CREATE LOGIN [yulisa_catalog] WITH PASSWORD=N'$(SvcCatalogPassword)', DEFAULT_DATABASE=[YulisaSpaDB], CHECK_POLICY=ON;
+IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name=N'yulisa_legacy')
+    CREATE LOGIN [yulisa_legacy] WITH PASSWORD=N'$(SvcLegacyPassword)', DEFAULT_DATABASE=[YulisaSpaDB], CHECK_POLICY=ON;
 
--- 3. auth-service: solo identidad y personal
-GRANT SELECT ON dbo.roles TO [yulisa_auth];
-GRANT SELECT, INSERT, UPDATE ON dbo.usuarios TO [yulisa_auth];
-GRANT SELECT, INSERT, UPDATE ON dbo.trabajadores TO [yulisa_auth];
+IF DATABASE_PRINCIPAL_ID(N'yulisa_auth') IS NULL CREATE USER [yulisa_auth] FOR LOGIN [yulisa_auth];
+IF DATABASE_PRINCIPAL_ID(N'yulisa_catalog') IS NULL CREATE USER [yulisa_catalog] FOR LOGIN [yulisa_catalog];
+IF DATABASE_PRINCIPAL_ID(N'yulisa_legacy') IS NULL CREATE USER [yulisa_legacy] FOR LOGIN [yulisa_legacy];
 
--- 4. catalog-service: catálogo e inventario
-GRANT SELECT, INSERT, UPDATE ON dbo.servicios TO [yulisa_catalog];
-GRANT SELECT, INSERT, UPDATE ON dbo.productos TO [yulisa_catalog];
-GRANT SELECT, INSERT, UPDATE ON dbo.movimientos_inventario TO [yulisa_catalog];
-GRANT SELECT, INSERT, UPDATE ON dbo.consumo_productos TO [yulisa_catalog];
+EXEC sys.sp_executesql N'
+CREATE OR ALTER VIEW dbo.v_stock_demo_comprometido
+AS SELECT d.id_producto, SUM(CONVERT(bigint,d.cantidad)) unidades
+FROM dbo.tienda_pedido_detalles d JOIN dbo.tienda_pedidos p ON p.id_pedido=d.id_pedido
+WHERE p.numero LIKE ''D-%'' AND p.estado <> ''CANCELADO''
+GROUP BY d.id_producto;';
 
--- 5. backend legacy: dominios aún no extraídos (reservas, pagos, boletas, configuración).
---    Al extraer cada dominio se le quitan estos permisos y se le dan solo a su servicio.
-GRANT SELECT, INSERT, UPDATE, DELETE ON SCHEMA::dbo TO [yulisa_legacy];
+GRANT SELECT ON dbo.roles TO yulisa_auth;
+GRANT SELECT, INSERT, UPDATE ON dbo.usuarios TO yulisa_auth;
+GRANT SELECT, INSERT, UPDATE ON dbo.trabajadores TO yulisa_auth;
 
-PRINT 'Usuarios de servicio creados o ya existentes. Revisa los permisos antes de cambiar DB_USER.';
+GRANT SELECT, INSERT, UPDATE ON dbo.servicios TO yulisa_catalog;
+GRANT SELECT, INSERT, UPDATE ON dbo.productos TO yulisa_catalog;
+GRANT SELECT, INSERT ON dbo.movimientos_inventario TO yulisa_catalog;
+GRANT SELECT ON dbo.producto_categorias TO yulisa_catalog;
+GRANT SELECT ON dbo.v_stock_demo_comprometido TO yulisa_catalog;
+
+REVOKE SELECT, INSERT, UPDATE, DELETE ON SCHEMA::dbo FROM yulisa_legacy;
+GRANT SELECT ON dbo.roles TO yulisa_legacy;
+GRANT SELECT ON dbo.usuarios (id_usuario,id_rol,email,proveedor_login,estado,fecha_registro) TO yulisa_legacy;
+GRANT SELECT ON dbo.trabajadores TO yulisa_legacy;
+GRANT SELECT ON dbo.servicios TO yulisa_legacy;
+GRANT SELECT ON dbo.productos TO yulisa_legacy;
+GRANT UPDATE ON dbo.productos (stock) TO yulisa_legacy;
+GRANT SELECT, INSERT ON dbo.movimientos_inventario TO yulisa_legacy;
+GRANT SELECT, INSERT, UPDATE ON dbo.producto_categorias TO yulisa_legacy;
+
+GRANT SELECT, INSERT ON dbo.clientes TO yulisa_legacy;
+GRANT SELECT, UPDATE ON dbo.configuracion TO yulisa_legacy;
+GRANT SELECT, INSERT, UPDATE ON dbo.citas TO yulisa_legacy;
+GRANT SELECT, INSERT, UPDATE ON dbo.cita_detalle TO yulisa_legacy;
+GRANT SELECT, INSERT ON dbo.consumo_productos TO yulisa_legacy;
+GRANT SELECT, INSERT, UPDATE ON dbo.pagos TO yulisa_legacy;
+GRANT SELECT, INSERT ON dbo.boletas TO yulisa_legacy;
+GRANT SELECT, INSERT ON dbo.boleta_detalle TO yulisa_legacy;
+GRANT SELECT, INSERT, UPDATE ON dbo.tienda_pedidos TO yulisa_legacy;
+GRANT SELECT, INSERT ON dbo.tienda_pedido_detalles TO yulisa_legacy;
+GRANT SELECT, INSERT, UPDATE ON dbo.tienda_pagos TO yulisa_legacy;
+GRANT SELECT, INSERT ON dbo.tienda_pedido_eventos TO yulisa_legacy;
+GRANT SELECT, INSERT, UPDATE ON dbo.tienda_boletas TO yulisa_legacy;
+
+COMMIT TRANSACTION;

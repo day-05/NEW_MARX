@@ -85,6 +85,9 @@ def categorias_de(texto):
         "cabello": r"cabello|pelo|capilar|alisado|corte|balayage|tinte|shampoos?|acondicionador(?:es)?",
         "unas": r"unas|manicure|pedicure|esmalte|cuticulas",
         "rostro": r"facial|faciales|rostro|cara",
-        "cejas": r"ceja|cejas|laminado",
+        "cejas": r"ceja|cejas|laminado|microblading|micropigmentacion|brows",
+        "pestanas": r"pestanas|lifting|extensiones",
+        "bienestar": r"bienestar|masaje|corporal",
+        "maquillaje": r"maquillaje|novias?",
     }
     return [nombre for nombre, palabras in categorias.items() if re.search(rf"\b(?:{palabras})\b", texto)]

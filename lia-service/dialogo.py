@@ -14,6 +14,8 @@ def categoria(texto):
         ("Cejas", r"cejas?|laminado"),
         ("Pestañas", r"pestanas|lifting"),
         ("Tratamientos faciales", r"facial|faciales|rostro|cara"),
+        ("Bienestar", r"bienestar|masaje|corporal"),
+        ("Maquillaje", r"maquillaje|novias?|social"),
     ):
         if re.search(rf"\b(?:{patron})\b", texto):
             return nombre
@@ -21,7 +23,7 @@ def categoria(texto):
 
 
 def categoria_item(item):
-    return categoria(item.nombre) or categoria(item.descripcion) or "Otros servicios de belleza"
+    return categoria(item.categoria_catalogo or "") or categoria(item.nombre) or categoria(item.descripcion) or "Otros servicios de belleza"
 
 
 def ambigua_manos_pies(texto):
@@ -40,7 +42,7 @@ def presentar(items, producto=False):
     for nombre, opciones in grupos.items():
         lineas = [nombre]
         for item in opciones:
-            detalle = f"• {item.nombre} · S/ {item.costo / 100:.2f}"
+            detalle = f"• {item.nombre} · {item.precio_visible()}"
             if not producto:
                 detalle += f" · {item.minutos} min"
             lineas.append(detalle)
