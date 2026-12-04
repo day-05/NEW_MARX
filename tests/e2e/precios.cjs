@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { conChrome } = require("./chrome.cjs");
 
-conChrome(async ({ ancho, ir, hasta, js, click, captura, excepciones }) => {
+conChrome(async ({ ancho, ir, hasta, js, click, llenar, captura, excepciones }) => {
     await ancho(1440, 1000);
     await ir("/index.html");
     await hasta("document.querySelectorAll('#lista-servicios .servicio').length >= 45");
@@ -25,6 +25,9 @@ conChrome(async ({ ancho, ir, hasta, js, click, captura, excepciones }) => {
     await ancho(390, 844);
     await captura("catalogo-precios-movil.png");
     assert(await js("document.documentElement.scrollWidth <= innerWidth"));
+    await click('#filtros-servicios [data-categoria="Manicure y uñas"]');
+    await llenar('#maximo-servicios', '31');
+    await hasta("document.querySelectorAll('#lista-servicios .servicio').length === 1 && document.querySelector('#lista-servicios').textContent.includes('Manicure clásica')");
     await ir("/tienda.html");
     await hasta("document.querySelectorAll('.tarjeta-producto').length === 36 && !document.querySelector('#aviso-catalogo-demo').hidden");
     assert(await js(`Array.from(document.querySelectorAll('.tarjeta-producto')).every(t =>

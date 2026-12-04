@@ -10,8 +10,9 @@ const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
 const marca = "QA reserva " + randomUUID();
 const resultados = [];
 
-async function pedir(ruta, cuerpo, token, archivo) {
+async function pedir(ruta, cuerpo, token, archivo, { method, sesion } = {}) {
     const headers = token ? { "X-Reserva-Token": token } : {};
+    if (sesion) headers.Authorization = `Bearer ${sesion}`;
     let body;
     if (archivo) {
         body = new FormData();
@@ -21,7 +22,7 @@ async function pedir(ruta, cuerpo, token, archivo) {
         body = JSON.stringify(cuerpo);
         headers["Content-Type"] = "application/json";
     }
-    const r = await fetch(base + ruta, { method: cuerpo ? "POST" : "GET", headers, body });
+    const r = await fetch(base + ruta, { method: method || (cuerpo ? "POST" : "GET"), headers, body });
     return { http: r.status, cuerpo: await r.json() };
 }
 
@@ -75,6 +76,31 @@ async function main() {
             pedir("/api/pagos", pago, creada.token_pago, imagen), pedir("/api/pagos", pago, creada.token_pago, imagen)
         ]);
         probar("Solo se registra un adelanto concurrente", comprobantes.map((r) => r.http).sort(), [201, 409]);
+        const idPago = comprobantes.find(r => r.http === 201).cuerpo.datos.id_pago;
+        const password = process.env.YULISA_DEMO_LOGIN_PASSWORD;
+        const admin = (await pedir("/api/usuarios/login", { email: "admin@example.test", password })).cuerpo.token;
+        const trabajadora = (await pedir("/api/usuarios/login", { email: "trabajadora@example.test", password })).cuerpo.token;
+        assert.ok(admin && trabajadora && idPago);
+        const ruta = `/api/citas/${creada.id_cita}/agenda`;
+        const mover = { accion: "reprogramar", fecha: "2030-01-10", hora_inicio: "11:10" };
+        const patch = (datos, sesion) => pedir(ruta, datos, null, null, { method: "PATCH", sesion });
+        probar("Detalle ajeno requiere sesión", (await pedir(`/api/citas/${creada.id_cita}/detalle`)).http, 401);
+        probar("Una trabajadora no puede cambiar la cita ajena", (await patch(mover, trabajadora)).http, 403);
+        probar("La clienta sin sesión de equipo no puede cancelar por identificador", (await patch({ accion: "cancelar" })).http, 401);
+        probar("Reprogramación detecta el cruce", (await patch(mover, admin)).http, 409);
+        probar("Reprogramación al turno disponible", (await patch({ ...mover, hora_inicio: "15:30" }, admin)).http, 200);
+        const nuevoTurno = { ...reserva, fecha: mover.fecha, hora_inicio: "15:30" };
+        const { recordset: [personal] } = await pool.request().query(`SELECT TOP (1) t.id_trabajador
+            FROM dbo.trabajadores t JOIN dbo.usuarios u ON u.id_usuario=t.id_usuario WHERE u.email='trabajadora@example.test';`);
+        probar("Consulta por servicio y colaboradora activa", (await pedir("/api/citas/verificar-reserva", { ...nuevoTurno,
+            id_trabajador: personal.id_trabajador })).cuerpo.disponible, false);
+        probar("Colaborador inexistente no tiene disponibilidad", (await pedir("/api/citas/verificar-reserva", { ...nuevoTurno,
+            id_trabajador: 2147483647 })).http, 400);
+        probar("Turno anterior liberado", (await pedir("/api/citas/verificar-reserva", reserva)).cuerpo.disponible, true);
+        probar("Turno nuevo ocupado", (await pedir("/api/citas/verificar-reserva", nuevoTurno)).cuerpo.disponible, false);
+        probar("Cancelación administrativa", (await patch({ accion: "cancelar" }, admin)).cuerpo.datos.estado, "CANCELADA");
+        probar("Cancelación libera la agenda", (await pedir("/api/citas/verificar-reserva", nuevoTurno)).cuerpo.disponible, true);
+        probar("Aprobar un adelanto no reactiva una cita cancelada", (await pedir(`/api/pagos/${idPago}/aprobar`, {}, null, null, { method: "PUT", sesion: admin })).http, 404);
     } finally {
         const limpieza = await pool.request().input("marca", sql.VarChar(500), marca).query(`
             SET XACT_ABORT ON;

@@ -15,6 +15,10 @@ function momentoValido(fecha, hora) {
     return Number.isFinite(fechaUtc.valueOf()) && fechaUtc.toISOString().slice(0, 10) === fecha;
 }
 
+function idCitaValido(id) {
+    return Number.isInteger(id) && id > 0 && id <= 2147483647;
+}
+
 async function crearCita(req, res) {
     res.set("Cache-Control", "no-store");
     try {
@@ -65,6 +69,7 @@ async function crearCita(req, res) {
                 observaciones,
                 servicios
             });
+        console.info(JSON.stringify({ evento: "cita.creada", cita: cita.id_cita }));
         res.status(201).json({
             ok: true,
             mensaje:
@@ -155,16 +160,17 @@ async function verificarDisponibilidad(
             hora_fin
         } = req.body;
         if (
-            !id_trabajador ||
-            !fecha ||
-            !hora_inicio ||
-            !hora_fin
+            !idCitaValido(Number(id_trabajador)) || !momentoValido(fecha, hora_inicio) ||
+            !momentoValido(fecha, hora_fin) || hora_fin <= hora_inicio
         ) {
             return res.status(400).json({
                 ok: false,
                 mensaje:
                     "Faltan datos para verificar disponibilidad."
             });
+        }
+        if (!await citasRepository.trabajadoraActiva(Number(id_trabajador))) {
+            return res.status(400).json({ ok: false, mensaje: "La trabajadora indicada no está activa." });
         }
         const citas =
             await citasRepository
@@ -316,18 +322,23 @@ async function verificarReservaCompleta(req, res) {
         const {
             fecha,
             hora_inicio,
-            servicios
+            servicios,
+            id_trabajador
         } = req.body || {};
         // =========================
-        // VALIDACIONES (Sin id_trabajador)
+        // El colaborador es un filtro opcional.
         // =========================
         if (
-            !momentoValido(fecha, hora_inicio) || !serviciosValidos(servicios)
+            !momentoValido(fecha, hora_inicio) || !serviciosValidos(servicios) ||
+            (id_trabajador != null && !idCitaValido(id_trabajador))
         ) {
             return res.status(400).json({
                 ok: false,
                 mensaje: "Faltan datos para verificar la reserva."
             });
+        }
+        if (id_trabajador != null && !await citasRepository.trabajadoraActiva(id_trabajador)) {
+            return res.status(400).json({ ok: false, mensaje: "La trabajadora indicada no está activa." });
         }
         // =========================
         // OBTENER SERVICIOS
@@ -382,14 +393,15 @@ async function verificarReservaCompleta(req, res) {
             return res.json({ ok: true, disponible: false, mensaje: "El tratamiento terminaría al día siguiente." });
         }
         // =========================
-        // VERIFICAR DISPONIBILIDAD (Sin id_trabajador)
+        // Verificar la duración solicitada en agenda.
         // =========================
         const conflictos =
             await citasRepository
                 .verificarDisponibilidad({
                     fecha,
                     hora_inicio,
-                    hora_fin: horaFin
+                    hora_fin: horaFin,
+                    id_trabajador
                 });
         const disponible =
             conflictos.length === 0;
@@ -415,6 +427,24 @@ async function verificarReservaCompleta(req, res) {
             mensaje:
                 "No se pudo verificar la reserva."
         });
+    }
+}
+
+async function modificarAgenda(req, res) {
+    const id = Number(req.params.id);
+    const { accion, fecha, hora_inicio } = req.body || {};
+    if (!idCitaValido(id) || !["cancelar", "reprogramar"].includes(accion) || (accion === "reprogramar" &&
+        (!momentoValido(fecha, hora_inicio) || Date.parse(`${fecha}T${hora_inicio}:00-05:00`) <= Date.now()))) {
+        return res.status(400).json({ ok: false, mensaje: "Indica la acción y, para reprogramar, una fecha y hora futuras." });
+    }
+    try {
+        const datos = await citasRepository.modificarAgenda(id, accion === "reprogramar" ? { accion, fecha, hora_inicio } : { accion });
+        console.info(JSON.stringify({ evento: `cita.${accion}`, cita: id, usuario: req.usuario.id_usuario }));
+        return res.json({ ok: true, datos });
+    } catch (error) {
+        if ([400, 409].includes(error.estado)) return res.status(error.estado).json({ ok: false, mensaje: error.message });
+        console.error("Error al modificar agenda:", error.code || error.name);
+        return res.status(500).json({ ok: false, mensaje: "No se pudo modificar la cita." });
     }
 }
 // En tu controlador de citas:
@@ -561,8 +591,10 @@ async function actualizarEstadoCita(req, res) {
         const resultado =
             await citasRepository.actualizarEstadoCita(
                 idCita,
-                estado
+                estado,
+                req.usuario.id_rol === 2 ? req.usuario.id_trabajador : null
             );
+        console.info(JSON.stringify({ evento: "cita.estado", cita: idCita, estado, usuario: req.usuario.id_usuario }));
         return res.json({
             ok: true,
             mensaje:
@@ -570,6 +602,7 @@ async function actualizarEstadoCita(req, res) {
             datos: resultado
         });
     } catch (error) {
+        if (error.estado === 409) return res.status(409).json({ ok: false, mensaje: error.message });
         console.error(
             "Error al actualizar estado de la cita:",
             error
@@ -611,6 +644,7 @@ async function asignarTrabajador(req, res) {
     return res.json({ ok: true, datos });
 }
 module.exports = {
+    modificarAgenda,
     asignarTrabajador,
     crearCita,
     obtenerCitas,

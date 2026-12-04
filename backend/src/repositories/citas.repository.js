@@ -2,20 +2,36 @@ const {
     sql,
     poolPromise
 } = require("../config/database");
+
+async function bloquearFecha(transaction, fecha) {
+    const { recordset } = await transaction.request()
+        .input("recurso", sql.NVarChar(255), "YulisaSpa:agenda:" + fecha)
+        .query(`DECLARE @resultado int;
+            EXEC @resultado = sys.sp_getapplock @Resource=@recurso, @LockMode='Exclusive',
+                @LockOwner='Transaction', @LockTimeout=5000;
+            SELECT @resultado AS resultado;`);
+    if (recordset[0].resultado < 0) {
+        throw Object.assign(new Error("Reintenta la consulta de agenda."), { estado: 409 });
+    }
+}
+
+async function trabajadoraActiva(id, fuente) {
+    const conexion = fuente || await poolPromise;
+    const { recordset } = await conexion.request().input("id", sql.Int, id).query(`
+        SELECT 1 AS activa FROM dbo.trabajadores t JOIN dbo.usuarios u ON u.id_usuario=t.id_usuario
+        WHERE t.id_trabajador=@id AND t.estado=1 AND u.estado=1 AND u.id_rol=2;`);
+    return recordset.length > 0;
+}
+
 async function crearCita(datos) {
     const pool = await poolPromise;
     const transaction =
         new sql.Transaction(pool);
     try {
         await transaction.begin();
-        const bloqueo = await transaction.request()
-            .input("recurso", sql.NVarChar(255), "YulisaSpa:agenda:" + datos.fecha)
-            .query(`DECLARE @resultado int;
-                EXEC @resultado = sys.sp_getapplock @Resource=@recurso, @LockMode='Exclusive',
-                    @LockOwner='Transaction', @LockTimeout=5000;
-                SELECT @resultado AS resultado;`);
-        if (bloqueo.recordset[0].resultado < 0) {
-            throw Object.assign(new Error("Reintenta la consulta de agenda."), { estado: 409 });
+        await bloquearFecha(transaction, datos.fecha);
+        if (datos.id_trabajador != null && !await trabajadoraActiva(datos.id_trabajador, transaction)) {
+            throw Object.assign(new Error("La trabajadora no está disponible para reservas."), { estado: 400 });
         }
         const registros = await obtenerDuracionServiciosDetalle(datos.servicios, transaction);
         if (registros.length !== datos.servicios.length) {
@@ -29,7 +45,7 @@ async function crearCita(datos) {
         const fin = hora * 60 + minuto + detalle.reduce((total, s) => total + s.minutos * s.cantidad, 0);
         if (fin >= 1440) throw Object.assign(new Error("El tratamiento terminaría al día siguiente."), { estado: 400 });
         const hora_fin = [Math.floor(fin / 60), fin % 60].map((v) => String(v).padStart(2, "0")).join(":");
-        if ((await verificarDisponibilidad({ ...datos, hora_fin }, transaction)).length) {
+        if ((await verificarDisponibilidad({ ...datos, hora_fin, id_trabajador: null }, transaction)).length) {
             throw Object.assign(new Error("La agenda ya tiene una cita en ese horario."), { estado: 409 });
         }
         // ==========================
@@ -246,6 +262,8 @@ async function verificarDisponibilidad(datos, fuente) {
     const resultado =
         await pool
             .request()
+            .input("trabajadora", sql.Int, datos.id_trabajador ?? null)
+            .input("cita_excluida", sql.Int, datos.excluir ?? null)
             .input(
                 "fecha",
                 sql.Date,
@@ -276,6 +294,8 @@ async function verificarDisponibilidad(datos, fuente) {
                 ) detalle
                 WHERE
                     fecha = @fecha
+                    AND (@cita_excluida IS NULL OR c.id_cita <> @cita_excluida)
+                    AND (@trabajadora IS NULL OR c.id_trabajador = @trabajadora OR c.id_trabajador IS NULL)
                     AND estado NOT IN
                     (
                         'CANCELADA',
@@ -294,6 +314,47 @@ async function verificarDisponibilidad(datos, fuente) {
                     );
             `);
     return resultado.recordset;
+}
+
+async function modificarAgenda(id, { accion, fecha, hora_inicio }) {
+    const pool = await poolPromise;
+    const tx = new sql.Transaction(pool);
+    try {
+        await tx.begin();
+        if (accion === "reprogramar") await bloquearFecha(tx, fecha);
+        const { recordset: [cita] } = await tx.request().input("id", sql.Int, id).query(`
+            SELECT c.estado, COALESCE(DATEDIFF(MINUTE, c.hora_inicio, c.hora_fin), detalle.minutos) AS minutos
+            FROM dbo.citas c WITH (UPDLOCK, HOLDLOCK)
+            OUTER APPLY (SELECT SUM(CONVERT(bigint, d.cantidad) * s.duracion_minutos) AS minutos
+                FROM dbo.cita_detalle d JOIN dbo.servicios s ON s.id_servicio=d.id_servicio
+                WHERE d.id_cita=c.id_cita AND c.hora_fin IS NULL) detalle
+            WHERE c.id_cita=@id;`);
+        if (!cita || !["PENDIENTE", "CONFIRMADA"].includes(cita.estado)) {
+            throw Object.assign(new Error("La cita no está disponible para esta operación."), { estado: 409 });
+        }
+        let horaFin = null;
+        if (accion === "reprogramar") {
+            const [h, m] = hora_inicio.split(":").map(Number);
+            const fin = h * 60 + m + Number(cita.minutos);
+            if (!cita.minutos || fin >= 1440) throw Object.assign(new Error("La duración no cabe en el nuevo horario."), { estado: 400 });
+            horaFin = [Math.floor(fin / 60), fin % 60].map(n => String(n).padStart(2, "0")).join(":");
+            const conflictos = await verificarDisponibilidad({ fecha, hora_inicio, hora_fin: horaFin, excluir: id }, tx);
+            if (conflictos.length) throw Object.assign(new Error("El nuevo horario se cruza con otra cita."), { estado: 409 });
+        }
+        const resultado = await tx.request().input("id", sql.Int, id)
+            .input("fecha", sql.Date, fecha || null)
+            .input("inicio", sql.VarChar(8), hora_inicio || null).input("fin", sql.VarChar(8), horaFin)
+            .query(accion === "cancelar" ? `UPDATE dbo.citas SET estado='CANCELADA'
+                OUTPUT INSERTED.id_cita, INSERTED.estado WHERE id_cita=@id;`
+                : `UPDATE dbo.citas SET fecha=@fecha, hora_inicio=CONVERT(time,@inicio), hora_fin=CONVERT(time,@fin)
+                OUTPUT INSERTED.id_cita, INSERTED.estado, INSERTED.fecha, INSERTED.hora_inicio, INSERTED.hora_fin WHERE id_cita=@id;`);
+        await tx.commit();
+        return resultado.recordset[0];
+    } catch (error) {
+        await tx.rollback().catch(() => {});
+        if (error.number === 1205) throw Object.assign(new Error("La agenda cambió. Reintenta la consulta."), { estado: 409 });
+        throw error;
+    }
 }
 async function obtenerDuracionServicios(
     servicios
@@ -630,7 +691,7 @@ async function agregarServicioACita(idCita, idServicio, cantidad) {
         throw error;
     }
 }
-async function actualizarEstadoCita(idCita, estado) {
+async function actualizarEstadoCita(idCita, estado, trabajador = null) {
     const pool = await poolPromise;
     const estadosPermitidos = [
         "PENDIENTE",
@@ -645,14 +706,16 @@ async function actualizarEstadoCita(idCita, estado) {
     const resultado = await pool
         .request()
         .input("id_cita", sql.Int, idCita)
+        .input("trabajador", sql.Int, trabajador)
         .input("estado", sql.VarChar(30), estado)
         .query(`
             UPDATE citas
             SET estado = @estado
-            WHERE id_cita = @id_cita;
+            WHERE id_cita = @id_cita AND estado IN ('PENDIENTE','CONFIRMADA')
+                AND (@trabajador IS NULL OR (id_trabajador=@trabajador AND estado='CONFIRMADA'));
         `);
     if (resultado.rowsAffected[0] === 0) {
-        throw new Error("CITA_NO_ENCONTRADA");
+        throw Object.assign(new Error("La cita cambió o ya no está disponible."), { estado: 409 });
     }
     return {
         id_cita: idCita,
@@ -661,6 +724,8 @@ async function actualizarEstadoCita(idCita, estado) {
 }
 module.exports = {
     asignarTrabajador,
+    modificarAgenda,
+    trabajadoraActiva,
     crearCita,
     obtenerCitas,
     obtenerCitasPorTrabajador,

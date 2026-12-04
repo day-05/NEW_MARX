@@ -14,5 +14,6 @@ router.get("/:id/detalle", equipo, verificarCita((req) => req.params.id), citas.
 router.post("/:id/servicios", equipo, verificarCita((req) => req.params.id, { estados: ["CONFIRMADA"] }), citas.agregarServicioACita);
 router.patch("/:id/estado", equipo, verificarCita((req) => req.params.id, { estados: ["CONFIRMADA"] }), citas.actualizarEstadoCita);
 router.patch("/:id/asignacion", verificarAutenticacion, verificarRol(1), citas.asignarTrabajador);
+router.patch("/:id/agenda", verificarAutenticacion, verificarRol(1), citas.modificarAgenda);
 
 module.exports = router;

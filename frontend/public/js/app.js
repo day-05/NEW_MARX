@@ -232,12 +232,18 @@ async function cargarServicios() {
             categorias.get(categoria).push(servicio);
         }
 
+        const maximo = document.getElementById("maximo-servicios");
+        let activa = "";
         const mostrar = (categoria) => {
+            activa = categoria;
             for (const filtro of filtros.children) {
                 filtro.setAttribute("aria-pressed", String(filtro.dataset.categoria === categoria));
             }
-            const visibles = categorias.get(categoria) ?? servicios;
+            const limite = maximo.validity.valid ? valorCatalogo(maximo.value) : null;
+            const visibles = (categorias.get(categoria) ?? servicios).filter(servicio => limite === null ||
+                valorCatalogo(servicio.precio) !== null && Number(servicio.precio) <= limite);
             lista.replaceChildren(...visibles.map(crearTarjetaServicio));
+            mostrarEstado(estado, visibles.length ? "" : "No hay tratamientos con precio fijo dentro de este filtro.");
         };
         const opciones = [...[...categorias.keys()].map((categoria) => [categoria, categoria]), ["", "Todos"]];
         for (const [categoria, etiqueta] of opciones) {
@@ -267,6 +273,7 @@ async function cargarServicios() {
             filtros.append(boton);
         }
         filtros.hidden = categorias.size < 2;
+        maximo.addEventListener("input", () => mostrar(activa));
         mostrar("");
         mostrarEstado(estado, "");
     } catch {

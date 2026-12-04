@@ -1,0 +1,134 @@
+{
+  "entorno": "Docker y Chrome de demostraci?n",
+  "turnos": 17,
+  "clasificacion": {
+    "intencion": "recomendar_servicio",
+    "probabilidad": 0.7278917699451701,
+    "puntuacion": 3.763594017911733,
+    "intercepto": -0.16085583935748418,
+    "suma_aportes": 3.924449857269217
+  },
+  "objetivo": "recomendar_servicio",
+  "pesos": {
+    "compatibilidad": 0.4,
+    "presupuesto": 0.2,
+    "preferencias": 0.15,
+    "disponibilidad": 0.15,
+    "duracion": 0.1
+  },
+  "seleccion": {
+    "ids": [
+      3009,
+      3003
+    ],
+    "nombres": [
+      "Corte y peinado",
+      "Manicure clásica"
+    ],
+    "unidades": [
+      1,
+      1
+    ],
+    "costo_centimos": 7500,
+    "minutos": 70,
+    "criterios": {
+      "compatibilidad": 1,
+      "presupuesto": 0.2887755102040819,
+      "preferencias": 1,
+      "disponibilidad": 0.5,
+      "duracion": 0.3333333333333333
+    },
+    "reglas": [],
+    "factible": true,
+    "estado_precio": "fijo",
+    "precios": [
+      "S/ 45.00",
+      "S/ 30.00"
+    ],
+    "difusa": {
+      "presupuesto": {
+        "entrada": 0.11764705882352944,
+        "grados": {
+          "justa": 0.7647058823529411,
+          "moderada": 0.23529411764705888,
+          "amplia": 0
+        },
+        "mamdani": 0.2887755102040819,
+        "sugeno": 0.2705882352941177
+      },
+      "tiempo": {
+        "entrada": 0.2222222222222222,
+        "grados": {
+          "justa": 0.5555555555555556,
+          "moderada": 0.4444444444444444,
+          "amplia": 0
+        },
+        "mamdani": 0.33835177635410635,
+        "sugeno": 0.3333333333333333
+      }
+    },
+    "utilidad": 0.7160884353741497
+  },
+  "reglas_visibles": [
+    "R1",
+    "R4",
+    "R7"
+  ],
+  "busquedas": [
+    {
+      "algoritmo": "Greedy",
+      "explorados": 3,
+      "ms": 5.620463000013842,
+      "solucion": {
+        "ids": [
+          3009,
+          3003
+        ],
+        "costo_centimos": 7500,
+        "utilidad": 0.7160884353741497,
+        "nombres": [
+          "Corte y peinado",
+          "Manicure clásica"
+        ]
+      },
+      "primera_iteracion": {
+        "ids": [],
+        "g": 0,
+        "h": 7500,
+        "f": 7500,
+        "prioridad": 7500
+      }
+    },
+    {
+      "algoritmo": "A*",
+      "explorados": 3,
+      "ms": 5.885229999876174,
+      "solucion": {
+        "ids": [
+          3009,
+          3003
+        ],
+        "costo_centimos": 7500,
+        "utilidad": 0.7160884353741497,
+        "nombres": [
+          "Corte y peinado",
+          "Manicure clásica"
+        ]
+      },
+      "primera_iteracion": {
+        "ids": [],
+        "g": 0,
+        "h": 7500,
+        "f": 7500,
+        "prioridad": 7500
+      }
+    }
+  ],
+  "stock_api": [
+    {
+      "herramienta": "cotizar_stock",
+      "estado": "ok",
+      "http": 200
+    }
+  ]
+}

@@ -130,6 +130,31 @@
                         guardar.disabled = false;
                     }
                 });
+                const agenda = document.createElement("form");
+                agenda.className = "eq-filtros";
+                agenda.innerHTML = `<label class="eq-campo-filtro">Nueva fecha <input type="date" name="fecha" required></label>
+                    <label class="eq-campo-filtro">Nueva hora <input type="time" name="hora" required></label>
+                    <button class="eq-boton" type="submit" value="reprogramar">Reprogramar</button>
+                    <button class="eq-secundario" type="submit" value="cancelar" formnovalidate>Cancelar cita</button>
+                    <p role="status"></p>`;
+                contenido.append(agenda);
+                agenda.addEventListener("submit", async (evento) => {
+                    evento.preventDefault();
+                    const accion = evento.submitter?.value || "reprogramar";
+                    if (accion === "cancelar" && !window.confirm("¿Cancelar esta cita? Los adelantos requieren revisión del equipo.")) return;
+                    const botones = agenda.querySelectorAll("button");
+                    botones.forEach(b => { b.disabled = true; });
+                    try {
+                        await api(`citas/${cita.id_cita}/agenda`, { method: "PATCH", headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ accion, fecha: agenda.elements.fecha.value, hora_inicio: agenda.elements.hora.value }) });
+                        dialogo.close();
+                        await cargar();
+                    } catch (error) {
+                        agenda.querySelector('[role="status"]').textContent = error.message;
+                    } finally {
+                        botones.forEach(b => { b.disabled = false; });
+                    }
+                });
             }
         } catch (error) {
             if (peticion === consultaDetalle) contenido.textContent = error.message;

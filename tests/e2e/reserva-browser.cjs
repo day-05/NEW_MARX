@@ -87,6 +87,14 @@ async function main() {
             await js("Array.from(document.querySelectorAll('#lista-citas tr')).find(e=>e.textContent.includes('PRUEBA NAVEGADOR')).setAttribute('data-qa-cita','')");
             await click("[data-qa-cita] button");
             await hasta("document.querySelector('#contenido-detalle-cita select')?.options.length > 1");
+            await llenar("#contenido-detalle-cita [name=fecha]", "2030-01-15");
+            await llenar("#contenido-detalle-cita [name=hora]", "10:30");
+            await click('#contenido-detalle-cita button[value="reprogramar"]');
+            await hasta("!document.querySelector('#detalle-cita').open");
+            await hasta("document.querySelector('#lista-citas').textContent.includes('PRUEBA NAVEGADOR')");
+            await js("Array.from(document.querySelectorAll('#lista-citas tr')).find(e=>e.textContent.includes('PRUEBA NAVEGADOR')).setAttribute('data-qa-cita','')");
+            await click("[data-qa-cita] button");
+            await hasta("document.querySelector('#contenido-detalle-cita select')?.options.length > 1");
             const trabajadora = await js("document.querySelector('#contenido-detalle-cita select').options[1].value");
             await llenar("#contenido-detalle-cita select", trabajadora);
             await click("#contenido-detalle-cita form button");
@@ -97,7 +105,7 @@ async function main() {
             await entrar("trabajadora@example.test", "/trabajador.html");
             await click('main a[href="admin-citas.html"]');
             await hasta("location.pathname === '/admin-citas.html' && document.readyState === 'complete' && !document.body.classList.contains('eq-validando')");
-            await llenar("#fecha-agenda", "2030-01-14");
+            await llenar("#fecha-agenda", "2030-01-15");
             const enlace = `#lista-citas a[href="atencion.html?id_cita=${reserva.id_cita}"]`;
             try {
                 await hasta(`!!document.querySelector(${JSON.stringify(enlace)})`);

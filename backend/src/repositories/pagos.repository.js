@@ -105,6 +105,14 @@ async function aprobarPago(idPago, usuarioValidador) {
     
     try {
         await transaction.begin();
+        const { recordset } = await transaction.request().input("id_pago", sql.Int, idPago).query(`
+            SELECT c.id_cita FROM dbo.citas c WITH (UPDLOCK, HOLDLOCK)
+            JOIN dbo.pagos p ON p.id_cita=c.id_cita
+            WHERE p.id_pago=@id_pago AND p.estado='PENDIENTE' AND c.estado='PENDIENTE';`);
+        if (!recordset.length) {
+            await transaction.commit();
+            return undefined;
+        }
 
         // 1. Aprobar el pago
         const resultadoPago = await transaction
