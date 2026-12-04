@@ -222,3 +222,9 @@ Se reiniciaron Express y FastAPI. Se compiló el código Python de LÍA con comp
 - La corrección de LÍA quedó publicada en `9e34824`. En el catálogo se unificaron `Faciales` y `Tratamientos faciales`, y `Uñas` y `Manicure y uñas`. Balayage quedó en Cabello y Pedicure tiene su propia categoría. Se diferenciaron diseño, perfilado y modelado de cejas, y se retiraron etiquetas rudimentarias y prefijos de prueba de las fichas.
 - La actualización de datos se aplicó solo en SQL de demostración. Se conservaron los 54 identificadores, modalidades de precio, importes y duraciones. El catálogo ahora muestra un aviso académico. Las fichas usan fotografías existentes cuando hay una referencia pertinente y pictogramas cuando falta una fotografía del tratamiento.
 - Chrome verificó categorías, fotografías, modalidades, aviso y visualización a 1440 y 390 píxeles. Pasaron las 12 comprobaciones de reservas y adelantos. Evidencias locales en `.qa-local/catalogo-precios-*.png` y `.qa-local/reservas-api.json`.
+
+## Fichas y recorrido de la tienda · 4 de diciembre de 2026
+
+- El bloque de servicios se publicó en `42e05a5`. Se revisaron los 36 productos de demostración, se asignaron las seis categorías faltantes y se mejoraron nombres y descripciones. La comparación en SQL comprobó que los identificadores, precios, existencias y valores de fotografía permanecieron idénticos.
+- Las fichas distinguen los productos sin fotografía y el detalle indica cuándo faltan el formato y el contenido. Se conservaron las variantes que tienen precios distintos. El aviso académico se muestra en la tienda aislada. Las fotografías, marcas y tamaños de venta quedan sujetos a confirmación del estudio.
+- Chrome verificó las 36 fichas, el detalle móvil, el carrito, el checkout de demostración, la revisión administrativa, la entrega, la boleta y el seguimiento con clave. Las capturas están en `.qa-local/tienda-detalle-sin-foto-movil.png` y `.qa-local/pedido-entregado-*.png`.

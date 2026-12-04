@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { conChrome } = require("./chrome.cjs");
 
-conChrome(async ({ ancho, ir, hasta, js, captura, excepciones }) => {
+conChrome(async ({ ancho, ir, hasta, js, click, captura, excepciones }) => {
     await ancho(1440, 1000);
     await ir("/index.html");
     await hasta("document.querySelectorAll('#lista-servicios .servicio').length >= 45");
@@ -26,9 +26,15 @@ conChrome(async ({ ancho, ir, hasta, js, captura, excepciones }) => {
     await captura("catalogo-precios-movil.png");
     assert(await js("document.documentElement.scrollWidth <= innerWidth"));
     await ir("/tienda.html");
-    await hasta("document.querySelectorAll('.tarjeta-producto').length >= 30");
+    await hasta("document.querySelectorAll('.tarjeta-producto').length === 36 && !document.querySelector('#aviso-catalogo-demo').hidden");
+    assert(await js(`Array.from(document.querySelectorAll('.tarjeta-producto')).every(t =>
+        t.querySelector('.cuerpo-producto > .rotulo-tienda') && !/Demo ·|Demostración académica ·/.test(t.textContent) &&
+        !t.querySelector('.marco-producto img[src*="/branding/"]'))`));
     await captura("catalogo-productos-movil.png");
     assert(await js("document.documentElement.scrollWidth <= innerWidth"));
+    await click(".tarjeta-producto [data-detalle]");
+    await hasta("document.querySelector('#dialogo-producto').open && document.querySelector('#detalle-producto').textContent.includes('Formato y contenido por confirmar')");
+    await captura("tienda-detalle-sin-foto-movil.png");
     assert.deepEqual(excepciones, []);
     console.log(JSON.stringify({ servicios: tarjetas.length, modalidades: 3, resoluciones: [1440, 390] }));
 }).catch((error) => { console.error(error.message); process.exitCode = 1; });

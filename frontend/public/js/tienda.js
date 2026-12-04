@@ -3,18 +3,23 @@
     const { escapar, soles } = Tienda;
     const dialogoBolsa = $("dialogo-bolsa");
     const dialogoProducto = $("dialogo-producto");
-    const isotipo = "assets/branding/isotipo-dorado.png";
     let productos = new Map();
     let bolsa = Tienda.leerBolsa();
     let categoria = "";
     let aviso;
     let verificando = false;
 
+    function sinFoto() {
+        return `<span class="sin-foto"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3">
+            <rect x="7" y="9" width="34" height="30" rx="2"/><circle cx="28" cy="19" r="3.5"/>
+            <path d="m8 32 10-10 9 9 4-4 9 8"/></svg><span>Fotografía no disponible</span></span>`;
+    }
+
     function imagen(p, cargar = "lazy") {
         const foto = fotoCatalogo(p, "productos");
         return foto
             ? `<img class="foto-producto" src="${escapar(foto.src)}" alt="${escapar(p.nombre)}" loading="${cargar}" width="400" height="360">`
-            : `<img class="sin-foto" src="${isotipo}" alt="Fotografía aún no disponible" loading="${cargar}" width="100" height="100">`;
+            : sinFoto();
     }
 
     function acciones(p) {
@@ -172,7 +177,9 @@
                 <div class="cuerpo-producto">
                     ${p.categoria ? `<p class="rotulo-tienda">${escapar(p.categoria)}</p>` : ""}
                     <h2 id="detalle-titulo">${escapar(p.nombre)}</h2>
-                    ${informacion(p)}${acciones(p)}
+                    ${informacion(p)}
+                    <p class="descripcion-producto">${p.presentacion ? `<strong>Presentación</strong> ${escapar(p.presentacion)}` : "Formato y contenido por confirmar con el estudio."}</p>
+                    ${acciones(p)}
                 </div>`;
             dialogoProducto.showModal();
         }
@@ -202,9 +209,8 @@
     document.addEventListener("error", (evento) => {
         const img = evento.target;
         if (!img.classList?.contains("foto-producto")) return;
-        img.className = "sin-foto";
-        img.alt = "Fotografía aún no disponible";
-        img.src = isotipo;
+        img.insertAdjacentHTML("afterend", sinFoto());
+        img.remove();
     }, true);
     window.addEventListener("storage", (evento) => {
         if (!evento.key || [Tienda.claveBolsa(), "usuario", "token"].includes(evento.key)) {
@@ -217,6 +223,10 @@
         mostrarBolsa();
     });
     mostrarBolsa();
+    fetch(ORIGEN_API_PUBLICA + "/api/configuracion")
+        .then((respuesta) => respuesta.ok ? respuesta.json() : null)
+        .then((config) => { if (config?.descripcion_hero === "Entorno de desarrollo") $("aviso-catalogo-demo").hidden = false; })
+        .catch(() => {});
     if (new URLSearchParams(location.search).has("bolsa")) dialogoBolsa.showModal();
     cargar();
 })();

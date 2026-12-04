@@ -23,6 +23,10 @@ El catálogo detenido devolvió 504 mientras portada y configuración devolviero
 
 Al reiniciar el contenedor SQL se conservaron los 54 servicios, los 36 productos y los dos pedidos de demostración entregados. Las consultas de servicios y productos, y la salud de LÍA, respondieron 200 después del reinicio.
 
+## Revisión de las fichas · 4 de diciembre de 2026
+
+El bloque de servicios `42e05a5` unificó categorías y mejoró textos sin cambiar los 54 identificadores, importes, modalidades ni duraciones. En tienda se compararon identificadores, precios, stock e imágenes de 36 productos antes y después de ajustar las fichas en SQL. Las seis fichas sin categoría recibieron una según su uso. Chrome verificó el aviso académico, el detalle sin foto y el recorrido de bolsa a entrega y seguimiento. Las capturas nuevas en `.qa-local/` incluyen `tienda-detalle-sin-foto-movil.png`.
+
 ## Comandos
 
 Con el [entorno local iniciado](../../README.md), ejecuta desde la raíz del worktree.
