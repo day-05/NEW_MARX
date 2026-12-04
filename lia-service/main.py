@@ -25,6 +25,7 @@ class Entrada(BaseModel):
     model_config = ConfigDict(extra="forbid")
     mensaje: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=400)]
     sesion: UUID
+    cliente_verificado: bool = False
 
 
 class Enlace(BaseModel):
@@ -79,7 +80,8 @@ async def turno(entrada, laboratorio=False):
     async with bloqueo:
         sesiones[clave] = (monotonic(), estado, bloqueo)
         sesiones.move_to_end(clave)
-        return await responder(entrada.mensaje, estado, app.state.modelo, app.state.cliente, laboratorio=laboratorio)
+        return await responder(entrada.mensaje, estado, app.state.modelo, app.state.cliente,
+                               laboratorio=laboratorio, cliente_verificado=entrada.cliente_verificado and not laboratorio)
 
 
 @app.get("/health")

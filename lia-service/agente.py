@@ -71,6 +71,8 @@ def objetivo_para(prediccion, confianza, texto, datos, estado):
         return "fuera_dominio"
     if re.search(r"\b(?:carrito|(?:mi|la) bolsa|bolsa de compras)\b", texto):
         return "bolsa"
+    if re.search(r"\b(?:mis (?:citas|reservas)|mi (?:cita|reserva)\b.*\b(?:correo|telefono)|client[ae] recurrente|verificar mi (?:correo|telefono|identidad)|(?:consultar|cancelar|reprogramar|cambiar) mi (?:cita|reserva))\b", texto):
+        return "portal_cliente"
     if TOTAL.search(texto) and not datos.get("tipos_producto") and not categoria(texto):
         return "total"
     if re.search(r"\b(?:recuerdas|que me recomendaste|que me sugeriste)\b", texto):
@@ -271,7 +273,7 @@ def motivos_sin_opcion(alternativas):
         "No encontré una opción en el catálogo para esa selección. Puedes probar otra categoría o tratamiento.")
 
 
-async def responder(mensaje, estado, modelo, cliente, ahora=None, *, laboratorio=False):
+async def responder(mensaje, estado, modelo, cliente, ahora=None, *, laboratorio=False, cliente_verificado=False):
     inicio = perf_counter()
     anterior_turno = {k: v for k, v in estado.items() if not k.startswith("_")} if laboratorio else None
     ahora = ahora or datetime.now(ZoneInfo("America/Lima"))
@@ -336,7 +338,10 @@ async def responder(mensaje, estado, modelo, cliente, ahora=None, *, laboratorio
         traza.update(clasificacion=inspeccionar_modelo(modelo, texto, prob), estado_inicial=anterior_turno,
                      intencion_final=objetivo)
     try:
-        salida = await resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo)
+        salida = (respuesta("Tu acceso está verificado. En Mis citas puedes consultar y gestionar tus próximas citas." if cliente_verificado else
+                            "Para acceder a tus citas, verifica en el portal tu correo o teléfono con el código que te entregue el estudio después de comprobar tu identidad.",
+                            {"ruta": "mis-citas.html", "etiqueta": "Abrir Mis citas"})
+                  if objetivo == "portal_cliente" else await resolver(objetivo, texto, estado, negocio, ahora, traza, catalogo))
     except RuntimeError:
         salida = respuesta("No pude consultar el sistema del estudio en este momento. Inténtalo de nuevo en unos minutos.")
     if objetivo not in {"reiniciar", "cancelar_objetivo", "gestionar_cita", "fuera_dominio", "despedida"}:

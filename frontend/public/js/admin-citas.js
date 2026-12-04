@@ -92,6 +92,25 @@
                 <p><small>Observaciones</small>${escapar(cita.observaciones || "Sin observaciones")}</p></div>
                 <h3>Tratamientos</h3>${datos.length ? `<ul>${datos.map((d) => `<li>${escapar(d.nombre)} · ${Number(d.cantidad)}</li>`).join("")}</ul>` : "<p>No hay tratamientos registrados.</p>"}`;
             if (admin && ["PENDIENTE","CONFIRMADA"].includes(cita.estado)) {
+                if (Number.isInteger(cita.id_cliente)) {
+                    const emitir = document.createElement("button");
+                    emitir.className = "eq-secundario";
+                    emitir.type = "button";
+                    emitir.textContent = "Generar código para la titular";
+                    const resultado = document.createElement("p");
+                    resultado.setAttribute("role", "status");
+                    emitir.addEventListener("click", async () => {
+                        if (!window.confirm("Confirma que verificaste presencialmente la identidad y el contacto con la titular. Entrega el código solo a esa persona.")) return;
+                        emitir.disabled = true;
+                        try {
+                            const { codigo } = await api("portal-cliente/codigos", { method: "POST", headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ id_cliente: cita.id_cliente, verificacion_presencial: true }) });
+                            resultado.textContent = `Código de un solo uso (vigente 10 minutos) · ${codigo}`;
+                        } catch (error) { resultado.textContent = error.message; }
+                        finally { emitir.disabled = false; }
+                    });
+                    contenido.append(emitir, resultado);
+                }
                 const form = document.createElement("form");
                 form.className = "eq-filtros";
                 const label = document.createElement("label");

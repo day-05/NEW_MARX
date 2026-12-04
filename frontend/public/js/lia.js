@@ -59,9 +59,12 @@ function mostrarMensajeLia(texto, tipo) {
 }
 
 async function responderLia(mensaje) {
+    const headers = { "Content-Type": "application/json" };
+    const accesoCliente = sessionStorage.getItem("yulisa-portal-cliente");
+    if (accesoCliente) headers["X-Cliente-Token"] = accesoCliente;
     const respuesta = await fetch(API_LIA + "/lia/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({ mensaje, sesion: sesionLia }),
         signal: AbortSignal.timeout(24000)
     });
@@ -72,7 +75,7 @@ async function responderLia(mensaje) {
 function mostrarRespuestaLia(datos) {
     const mensaje = mostrarMensajeLia(datos.respuesta, "asistente");
     const enlace = datos.enlace;
-    if (enlace && /^(?:reservar\.html\?|tienda\.html(?:\?bolsa=1)?$|seguimiento\.html$|index\.html#servicios$)/.test(enlace.ruta)) {
+    if (enlace && /^(?:reservar\.html\?|tienda\.html(?:\?bolsa=1)?$|seguimiento\.html$|mis-citas\.html$|index\.html#servicios$)/.test(enlace.ruta)) {
         const accion = document.createElement("a");
         accion.href = enlace.ruta;
         accion.textContent = enlace.etiqueta;

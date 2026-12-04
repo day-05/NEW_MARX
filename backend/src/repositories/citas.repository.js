@@ -316,21 +316,35 @@ async function verificarDisponibilidad(datos, fuente) {
     return resultado.recordset;
 }
 
-async function modificarAgenda(id, { accion, fecha, hora_inicio }) {
+async function citasDelCliente(id) {
+    const pool = await poolPromise;
+    const { recordset } = await pool.request().input("cliente", sql.Int, id).query(`
+        SELECT TOP (30) id_cita, CONVERT(char(10),fecha,23) AS fecha,
+            CONVERT(char(5),hora_inicio,108) AS hora, estado
+        FROM dbo.citas WHERE id_cliente=@cliente ORDER BY fecha DESC,hora_inicio DESC,id_cita DESC;`);
+    return recordset;
+}
+
+async function modificarAgenda(id, { accion, fecha, hora_inicio }, { cliente = null } = {}) {
     const pool = await poolPromise;
     const tx = new sql.Transaction(pool);
     try {
         await tx.begin();
         if (accion === "reprogramar") await bloquearFecha(tx, fecha);
-        const { recordset: [cita] } = await tx.request().input("id", sql.Int, id).query(`
-            SELECT c.estado, COALESCE(DATEDIFF(MINUTE, c.hora_inicio, c.hora_fin), detalle.minutos) AS minutos
+        const { recordset: [cita] } = await tx.request().input("id", sql.Int, id).input("cliente", sql.Int, cliente).query(`
+            SELECT c.estado, CONVERT(char(10),c.fecha,23) fecha, CONVERT(char(5),c.hora_inicio,108) hora,
+                COALESCE(DATEDIFF(MINUTE, c.hora_inicio, c.hora_fin), detalle.minutos) AS minutos
             FROM dbo.citas c WITH (UPDLOCK, HOLDLOCK)
             OUTER APPLY (SELECT SUM(CONVERT(bigint, d.cantidad) * s.duracion_minutos) AS minutos
                 FROM dbo.cita_detalle d JOIN dbo.servicios s ON s.id_servicio=d.id_servicio
                 WHERE d.id_cita=c.id_cita AND c.hora_fin IS NULL) detalle
-            WHERE c.id_cita=@id;`);
+            WHERE c.id_cita=@id AND (@cliente IS NULL OR c.id_cliente=@cliente);`);
+        if (!cita && cliente !== null) throw Object.assign(new Error("Cita no encontrada."), { estado: 404 });
         if (!cita || !["PENDIENTE", "CONFIRMADA"].includes(cita.estado)) {
             throw Object.assign(new Error("La cita no está disponible para esta operación."), { estado: 409 });
+        }
+        if (cliente !== null && Date.parse(`${cita.fecha}T${cita.hora}:00-05:00`) <= Date.now()) {
+            throw Object.assign(new Error("Solo se pueden modificar citas futuras."), { estado: 409 });
         }
         let horaFin = null;
         if (accion === "reprogramar") {
@@ -725,6 +739,7 @@ async function actualizarEstadoCita(idCita, estado, trabajador = null) {
 module.exports = {
     asignarTrabajador,
     modificarAgenda,
+    citasDelCliente,
     trabajadoraActiva,
     crearCita,
     obtenerCitas,

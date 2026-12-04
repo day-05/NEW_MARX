@@ -1,5 +1,6 @@
 const express = require("express");
 const { verificarAutenticacion, verificarRol } = require("../middlewares/auth.middleware");
+const { clienteDePortal } = require("../utils/auth");
 
 const router = express.Router();
 const admin = [verificarAutenticacion, verificarRol(1)];
@@ -21,7 +22,8 @@ const puente = (ruta, laboratorio = false) => async (req, res) => {
         const respuesta = await fetch(new URL(ruta, servicio), {
             method: req.method,
             headers,
-            body: payload ? JSON.stringify({ mensaje: payload.mensaje.trim(), sesion: payload.sesion }) : undefined,
+            body: payload ? JSON.stringify({ mensaje: payload.mensaje.trim(), sesion: payload.sesion,
+                cliente_verificado: !laboratorio && Boolean(clienteDePortal(req)) }) : undefined,
             redirect: "error",
             // Menor que el timeout del gateway: una caída de LÍA responde 503, no deja la petición colgada.
             signal: AbortSignal.timeout(Number(process.env.LIA_TIMEOUT_MS) || 5000)

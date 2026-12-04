@@ -10,3 +10,11 @@ Numeración de [PROMPT_PRIORITARIO_FINALIZACION.md](PROMPT_PRIORITARIO_FINALIZAC
 | 5 | Verificada con pendientes | `citas.controller.js`, `citas.repository.js`, `pagos.repository.js`, `admin-citas.js` y `app.js`. Chrome verificó precio y agenda. La API aprobó 24 comprobaciones. | Resolver identificación por contacto con verificación de titularidad, auditoría durable y métricas de operación cuando corresponda. |
 | 6 y 7 | Verificadas para demo | 17 turnos, 6 pruebas de motor del laboratorio, reprogramación visual y 20 muestras del widget. Evidencias en `docs/evidencias-ia/`. | Reproducir la consulta de sustentación con el modelo V3. |
 | 8 y 9 | Verificadas por bloque | Conversación en `f9218db`, laboratorio en `ce154fc`. El bloque de agenda y evidencias se identifica en `git log -1` por el mensaje `feat: cerrar agenda demo y validar requisitos prioritarios`. | Usar `git log -1` y verificar el hash remoto antes de retomar. |
+
+## Encargo de cierre definitivo
+
+| Sección | Estado | Archivos, prueba y siguiente paso |
+| --- | --- | --- |
+| 1 | Verificada | `84feb67` recuperado por avance rápido. Los tres bloques anteriores permanecen disponibles. |
+| 2 | Verificada en demo | Migración `003`, `portal-cliente.routes.js`, `mis-citas.html`, puente de LÍA. Respaldo comprobado y `tests/integration/portal-cliente.cjs` aprobado. |
+| 3 | Pendiente | Añadir bitácora SQL a las transacciones de citas y verificar que persiste tras un reinicio. |

@@ -23,6 +23,20 @@ function comprobarReserva(req, tipo, id) {
     }
 }
 
+function firmarPortalCliente(id) {
+    return jwt.sign({}, JWT_RESERVA, { audience: "portal-citas", subject: String(id), expiresIn: "15m", algorithm: "HS256" });
+}
+
+function clienteDePortal(req) {
+    try {
+        const datos = jwt.verify(req.get("X-Cliente-Token") || "", JWT_RESERVA, { audience: "portal-citas", algorithms: ["HS256"], maxAge: "15m" });
+        const id = Number(datos.sub);
+        return Number.isInteger(id) && id > 0 && id <= 2147483647 ? id : null;
+    } catch {
+        return null;
+    }
+}
+
 // ======================================================
 // CREAR TOKEN
 // ======================================================
@@ -56,6 +70,8 @@ function verificarToken(token) {
 module.exports = {
     crearToken,
     verificarToken,
+    firmarPortalCliente,
+    clienteDePortal,
     firmarReserva,
     comprobarReserva
 };

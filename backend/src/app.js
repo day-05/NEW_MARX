@@ -32,6 +32,7 @@ app.get("/", (req, res) => {
 
 // RUTAS DE LA API (los dominios extraídos viven en sus propios servicios)
 app.use("/api/clientes", clientesRoutes);
+app.use("/api/portal-cliente", require("./routes/portal-cliente.routes"));
 app.use("/api/citas", citasRoutes);
 app.use("/api/pagos", pagosRoutes);
 app.use("/api/productos", productosRoutes); // consumo de stock ligado a citas, pendiente de extraer

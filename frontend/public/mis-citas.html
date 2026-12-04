@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mis citas · Yulisa González</title>
+    <link rel="stylesheet" href="css/ambiente.css">
+    <link rel="stylesheet" href="css/equipo.css">
+    <script src="js/mis-citas.js" defer></script>
+</head>
+<body>
+<main class="eq-superficie">
+    <a href="index.html">Volver al estudio y a LÍA</a>
+    <h1>Mis citas</h1>
+    <form id="verificar-cliente" class="eq-filtros">
+        <p>Usa el correo o teléfono registrado y el código de un solo uso que entrega el equipo después de verificar tu identidad en persona.</p>
+        <label class="eq-campo-filtro">Correo o teléfono <input name="contacto" maxlength="150" required></label>
+        <label class="eq-campo-filtro">Código <input name="codigo" maxlength="22" autocomplete="off" required></label>
+        <button class="eq-boton">Verificar acceso</button>
+    </form>
+    <button type="button" id="salir-cliente" class="eq-secundario" hidden>Cerrar acceso</button>
+    <p id="portal-estado" role="status"></p>
+    <div id="portal-citas"></div>
+</main>
+</body>
+</html>

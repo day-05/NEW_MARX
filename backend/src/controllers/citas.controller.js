@@ -438,11 +438,12 @@ async function modificarAgenda(req, res) {
         return res.status(400).json({ ok: false, mensaje: "Indica la acción y, para reprogramar, una fecha y hora futuras." });
     }
     try {
-        const datos = await citasRepository.modificarAgenda(id, accion === "reprogramar" ? { accion, fecha, hora_inicio } : { accion });
-        console.info(JSON.stringify({ evento: `cita.${accion}`, cita: id, usuario: req.usuario.id_usuario }));
+        const datos = await citasRepository.modificarAgenda(id, accion === "reprogramar" ? { accion, fecha, hora_inicio } : { accion },
+            { cliente: req.clientePortal ?? null });
+        console.info(JSON.stringify({ evento: `cita.${accion}`, cita: id, origen: req.clientePortal ? "portal" : "administracion" }));
         return res.json({ ok: true, datos });
     } catch (error) {
-        if ([400, 409].includes(error.estado)) return res.status(error.estado).json({ ok: false, mensaje: error.message });
+        if ([400, 404, 409].includes(error.estado)) return res.status(error.estado).json({ ok: false, mensaje: error.message });
         console.error("Error al modificar agenda:", error.code || error.name);
         return res.status(500).json({ ok: false, mensaje: "No se pudo modificar la cita." });
     }
